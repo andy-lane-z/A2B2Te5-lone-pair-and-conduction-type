@@ -1,0 +1,155 @@
+{
+  "vacuum_A": 20.0,
+  "n_NL": [
+    2,
+    3
+  ],
+  "kxy": 12,
+  "kz_bulk": 4,
+  "materials": {
+    "Sn2Sb2Te5": {
+      "bulk_poscar": "12_能带绘图_20261021/源数据/Sn2Sb2Te5/POSCAR",
+      "species_order": [
+        "Sb",
+        "Te",
+        "Sn"
+      ],
+      "slab_2NL": {
+        "n_NL": 2,
+        "natoms": 18,
+        "c_bulk_A": 17.21997,
+        "vdW_gap_z_A": 2.5427,
+        "slab_thickness_A": 31.8972,
+        "vacuum_A": 20.0,
+        "c_slab_A": 51.8972,
+        "slab_center_z_frac": 0.5,
+        "slab_z_range_frac": [
+          0.192688,
+          0.807312
+        ]
+      },
+      "slab_3NL": {
+        "n_NL": 3,
+        "natoms": 27,
+        "c_bulk_A": 17.21997,
+        "vdW_gap_z_A": 2.5427,
+        "slab_thickness_A": 49.1172,
+        "vacuum_A": 20.0,
+        "c_slab_A": 69.1172,
+        "slab_center_z_frac": 0.5,
+        "slab_z_range_frac": [
+          0.144682,
+          0.855318
+        ]
+      }
+    },
+    "Sn2Bi2Te5": {
+      "bulk_poscar": "12_能带绘图_20261021/源数据/Sn2Bi2Te5/POSCAR",
+      "species_order": [
+        "Bi",
+        "Te",
+        "Sn"
+      ],
+      "slab_2NL": {
+        "n_NL": 2,
+        "natoms": 18,
+        "c_bulk_A": 17.353039,
+        "vdW_gap_z_A": 2.5279,
+        "slab_thickness_A": 32.1782,
+        "vacuum_A": 20.0,
+        "c_slab_A": 52.1782,
+        "slab_center_z_frac": 0.5,
+        "slab_z_range_frac": [
+          0.191651,
+          0.808349
+        ]
+      },
+      "slab_3NL": {
+        "n_NL": 3,
+        "natoms": 27,
+        "c_bulk_A": 17.353039,
+        "vdW_gap_z_A": 2.5279,
+        "slab_thickness_A": 49.5312,
+        "vacuum_A": 20.0,
+        "c_slab_A": 69.5312,
+        "slab_center_z_frac": 0.5,
+        "slab_z_range_frac": [
+          0.14382,
+          0.85618
+        ]
+      }
+    },
+    "Pb2Sb2Te5": {
+      "bulk_poscar": "12_能带绘图_20261021/源数据/Pb2Sb2Te5/POSCAR",
+      "species_order": [
+        "Sb",
+        "Te",
+        "Pb"
+      ],
+      "slab_2NL": {
+        "n_NL": 2,
+        "natoms": 18,
+        "c_bulk_A": 17.436717,
+        "vdW_gap_z_A": 2.5199,
+        "slab_thickness_A": 32.3535,
+        "vacuum_A": 20.0,
+        "c_slab_A": 52.3535,
+        "slab_center_z_frac": 0.5,
+        "slab_z_range_frac": [
+          0.191009,
+          0.808991
+        ]
+      },
+      "slab_3NL": {
+        "n_NL": 3,
+        "natoms": 27,
+        "c_bulk_A": 17.436717,
+        "vdW_gap_z_A": 2.5199,
+        "slab_thickness_A": 49.7902,
+        "vacuum_A": 20.0,
+        "c_slab_A": 69.7902,
+        "slab_center_z_frac": 0.5,
+        "slab_z_range_frac": [
+          0.143287,
+          0.856713
+        ]
+      }
+    },
+    "Pb2Bi2Te5": {
+      "bulk_poscar": "12_能带绘图_20261021/源数据/Pb2Bi2Te5/POSCAR",
+      "species_order": [
+        "Bi",
+        "Te",
+        "Pb"
+      ],
+      "slab_2NL": {
+        "n_NL": 2,
+        "natoms": 18,
+        "c_bulk_A": 17.571295,
+        "vdW_gap_z_A": 2.5401,
+        "slab_thickness_A": 32.6025,
+        "vacuum_A": 20.0,
+        "c_slab_A": 52.6025,
+        "slab_center_z_frac": 0.5,
+        "slab_z_range_frac": [
+          0.190105,
+          0.809895
+        ]
+      },
+      "slab_3NL": {
+        "n_NL": 3,
+        "natoms": 27,
+        "c_bulk_A": 17.571295,
+        "vdW_gap_z_A": 2.5401,
+        "slab_thickness_A": 50.1738,
+        "vacuum_A": 20.0,
+        "c_slab_A": 70.1738,
+        "slab_center_z_frac": 0.5,
+        "slab_z_range_frac": [
+          0.142503,
+          0.857497
+        ]
+      }
+    }
+  }
+}
