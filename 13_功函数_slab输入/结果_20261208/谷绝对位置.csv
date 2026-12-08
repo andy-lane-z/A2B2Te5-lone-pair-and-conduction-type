@@ -1,0 +1,5 @@
+material,IP_basis,IP_grid,delta_VBM_path_minus_grid,IP,P_k,P_rel,P_abs,S_k,S_rel,S_abs,S_As_pct,dE_SP,VBM_type,CBM_k,CBM_abs,CB2_k,CB2_minus_CBM
+Sn2Sb2Te5,slab_2NL+bulk_HSE_SOC,4.5962,-0.0005,4.5966,Γ,0.0,-4.5966,A→L 0.12,-0.1831,-4.7797,23.1,-0.1831,P,Γ,-4.4614,A→L 0.12,0.0971
+Sn2Bi2Te5,slab_2NL+bulk_PBE_SOC,4.7425,,4.7425,Γ→A 0.14,-0.0781,-4.8206,A→L 0.67,0.0,-4.7425,25.3,0.0781,S,Γ,-4.6059,A→L 0.09,0.1256
+Pb2Sb2Te5,slab_2NL+bulk_HSE_SOC,4.8103,0.0002,4.8101,Γ,0.0,-4.8101,Γ→M 0.30,-0.3566,-5.1667,10.1,-0.3566,P,Γ,-4.7447,H→A|L 0.95,0.2786
+Pb2Bi2Te5,slab_2NL+bulk_PBE_SOC,4.9392,,4.9392,Γ→A 0.29,0.0,-4.9392,Γ→M 0.28,-0.221,-5.1602,12.0,-0.221,P,Γ,-4.8251,A|L,0.1962
