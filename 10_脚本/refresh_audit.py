@@ -95,11 +95,24 @@ for row in cells("valley-shift-table"):
     assert row[1].split()[0] == f2(float(r["dP_vac"])) and row[2].split()[0] == f2(float(r["dS_vac"])), row
     assert row[4].startswith(r["主导谷_稳健"]), row
     n += 4
-extra = dict(check="第4.1节表15/16对谷绝对位置与对齐稳健性结果", passed=True, tables=2, cells=n)
+# 第 4.2 节表 17/18：由 workfunction_section 的数据重算后逐格比较
+import workfunction_section as wfs
+for row in cells("workfunction-table"):
+    d = wfs.D[name[row[0]]]; ph = [v["phi"] for v in d["verts"]]
+    assert row[1] == f3(d["IP"]) and row[2] == f3(d["EA"]), row
+    assert row[4] == f"{f2(min(ph))} – {f2(max(ph))}", row
+    assert row[5] == f3(d["IP_pbe"]) and row[6] == f3(d["phi_slab"]), row
+    n += 6
+for row in cells("workfunction-vertex-table"):
+    v = next(x for x in wfs.D[name[row[0]]]["verts"] if f"v{x['v']}" == row[1])
+    assert row[2] == v["t"] and row[4] == f3(v["phi"]), row
+    assert abs(d_ip := wfs.D[name[row[0]]]["IP"] - v["ef"] - v["phi"]) < 1e-9
+    n += 3
+extra = dict(check="第4.1–4.2节表15–18对谷位置、对齐稳健性与功函数结果", passed=True, tables=4, cells=n)
 fin = json.loads((AUDIT / "最终审查.json").read_text(encoding="utf-8"))
 fin["checks"].append(extra)
 fin["refreshed"] = dict(date=str(date.today()), script="10_脚本/refresh_audit.py",
-                        note="final_audit.run 原检查全部重跑；audit_sharing 未重跑（输入未变）；新增第4.1节表格检查。")
+                        note="final_audit.run 原检查全部重跑；audit_sharing 未重跑（输入未变）；新增第4.1–4.2节表格检查。")
 (AUDIT / "最终审查.json").write_text(json.dumps(fin, ensure_ascii=False, indent=2), encoding="utf-8")
 h = (AUDIT / "最终审查报告.html").read_text(encoding="utf-8")
 row = "<tr><td>" + html.escape(extra["check"]) + "</td><td>" + html.escape(json.dumps({k: v for k, v in extra.items() if k != "check"}, ensure_ascii=False)) + "</td></tr>"
@@ -134,14 +147,14 @@ for p in [ROOT / "README_文档导航与数据溯源.md"] + sorted(_orig_rglob(R
         if not (p.parent / t).exists():
             broken.append([p.relative_to(ROOT).as_posix(), t])
 syntax = {}
-for p in sorted(_orig_rglob(ROOT / "13_功函数_slab输入/脚本", "*.py")) + [ROOT / "10_脚本/band_mainline_section.py", ROOT / "10_脚本/refresh_audit.py"]:
+for p in sorted(_orig_rglob(ROOT / "13_功函数_slab输入/脚本", "*.py")) + [ROOT / "10_脚本/band_mainline_section.py", ROOT / "10_脚本/workfunction_section.py", ROOT / "10_脚本/refresh_audit.py"]:
     ast.parse(p.read_text(encoding="utf-8")); syntax[p.relative_to(ROOT).as_posix()] = "PASS"
 manifest = {
     "date": str(date.today()),
     "supersedes_entries_in": "发布清单_20261018.json（其中 README_文档导航与数据溯源.md 的 SHA256 已过期，以本清单为准）",
     "included": NEW,
-    "also_changed_but_listed_in": {"09_审查/文件SHA256.json": ["01_报告/完整分析报告.html（第4节新增4.1、第7节改写）",
-                                                         "02_图表/能带主线/", "10_脚本/band_mainline_section.py", "10_脚本/refresh_audit.py"]},
+    "also_changed_but_listed_in": {"09_审查/文件SHA256.json": ["01_报告/完整分析报告.html（第4节新增4.1 价带谷主线与4.2 功函数，第7节改写）",
+                                                         "02_图表/能带主线/", "10_脚本/band_mainline_section.py", "10_脚本/workfunction_section.py", "10_脚本/refresh_audit.py"]},
     "new_DFT_executed": True,
     "new_DFT_note": "13_功函数_slab输入：四材料 slab（PBE+SOC）与体相 PBE+SOC/HSE06+SOC 单点，在外部集群计算；仓库只收录输入、后处理结果与脚本，原始 LOCPOT/OUTCAR 不入库。",
     "verification": {"markdown_local_links_checked": links, "broken_links": broken,

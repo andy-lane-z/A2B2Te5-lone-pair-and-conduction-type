@@ -46,10 +46,10 @@
       "calculation_workspace_deleted": false
     },
     {
-      "check": "第4.1节表15/16对谷绝对位置与对齐稳健性结果",
+      "check": "第4.1–4.2节表15–18对谷位置、对齐稳健性与功函数结果",
       "passed": true,
-      "tables": 2,
-      "cells": 52
+      "tables": 4,
+      "cells": 130
     }
   ],
   "limitations": [
@@ -62,6 +62,6 @@
   "refreshed": {
     "date": "2026-12-09",
     "script": "10_脚本/refresh_audit.py",
-    "note": "final_audit.run 原检查全部重跑；audit_sharing 未重跑（输入未变）；新增第4.1节表格检查。"
+    "note": "final_audit.run 原检查全部重跑；audit_sharing 未重跑（输入未变）；新增第4.1–4.2节表格检查。"
   }
 }

@@ -8,9 +8,10 @@
   ],
   "also_changed_but_listed_in": {
     "09_审查/文件SHA256.json": [
-      "01_报告/完整分析报告.html（第4节新增4.1、第7节改写）",
+      "01_报告/完整分析报告.html（第4节新增4.1 价带谷主线与4.2 功函数，第7节改写）",
       "02_图表/能带主线/",
       "10_脚本/band_mainline_section.py",
+      "10_脚本/workfunction_section.py",
       "10_脚本/refresh_audit.py"
     ]
   },
@@ -25,6 +26,7 @@
       "13_功函数_slab输入/脚本/gen_slab_inputs.py": "PASS",
       "13_功函数_slab输入/脚本/valley_alignment.py": "PASS",
       "10_脚本/band_mainline_section.py": "PASS",
+      "10_脚本/workfunction_section.py": "PASS",
       "10_脚本/refresh_audit.py": "PASS"
     },
     "final_audit": "09_审查/最终审查.json"
@@ -747,8 +749,8 @@
     },
     {
       "path": "README_文档导航与数据溯源.md",
-      "bytes": 5585,
-      "sha256": "858f37ee406ef2a32d8968524ed1e5cab20e54b0a733868093f429a5640a01ba"
+      "bytes": 5798,
+      "sha256": "07c64112491b3e9e3f217ae4ddcae047e0b80f6c3e7c4f134befd8f8764d7114"
     }
   ]
 }

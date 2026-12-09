@@ -17,12 +17,12 @@
     "README_文档导航与数据溯源.md"
   ],
   "generated": "2026-12-09",
-  "file_count": 412,
+  "file_count": 415,
   "files": [
     {
       "path": "01_报告\\完整分析报告.html",
-      "bytes": 19544300,
-      "sha256": "df951ddcced81fec5f01c4f10600acab1fd360229ac2bccb1317eaf0172b0cd7"
+      "bytes": 19563007,
+      "sha256": "191ba25081925c99d9da55872fdcf24cdb66a1480094b80441db81a1069b9fe7"
     },
     {
       "path": "01_报告\\源数据\\AMSET_results\\分类输运\\00_合并原始结果\\Pb2Bi2Te5\\settings.yaml",
@@ -400,6 +400,11 @@
       "sha256": "e3f9d08866a18d9616659345e8f55f01f3c9f9c9fd3a4e40214e74719b1e1779"
     },
     {
+      "path": "02_图表\\能带主线\\功函数_节选.html",
+      "bytes": 18626,
+      "sha256": "207e328e0d846edccf119841bf6d5ce0e99a7a95ceac0ed216a577486f32b9b9"
+    },
+    {
       "path": "02_图表\\能带主线\\图_ΔE_SP.svg",
       "bytes": 4200,
       "sha256": "f3ef1715f0d2f10254ddc2ed7b30e85c0005c6c059ccd903029a31171e4fd9ca"
@@ -410,9 +415,14 @@
       "sha256": "d647c89c3bdbb5624de04171d95ef38e517353ff42cfd9802dc299a04664dc74"
     },
     {
+      "path": "02_图表\\能带主线\\图_费米能级与功函数.svg",
+      "bytes": 11868,
+      "sha256": "f5b5c8e8b10ec2cbc211f734e5d4f9cba1205ad864227f451a7253f835e73658"
+    },
+    {
       "path": "02_图表\\能带主线\\能带主线_节选.html",
-      "bytes": 18622,
-      "sha256": "8452e82da2de4989c42ebb1a5e943c27ff2244c0ba28fbe2540eee583286145c"
+      "bytes": 18679,
+      "sha256": "c7cc79e056799d475140fb57a8c5564d427fa83ae86bf95055f551e3121cecef"
     },
     {
       "path": "02_图表\\证据链_成键到带边缺陷输运.pdf",
@@ -1911,13 +1921,13 @@
     },
     {
       "path": "09_审查\\最终审查.json",
-      "bytes": 2448,
-      "sha256": "85a615bacbdc5a9e45d9b9a000a6895e48a39be567634a87229ef22d41d1d8f2"
+      "bytes": 2469,
+      "sha256": "3d0c9e81b292171e68eff0e92ad38d418ef1415d04ac856e150ba49f4f1d662e"
     },
     {
       "path": "09_审查\\最终审查报告.html",
-      "bytes": 3528,
-      "sha256": "3431c242c5604d93c66f706ab16b7f0a5485998e366515643594b516e616e46d"
+      "bytes": 3543,
+      "sha256": "c5babfa7b090b8f3fe15a1a6435e83cc67ecc540a1afcfccaf54952992235c01"
     },
     {
       "path": "09_审查\\本地COGITO源镜像核对.md",
@@ -1971,8 +1981,8 @@
     },
     {
       "path": "10_脚本\\band_mainline_section.py",
-      "bytes": 16976,
-      "sha256": "40a09d18977e976c35b977d001fa0d848fcfc91d6f8d5a65f01de2d0f97f4b8b"
+      "bytes": 17033,
+      "sha256": "f6f8d057d4bcb57cd0172443e11a5099868459c8a0c9fa68f33e3da898892cab"
     },
     {
       "path": "10_脚本\\band_refine.py",
@@ -2026,8 +2036,8 @@
     },
     {
       "path": "10_脚本\\refresh_audit.py",
-      "bytes": 8410,
-      "sha256": "c2dda67c7e65c923a08a92e98dd618d9a34ed6b9d26a6abb23367c9e70e54ce3"
+      "bytes": 9250,
+      "sha256": "103887cc9590ee236032537ef4cf771a04f57ae5de74adf572f4099ddacf7e4b"
     },
     {
       "path": "10_脚本\\render_transport_report.py",
@@ -2038,6 +2048,11 @@
       "path": "10_脚本\\requirements.txt",
       "bytes": 70,
       "sha256": "7aea4882a2955774013721c54fc7ac4086cd8de3743e210d05a1092f4aa4c87a"
+    },
+    {
+      "path": "10_脚本\\workfunction_section.py",
+      "bytes": 11733,
+      "sha256": "c51006628fdbcc06180a227b28fbffa9bf131bb3d96fa8fa0c6742196717d6c0"
     },
     {
       "path": "10_脚本\\共享与局域化\\bader_fulldensity_ET.py",
@@ -2076,8 +2091,8 @@
     },
     {
       "path": "README_文档导航与数据溯源.md",
-      "bytes": 5585,
-      "sha256": "858f37ee406ef2a32d8968524ed1e5cab20e54b0a733868093f429a5640a01ba"
+      "bytes": 5798,
+      "sha256": "07c64112491b3e9e3f217ae4ddcae047e0b80f6c3e7c4f134befd8f8764d7114"
     }
   ]
 }
