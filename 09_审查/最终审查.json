@@ -49,7 +49,7 @@
       "check": "第4.1–4.2节表15–18对谷位置、对齐稳健性与功函数结果",
       "passed": true,
       "tables": 4,
-      "cells": 130
+      "cells": 102
     }
   ],
   "limitations": [

@@ -84,12 +84,10 @@ for row in cells("valley-table"):
     v = va[name[row[0]]]; s = v["summary"]
     S = next(x for x in v["valleys"]["VB"] if x["type"] == "S")
     P = next(x for x in v["valleys"]["VB"] if x["type"] == "P")
-    assert row[1] == f3(s["IP"]) and row[2] == f3(-s["CBM_abs"]), row
-    assert row[3] == f"{(s['CBM_abs'] + s['IP']) * 1000:.0f}", row
-    assert f3(P["E_abs_vac"]) in row[4] and f3(S["E_abs_vac"]) in row[5], row
-    assert row[6] == sg(round(s["dE_SP"] * 1000)), row
-    assert row[7].startswith(s["VBM_type"]), row
-    n += 9
+    assert row[1].startswith(f3(P["E_abs_vac"])) and row[2].startswith(f3(S["E_abs_vac"])), row
+    assert row[3] == sg(round(s["dE_SP"] * 1000)), row
+    assert row[4].startswith(s["VBM_type"]), row
+    n += 4
 for row in cells("valley-shift-table"):
     r = rob[row[0]]
     assert row[1].split()[0] == f2(float(r["dP_vac"])) and row[2].split()[0] == f2(float(r["dS_vac"])), row
@@ -100,9 +98,8 @@ import workfunction_section as wfs
 for row in cells("workfunction-table"):
     d = wfs.D[name[row[0]]]; ph = [v["phi"] for v in d["verts"]]
     assert row[1] == f3(d["IP"]) and row[2] == f3(d["EA"]), row
-    assert row[4] == f"{f2(min(ph))} – {f2(max(ph))}", row
-    assert row[5] == f3(d["IP_pbe"]) and row[6] == f3(d["phi_slab"]), row
-    n += 6
+    assert row[3] == f"{d['Eg'] * 1000:.0f}" and row[4] == f"{f2(min(ph))} – {f2(max(ph))}", row
+    n += 4
 for row in cells("workfunction-vertex-table"):
     v = next(x for x in wfs.D[name[row[0]]]["verts"] if f"v{x['v']}" == row[1])
     assert row[2] == v["t"] and row[4] == f3(v["phi"]), row

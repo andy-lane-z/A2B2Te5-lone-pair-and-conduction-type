@@ -169,14 +169,11 @@ def tables():
     rows = []
     for m in ["Sn2Sb2Te5", "Pb2Sb2Te5", "Sn2Bi2Te5", "Pb2Bi2Te5"]:
         d = M[m]
-        top = f'<b>{"S" if d["top"]=="S" else "P"} 谷</b>'
-        rows.append(f'<tr><td>{NAMES[m]}</td><td>{f3(d["IP"])}</td><td>{f3(-d["CBM"])}</td><td>{d["Eg"]*1000:.0f}</td>'
-                    f'<td>{d["Pk"]}；{f3(d["P"])}；{d["Pp"]:.0f}%</td>'
-                    f'<td>{d["Sk"]}；{f3(d["S"])}；{d["As"]:.0f}%</td>'
-                    f'<td><b>{sg(d["dSP"])}</b></td><td>{top}</td><td>{d["CB2"]:.0f}</td></tr>')
-    t1 = ('<div class="scroll"><table id="valley-table"><caption>表 15　四材料价带谷与带边（HSE+SOC；真空对齐，slab_2NL）</caption>'
-          '<thead><tr><th>材料</th><th>IP / eV</th><th>EA / eV</th><th>E_g / meV</th>'
-          '<th>P 谷：k；E / eV；阳离子 p</th><th>S 谷：k；E / eV；A-s</th><th>ΔE_SP / meV</th><th>价带顶</th><th>导带第二谷 − CBM / meV</th></tr></thead><tbody>'
+        rows.append(f'<tr><td>{NAMES[m]}</td><td>{f3(d["P"])}（{d["Pk"]}）</td>'
+                    f'<td>{f3(d["S"])}（{d["Sk"]}，{d["A"]}-s {d["As"]:.0f}%）</td>'
+                    f'<td><b>{sg(d["dSP"])}</b></td><td>{d["top"]} 谷</td></tr>')
+    t1 = ('<div class="scroll"><table id="valley-table"><caption>表 15　两类价带谷的位置（eV，相对真空）</caption>'
+          '<thead><tr><th>材料</th><th>P 谷</th><th>S 谷</th><th>ΔE_SP / meV</th><th>价带顶</th></tr></thead><tbody>'
           + "".join(rows) + '</tbody></table></div>')
     r2 = []
     for r in rob:
@@ -190,7 +187,7 @@ def tables():
         r2.append(f'<tr><td>{b}</td><td>{f2(P[0])}<br><span class="subtitle">{f2(min(P))} ~ {f2(max(P))}</span></td>'
                   f'<td>{f2(S[0])}<br><span class="subtitle">{f2(min(S))} ~ {f2(max(S))}</span></td>'
                   f'<td><b>{sg(dd)}</b></td><td>{main}</td></tr>')
-    t2 = ('<div class="scroll"><table id="valley-shift-table"><caption>表 16　取代引起的价带谷移动（eV，相对真空；上行为真空对齐，下行为真空/Te 芯区两种对齐的范围）</caption>'
+    t2 = ('<div class="scroll"><table id="valley-shift-table"><caption>表 16　取代引起的价带谷移动（eV；小字为换用不同能量参考时的范围）</caption>'
           '<thead><tr><th>取代</th><th>P 谷移动</th><th>S 谷移动</th><th>ΔE_SP 变化 / meV</th><th>下沉更多的谷</th></tr></thead><tbody>'
           + "".join(r2) + '</tbody></table></div>')
     return t1, t2
@@ -202,14 +199,13 @@ def section():
     (OUT / "图_ΔE_SP.svg").write_text(b, encoding="utf-8")
     t1, t2 = tables()
     return f'''<h3>4.1 主线：两类价带谷的竞争</h3>
-<p class="lead">近价带顶有两类谷：<b style="color:{C_P}">P 谷</b>在 Γ 及 Γ–A 线上，以阳离子 p 为主（29–66%），是 Γ 处轨道顺序反转后进入价带的态；<b style="color:#c4521b">S 谷</b>偏离 Γ（A–L、Γ–M 线），含 A 位 s 10–25% 与 Te-p 55–76%，即 A 位 ns 与 Te 5p 的反键态（孤对相关）。用一个与能量零点无关的量概括二者的竞争：<b>ΔE_SP = E(S 谷) − E(P 谷)</b>。两种取代都使两类谷相对真空下沉，但主要作用在不同的谷上，因此把 ΔE_SP 推向相反方向：<b>A 位 Sn→Pb 主要拉低 S 谷，ΔE_SP 减小 174–299 meV；B 位 Sb→Bi 主要拉低 P 谷，ΔE_SP 增大 136–261 meV</b>。只有 Sn₂Bi₂Te₅ 越过零点（+78 meV），价带顶从 Γ 移到 A–L 线上的多重 S 谷。</p>
-<figure>{a}<figcaption>图 12　四材料价带 P 谷（蓝）、S 谷（橙）与导带底（灰虚线）相对真空的位置（HSE+SOC 路径能带，经 slab_2NL 真空对齐）。虚线连接同一 B 位下 Sn→Pb 的同类谷，数字为移动量；★ 标出价带顶所在谷。悬停能级可看 k 点与轨道成分。各谷取自高对称路径的局部极值，绝对位置随对齐参考（真空或 Te 芯区势）变化 ≤ 0.1 eV，见表 16。数据：13_功函数_slab输入/结果_20261208/谷绝对位置.csv。</figcaption></figure>
-<figure>{b}<figcaption>图 13　ΔE_SP 随 A、B 位取代的变化。橙色区域表示价带顶落在 S 谷，蓝色区域表示落在 P 谷。两条线的竖直间距是 Sn→Pb 的效应（−174、−299 meV），斜率是 Sb→Bi 的效应（+261、+136 meV）。ΔE_SP 只用同一能带内的能量差，不依赖任何对齐，是本节最稳健的数字。</figcaption></figure>
+<p class="lead">价带顶附近有两类谷：<b style="color:{C_P}">P 谷</b>在 Γ 附近，以阳离子 p 轨道为主；<b style="color:#c4521b">S 谷</b>在偏离 Γ 的位置，含 A 位 s 轨道与 Te-p（与孤对电子相关）。二者的能量差 <b>ΔE_SP = E(S 谷) − E(P 谷)</b> 决定价带顶落在哪一类谷。<b>Sn→Pb 主要压低 S 谷，ΔE_SP 减小；Sb→Bi 主要压低 P 谷，ΔE_SP 增大。</b>只有 Sn₂Bi₂Te₅ 的 ΔE_SP 为正（+78 meV），价带顶落在 S 谷上。</p>
+<figure>{a}<figcaption>图 12　四材料价带两类谷与导带底相对真空的位置（HSE+SOC）。虚线为 Sn→Pb 时同类谷的移动量（eV），★ 为价带顶所在谷。</figcaption></figure>
+<figure>{b}<figcaption>图 13　ΔE_SP 随取代的变化。两线竖直间距是 Sn→Pb 的效应，斜率是 Sb→Bi 的效应；橙色区域表示价带顶在 S 谷。</figcaption></figure>
 {t1}
-<p>读表 15：Sn→Pb 时 S 谷中的 A-s 份额约减半（23–25% → 10–12%），与 Pb 6s 惰性电子对更稳定、A-s/Te-p 反键作用减弱的图像一致；Sb 系的 P 谷阳离子 p 份额从 66% 降到 29%，Pb₂Sb₂Te₅ 的 Γ 点价带与导带成分几乎相同、带隙最小（65 meV），最接近反转临界。导带底四材料都在 Γ，第二导带谷高出 97–279 meV，所以多谷收敛只出现在 p 型一侧。</p>
 {t2}
-<p>读表 16：三种对齐参考（真空、外层 Te 芯区势、全 Te 平均芯区势）下，两类谷都下沉，下沉更多的谷也都相同；变化的只是绝对移动量（≤ 0.1 eV）。因此正文给 0.1 eV 精度的移动量（约 0.2 / 0.4 eV），给 meV 精度的只用 ΔE_SP。</p>
-<p class="note"><b>边界。</b>谷取自高对称路径，不是全布里渊区极值，ΔE_SP 需在三维均匀网格上复核（Sn₂Bi₂Te₅ 尤其需要）。轨道份额是原子球内的相对份额，不是孤对电子数；把 S 谷称为“孤对相关”还需第 3 节 ELF/COHP 中 A-s/Te-p 反键证据的支持。Γ 处“反转”依据轨道成分判断，未计算宇称或 Z₂。真空对齐数据与方法见 <a href="../13_功函数_slab输入/结果_20261208/README.md">功函数结果说明</a>。4.2 节给出带边与费米能级的绝对位置和功函数；4.3–4.5 的能窗统计与 fatband 是这条主线的支撑材料。</p>
+<p><b>结论：</b>两种取代都使两类谷下沉，但下沉更多的谷不同：Sn→Pb 时 S 谷下沉约 0.4–0.5 eV、P 谷约 0.2 eV（S 谷中 A 位 s 成分约减半，符合 Pb 6s 惰性电子对更稳定）；Sb→Bi 时 P 谷下沉约 0.35–0.39 eV、S 谷约 0.13–0.22 eV。这一结论换用不同能量参考仍成立。导带底四者都在 Γ，谷竞争只发生在价带一侧。</p>
+<p class="note">谷取自高对称路径，ΔE_SP 需在三维网格上复核；轨道成分是相对份额，不等于孤对电子数；S 谷的孤对性质需结合第 3 节 ELF/COHP 判断。4.2 节给出带边与费米能级的绝对位置；4.3–4.5 的能窗统计与 fatband 是支撑材料。</p>
 '''
 
 

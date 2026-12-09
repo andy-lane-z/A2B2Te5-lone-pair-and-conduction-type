@@ -86,7 +86,7 @@ def figure():
             o.append(f'<text x="{xm:.1f}" y="{ly:.1f}" font-size="11" fill="{INK}" text-anchor="middle">v{v["v"]}</text>')
         lo, hi = min(v["phi"] for v in vs), max(v["phi"] for v in vs)
         o.append(f'<text x="{x}" y="{yb+22}" font-size="14" font-weight="bold" fill="{INK}" text-anchor="middle">{NAMES[m]}</text>')
-        o.append(f'<text x="{x}" y="{yb+41}" font-size="12" fill="{INK}" text-anchor="middle">Φ = {f2(lo)}–{f2(hi)} eV</text>')
+        o.append(f'<text x="{x}" y="{yb+41}" font-size="12" fill="{INK}" text-anchor="middle">功函数 {f2(lo)}–{f2(hi)} eV</text>')
         o.append(f'<text x="{x}" y="{yb+59}" font-size="12" fill="{INK2}" text-anchor="middle">IP {f2(d["IP"])} · EA {f2(d["EA"])}</text>')
     ly = H - 4
     o.append(f'<g font-size="12" fill="{INK2}">'
@@ -94,7 +94,7 @@ def figure():
              f'<line x1="{x0+190}" x2="{x0+214}" y1="{ly-4}" y2="{ly-4}" stroke="{INK2}" stroke-width="3" stroke-dasharray="6 4"/><text x="{x0+220}" y="{ly}">CBM</text>'
              f'<circle cx="{x0+275}" cy="{ly-4}" r="5" fill="{INK}"/><text x="{x0+285}" y="{ly}">平衡费米能级（p 型）</text>'
              f'<path d="M{x0+430},{ly-10} L{x0+436},{ly-4} L{x0+430},{ly+2} L{x0+424},{ly-4} Z" fill="#fff" stroke="{INK}" stroke-width="2"/>'
-             f'<text x="{x0+442}" y="{ly}">（n 型）　vN：化学势顶点；Φ = 真空能级 − E_F</text></g>')
+             f'<text x="{x0+442}" y="{ly}">（n 型）　vN：化学势条件；功函数 Φ = 真空能级 − E_F</text></g>')
     o.append("</svg>")
     return "\n".join(o)
 
@@ -102,24 +102,20 @@ def figure():
 def tables():
     r1 = []
     for m in ORDER:
-        d = D[m]; vs = d["verts"]
-        lo, hi = min(v["phi"] for v in vs), max(v["phi"] for v in vs)
-        conv = "—（未算 3NL）" if d["dV3"] is None else f"{abs(d['dV2'] - d['dV3']) * 1000:.1f}"
-        r1.append(f'<tr><td>{NAMES[m]}</td><td><b>{f3(d["IP"])}</b></td><td><b>{f3(d["EA"])}</b></td><td>{d["Eg"]*1000:.0f}</td>'
-                  f'<td><b>{f2(lo)} – {f2(hi)}</b></td><td>{f3(d["IP_pbe"])}</td><td>{f3(d["phi_slab"])}</td>'
-                  f'<td>{conv}</td><td>{d["vac_ptp"]*1000:.1f}</td></tr>')
-    t1 = ('<div class="scroll"><table id="workfunction-table"><caption>表 17　电离能、电子亲和能与功函数（eV；(0001) 范德华解理面，HSE+SOC 体相 + slab_2NL 真空对齐）</caption>'
-          '<thead><tr><th>材料</th><th>IP</th><th>EA</th><th>E_g / meV</th><th>Φ（各化学势顶点）</th>'
-          '<th>IP（PBE+SOC）</th><th>Φ_slab（本征 PBE slab）</th><th>ΔV 2NL−3NL / meV</th><th>真空平台起伏 / meV</th></tr></thead><tbody>'
+        d = D[m]; ph = [v["phi"] for v in d["verts"]]
+        r1.append(f'<tr><td>{NAMES[m]}</td><td>{f3(d["IP"])}</td><td>{f3(d["EA"])}</td><td>{d["Eg"]*1000:.0f}</td>'
+                  f'<td><b>{f2(min(ph))} – {f2(max(ph))}</b></td></tr>')
+    t1 = ('<div class="scroll"><table id="workfunction-table"><caption>表 17　电离能、电子亲和能与功函数（eV）</caption>'
+          '<thead><tr><th>材料</th><th>电离能 IP</th><th>电子亲和能 EA</th><th>带隙 / meV</th><th>功函数 Φ（随化学势条件）</th></tr></thead><tbody>'
           + "".join(r1) + "</tbody></table></div>")
     r2 = []
     for m in ORDER:
         for v in D[m]["verts"]:
-            r2.append(f'<tr><td>{NAMES[m]}</td><td>v{v["v"]}</td><td>{v["t"]}</td><td>{sg3(v["ef"])}</td><td><b>{f3(v["phi"])}</b></td>'
-                      f'<td>{v["p"]:.2e}</td><td>{v["n"]:.2e}</td></tr>')
-    t2 = ('<div class="scroll"><table id="workfunction-vertex-table"><caption>表 18　各化学势顶点的平衡费米能级与功函数（Φ = IP − (E_F − E_VBM)）</caption>'
-          '<thead><tr><th>材料</th><th>顶点</th><th>模型判型</th><th>E_F − E_VBM / eV</th><th>Φ / eV</th><th>p / cm⁻³</th><th>n / cm⁻³</th></tr></thead><tbody>'
-          + "".join(r2) + "</tbody></table></div>")
+            r2.append(f'<tr><td>{NAMES[m]}</td><td>v{v["v"]}</td><td>{v["t"]}</td><td>{sg3(v["ef"])}</td><td>{f3(v["phi"])}</td></tr>')
+    t2 = ('<details><summary>展开：各化学势条件下的费米能级与功函数</summary><div class="scroll"><table id="workfunction-vertex-table">'
+          '<caption>表 18　各化学势条件的功函数（Φ = IP − (E_F − E_VBM)）</caption>'
+          '<thead><tr><th>材料</th><th>条件</th><th>导电类型</th><th>E_F − E_VBM / eV</th><th>功函数 Φ / eV</th></tr></thead><tbody>'
+          + "".join(r2) + "</tbody></table></div></details>")
     return t1, t2
 
 
@@ -127,15 +123,13 @@ def section():
     svg = figure()
     (OUT / "图_费米能级与功函数.svg").write_text(svg, encoding="utf-8")
     t1, t2 = tables()
-    ip = {m: D[m]["IP"] for m in ORDER}
-    return f'''<h3>4.2 带边绝对位置与功函数</h3>
-<p>体相周期计算的本征值以晶胞平均静电势为零点，不能直接给出功函数。为此对四材料补算了 (0001) 范德华解理面 slab：沿 c 轴堆叠 2 个九原子层（18 原子，上下均为完整 Te 面、反演对称、无净偶极），加 20 Å 真空，PBE+SOC 单点并输出静电势（LVHAR）。由 slab 得到真空能级与 slab 中部宏观平均势之差 ΔV，再与体相 HSE06+SOC 单点中价带顶相对平均势的位置组合：<b>IP = ΔV − (E_VBM − V̄)<sub>体相</sub></b>，<b>EA = IP − E_g</b>。功函数取决于费米能级位置：<b>Φ = IP − (E_F − E_VBM)</b>，E_F 取第 5 节各化学势顶点的平衡费米能级。</p>
-<figure>{svg}<figcaption>图 14　四材料带边（实线 VBM、虚线 CBM）与各化学势顶点平衡费米能级（圆点 p 型，菱形 n 型）相对真空的位置；点到真空零点的距离就是功函数。大部分顶点的 E_F 落在价带内（简并 p 型），功函数因此大于电离能；Pb₂Bi₂Te₅ 的 v3 落在导带内（n 型），功函数最小。悬停可看每个点的 E_F − E_VBM 与 Φ。数据：13_功函数_slab输入/结果_20261208/、03_缺陷形成能与PN型数据/。</figcaption></figure>
+    return f'''<h3>4.2 电离能、电子亲和能与功函数</h3>
+<p>三个量都以真空能级为零点：<b>电离能 IP</b> 是价带顶到真空的距离，<b>电子亲和能 EA</b> 是导带底到真空的距离，<b>功函数 Φ</b> 是费米能级到真空的距离，Φ = IP − (E_F − E_VBM)。真空能级由 (0001) 解理面 slab 计算得到，带边用 HSE+SOC，费米能级取第 5 节各化学势条件下的平衡值。</p>
+<figure>{svg}<figcaption>图 14　带边（实线价带顶、虚线导带底）与各化学势条件下的费米能级（圆点 p 型、菱形 n 型）。点到真空零点的距离就是功函数。</figcaption></figure>
 {t1}
-<p>读表 17：电离能按 Sn₂Sb₂Te₅（{f2(ip["Sn2Sb2Te5"])}）&lt; Pb₂Sb₂Te₅（{f2(ip["Pb2Sb2Te5"])}）&lt; Sn₂Bi₂Te₅（{f2(ip["Sn2Bi2Te5"])}）&lt; Pb₂Bi₂Te₅（{f2(ip["Pb2Bi2Te5"])} eV）递增，即 Sn→Pb 与 Sb→Bi 都使价带顶相对真空下沉，与 4.1 节的谷移动一致。HSE 对 IP 的修正在 Sb 系只有 +0.03–0.04 eV，在 Bi 系达 +0.17–0.22 eV，因为 Bi 系 PBE 与 HSE 的价带顶不是同一个谷，所以 Bi 系必须用 HSE 值。2NL 与 3NL 的 ΔV 相差 ≤ 13 meV，真空平台起伏 ≤ 2 meV，slab 厚度和真空层都已收敛。Φ_slab 是本征 slab 的直接值（E_F 在带隙内由展宽决定），只作对照，不代表掺杂样品。</p>
+<p><b>结论：</b>电离能按 Sn₂Sb₂Te₅ &lt; Pb₂Sb₂Te₅ &lt; Sn₂Bi₂Te₅ &lt; Pb₂Bi₂Te₅ 递增（4.60 → 5.16 eV），Sn→Pb 和 Sb→Bi 都使价带顶下沉。大多数条件下费米能级在价带内（简并 p 型），所以功函数比电离能大；只有 Pb₂Bi₂Te₅ 的 n 型条件（v3）功函数小于电离能。和实验（UPS、KPFM）比较时优先用电离能，它与掺杂无关。</p>
 {t2}
-<p>读表 18：在原缺陷模型给出的化学势范围内，Φ 跨 4.76–5.48 eV。同一材料内 Φ 的变化（最多 0.43 eV）主要来自费米能级随化学势的移动，材料之间的差别则主要来自电离能。实验上 UPS 测的是表面的功函数和电离能，KPFM 测的是相对功函数；与本表比较时应以 IP（与掺杂无关）为主，Φ 只在已知载流子浓度时才可比。</p>
-<p class="note"><b>边界。</b>只计算了 (0001) 范德华解理面，冻结体相几何、未做表面弛豫；其他晶面或有吸附、氧化的实际表面，功函数可能相差零点几 eV。真空对齐包含表面偶极，体相 Te 芯区静电势对齐给出的电离能变化与之相差 ≤ 0.09 eV（13_功函数_slab输入/结果_20261208/README.md 第 6 节）。E_F 来自第 5 节的原近似缺陷模型，部分顶点落在 VBM 以下 0.3–0.5 eV，尚待 DOS 与电荷中性复核，这些顶点的 Φ 应视为上限估计。Pb₂Bi₂Te₅ 的 IP 已按路径能带价带顶修正（−6.5 meV）。</p>
+<p class="note">只算了 (0001) 解理面，表面未弛豫；实际表面有吸附或氧化时数值可能差零点几 eV。部分条件的费米能级来自原近似缺陷模型且深入价带 0.3–0.5 eV，这些功函数应看作上限。计算细节与收敛检验见 <a href="../13_功函数_slab输入/结果_20261208/README.md">功函数结果说明</a>。</p>
 '''
 
 
