@@ -27,10 +27,10 @@
       "check": "报告图片解码、SHA256及本地链接",
       "passed": true,
       "embedded_images": {
-        "01_报告\\完整分析报告.html": 25,
-        "01_报告\\结构对应报告.html": 0,
-        "04_AMSET输运数据\\整体输运报告_含平均.html": 0,
-        "05_SOC_AMSET补算\\06_SOC_无SOC对比\\SOC_无SOC对比报告.html": 8
+        "01_报告/完整分析报告.html": 25,
+        "01_报告/结构对应报告.html": 0,
+        "04_AMSET输运数据/整体输运报告_含平均.html": 0,
+        "05_SOC_AMSET补算/06_SOC_无SOC对比/SOC_无SOC对比报告.html": 8
       },
       "broken_links": []
     },
@@ -44,6 +44,12 @@
       "removed_files": 85,
       "removed_bytes": 44867065,
       "calculation_workspace_deleted": false
+    },
+    {
+      "check": "第4.1节表15/16对谷绝对位置与对齐稳健性结果",
+      "passed": true,
+      "tables": 2,
+      "cells": 52
     }
   ],
   "limitations": [
@@ -52,5 +58,10 @@
     "当前 SOC-DFPT 9×9×2 介电张量已作为收敛屏蔽输入，并逐项匹配两套 AMSET 设置。",
     "缺陷形成能和 p/n 使用源模型记录；本报告复核排序、相对能量差和化学势条件下的判型趋势。",
     "fatband、ELF 和缺陷图均链接到保留的可追溯源数据，综合图由相应归档数值重绘。"
-  ]
+  ],
+  "refreshed": {
+    "date": "2026-12-09",
+    "script": "10_脚本/refresh_audit.py",
+    "note": "final_audit.run 原检查全部重跑；audit_sharing 未重跑（输入未变）；新增第4.1节表格检查。"
+  }
 }

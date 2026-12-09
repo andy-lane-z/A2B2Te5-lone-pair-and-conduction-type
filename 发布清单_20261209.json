@@ -1,0 +1,754 @@
+{
+  "date": "2026-12-09",
+  "supersedes_entries_in": "发布清单_20261018.json（其中 README_文档导航与数据溯源.md 的 SHA256 已过期，以本清单为准）",
+  "included": [
+    "12_能带绘图_20261021",
+    "13_功函数_slab输入",
+    "README_文档导航与数据溯源.md"
+  ],
+  "also_changed_but_listed_in": {
+    "09_审查/文件SHA256.json": [
+      "01_报告/完整分析报告.html（第4节新增4.1、第7节改写）",
+      "02_图表/能带主线/",
+      "10_脚本/band_mainline_section.py",
+      "10_脚本/refresh_audit.py"
+    ]
+  },
+  "new_DFT_executed": true,
+  "new_DFT_note": "13_功函数_slab输入：四材料 slab（PBE+SOC）与体相 PBE+SOC/HSE06+SOC 单点，在外部集群计算；仓库只收录输入、后处理结果与脚本，原始 LOCPOT/OUTCAR 不入库。",
+  "verification": {
+    "markdown_local_links_checked": 6,
+    "broken_links": [],
+    "python_syntax": {
+      "13_功函数_slab输入/脚本/analyze_workfunction.py": "PASS",
+      "13_功函数_slab输入/脚本/core_potential_check.py": "PASS",
+      "13_功函数_slab输入/脚本/gen_slab_inputs.py": "PASS",
+      "13_功函数_slab输入/脚本/valley_alignment.py": "PASS",
+      "10_脚本/band_mainline_section.py": "PASS",
+      "10_脚本/refresh_audit.py": "PASS"
+    },
+    "final_audit": "09_审查/最终审查.json"
+  },
+  "files": [
+    {
+      "path": "12_能带绘图_20261021/README.md",
+      "bytes": 4315,
+      "sha256": "877cc11fa552442e0da6743bf30f227b7d5ffc65a60d543b3610e75319955727"
+    },
+    {
+      "path": "12_能带绘图_20261021/图表_预览/bands_4mats_near_edge.pdf",
+      "bytes": 46547,
+      "sha256": "10c38567ccf57406b927c648908a62ff3de524b3d50531c4e9a154d78b000100"
+    },
+    {
+      "path": "12_能带绘图_20261021/图表_预览/bands_4mats_near_edge.png",
+      "bytes": 496701,
+      "sha256": "99af75d0101abd410b9a2a0735172c86fc6e4885c09ebeae179588f4e165bbca"
+    },
+    {
+      "path": "12_能带绘图_20261021/图表_预览/bands_Pb2Bi2Te5.pdf",
+      "bytes": 76813,
+      "sha256": "d2b4f948c32f4cc2fb944a1c56c50ead801808ed61fe52cd01961d6fdc11bb01"
+    },
+    {
+      "path": "12_能带绘图_20261021/图表_预览/bands_Pb2Bi2Te5.png",
+      "bytes": 1114203,
+      "sha256": "e15598455d95cd04a242df7559464a277987d826f52fb4f4541093204fa200b8"
+    },
+    {
+      "path": "12_能带绘图_20261021/图表_预览/bands_Pb2Sb2Te5.pdf",
+      "bytes": 76099,
+      "sha256": "ec2e35a0b9c3768450b1d69405312e481c6d95b541b58b63e32a7979de17be3a"
+    },
+    {
+      "path": "12_能带绘图_20261021/图表_预览/bands_Pb2Sb2Te5.png",
+      "bytes": 1090775,
+      "sha256": "2ad981009e482f916b8662a01457436b516db346beebcc3bd57cc2cd9c6540c2"
+    },
+    {
+      "path": "12_能带绘图_20261021/图表_预览/bands_Sn2Bi2Te5.pdf",
+      "bytes": 78081,
+      "sha256": "7e7ba8cb1c2882a32bb975b9aa295933a4263efd0f6b5039ee6a815c4b9d2e24"
+    },
+    {
+      "path": "12_能带绘图_20261021/图表_预览/bands_Sn2Bi2Te5.png",
+      "bytes": 1153570,
+      "sha256": "18341a02fe9686a4e24e2c40d2bbb1c3be9eff8d23a1a62789c2e58c28f90c42"
+    },
+    {
+      "path": "12_能带绘图_20261021/图表_预览/bands_Sn2Sb2Te5.pdf",
+      "bytes": 76338,
+      "sha256": "4d45974f493bf4dec9ff83612bf195f51c7e654164d7b3964fd4b226dbf71e6f"
+    },
+    {
+      "path": "12_能带绘图_20261021/图表_预览/bands_Sn2Sb2Te5.png",
+      "bytes": 1121795,
+      "sha256": "33c2f7e137c148eb74955985456717d693b7621cbaf3008d6cb517a9dccf2deb"
+    },
+    {
+      "path": "12_能带绘图_20261021/图表_预览/bands_degeneracy_convergence.pdf",
+      "bytes": 42478,
+      "sha256": "dfdd21f68cdff3b7b36db1acb66efa4f81ecfd9a62f0d6dcd5d8dedf8690bc5d"
+    },
+    {
+      "path": "12_能带绘图_20261021/图表_预览/bands_degeneracy_convergence.png",
+      "bytes": 292841,
+      "sha256": "1823f209733482634c6c2ee49cdfce44b46937e5554378021455ec726f94fa75"
+    },
+    {
+      "path": "12_能带绘图_20261021/图表_预览/orbital_fatband_4mats.pdf",
+      "bytes": 2159248,
+      "sha256": "f00bedc7a7f5c4530d698d24c766a9b04055e25b97c2b8b1c33a0e19f9110915"
+    },
+    {
+      "path": "12_能带绘图_20261021/图表_预览/orbital_fatband_4mats.png",
+      "bytes": 4973865,
+      "sha256": "20f22ce8ba032510718d76dc93135f29f73d0ced1b2c82f9fbc25e5e8975b00d"
+    },
+    {
+      "path": "12_能带绘图_20261021/摘要/band_summary_refined.csv",
+      "bytes": 344,
+      "sha256": "68d66cb8917db0a9bfffc961b6812c9dfed729837905b5015c04e2390f00f08c"
+    },
+    {
+      "path": "12_能带绘图_20261021/摘要/band_summary_refined.json",
+      "bytes": 83677,
+      "sha256": "c205509c22e6363a828e2deb2dd3791ba3a9bcda21c174918074560a473d5e80"
+    },
+    {
+      "path": "12_能带绘图_20261021/摘要/band_summary_refined.md",
+      "bytes": 3361,
+      "sha256": "c50004abd8e51aaae003f3a22eb20e15938a73cd50df4a43d776c9c818418de1"
+    },
+    {
+      "path": "12_能带绘图_20261021/校验/SHA256.json",
+      "bytes": 5917,
+      "sha256": "c9b280b59da43b7a48227029a1803334767a2562715a9e1b32a5eb9d326646da"
+    },
+    {
+      "path": "12_能带绘图_20261021/校验/原始大文件_SHA256.json",
+      "bytes": 1108,
+      "sha256": "3b331c1fd8c1a4441b53d29c3556989813faacc5af79f02cf4c1326db02db4e4"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Pb2Bi2Te5/INCAR_band",
+      "bytes": 546,
+      "sha256": "1c0a53a64b0f75ee9f56c61ac6da4a4961b4c4a93b13b3072e198532fe29199a"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Pb2Bi2Te5/INCAR_fatband",
+      "bytes": 546,
+      "sha256": "1c0a53a64b0f75ee9f56c61ac6da4a4961b4c4a93b13b3072e198532fe29199a"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Pb2Bi2Te5/KPOINTS",
+      "bytes": 15566,
+      "sha256": "c166c101621124cdeb5ef86519b2337d36c1c0e2a304d90046823bb9f7caab82"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Pb2Bi2Te5/POSCAR",
+      "bytes": 1306,
+      "sha256": "54ea82de5fc1d03e66588fa25f33b9a54a95b1e7b5767af78522475a40070d99"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Pb2Bi2Te5/band.dat",
+      "bytes": 266647,
+      "sha256": "c71fe085e6283348bae892e0ab3e0adc719243cbc52cc332ef02129a680cd531"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Pb2Bi2Te5/band_klabels.txt",
+      "bytes": 222,
+      "sha256": "ec27aad17c1af1aa94e4f288c2e937a8902b46564393d65a81ff19dd85751846"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Pb2Bi2Te5/band_summary.json",
+      "bytes": 1740,
+      "sha256": "c39250856b768bdcef77cc494e9a6fdaaa545fd6ee828cc8e4a72286793edf36"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Pb2Bi2Te5/原始来源.json",
+      "bytes": 786,
+      "sha256": "c71dab0aff36ae8b0d7e42a3bc76ec410804d9877e0fd7b7b6f04b26e5145fcf"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Pb2Bi2Te5/投影_解析.npz",
+      "bytes": 226072,
+      "sha256": "164dc0ffea1eb5bc70af0fd66f00e820fe7f44b9973d695b9fcdff6581fb9169"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Pb2Sb2Te5/INCAR_band",
+      "bytes": 658,
+      "sha256": "dba0622922d4861a495e829247eaa6823e2d8423a0268080cab2c20ea10286f1"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Pb2Sb2Te5/INCAR_fatband",
+      "bytes": 658,
+      "sha256": "dba0622922d4861a495e829247eaa6823e2d8423a0268080cab2c20ea10286f1"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Pb2Sb2Te5/KPOINTS",
+      "bytes": 2545,
+      "sha256": "3d0eb464c90bb5e80a4e4fde60a3d2b7c634e21f33e2aad760cb3831ee36291a"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Pb2Sb2Te5/KPOINTS_OPT",
+      "bytes": 13323,
+      "sha256": "0bb7c40ac095014eb1f7e384dd93075fd6655bbe17a709fecd3f2902f387a0ce"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Pb2Sb2Te5/POSCAR",
+      "bytes": 1306,
+      "sha256": "17b215b44d580f579e567bf51ba9ff85787fc185b27bac59effa342473424b35"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Pb2Sb2Te5/band.dat",
+      "bytes": 218122,
+      "sha256": "636a9eb249cbc64441d44e94696775b4cdff28dc85090a19a3d1db3a5a8f4488"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Pb2Sb2Te5/band_klabels.txt",
+      "bytes": 222,
+      "sha256": "9aa4203bcf1ea00c88b6d036d487862c665637194bda66bb46f4ddae8478abe5"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Pb2Sb2Te5/band_summary.json",
+      "bytes": 1803,
+      "sha256": "081a935938870b89c766335241ff2093252f3d62946de98d1903498b11bf693f"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Pb2Sb2Te5/原始来源.json",
+      "bytes": 959,
+      "sha256": "cb98133862566d6365c59d39e38cf51990bb12ad55b102f011e1830a4ac386c5"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Pb2Sb2Te5/投影_解析.npz",
+      "bytes": 249475,
+      "sha256": "05f87993aa919b619383d10969973b3b7757d0039fe1a7857d4140cfd47efc0b"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Sn2Bi2Te5/INCAR_band",
+      "bytes": 546,
+      "sha256": "743e08ddb91e60655d48bb1f885ba3a3c7152cd9dd0bea1a53b7936d08d0a41c"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Sn2Bi2Te5/INCAR_fatband",
+      "bytes": 546,
+      "sha256": "743e08ddb91e60655d48bb1f885ba3a3c7152cd9dd0bea1a53b7936d08d0a41c"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Sn2Bi2Te5/KPOINTS",
+      "bytes": 15826,
+      "sha256": "2d1e17fa19e4a6739edcb6718ea866e7db9fee17cbeeb822f9d5c07eb951dd80"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Sn2Bi2Te5/POSCAR",
+      "bytes": 1306,
+      "sha256": "50e9a5e0e5cc23843496bfea196841382da50a2f2154c6dd9234a695bfbf6ad7"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Sn2Bi2Te5/band.dat",
+      "bytes": 271979,
+      "sha256": "89afe317e485c0e7e4c1177f33eca84a9d026f5787d27fcd106c5ac0a336ce47"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Sn2Bi2Te5/band_klabels.txt",
+      "bytes": 222,
+      "sha256": "e1a6b84962b087c920c847d34e5a03ff01b101c406e00a0de22d7e0d4519f630"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Sn2Bi2Te5/band_summary.json",
+      "bytes": 1740,
+      "sha256": "bbf06541c176d83059312a4e6224380829b6f80a8df21b1e4cc8a2ac649a7457"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Sn2Bi2Te5/原始来源.json",
+      "bytes": 786,
+      "sha256": "0d3e2b668c1d67a04e57b91d15b45d2a1be41f008906d78621f598bb0f4e4b18"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Sn2Bi2Te5/投影_解析.npz",
+      "bytes": 232158,
+      "sha256": "0040f4fffe2225bda7c5fa2f08366e5df7895d138f35e8d3386ea92cb2b1ddc0"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Sn2Sb2Te5/INCAR_band",
+      "bytes": 590,
+      "sha256": "52874e77a50bbe716fcc90dfa9b6fbb0aadd9895b82e71dbcaa7b0ca6263bb80"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Sn2Sb2Te5/INCAR_fatband",
+      "bytes": 590,
+      "sha256": "52874e77a50bbe716fcc90dfa9b6fbb0aadd9895b82e71dbcaa7b0ca6263bb80"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Sn2Sb2Te5/KPOINTS",
+      "bytes": 2545,
+      "sha256": "3d0eb464c90bb5e80a4e4fde60a3d2b7c634e21f33e2aad760cb3831ee36291a"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Sn2Sb2Te5/KPOINTS_OPT",
+      "bytes": 13323,
+      "sha256": "0bb7c40ac095014eb1f7e384dd93075fd6655bbe17a709fecd3f2902f387a0ce"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Sn2Sb2Te5/POSCAR",
+      "bytes": 1306,
+      "sha256": "dbb89c3f3378e820d5dd1286485372680d9b4f63c4099b9a50870bf6fc9f42dc"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Sn2Sb2Te5/band.dat",
+      "bytes": 218122,
+      "sha256": "313e14c9d0abce2a246fea471a4b47053351fb3205f7a91777c2d60b4cf064df"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Sn2Sb2Te5/band_klabels.txt",
+      "bytes": 222,
+      "sha256": "072c02e8d1d1d7f6b21a997de25da5a4c71a7909184abd93ba32574bf5828294"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Sn2Sb2Te5/band_summary.json",
+      "bytes": 1803,
+      "sha256": "ad08d588371b380c42ab2e8543fce4a6a4138ae320a9ad4d4f513034beaef55b"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Sn2Sb2Te5/原始来源.json",
+      "bytes": 959,
+      "sha256": "56a707cf0e886c6fa59853559be3f732a0c7f5b425e3953d6ff3ad96986bac63"
+    },
+    {
+      "path": "12_能带绘图_20261021/源数据/Sn2Sb2Te5/投影_解析.npz",
+      "bytes": 247370,
+      "sha256": "e3232b67c47b29bcf670fbf450de47a96335121d4a2a8d673b73910c5d98d0c1"
+    },
+    {
+      "path": "13_功函数_slab输入/Pb2Bi2Te5/bulk_HSE_SOC/INCAR",
+      "bytes": 756,
+      "sha256": "aeaa0e683702ce6c50a17639bc29ca5f06d6fa6a82bbacfbc85042f8393c1b68"
+    },
+    {
+      "path": "13_功函数_slab输入/Pb2Bi2Te5/bulk_HSE_SOC/KPOINTS",
+      "bytes": 2565,
+      "sha256": "fca769b45123bbe5d269f5c8d8f51c1de8b7468d2cb7e302245866adce5f5ab4"
+    },
+    {
+      "path": "13_功函数_slab输入/Pb2Bi2Te5/bulk_HSE_SOC/POSCAR",
+      "bytes": 1306,
+      "sha256": "54ea82de5fc1d03e66588fa25f33b9a54a95b1e7b5767af78522475a40070d99"
+    },
+    {
+      "path": "13_功函数_slab输入/Pb2Bi2Te5/bulk_PBE_SOC/INCAR",
+      "bytes": 591,
+      "sha256": "996a0c7b504162b585aebc08b501aa231e182d05675b8f2237a1c5b7a24c028a"
+    },
+    {
+      "path": "13_功函数_slab输入/Pb2Bi2Te5/bulk_PBE_SOC/KPOINTS",
+      "bytes": 45,
+      "sha256": "4e40f5e63d51a35b1a686db9fa157d35fdcc7e23fdf0e48d6cf0221442b95311"
+    },
+    {
+      "path": "13_功函数_slab输入/Pb2Bi2Te5/bulk_PBE_SOC/POSCAR",
+      "bytes": 1306,
+      "sha256": "54ea82de5fc1d03e66588fa25f33b9a54a95b1e7b5767af78522475a40070d99"
+    },
+    {
+      "path": "13_功函数_slab输入/Pb2Bi2Te5/slab_2NL/INCAR",
+      "bytes": 1051,
+      "sha256": "78e68c7af469ae54ebbea338d979226caf59d940eba9a1e9c9ee5248bda0ac5f"
+    },
+    {
+      "path": "13_功函数_slab输入/Pb2Bi2Te5/slab_2NL/KPOINTS",
+      "bytes": 49,
+      "sha256": "7015c5e99d2c24a930a352e9408f40c945e3d4b796e054d6490d6a935a1402e8"
+    },
+    {
+      "path": "13_功函数_slab输入/Pb2Bi2Te5/slab_2NL/POSCAR",
+      "bytes": 1445,
+      "sha256": "6cf9a55ea74a080735550cc818e739c122996199b5827050767c052b12b2b8ba"
+    },
+    {
+      "path": "13_功函数_slab输入/Pb2Bi2Te5/slab_2NL/slab_info.json",
+      "bytes": 242,
+      "sha256": "bc0eea740d51e6c41714b34a775f73eb887495eb9181f60ed266b0040316e127"
+    },
+    {
+      "path": "13_功函数_slab输入/Pb2Bi2Te5/slab_3NL/INCAR",
+      "bytes": 1051,
+      "sha256": "0181484056131c8a112b3eef563046fa58ed2273c44cdf0f892a265023c3c930"
+    },
+    {
+      "path": "13_功函数_slab输入/Pb2Bi2Te5/slab_3NL/KPOINTS",
+      "bytes": 49,
+      "sha256": "7015c5e99d2c24a930a352e9408f40c945e3d4b796e054d6490d6a935a1402e8"
+    },
+    {
+      "path": "13_功函数_slab输入/Pb2Bi2Te5/slab_3NL/POSCAR",
+      "bytes": 2021,
+      "sha256": "0cf15c6671f673db9849faeaf074901ef497b40f4138b27ff4878200673b4cc4"
+    },
+    {
+      "path": "13_功函数_slab输入/Pb2Bi2Te5/slab_3NL/slab_info.json",
+      "bytes": 242,
+      "sha256": "c5e11a0f13f8870b5702cf48631426809739ef2bc7975edc8184e122f1f03921"
+    },
+    {
+      "path": "13_功函数_slab输入/Pb2Sb2Te5/bulk_HSE_SOC/INCAR",
+      "bytes": 843,
+      "sha256": "7009f2388009a215fc46510c4e3d36444ce4b05d6a9cabcbdde5287e9a399a04"
+    },
+    {
+      "path": "13_功函数_slab输入/Pb2Sb2Te5/bulk_HSE_SOC/KPOINTS",
+      "bytes": 2565,
+      "sha256": "f6977324b24cb3f9e78d35e46fa66930b4bbec6039a5fc0e2a6cf59f5adf33bc"
+    },
+    {
+      "path": "13_功函数_slab输入/Pb2Sb2Te5/bulk_HSE_SOC/POSCAR",
+      "bytes": 1306,
+      "sha256": "17b215b44d580f579e567bf51ba9ff85787fc185b27bac59effa342473424b35"
+    },
+    {
+      "path": "13_功函数_slab输入/Pb2Sb2Te5/bulk_PBE_SOC/INCAR",
+      "bytes": 591,
+      "sha256": "91b750851899e71416d4a0053d55426b2150bd91a7a06eee4ea608517fc56509"
+    },
+    {
+      "path": "13_功函数_slab输入/Pb2Sb2Te5/bulk_PBE_SOC/KPOINTS",
+      "bytes": 45,
+      "sha256": "4e40f5e63d51a35b1a686db9fa157d35fdcc7e23fdf0e48d6cf0221442b95311"
+    },
+    {
+      "path": "13_功函数_slab输入/Pb2Sb2Te5/bulk_PBE_SOC/POSCAR",
+      "bytes": 1306,
+      "sha256": "17b215b44d580f579e567bf51ba9ff85787fc185b27bac59effa342473424b35"
+    },
+    {
+      "path": "13_功函数_slab输入/Pb2Sb2Te5/slab_2NL/INCAR",
+      "bytes": 1051,
+      "sha256": "a3c3ec82ea2b8821f341bb4966565cf184c17515c77aea04f385a699ad5e0cc3"
+    },
+    {
+      "path": "13_功函数_slab输入/Pb2Sb2Te5/slab_2NL/KPOINTS",
+      "bytes": 49,
+      "sha256": "7015c5e99d2c24a930a352e9408f40c945e3d4b796e054d6490d6a935a1402e8"
+    },
+    {
+      "path": "13_功函数_slab输入/Pb2Sb2Te5/slab_2NL/POSCAR",
+      "bytes": 1445,
+      "sha256": "4b18044bd9c993d103586717f6c4a104306582f9a332f259308748eb3ba28911"
+    },
+    {
+      "path": "13_功函数_slab输入/Pb2Sb2Te5/slab_2NL/slab_info.json",
+      "bytes": 242,
+      "sha256": "8f104607ea9fbd3cbe7c37cbb5e9af99eda3f97c8a592ee0e81f3b4a4f411188"
+    },
+    {
+      "path": "13_功函数_slab输入/Pb2Sb2Te5/slab_3NL/INCAR",
+      "bytes": 1051,
+      "sha256": "ef57a2b375fda54b0482ee02cca3720ea44bebb285953ff501b34dc1c470cd37"
+    },
+    {
+      "path": "13_功函数_slab输入/Pb2Sb2Te5/slab_3NL/KPOINTS",
+      "bytes": 49,
+      "sha256": "7015c5e99d2c24a930a352e9408f40c945e3d4b796e054d6490d6a935a1402e8"
+    },
+    {
+      "path": "13_功函数_slab输入/Pb2Sb2Te5/slab_3NL/POSCAR",
+      "bytes": 2021,
+      "sha256": "72c252186b9f48ea63960b1785274d1c7a0796ea85c1a9b2f24316899f716bec"
+    },
+    {
+      "path": "13_功函数_slab输入/Pb2Sb2Te5/slab_3NL/slab_info.json",
+      "bytes": 242,
+      "sha256": "1033553c37e7612a3ffa9d7d265cae5cf973d8aac7f1134df72861e58909f7b7"
+    },
+    {
+      "path": "13_功函数_slab输入/README.md",
+      "bytes": 3853,
+      "sha256": "956a20dd95c1f3ba628bcc2f7dff2bd8ff990e901f31eba614af3ce2dac99c54"
+    },
+    {
+      "path": "13_功函数_slab输入/Sn2Bi2Te5/bulk_HSE_SOC/INCAR",
+      "bytes": 756,
+      "sha256": "fcefe2ac5315efe9f472aec9463663a2eebc226166ce25221cd0623f4cf08684"
+    },
+    {
+      "path": "13_功函数_slab输入/Sn2Bi2Te5/bulk_HSE_SOC/KPOINTS",
+      "bytes": 2565,
+      "sha256": "77a55da83600226de30f18b2a4db6c7574b03824762a994119ce9e072993d46d"
+    },
+    {
+      "path": "13_功函数_slab输入/Sn2Bi2Te5/bulk_HSE_SOC/POSCAR",
+      "bytes": 1306,
+      "sha256": "50e9a5e0e5cc23843496bfea196841382da50a2f2154c6dd9234a695bfbf6ad7"
+    },
+    {
+      "path": "13_功函数_slab输入/Sn2Bi2Te5/bulk_PBE_SOC/INCAR",
+      "bytes": 591,
+      "sha256": "c93511f88677e0ed87cd1aacac780a81d1575b5db394e54aa4786451fa9774dc"
+    },
+    {
+      "path": "13_功函数_slab输入/Sn2Bi2Te5/bulk_PBE_SOC/KPOINTS",
+      "bytes": 45,
+      "sha256": "4e40f5e63d51a35b1a686db9fa157d35fdcc7e23fdf0e48d6cf0221442b95311"
+    },
+    {
+      "path": "13_功函数_slab输入/Sn2Bi2Te5/bulk_PBE_SOC/POSCAR",
+      "bytes": 1306,
+      "sha256": "50e9a5e0e5cc23843496bfea196841382da50a2f2154c6dd9234a695bfbf6ad7"
+    },
+    {
+      "path": "13_功函数_slab输入/Sn2Bi2Te5/slab_2NL/INCAR",
+      "bytes": 1051,
+      "sha256": "10ef2ffcc0f7d2ea29a4c3c6493d1bfd6df528ac64c48afc02c94408a6cad679"
+    },
+    {
+      "path": "13_功函数_slab输入/Sn2Bi2Te5/slab_2NL/KPOINTS",
+      "bytes": 49,
+      "sha256": "7015c5e99d2c24a930a352e9408f40c945e3d4b796e054d6490d6a935a1402e8"
+    },
+    {
+      "path": "13_功函数_slab输入/Sn2Bi2Te5/slab_2NL/POSCAR",
+      "bytes": 1445,
+      "sha256": "feaa98f180795c0b2ab8ee679803cc35391dd4e4d08a7f50801547b5c96aa348"
+    },
+    {
+      "path": "13_功函数_slab输入/Sn2Bi2Te5/slab_2NL/slab_info.json",
+      "bytes": 242,
+      "sha256": "5e636a1100ee13527214c49f83ae02f6a65b1232eb39b0412f71c2a04ee92e64"
+    },
+    {
+      "path": "13_功函数_slab输入/Sn2Bi2Te5/slab_3NL/INCAR",
+      "bytes": 1051,
+      "sha256": "27c51d8013cea86b4f0213a916836efbe780a0c369c05cdb797f258a9cc770d7"
+    },
+    {
+      "path": "13_功函数_slab输入/Sn2Bi2Te5/slab_3NL/KPOINTS",
+      "bytes": 49,
+      "sha256": "7015c5e99d2c24a930a352e9408f40c945e3d4b796e054d6490d6a935a1402e8"
+    },
+    {
+      "path": "13_功函数_slab输入/Sn2Bi2Te5/slab_3NL/POSCAR",
+      "bytes": 2021,
+      "sha256": "723ac67f5afe05f570a871535b1e8c931b607593529a21d784146068c36ad47b"
+    },
+    {
+      "path": "13_功函数_slab输入/Sn2Bi2Te5/slab_3NL/slab_info.json",
+      "bytes": 240,
+      "sha256": "86d4aba6153648405125f503af363d6234c45adcbaee7d2d06a18e43861f0a08"
+    },
+    {
+      "path": "13_功函数_slab输入/Sn2Sb2Te5/bulk_HSE_SOC/INCAR",
+      "bytes": 775,
+      "sha256": "1698ab23efcb3f1fa878eb326f34c5be1ba6d5fa70811c7b3508b27a321f7e01"
+    },
+    {
+      "path": "13_功函数_slab输入/Sn2Sb2Te5/bulk_HSE_SOC/KPOINTS",
+      "bytes": 2565,
+      "sha256": "fd9fb24cfe3e6b65a1b78b3ea1b93e858e74f61fa9324d9d27a63a741fad7ec0"
+    },
+    {
+      "path": "13_功函数_slab输入/Sn2Sb2Te5/bulk_HSE_SOC/POSCAR",
+      "bytes": 1306,
+      "sha256": "dbb89c3f3378e820d5dd1286485372680d9b4f63c4099b9a50870bf6fc9f42dc"
+    },
+    {
+      "path": "13_功函数_slab输入/Sn2Sb2Te5/bulk_PBE_SOC/INCAR",
+      "bytes": 591,
+      "sha256": "cc39c8442a0e6cf886f809fc24f99a6f2f2dca4467263c9f9021b8eb95bfec68"
+    },
+    {
+      "path": "13_功函数_slab输入/Sn2Sb2Te5/bulk_PBE_SOC/KPOINTS",
+      "bytes": 45,
+      "sha256": "4e40f5e63d51a35b1a686db9fa157d35fdcc7e23fdf0e48d6cf0221442b95311"
+    },
+    {
+      "path": "13_功函数_slab输入/Sn2Sb2Te5/bulk_PBE_SOC/POSCAR",
+      "bytes": 1306,
+      "sha256": "dbb89c3f3378e820d5dd1286485372680d9b4f63c4099b9a50870bf6fc9f42dc"
+    },
+    {
+      "path": "13_功函数_slab输入/Sn2Sb2Te5/slab_2NL/INCAR",
+      "bytes": 1051,
+      "sha256": "5b87f6731b4aeb9f9844b7fdef299038b5199b3cdd0ab513f1af9a2c6806df66"
+    },
+    {
+      "path": "13_功函数_slab输入/Sn2Sb2Te5/slab_2NL/KPOINTS",
+      "bytes": 49,
+      "sha256": "7015c5e99d2c24a930a352e9408f40c945e3d4b796e054d6490d6a935a1402e8"
+    },
+    {
+      "path": "13_功函数_slab输入/Sn2Sb2Te5/slab_2NL/POSCAR",
+      "bytes": 1445,
+      "sha256": "feb6e5095bb3ded5b69cf4f5b78b4305d255319644a2feba62cabc3436d6c6ff"
+    },
+    {
+      "path": "13_功函数_slab输入/Sn2Sb2Te5/slab_2NL/slab_info.json",
+      "bytes": 241,
+      "sha256": "ca880daaea639dfce48b43e45d930a25427516ebc9d0f70e696190f185f177cb"
+    },
+    {
+      "path": "13_功函数_slab输入/Sn2Sb2Te5/slab_3NL/INCAR",
+      "bytes": 1051,
+      "sha256": "84dc52b992df86f15349ff643382a959a9ca83a9a8c174f598f08d8ec1f5bc40"
+    },
+    {
+      "path": "13_功函数_slab输入/Sn2Sb2Te5/slab_3NL/KPOINTS",
+      "bytes": 49,
+      "sha256": "7015c5e99d2c24a930a352e9408f40c945e3d4b796e054d6490d6a935a1402e8"
+    },
+    {
+      "path": "13_功函数_slab输入/Sn2Sb2Te5/slab_3NL/POSCAR",
+      "bytes": 2021,
+      "sha256": "9a45e140faf1034c2140eb9746da75af8ef3d1c738cd58d05e4700f26f8406a4"
+    },
+    {
+      "path": "13_功函数_slab输入/Sn2Sb2Te5/slab_3NL/slab_info.json",
+      "bytes": 241,
+      "sha256": "c87936f906671d9f7ad553813d1fc189feacd6e06ec2a952ce045d194ebad450"
+    },
+    {
+      "path": "13_功函数_slab输入/生成记录.json",
+      "bytes": 3515,
+      "sha256": "970439d97a634b4b5347e78db045b255dee06791f0000036b1674144f92460b4"
+    },
+    {
+      "path": "13_功函数_slab输入/结果_20261208/Pb2Bi2Te5/Pb2Bi2Te5_slab_2NL_potential.png",
+      "bytes": 101916,
+      "sha256": "56fca5be5f2bded9998b37200b294ee182db81de71f4d041a9162def4a295d2d"
+    },
+    {
+      "path": "13_功函数_slab输入/结果_20261208/Pb2Bi2Te5/slab_2NL/planar_average.dat",
+      "bytes": 19471,
+      "sha256": "1f9d6a29a90076bddcf1e4100d5cb8f9d982f493cc7513c6616ada700001df0c"
+    },
+    {
+      "path": "13_功函数_slab输入/结果_20261208/Pb2Sb2Te5/Pb2Sb2Te5_slab_2NL_potential.png",
+      "bytes": 101541,
+      "sha256": "3d85c7759a3f784a617849345b12e26c50ff5157fdec7db1f884e3e5b11aafc0"
+    },
+    {
+      "path": "13_功函数_slab输入/结果_20261208/Pb2Sb2Te5/Pb2Sb2Te5_slab_3NL_potential.png",
+      "bytes": 112771,
+      "sha256": "d4108c8b809d034bbfa980f1746bd5fd175af7b429bdd91a7c0572e357dfb082"
+    },
+    {
+      "path": "13_功函数_slab输入/结果_20261208/Pb2Sb2Te5/slab_2NL/planar_average.dat",
+      "bytes": 19468,
+      "sha256": "582be45a8876cd906fdfce5753ff7b14fa272512b98fb57980d358e526206fac"
+    },
+    {
+      "path": "13_功函数_slab输入/结果_20261208/Pb2Sb2Te5/slab_3NL/planar_average.dat",
+      "bytes": 26071,
+      "sha256": "d96507102b029cbfb8a68333d7b57de84e0bd1f4928f6bab139f4d7634472eb0"
+    },
+    {
+      "path": "13_功函数_slab输入/结果_20261208/README.md",
+      "bytes": 17164,
+      "sha256": "d53b01065e4bcab1a3adb8afea90e21b82b9541abe758e162c2d75fdfcb374f8"
+    },
+    {
+      "path": "13_功函数_slab输入/结果_20261208/Sn2Bi2Te5/Sn2Bi2Te5_slab_2NL_potential.png",
+      "bytes": 100267,
+      "sha256": "f174e20bbe86056fd622802e967f71bdd2ff5e37f67b246d6dd8811c254c197a"
+    },
+    {
+      "path": "13_功函数_slab输入/结果_20261208/Sn2Bi2Te5/Sn2Bi2Te5_slab_3NL_potential.png",
+      "bytes": 113300,
+      "sha256": "8a19bb275d5973f8becc46c3e43a2a71c036f4cde0f9ac2cd9da66c05d4ab141"
+    },
+    {
+      "path": "13_功函数_slab输入/结果_20261208/Sn2Bi2Te5/slab_2NL/planar_average.dat",
+      "bytes": 19475,
+      "sha256": "b47a35324da2093cb578e6de231a110fb9130dd359ce58306c6e840a80792d2a"
+    },
+    {
+      "path": "13_功函数_slab输入/结果_20261208/Sn2Bi2Te5/slab_3NL/planar_average.dat",
+      "bytes": 26079,
+      "sha256": "46fa865d6c3127c56bcec4a1733658506b0d1da1487ce824af047a4c8795ad2c"
+    },
+    {
+      "path": "13_功函数_slab输入/结果_20261208/Sn2Sb2Te5/Sn2Sb2Te5_slab_2NL_potential.png",
+      "bytes": 100594,
+      "sha256": "91d7f912d143e4120ffa695a5bfcde80479a5b90e9394f7a04218cc9857c62d4"
+    },
+    {
+      "path": "13_功函数_slab输入/结果_20261208/Sn2Sb2Te5/Sn2Sb2Te5_slab_3NL_potential.png",
+      "bytes": 112292,
+      "sha256": "93b895be6c52ac39b031b6cc86973712f071db0243a4cb71837ad14edf84aaf1"
+    },
+    {
+      "path": "13_功函数_slab输入/结果_20261208/Sn2Sb2Te5/slab_2NL/planar_average.dat",
+      "bytes": 19468,
+      "sha256": "65af023f11c7358ff493241c5f71d7257334d184b02fc2a1889cd6852d95444b"
+    },
+    {
+      "path": "13_功函数_slab输入/结果_20261208/Sn2Sb2Te5/slab_3NL/planar_average.dat",
+      "bytes": 26081,
+      "sha256": "a4e79dbcfd359f63ba12d9e17372fe7008d1afb9cd58c24dda432d502b335e46"
+    },
+    {
+      "path": "13_功函数_slab输入/结果_20261208/功函数结果.csv",
+      "bytes": 1268,
+      "sha256": "c19d60e60b015c1a7c3b17f4afebc9df0f46b7f41ed43a9552baea9cee8d4eaa"
+    },
+    {
+      "path": "13_功函数_slab输入/结果_20261208/功函数结果.json",
+      "bytes": 6683,
+      "sha256": "e74e3f23eea024924bd930c9b2e9b34ac54f3219f885884e20dfc953b774ceb7"
+    },
+    {
+      "path": "13_功函数_slab输入/结果_20261208/替换引起的谷移动.csv",
+      "bytes": 286,
+      "sha256": "196cf7aaf6da010f4dd10656edc6d20073e9bd965975de4bff913cfa84ce8ea9"
+    },
+    {
+      "path": "13_功函数_slab输入/结果_20261208/芯区静电势核对.csv",
+      "bytes": 857,
+      "sha256": "c2255f08063dba14067dbe33d96b8088d7967cbee7ef0e5bfd9a109ed77be3b8"
+    },
+    {
+      "path": "13_功函数_slab输入/结果_20261208/芯区静电势核对_取代.csv",
+      "bytes": 654,
+      "sha256": "f96d3eea7e2f296a04bb8281f1ad60cb6a202cde3d191ad1cc1095f91c50bdbb"
+    },
+    {
+      "path": "13_功函数_slab输入/结果_20261208/谷移动_对齐稳健性.csv",
+      "bytes": 499,
+      "sha256": "83f9c7d0553a1ad10be723267f0b8de2b01080141ba38a61d4f756ae2ac76c07"
+    },
+    {
+      "path": "13_功函数_slab输入/结果_20261208/谷绝对位置.csv",
+      "bytes": 720,
+      "sha256": "86c42e6eab8af85828fef4d7c687b8cb68b825283a1b3c8a66d19101e1166efa"
+    },
+    {
+      "path": "13_功函数_slab输入/结果_20261208/谷绝对位置.json",
+      "bytes": 19032,
+      "sha256": "60328ed81e821487bc114663232415c22de2c9e0a5c88a7b3769044c5d4ab6b5"
+    },
+    {
+      "path": "13_功函数_slab输入/脚本/analyze_workfunction.py",
+      "bytes": 9925,
+      "sha256": "8dbb4f68e07e148f21bce8ac2de0621366a0222012d602419d18bb2bb01ffd35"
+    },
+    {
+      "path": "13_功函数_slab输入/脚本/core_potential_check.py",
+      "bytes": 4725,
+      "sha256": "67f9faf6b2a7cad3128782ca7cf5133ab82e1589913f70d486ec8b9644d834a1"
+    },
+    {
+      "path": "13_功函数_slab输入/脚本/gen_slab_inputs.py",
+      "bytes": 8661,
+      "sha256": "1bc82b7b943471583a131335fad9dc9c5be8ca9d8d7168a5d99ae3500e9bb280"
+    },
+    {
+      "path": "13_功函数_slab输入/脚本/valley_alignment.py",
+      "bytes": 7572,
+      "sha256": "23bf5057e9bd17dc80398e14228a637d29fc30eef8bb8ed28c6cacdaad93a6ee"
+    },
+    {
+      "path": "README_文档导航与数据溯源.md",
+      "bytes": 5585,
+      "sha256": "858f37ee406ef2a32d8968524ed1e5cab20e54b0a733868093f429a5640a01ba"
+    }
+  ]
+}

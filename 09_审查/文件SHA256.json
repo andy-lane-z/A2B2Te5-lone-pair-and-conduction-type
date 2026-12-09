@@ -3,12 +3,26 @@
   "excluded": [
     "09_审查/文件SHA256.json"
   ],
-  "file_count": 404,
+  "scope": [
+    "01_报告",
+    "02_图表",
+    "03_缺陷形成能与PN型数据",
+    "04_AMSET输运数据",
+    "05_SOC_AMSET补算",
+    "06_COGITO成键分析与COHP",
+    "07_带边能窗",
+    "08_介电复核",
+    "09_审查",
+    "10_脚本",
+    "README_文档导航与数据溯源.md"
+  ],
+  "generated": "2026-12-09",
+  "file_count": 412,
   "files": [
     {
       "path": "01_报告\\完整分析报告.html",
-      "bytes": 19522983,
-      "sha256": "bf7088d50c73e0a2347cdff622328a6e51a70326f61db359b61efd800be7b4f5"
+      "bytes": 19544300,
+      "sha256": "df951ddcced81fec5f01c4f10600acab1fd360229ac2bccb1317eaf0172b0cd7"
     },
     {
       "path": "01_报告\\源数据\\AMSET_results\\分类输运\\00_合并原始结果\\Pb2Bi2Te5\\settings.yaml",
@@ -191,26 +205,6 @@
       "sha256": "f4b0a4bb52223c772d46f7df2304a9ff3c6046a1ccbe1f3aa60178aaafa6082a"
     },
     {
-      "path": "02_图表\\elf_Pb2Bi2Te5.png",
-      "bytes": 805990,
-      "sha256": "f6e46f0a6bff5f0f54e64dac297ade9d381f3fe61b20cb8dca559cd32b84db25"
-    },
-    {
-      "path": "02_图表\\elf_Pb2Sb2Te5.png",
-      "bytes": 798985,
-      "sha256": "a83119c9e319b34c80178baf1c8de379364f036397ac0d5944809449885f8f9f"
-    },
-    {
-      "path": "02_图表\\elf_Sn2Bi2Te5.png",
-      "bytes": 804514,
-      "sha256": "3d20c84d975401b48bc92a666d2ff52fc534a8f35464f6a0fc35e8d6d68a9c8a"
-    },
-    {
-      "path": "02_图表\\elf_Sn2Sb2Te5.png",
-      "bytes": 799800,
-      "sha256": "95eaa7f45b6158703c028987a81163663589a59f382bfbb6c67710429060b51a"
-    },
-    {
       "path": "02_图表\\ES_ET_ELF_文献口径.pdf",
       "bytes": 16199,
       "sha256": "ba901b9f1c41e464301cd873d1849004dbac14c2fb8e856388d9b6fb4de7522e"
@@ -224,26 +218,6 @@
       "path": "02_图表\\ES_ET_ELF_文献口径.svg",
       "bytes": 31290,
       "sha256": "eb43e02d35fb537f77eafbb8b41f9f8a00842073c83237bc3c230b1d9b639708"
-    },
-    {
-      "path": "02_图表\\fatband_Pb2Bi2Te5.png",
-      "bytes": 1329908,
-      "sha256": "d76557ecbc8586fbb5e1e07b56de21dfe956ce89d78b2931f45f425e424a5b96"
-    },
-    {
-      "path": "02_图表\\fatband_Pb2Sb2Te5.png",
-      "bytes": 1366305,
-      "sha256": "d95c711d02788cbfc4bebc50d30f683226924f9ff6975a2c0a1fbcfc9e0a02a7"
-    },
-    {
-      "path": "02_图表\\fatband_Sn2Bi2Te5.png",
-      "bytes": 1388338,
-      "sha256": "88d0dcab1eea497407d2566736adbafccf58c4f5e91a80e4f8c12caeff6ca172"
-    },
-    {
-      "path": "02_图表\\fatband_Sn2Sb2Te5.png",
-      "bytes": 1381863,
-      "sha256": "1f0dbd6712b60ec18acf1757c03499ef39ea1794cc621f04ffc9c5c37778e09c"
     },
     {
       "path": "02_图表\\Pb2Bi2Te5_Pb2Bi2Te5_多条件形成能组合图.png",
@@ -299,6 +273,46 @@
       "path": "02_图表\\SnBi_缺陷浓度_SOC输运.svg",
       "bytes": 55251,
       "sha256": "dc8aab9f3b3e59f14cabb21d06be28a155ca235635c4081b0013ad12e8d8cf6b"
+    },
+    {
+      "path": "02_图表\\elf_Pb2Bi2Te5.png",
+      "bytes": 805990,
+      "sha256": "f6e46f0a6bff5f0f54e64dac297ade9d381f3fe61b20cb8dca559cd32b84db25"
+    },
+    {
+      "path": "02_图表\\elf_Pb2Sb2Te5.png",
+      "bytes": 798985,
+      "sha256": "a83119c9e319b34c80178baf1c8de379364f036397ac0d5944809449885f8f9f"
+    },
+    {
+      "path": "02_图表\\elf_Sn2Bi2Te5.png",
+      "bytes": 804514,
+      "sha256": "3d20c84d975401b48bc92a666d2ff52fc534a8f35464f6a0fc35e8d6d68a9c8a"
+    },
+    {
+      "path": "02_图表\\elf_Sn2Sb2Te5.png",
+      "bytes": 799800,
+      "sha256": "95eaa7f45b6158703c028987a81163663589a59f382bfbb6c67710429060b51a"
+    },
+    {
+      "path": "02_图表\\fatband_Pb2Bi2Te5.png",
+      "bytes": 1329908,
+      "sha256": "d76557ecbc8586fbb5e1e07b56de21dfe956ce89d78b2931f45f425e424a5b96"
+    },
+    {
+      "path": "02_图表\\fatband_Pb2Sb2Te5.png",
+      "bytes": 1366305,
+      "sha256": "d95c711d02788cbfc4bebc50d30f683226924f9ff6975a2c0a1fbcfc9e0a02a7"
+    },
+    {
+      "path": "02_图表\\fatband_Sn2Bi2Te5.png",
+      "bytes": 1388338,
+      "sha256": "88d0dcab1eea497407d2566736adbafccf58c4f5e91a80e4f8c12caeff6ca172"
+    },
+    {
+      "path": "02_图表\\fatband_Sn2Sb2Te5.png",
+      "bytes": 1381863,
+      "sha256": "1f0dbd6712b60ec18acf1757c03499ef39ea1794cc621f04ffc9c5c37778e09c"
     },
     {
       "path": "02_图表\\介电_电子与总静态张量.pdf",
@@ -384,6 +398,21 @@
       "path": "02_图表\\成键_ICOHP_ICOOP_电荷转移.svg",
       "bytes": 47565,
       "sha256": "e3f9d08866a18d9616659345e8f55f01f3c9f9c9fd3a4e40214e74719b1e1779"
+    },
+    {
+      "path": "02_图表\\能带主线\\图_ΔE_SP.svg",
+      "bytes": 4200,
+      "sha256": "f3ef1715f0d2f10254ddc2ed7b30e85c0005c6c059ccd903029a31171e4fd9ca"
+    },
+    {
+      "path": "02_图表\\能带主线\\图_价带谷能级.svg",
+      "bytes": 8859,
+      "sha256": "d647c89c3bdbb5624de04171d95ef38e517353ff42cfd9802dc299a04664dc74"
+    },
+    {
+      "path": "02_图表\\能带主线\\能带主线_节选.html",
+      "bytes": 18622,
+      "sha256": "8452e82da2de4989c42ebb1a5e943c27ff2244c0ba28fbe2540eee583286145c"
     },
     {
       "path": "02_图表\\证据链_成键到带边缺陷输运.pdf",
@@ -506,6 +535,11 @@
       "sha256": "4f0a85ff445f938625d793b95ccad01f082075157c5f960031522fa28e04a942"
     },
     {
+      "path": "05_SOC_AMSET补算\\06_SOC_无SOC对比\\SOC_无SOC对比报告.html",
+      "bytes": 4335363,
+      "sha256": "07ae083055177ed39c60236fb5262832c14110ec681e13c22ebdd89d6ae22239"
+    },
+    {
       "path": "05_SOC_AMSET补算\\06_SOC_无SOC对比\\Sn2Bi2Te5_300K_doping_comparison.png",
       "bytes": 428980,
       "sha256": "d2d1613538ec57d250c13c966156a555089b0cba00a239bd4006e52ce3a76635"
@@ -546,11 +580,6 @@
       "sha256": "6fe819b39fc9da41abe3b3776736e13355caca7f606eb989e2a548d6daffb660"
     },
     {
-      "path": "05_SOC_AMSET补算\\06_SOC_无SOC对比\\SOC_无SOC对比报告.html",
-      "bytes": 4335363,
-      "sha256": "07ae083055177ed39c60236fb5262832c14110ec681e13c22ebdd89d6ae22239"
-    },
-    {
       "path": "05_SOC_AMSET补算\\06_SOC_无SOC对比\\全温度_全浓度_方向及平均对比.csv",
       "bytes": 1402276,
       "sha256": "8ace75a80d3d3629bf56939bf917caec753e8d21f2e4b205abed484bf5d0967b"
@@ -571,16 +600,6 @@
       "sha256": "e446935471e9956fc72e6057cbd56da4ea0e77cdc4f0ed50622ca79aec001d5a"
     },
     {
-      "path": "05_SOC_AMSET补算\\Pb2Bi2Te5\\03_SOC形变势\\band_edges.json",
-      "bytes": 1647,
-      "sha256": "6b62afdfc99bff7f321c4fdb2a31983931aee36af4012bda2bf247b519f07910"
-    },
-    {
-      "path": "05_SOC_AMSET补算\\Pb2Bi2Te5\\03_SOC形变势\\deformation.h5",
-      "bytes": 168340,
-      "sha256": "844f84b687e05a2fc4a209abac15b340bb4c2e34248bff7a4653e5397e85f741"
-    },
-    {
       "path": "05_SOC_AMSET补算\\Pb2Bi2Te5\\03_SOC形变势\\INCAR",
       "bytes": 1596,
       "sha256": "809a7044b69788cb4abe7ff6a406d0a5fff9eb69cce079e80a4ffab23df145fa"
@@ -594,6 +613,16 @@
       "path": "05_SOC_AMSET补算\\Pb2Bi2Te5\\03_SOC形变势\\POSCAR",
       "bytes": 1306,
       "sha256": "7e4535e41f242546bc3e604852ea30213ef487cca99d4f64c53b5a4946de4bfd"
+    },
+    {
+      "path": "05_SOC_AMSET补算\\Pb2Bi2Te5\\03_SOC形变势\\band_edges.json",
+      "bytes": 1647,
+      "sha256": "6b62afdfc99bff7f321c4fdb2a31983931aee36af4012bda2bf247b519f07910"
+    },
+    {
+      "path": "05_SOC_AMSET补算\\Pb2Bi2Te5\\03_SOC形变势\\deformation.h5",
+      "bytes": 168340,
+      "sha256": "844f84b687e05a2fc4a209abac15b340bb4c2e34248bff7a4653e5397e85f741"
     },
     {
       "path": "05_SOC_AMSET补算\\Pb2Bi2Te5\\03_SOC形变势\\submit.sh",
@@ -651,16 +680,6 @@
       "sha256": "0add46da925b905e1bc8b4ebfdbb98113dc431a309def976bbd3fa7c56453359"
     },
     {
-      "path": "05_SOC_AMSET补算\\Pb2Sb2Te5\\03_SOC形变势\\band_edges.json",
-      "bytes": 1656,
-      "sha256": "dba411e2717bae5313d1bdc7d4d3a3b1766f8838e8d1228e6be7f7322a380446"
-    },
-    {
-      "path": "05_SOC_AMSET补算\\Pb2Sb2Te5\\03_SOC形变势\\deformation.h5",
-      "bytes": 149421,
-      "sha256": "ec2e213108e3bd5cf7690b2ab3421822c4a49db9989784631fea0c38bcfc97e8"
-    },
-    {
       "path": "05_SOC_AMSET补算\\Pb2Sb2Te5\\03_SOC形变势\\INCAR",
       "bytes": 1596,
       "sha256": "2f5049d8fa6fd6f527b0d692b8c42932157c6e185e19935c7d374fd53261d3d3"
@@ -674,6 +693,16 @@
       "path": "05_SOC_AMSET补算\\Pb2Sb2Te5\\03_SOC形变势\\POSCAR",
       "bytes": 1306,
       "sha256": "17b215b44d580f579e567bf51ba9ff85787fc185b27bac59effa342473424b35"
+    },
+    {
+      "path": "05_SOC_AMSET补算\\Pb2Sb2Te5\\03_SOC形变势\\band_edges.json",
+      "bytes": 1656,
+      "sha256": "dba411e2717bae5313d1bdc7d4d3a3b1766f8838e8d1228e6be7f7322a380446"
+    },
+    {
+      "path": "05_SOC_AMSET补算\\Pb2Sb2Te5\\03_SOC形变势\\deformation.h5",
+      "bytes": 149421,
+      "sha256": "ec2e213108e3bd5cf7690b2ab3421822c4a49db9989784631fea0c38bcfc97e8"
     },
     {
       "path": "05_SOC_AMSET补算\\Pb2Sb2Te5\\03_SOC形变势\\submit.sh",
@@ -731,16 +760,6 @@
       "sha256": "9b8927ccc24b535792204e6b2a7892ee005520db225a688d4e5441787af69a73"
     },
     {
-      "path": "05_SOC_AMSET补算\\Sn2Bi2Te5\\03_SOC形变势\\band_edges.json",
-      "bytes": 1657,
-      "sha256": "56bcb5a0c2249ca8f4f9e2b5289ee0cf35b807a3845452f7842da0920260f8f8"
-    },
-    {
-      "path": "05_SOC_AMSET补算\\Sn2Bi2Te5\\03_SOC形变势\\deformation.h5",
-      "bytes": 158404,
-      "sha256": "3d0031e50e51285212f860463bfb180b0262807e54f6759095e66a7c93724335"
-    },
-    {
       "path": "05_SOC_AMSET补算\\Sn2Bi2Te5\\03_SOC形变势\\INCAR",
       "bytes": 1596,
       "sha256": "809a7044b69788cb4abe7ff6a406d0a5fff9eb69cce079e80a4ffab23df145fa"
@@ -754,6 +773,16 @@
       "path": "05_SOC_AMSET补算\\Sn2Bi2Te5\\03_SOC形变势\\POSCAR",
       "bytes": 1306,
       "sha256": "50e9a5e0e5cc23843496bfea196841382da50a2f2154c6dd9234a695bfbf6ad7"
+    },
+    {
+      "path": "05_SOC_AMSET补算\\Sn2Bi2Te5\\03_SOC形变势\\band_edges.json",
+      "bytes": 1657,
+      "sha256": "56bcb5a0c2249ca8f4f9e2b5289ee0cf35b807a3845452f7842da0920260f8f8"
+    },
+    {
+      "path": "05_SOC_AMSET补算\\Sn2Bi2Te5\\03_SOC形变势\\deformation.h5",
+      "bytes": 158404,
+      "sha256": "3d0031e50e51285212f860463bfb180b0262807e54f6759095e66a7c93724335"
     },
     {
       "path": "05_SOC_AMSET补算\\Sn2Bi2Te5\\03_SOC形变势\\submit.sh",
@@ -811,16 +840,6 @@
       "sha256": "5b9730feb3c70665cd95cb5b4e33c7b56b82cce59868068ea0b680d13943d977"
     },
     {
-      "path": "05_SOC_AMSET补算\\Sn2Sb2Te5\\03_SOC形变势\\band_edges.json",
-      "bytes": 1657,
-      "sha256": "a59a6c1aa51a56e9d748115fb52311d7905dbce20a00a58fc352558526b6088b"
-    },
-    {
-      "path": "05_SOC_AMSET补算\\Sn2Sb2Te5\\03_SOC形变势\\deformation.h5",
-      "bytes": 146018,
-      "sha256": "72a189e2e40c9586bd11b56ae70f6b2af0f220283e5ac0e76cac38f31e49f47f"
-    },
-    {
       "path": "05_SOC_AMSET补算\\Sn2Sb2Te5\\03_SOC形变势\\INCAR",
       "bytes": 1596,
       "sha256": "7c519eec93ad4b73d9cde8bc3aab73bd532d5196e18aaaf57935b3ffee545010"
@@ -834,6 +853,16 @@
       "path": "05_SOC_AMSET补算\\Sn2Sb2Te5\\03_SOC形变势\\POSCAR",
       "bytes": 1306,
       "sha256": "dbb89c3f3378e820d5dd1286485372680d9b4f63c4099b9a50870bf6fc9f42dc"
+    },
+    {
+      "path": "05_SOC_AMSET补算\\Sn2Sb2Te5\\03_SOC形变势\\band_edges.json",
+      "bytes": 1657,
+      "sha256": "a59a6c1aa51a56e9d748115fb52311d7905dbce20a00a58fc352558526b6088b"
+    },
+    {
+      "path": "05_SOC_AMSET补算\\Sn2Sb2Te5\\03_SOC形变势\\deformation.h5",
+      "bytes": 146018,
+      "sha256": "72a189e2e40c9586bd11b56ae70f6b2af0f220283e5ac0e76cac38f31e49f47f"
     },
     {
       "path": "05_SOC_AMSET补算\\Sn2Sb2Te5\\03_SOC形变势\\submit.sh",
@@ -1446,14 +1475,14 @@
       "sha256": "edb475795a8528b7014f7adc89e3704036bdb0efdca6c4e78324279b5d8148f8"
     },
     {
-      "path": "06_COGITO成键分析与COHP\\运行日志\\Pb2Bi2Te5\\analyze.log",
-      "bytes": 1145,
-      "sha256": "1e17a64236809f1959382fa2e1dc536b03cb64d994f0f39a1a11635918db218c"
-    },
-    {
       "path": "06_COGITO成键分析与COHP\\运行日志\\Pb2Bi2Te5\\COG_output.txt",
       "bytes": 14545,
       "sha256": "27640e95b0518fb567e499ee436da496be5ee1b3c8a498b25b0737ca454119ca"
+    },
+    {
+      "path": "06_COGITO成键分析与COHP\\运行日志\\Pb2Bi2Te5\\analyze.log",
+      "bytes": 1145,
+      "sha256": "1e17a64236809f1959382fa2e1dc536b03cb64d994f0f39a1a11635918db218c"
     },
     {
       "path": "06_COGITO成键分析与COHP\\运行日志\\Pb2Bi2Te5\\cogito_run.log",
@@ -1476,14 +1505,14 @@
       "sha256": "93df481496c7bb33d7310a543897f3ee1dc54ed6890f3d6805c61e798b549b4d"
     },
     {
-      "path": "06_COGITO成键分析与COHP\\运行日志\\Pb2Sb2Te5\\analyze.log",
-      "bytes": 923,
-      "sha256": "fd5ef0074f3cbeaf70905895f21f098336b624baca260e9031e31c4c47daea7c"
-    },
-    {
       "path": "06_COGITO成键分析与COHP\\运行日志\\Pb2Sb2Te5\\COG_output.txt",
       "bytes": 14185,
       "sha256": "d5fd55d0ade7ad10c8889028ffde638e9c7251f2d5cb0369dea04e5806f014f2"
+    },
+    {
+      "path": "06_COGITO成键分析与COHP\\运行日志\\Pb2Sb2Te5\\analyze.log",
+      "bytes": 923,
+      "sha256": "fd5ef0074f3cbeaf70905895f21f098336b624baca260e9031e31c4c47daea7c"
     },
     {
       "path": "06_COGITO成键分析与COHP\\运行日志\\Pb2Sb2Te5\\cogito_run.log",
@@ -1506,14 +1535,14 @@
       "sha256": "7fef58290ee3782b869b77f431236d962965cd46c25de0aa107e48f7bde0fafa"
     },
     {
-      "path": "06_COGITO成键分析与COHP\\运行日志\\Sn2Bi2Te5\\analyze.log",
-      "bytes": 1693,
-      "sha256": "0c1ce38f3f69ab6fd1aca229b735fd1ef3753b94cfdd6c5b02efa9f8607d9dd8"
-    },
-    {
       "path": "06_COGITO成键分析与COHP\\运行日志\\Sn2Bi2Te5\\COG_output.txt",
       "bytes": 14050,
       "sha256": "cd25a257c63e2179a490c37246f2487975be4f5ecc734cb70d3dc3a7642d4197"
+    },
+    {
+      "path": "06_COGITO成键分析与COHP\\运行日志\\Sn2Bi2Te5\\analyze.log",
+      "bytes": 1693,
+      "sha256": "0c1ce38f3f69ab6fd1aca229b735fd1ef3753b94cfdd6c5b02efa9f8607d9dd8"
     },
     {
       "path": "06_COGITO成键分析与COHP\\运行日志\\Sn2Bi2Te5\\cogito_run.log",
@@ -1536,14 +1565,14 @@
       "sha256": "9cf2b44e4a4c8e88a7fd1352cf20222980678bf00bda3300973227074778d177"
     },
     {
-      "path": "06_COGITO成键分析与COHP\\运行日志\\Sn2Sb2Te5\\analyze.log",
-      "bytes": 901,
-      "sha256": "6435ecfd9b734778e6008efe63dbe8846ffa6d4ff468c5cae2c4d174554175ee"
-    },
-    {
       "path": "06_COGITO成键分析与COHP\\运行日志\\Sn2Sb2Te5\\COG_output.txt",
       "bytes": 13693,
       "sha256": "e820ec961dd65d12496ae3a8ff5d379608a1bf136aa7fa7d870c75decd6e870f"
+    },
+    {
+      "path": "06_COGITO成键分析与COHP\\运行日志\\Sn2Sb2Te5\\analyze.log",
+      "bytes": 901,
+      "sha256": "6435ecfd9b734778e6008efe63dbe8846ffa6d4ff468c5cae2c4d174554175ee"
     },
     {
       "path": "06_COGITO成键分析与COHP\\运行日志\\Sn2Sb2Te5\\cogito_run.log",
@@ -1616,11 +1645,6 @@
       "sha256": "dba0622922d4861a495e829247eaa6823e2d8423a0268080cab2c20ea10286f1"
     },
     {
-      "path": "07_带边能窗\\源数据\\Pb2Sb2Te5\\kpath.json",
-      "bytes": 14375,
-      "sha256": "52d42bb537c192610b6f57e7524a7c26e7584df5c8732afde9ea3d0f82d8acf2"
-    },
-    {
       "path": "07_带边能窗\\源数据\\Pb2Sb2Te5\\KPOINTS",
       "bytes": 2545,
       "sha256": "3d0eb464c90bb5e80a4e4fde60a3d2b7c634e21f33e2aad760cb3831ee36291a"
@@ -1639,6 +1663,11 @@
       "path": "07_带边能窗\\源数据\\Pb2Sb2Te5\\PROCAR_OPT.gz",
       "bytes": 7441355,
       "sha256": "56729fa85256f65e584b21746674789aabfcd503e2a7475c192cd4525af84da5"
+    },
+    {
+      "path": "07_带边能窗\\源数据\\Pb2Sb2Te5\\kpath.json",
+      "bytes": 14375,
+      "sha256": "52d42bb537c192610b6f57e7524a7c26e7584df5c8732afde9ea3d0f82d8acf2"
     },
     {
       "path": "07_带边能窗\\源数据\\Pb2Sb2Te5\\原始来源.json",
@@ -1686,11 +1715,6 @@
       "sha256": "52874e77a50bbe716fcc90dfa9b6fbb0aadd9895b82e71dbcaa7b0ca6263bb80"
     },
     {
-      "path": "07_带边能窗\\源数据\\Sn2Sb2Te5\\kpath.json",
-      "bytes": 14370,
-      "sha256": "79e8ffac6ac3077bcef875393b72ce4a11ef0c2300f8a046be579208d8377ef4"
-    },
-    {
       "path": "07_带边能窗\\源数据\\Sn2Sb2Te5\\KPOINTS",
       "bytes": 2545,
       "sha256": "3d0eb464c90bb5e80a4e4fde60a3d2b7c634e21f33e2aad760cb3831ee36291a"
@@ -1709,6 +1733,11 @@
       "path": "07_带边能窗\\源数据\\Sn2Sb2Te5\\PROCAR_OPT.gz",
       "bytes": 7409393,
       "sha256": "ed1ca05ae8011c6a3e0c17aa46709088096110339482ba5ee0d4852272b4b275"
+    },
+    {
+      "path": "07_带边能窗\\源数据\\Sn2Sb2Te5\\kpath.json",
+      "bytes": 14370,
+      "sha256": "79e8ffac6ac3077bcef875393b72ce4a11ef0c2300f8a046be579208d8377ef4"
     },
     {
       "path": "07_带边能窗\\源数据\\Sn2Sb2Te5\\原始来源.json",
@@ -1882,13 +1911,13 @@
     },
     {
       "path": "09_审查\\最终审查.json",
-      "bytes": 2137,
-      "sha256": "fd77c4fc3efc1053e448b9a03852479aa672bf5b49978320ee424972025e1d40"
+      "bytes": 2448,
+      "sha256": "85a615bacbdc5a9e45d9b9a000a6895e48a39be567634a87229ef22d41d1d8f2"
     },
     {
       "path": "09_审查\\最终审查报告.html",
-      "bytes": 3267,
-      "sha256": "a09343287a116e044a0c96942f6987d9130689fa4cf18a8ea3820812abaf6662"
+      "bytes": 3528,
+      "sha256": "3431c242c5604d93c66f706ab16b7f0a5485998e366515643594b516e616e46d"
     },
     {
       "path": "09_审查\\本地COGITO源镜像核对.md",
@@ -1926,6 +1955,11 @@
       "sha256": "0831dab8bfe3bdb45fb14365bf43f798e83d55e037462ab78b0d2ce533b0185e"
     },
     {
+      "path": "10_脚本\\README.md",
+      "bytes": 958,
+      "sha256": "08a2c8c6be356cddf4005538dd19e24a28962e84a1a0fc36c3a47307ee3b2f88"
+    },
+    {
       "path": "10_脚本\\analyze_sources.py",
       "bytes": 9070,
       "sha256": "268eb2e1a10e29117cc890f8359ee889eeac023bc091ec6b0f6f466d242780a1"
@@ -1934,6 +1968,16 @@
       "path": "10_脚本\\audit_sharing.py",
       "bytes": 2735,
       "sha256": "93f4cc4ecd1596d0d2d2dc139844d3c14bdba5cdbefa2a20b5485c9dfc66cfad"
+    },
+    {
+      "path": "10_脚本\\band_mainline_section.py",
+      "bytes": 16976,
+      "sha256": "40a09d18977e976c35b977d001fa0d848fcfc91d6f8d5a65f01de2d0f97f4b8b"
+    },
+    {
+      "path": "10_脚本\\band_refine.py",
+      "bytes": 22919,
+      "sha256": "7ea01c9af64b8c4360665513d9f933c2aaf55aeeb15923c046893cbc392a149d"
     },
     {
       "path": "10_脚本\\band_windows.py",
@@ -1951,6 +1995,11 @@
       "sha256": "0a0cc8a4512808ae474dec613c4b55c577d01fc7fe63104d7845ab3533ce62d2"
     },
     {
+      "path": "10_脚本\\export_plot_source_data.py",
+      "bytes": 5632,
+      "sha256": "05cf9f113d2062fd05bdf4370c4dba20c4c7bea0d0261590eff95e0728359dcd"
+    },
+    {
       "path": "10_脚本\\extra_audit.py",
       "bytes": 5210,
       "sha256": "2b213b57f79cf4039e1bdbfff2e635c9f36b2fad6603b168a74d9ca21a2ef19b"
@@ -1961,19 +2010,24 @@
       "sha256": "8f8d1b6d358feb2830541fdbc7ec6d10adb6511a2d5db964e4c3d9fdfc7d4e02"
     },
     {
+      "path": "10_脚本\\orbital_fatband.py",
+      "bytes": 9919,
+      "sha256": "000b3301df973fb4cfc7adabad7c8785b3ad07da771ca6229fe70d07c2502c82"
+    },
+    {
       "path": "10_脚本\\paper_revision.py",
       "bytes": 18260,
       "sha256": "40e379b93df6e420572d51d98736b0514451b2fe023653bd82abfd84e3857e74"
     },
     {
-      "path": "10_脚本\\README.md",
-      "bytes": 958,
-      "sha256": "08a2c8c6be356cddf4005538dd19e24a28962e84a1a0fc36c3a47307ee3b2f88"
-    },
-    {
       "path": "10_脚本\\redraw_evidence_chain.py",
       "bytes": 3262,
       "sha256": "936581c8de512e64dda298d165fabe4d32446e6c27fbdb00d39071520a195fbe"
+    },
+    {
+      "path": "10_脚本\\refresh_audit.py",
+      "bytes": 8410,
+      "sha256": "c2dda67c7e65c923a08a92e98dd618d9a34ed6b9d26a6abb23367c9e70e54ce3"
     },
     {
       "path": "10_脚本\\render_transport_report.py",
@@ -2022,8 +2076,8 @@
     },
     {
       "path": "README_文档导航与数据溯源.md",
-      "bytes": 1447,
-      "sha256": "8eb7d980769905a6462b0df1315e1a6fa33a6ed7f6c0eb4d0dffba9a96f90c44"
+      "bytes": 5585,
+      "sha256": "858f37ee406ef2a32d8968524ed1e5cab20e54b0a733868093f429a5640a01ba"
     }
   ]
 }
