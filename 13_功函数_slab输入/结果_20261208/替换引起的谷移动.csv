@@ -1,5 +1,5 @@
 change,from_,to,basis,dP_abs,dS_abs,d_dE_SP
 Sn→Pb,Sn2Sb2Te5,Pb2Sb2Te5,HSE_SOC,-0.2135,-0.387,-0.1735
-Sn→Pb,Sn2Bi2Te5,Pb2Bi2Te5,PBE_SOC（临时：IP 为 PBE，谷偏移为 HSE，待 HSE 体相）,-0.1186,-0.4177,-0.2991
-Sb→Bi,Sn2Sb2Te5,Sn2Bi2Te5,混合，不可比,,,0.2612
-Sb→Bi,Pb2Sb2Te5,Pb2Bi2Te5,混合，不可比,,,0.1356
+Sn→Pb,Sn2Bi2Te5,Pb2Bi2Te5,HSE_SOC,-0.1777,-0.4768,-0.2991
+Sb→Bi,Sn2Sb2Te5,Sn2Bi2Te5,HSE_SOC,-0.3889,-0.1277,0.2612
+Sb→Bi,Pb2Sb2Te5,Pb2Bi2Te5,HSE_SOC,-0.3531,-0.2175,0.1356
