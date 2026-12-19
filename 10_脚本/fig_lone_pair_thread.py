@@ -300,9 +300,9 @@ def render(ax, cats, tes, R, rad_te, rad_cat, alpha, bonds=False, long_cut=None)
 
 
 # =========================================================================== layout helpers
-FIG_W, FIG_H = 7.2, 7.55
+FIG_W, FIG_H = 7.2, 7.72
 # panel boxes in inches on the full figure: (x0, y0, w, h)
-BOX = {"a": (0.00, 4.95, 7.20, 2.60), "b": (0.00, 3.85, 7.20, 1.10),
+BOX = {"a": (0.00, 5.10, 7.20, 2.62), "b": (0.00, 3.85, 7.20, 1.12),
        "c": (0.00, 1.90, 4.05, 1.95), "d": (4.05, 1.90, 3.15, 1.95),
        "e": (0.00, 0.00, 3.00, 1.90), "f": (3.00, 0.00, 4.20, 1.90)}
 FRAME = [0.0, 0.0, FIG_W, FIG_H]   # the region of the full figure the current canvas shows
@@ -377,6 +377,10 @@ def panel_a(fig, structs):
         for lo, hi in ((g, span / 2), (-span / 2, -g)):
             ax.axhspan(lo, hi, color="#E6E8EB", lw=0, zorder=0)
         ftext(fig, slot_cx(i), yb - 0.04, fml(m), ha="center", va="top", fontsize=7.4, fontweight="bold")
+        ftext(fig, slot_cx(i) - 0.06, yb - 0.21, f"A = {vte.A_of(m)}", ha="right", va="top", fontsize=6.8,
+              color=BLUE, fontweight="bold")
+        ftext(fig, slot_cx(i) + 0.06, yb - 0.21, f"B = {vte.B_of(m)}", ha="left", va="top", fontsize=6.8,
+              color=RED, fontweight="bold")
     # layer labels in the left column, in inches (heights of the first compound)
     lab = ax_in(fig, 0.0, yb, LABEL_W, H)
     lab.set_axis_off()
@@ -443,8 +447,9 @@ def panel_b(fig, d, structs):
                                                  arrowstyle="-|>", mutation_scale=6, lw=0.8, color=INK, zorder=52))
                     ax.text(q[0] - 1.2, q[2] + 0.05, "δ", fontsize=7, style="italic", ha="right", va="center",
                             zorder=52)
-            ftext(fig, xc, y0 + 1.01, which, ha="center", va="bottom", fontsize=7.2, fontweight="bold",
-                  color=CAT[which])
+            el = vte.A_of(m) if which == "A" else vte.B_of(m)
+            ftext(fig, xc, y0 + 1.01, f"{el}Te$_6$ ({which})", ha="center", va="bottom", fontsize=6.8,
+                  fontweight="bold", color=CAT[which])
             ftext(fig, xc, y0 + 0.22, f"δ = {d['octa'][m][which]['delta_A']:.3f} Å", ha="center", va="top",
                   fontsize=6.4, fontweight="bold" if which == "B" else "normal")
 
