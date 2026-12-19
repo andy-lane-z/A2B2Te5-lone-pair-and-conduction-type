@@ -1,0 +1,555 @@
+{
+  "params": {
+    "Sb-Te": 2.78,
+    "Bi-Te": 2.87,
+    "Sn-Te": 2.76,
+    "Pb-Te": 2.84
+  },
+  "B": 0.37,
+  "cutoff_A": 3.6,
+  "source": "IUCr bvparm2013.cif (github.com/langner/bvparm mirror); Sb/Bi/Sn/Pb-Te entries (valence 9 = unspecified), ref b = Brese & OKeeffe 1991",
+  "rows": [
+    {
+      "material": "Sn2Sb2Te5",
+      "lambda_": 0.0,
+      "site": "Te1",
+      "n_atoms": 2,
+      "BVS_mean": 1.29,
+      "BVS_min": 1.29,
+      "BVS_max": 1.29,
+      "n_bonds_mean": 3.0
+    },
+    {
+      "material": "Sn2Sb2Te5",
+      "lambda_": 0.0,
+      "site": "Te2",
+      "n_atoms": 2,
+      "BVS_mean": 2.418,
+      "BVS_min": 2.418,
+      "BVS_max": 2.418,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Sn2Sb2Te5",
+      "lambda_": 0.0,
+      "site": "Te3",
+      "n_atoms": 1,
+      "BVS_mean": 2.13,
+      "BVS_min": 2.13,
+      "BVS_max": 2.13,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Sn2Sb2Te5",
+      "lambda_": 0.0,
+      "site": "A",
+      "n_atoms": 2,
+      "BVS_mean": 2.193,
+      "BVS_min": 2.193,
+      "BVS_max": 2.193,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Sn2Sb2Te5",
+      "lambda_": 0.0,
+      "site": "B",
+      "n_atoms": 2,
+      "BVS_mean": 2.579,
+      "BVS_min": 2.579,
+      "BVS_max": 2.579,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Sn2Sb2Te5",
+      "lambda_": 1.0,
+      "site": "Te1",
+      "n_atoms": 2,
+      "BVS_mean": 1.596,
+      "BVS_min": 1.596,
+      "BVS_max": 1.596,
+      "n_bonds_mean": 3.0
+    },
+    {
+      "material": "Sn2Sb2Te5",
+      "lambda_": 1.0,
+      "site": "Te2",
+      "n_atoms": 2,
+      "BVS_mean": 2.158,
+      "BVS_min": 2.158,
+      "BVS_max": 2.158,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Sn2Sb2Te5",
+      "lambda_": 1.0,
+      "site": "Te3",
+      "n_atoms": 1,
+      "BVS_mean": 2.13,
+      "BVS_min": 2.13,
+      "BVS_max": 2.13,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Sn2Sb2Te5",
+      "lambda_": 1.0,
+      "site": "A",
+      "n_atoms": 2,
+      "BVS_mean": 2.193,
+      "BVS_min": 2.193,
+      "BVS_max": 2.193,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Sn2Sb2Te5",
+      "lambda_": 1.0,
+      "site": "B",
+      "n_atoms": 2,
+      "BVS_mean": 2.626,
+      "BVS_min": 2.626,
+      "BVS_max": 2.626,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Sn2Bi2Te5",
+      "lambda_": 0.0,
+      "site": "Te1",
+      "n_atoms": 2,
+      "BVS_mean": 1.367,
+      "BVS_min": 1.367,
+      "BVS_max": 1.367,
+      "n_bonds_mean": 3.0
+    },
+    {
+      "material": "Sn2Bi2Te5",
+      "lambda_": 0.0,
+      "site": "Te2",
+      "n_atoms": 2,
+      "BVS_mean": 2.462,
+      "BVS_min": 2.462,
+      "BVS_max": 2.462,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Sn2Bi2Te5",
+      "lambda_": 0.0,
+      "site": "Te3",
+      "n_atoms": 1,
+      "BVS_mean": 2.09,
+      "BVS_min": 2.09,
+      "BVS_max": 2.09,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Sn2Bi2Te5",
+      "lambda_": 0.0,
+      "site": "A",
+      "n_atoms": 2,
+      "BVS_mean": 2.141,
+      "BVS_min": 2.141,
+      "BVS_max": 2.141,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Sn2Bi2Te5",
+      "lambda_": 0.0,
+      "site": "B",
+      "n_atoms": 2,
+      "BVS_mean": 2.733,
+      "BVS_min": 2.733,
+      "BVS_max": 2.733,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Sn2Bi2Te5",
+      "lambda_": 1.0,
+      "site": "Te1",
+      "n_atoms": 2,
+      "BVS_mean": 1.749,
+      "BVS_min": 1.749,
+      "BVS_max": 1.749,
+      "n_bonds_mean": 3.0
+    },
+    {
+      "material": "Sn2Bi2Te5",
+      "lambda_": 1.0,
+      "site": "Te2",
+      "n_atoms": 2,
+      "BVS_mean": 2.149,
+      "BVS_min": 2.149,
+      "BVS_max": 2.149,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Sn2Bi2Te5",
+      "lambda_": 1.0,
+      "site": "Te3",
+      "n_atoms": 1,
+      "BVS_mean": 2.09,
+      "BVS_min": 2.09,
+      "BVS_max": 2.09,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Sn2Bi2Te5",
+      "lambda_": 1.0,
+      "site": "A",
+      "n_atoms": 2,
+      "BVS_mean": 2.141,
+      "BVS_min": 2.141,
+      "BVS_max": 2.141,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Sn2Bi2Te5",
+      "lambda_": 1.0,
+      "site": "B",
+      "n_atoms": 2,
+      "BVS_mean": 2.802,
+      "BVS_min": 2.802,
+      "BVS_max": 2.802,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Pb2Sb2Te5",
+      "lambda_": 0.0,
+      "site": "Te1",
+      "n_atoms": 2,
+      "BVS_mean": 1.287,
+      "BVS_min": 1.287,
+      "BVS_max": 1.287,
+      "n_bonds_mean": 3.0
+    },
+    {
+      "material": "Pb2Sb2Te5",
+      "lambda_": 0.0,
+      "site": "Te2",
+      "n_atoms": 2,
+      "BVS_mean": 2.414,
+      "BVS_min": 2.414,
+      "BVS_max": 2.414,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Pb2Sb2Te5",
+      "lambda_": 0.0,
+      "site": "Te3",
+      "n_atoms": 1,
+      "BVS_mean": 2.204,
+      "BVS_min": 2.204,
+      "BVS_max": 2.204,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Pb2Sb2Te5",
+      "lambda_": 0.0,
+      "site": "A",
+      "n_atoms": 2,
+      "BVS_mean": 2.229,
+      "BVS_min": 2.229,
+      "BVS_max": 2.229,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Pb2Sb2Te5",
+      "lambda_": 0.0,
+      "site": "B",
+      "n_atoms": 2,
+      "BVS_mean": 2.574,
+      "BVS_min": 2.574,
+      "BVS_max": 2.574,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Pb2Sb2Te5",
+      "lambda_": 1.0,
+      "site": "Te1",
+      "n_atoms": 2,
+      "BVS_mean": 1.582,
+      "BVS_min": 1.582,
+      "BVS_max": 1.582,
+      "n_bonds_mean": 3.0
+    },
+    {
+      "material": "Pb2Sb2Te5",
+      "lambda_": 1.0,
+      "site": "Te2",
+      "n_atoms": 2,
+      "BVS_mean": 2.163,
+      "BVS_min": 2.163,
+      "BVS_max": 2.163,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Pb2Sb2Te5",
+      "lambda_": 1.0,
+      "site": "Te3",
+      "n_atoms": 1,
+      "BVS_mean": 2.204,
+      "BVS_min": 2.204,
+      "BVS_max": 2.204,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Pb2Sb2Te5",
+      "lambda_": 1.0,
+      "site": "A",
+      "n_atoms": 2,
+      "BVS_mean": 2.229,
+      "BVS_min": 2.229,
+      "BVS_max": 2.229,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Pb2Sb2Te5",
+      "lambda_": 1.0,
+      "site": "B",
+      "n_atoms": 2,
+      "BVS_mean": 2.617,
+      "BVS_min": 2.617,
+      "BVS_max": 2.617,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Pb2Bi2Te5",
+      "lambda_": 0.0,
+      "site": "Te1",
+      "n_atoms": 2,
+      "BVS_mean": 1.361,
+      "BVS_min": 1.361,
+      "BVS_max": 1.361,
+      "n_bonds_mean": 3.0
+    },
+    {
+      "material": "Pb2Bi2Te5",
+      "lambda_": 0.0,
+      "site": "Te2",
+      "n_atoms": 2,
+      "BVS_mean": 2.466,
+      "BVS_min": 2.466,
+      "BVS_max": 2.466,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Pb2Bi2Te5",
+      "lambda_": 0.0,
+      "site": "Te3",
+      "n_atoms": 1,
+      "BVS_mean": 2.157,
+      "BVS_min": 2.157,
+      "BVS_max": 2.157,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Pb2Bi2Te5",
+      "lambda_": 0.0,
+      "site": "A",
+      "n_atoms": 2,
+      "BVS_mean": 2.183,
+      "BVS_min": 2.183,
+      "BVS_max": 2.183,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Pb2Bi2Te5",
+      "lambda_": 0.0,
+      "site": "B",
+      "n_atoms": 2,
+      "BVS_mean": 2.722,
+      "BVS_min": 2.722,
+      "BVS_max": 2.722,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Pb2Bi2Te5",
+      "lambda_": 1.0,
+      "site": "Te1",
+      "n_atoms": 2,
+      "BVS_mean": 1.724,
+      "BVS_min": 1.724,
+      "BVS_max": 1.724,
+      "n_bonds_mean": 3.0
+    },
+    {
+      "material": "Pb2Bi2Te5",
+      "lambda_": 1.0,
+      "site": "Te2",
+      "n_atoms": 2,
+      "BVS_mean": 2.165,
+      "BVS_min": 2.165,
+      "BVS_max": 2.165,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Pb2Bi2Te5",
+      "lambda_": 1.0,
+      "site": "Te3",
+      "n_atoms": 1,
+      "BVS_mean": 2.157,
+      "BVS_min": 2.157,
+      "BVS_max": 2.157,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Pb2Bi2Te5",
+      "lambda_": 1.0,
+      "site": "A",
+      "n_atoms": 2,
+      "BVS_mean": 2.183,
+      "BVS_min": 2.183,
+      "BVS_max": 2.183,
+      "n_bonds_mean": 6.0
+    },
+    {
+      "material": "Pb2Bi2Te5",
+      "lambda_": 1.0,
+      "site": "B",
+      "n_atoms": 2,
+      "BVS_mean": 2.784,
+      "BVS_min": 2.784,
+      "BVS_max": 2.784,
+      "n_bonds_mean": 6.0
+    }
+  ],
+  "change": [
+    {
+      "material": "Sn2Sb2Te5",
+      "site": "Te1",
+      "BVS_lambda0": 1.29,
+      "BVS_lambda1": 1.596,
+      "delta": 0.306
+    },
+    {
+      "material": "Sn2Sb2Te5",
+      "site": "Te2",
+      "BVS_lambda0": 2.418,
+      "BVS_lambda1": 2.158,
+      "delta": -0.26
+    },
+    {
+      "material": "Sn2Sb2Te5",
+      "site": "Te3",
+      "BVS_lambda0": 2.13,
+      "BVS_lambda1": 2.13,
+      "delta": 0.0
+    },
+    {
+      "material": "Sn2Sb2Te5",
+      "site": "A",
+      "BVS_lambda0": 2.193,
+      "BVS_lambda1": 2.193,
+      "delta": 0.0
+    },
+    {
+      "material": "Sn2Sb2Te5",
+      "site": "B",
+      "BVS_lambda0": 2.579,
+      "BVS_lambda1": 2.626,
+      "delta": 0.047
+    },
+    {
+      "material": "Sn2Bi2Te5",
+      "site": "Te1",
+      "BVS_lambda0": 1.367,
+      "BVS_lambda1": 1.749,
+      "delta": 0.382
+    },
+    {
+      "material": "Sn2Bi2Te5",
+      "site": "Te2",
+      "BVS_lambda0": 2.462,
+      "BVS_lambda1": 2.149,
+      "delta": -0.313
+    },
+    {
+      "material": "Sn2Bi2Te5",
+      "site": "Te3",
+      "BVS_lambda0": 2.09,
+      "BVS_lambda1": 2.09,
+      "delta": 0.0
+    },
+    {
+      "material": "Sn2Bi2Te5",
+      "site": "A",
+      "BVS_lambda0": 2.141,
+      "BVS_lambda1": 2.141,
+      "delta": 0.0
+    },
+    {
+      "material": "Sn2Bi2Te5",
+      "site": "B",
+      "BVS_lambda0": 2.733,
+      "BVS_lambda1": 2.802,
+      "delta": 0.069
+    },
+    {
+      "material": "Pb2Sb2Te5",
+      "site": "Te1",
+      "BVS_lambda0": 1.287,
+      "BVS_lambda1": 1.582,
+      "delta": 0.295
+    },
+    {
+      "material": "Pb2Sb2Te5",
+      "site": "Te2",
+      "BVS_lambda0": 2.414,
+      "BVS_lambda1": 2.163,
+      "delta": -0.251
+    },
+    {
+      "material": "Pb2Sb2Te5",
+      "site": "Te3",
+      "BVS_lambda0": 2.204,
+      "BVS_lambda1": 2.204,
+      "delta": 0.0
+    },
+    {
+      "material": "Pb2Sb2Te5",
+      "site": "A",
+      "BVS_lambda0": 2.229,
+      "BVS_lambda1": 2.229,
+      "delta": 0.0
+    },
+    {
+      "material": "Pb2Sb2Te5",
+      "site": "B",
+      "BVS_lambda0": 2.574,
+      "BVS_lambda1": 2.617,
+      "delta": 0.043
+    },
+    {
+      "material": "Pb2Bi2Te5",
+      "site": "Te1",
+      "BVS_lambda0": 1.361,
+      "BVS_lambda1": 1.724,
+      "delta": 0.363
+    },
+    {
+      "material": "Pb2Bi2Te5",
+      "site": "Te2",
+      "BVS_lambda0": 2.466,
+      "BVS_lambda1": 2.165,
+      "delta": -0.301
+    },
+    {
+      "material": "Pb2Bi2Te5",
+      "site": "Te3",
+      "BVS_lambda0": 2.157,
+      "BVS_lambda1": 2.157,
+      "delta": 0.0
+    },
+    {
+      "material": "Pb2Bi2Te5",
+      "site": "A",
+      "BVS_lambda0": 2.183,
+      "BVS_lambda1": 2.183,
+      "delta": 0.0
+    },
+    {
+      "material": "Pb2Bi2Te5",
+      "site": "B",
+      "BVS_lambda0": 2.722,
+      "BVS_lambda1": 2.784,
+      "delta": 0.062
+    }
+  ]
+}
