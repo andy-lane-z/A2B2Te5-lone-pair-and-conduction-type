@@ -144,9 +144,17 @@ T_ELF = np.round(np.arange(0.45, 1.7001, 0.05), 3)
 
 def elf_asymmetry(m):
     """ELF(r0 - t c) - ELF(r0 + t c) through the B and A atom at z < 0.5 (same atoms and sign as
-    02_能量与ELF/结果.json: for B, -c is the long-bond Te2 side). lambda = 1."""
-    d = vte.L13 / f"02_能量与ELF/{m}/lambda_1.00"
+    02_能量与ELF/结果.json: for B, -c is the long-bond Te2 side). lambda = 1.
+
+    Read from the dz = 0 point of the A-site scan (07_A位冻结扫描/<m>/dz_p000), not from 02_能量与ELF:
+    the structure is the same lambda = 1 POSCAR (checked below), but all four compounds there use one
+    POTCAR family without semicore d (Sn, Sb, Pb, Bi). The 02_ runs mix Sb (no d) with Bi_d, Sn_d, Pb_d;
+    the 5d shell in the Bi_d valence density flattens the ELF near Bi and makes Bi look about half of Sb.
+    """
+    d = vte.L13 / f"07_A位冻结扫描/{m}/dz_p000"
+    ref = ael.read_poscar(vte.L13 / f"02_能量与ELF/{m}/lambda_1.00/POSCAR")
     lat, species, counts, coords = ael.read_poscar(d / "POSCAR")
+    assert np.allclose(lat, ref[0]) and np.allclose(coords, ref[3], atol=1e-6), f"{m}: dz_p000 is not lambda = 1"
     elat, _, _, arr = ael.read_elf(d / "ELFCAR.gz")
     elf = ael.ELF(elat, arr)
     sl, i = {}, 0
