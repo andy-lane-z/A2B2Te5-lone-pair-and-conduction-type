@@ -545,17 +545,18 @@ def panel_e(fig, d):
     style = {"A_B": dict(facecolor=RED, edgecolor=RED), "B_Te": dict(facecolor="white", edgecolor=RED),
              "B_A": dict(facecolor=BLUE, edgecolor=BLUE)}
     ax.axvspan(-6, 0, color="#EEF0F2", lw=0, zorder=0)
+    # one row per compound, all vertices on the row's line (5 / 4 / 5 / 4 corners of the stability
+    # region); the closest pair is 0.71 decades apart, which the marker size below keeps separate
     for i, m in enumerate(MATS):
-        vs = sorted(d["defects"][m], key=lambda r: r["log10_p_over_n"])
-        for k, r in enumerate(vs):
-            ax.scatter(r["log10_p_over_n"], i + (0.16 if k % 2 else -0.16), s=24, lw=1.1, zorder=3,
-                       **style[r["class"]])
+        ax.axhline(i, color="#E3E6EA", lw=0.6, zorder=1)
+        for r in d["defects"][m]:
+            ax.scatter(r["log10_p_over_n"], i, s=17, lw=1.0, zorder=3, **style[r["class"]])
     ax.axvline(0, color=INK, lw=0.6)
     rows_axis(ax)
     ax.set_ylim(3.9, -0.5)
     ax.text(-0.6, 3.72, "n-type", ha="right", va="center", fontsize=6.5, color=MUTED)
     ax.text(0.6, 3.72, "p-type", ha="left", va="center", fontsize=6.5, fontweight="bold")
-    ax.set_xlim(-5, 13.5)
+    ax.set_xlim(-4.6, 13.2)
     ax.set_xticks([0, 5, 10])
     ax.set_xlabel("log$_{10}$(holes / electrons)  per growth condition", labelpad=2)
     handles = [Line2D([], [], ls="", marker="o", ms=4.6, mew=1.1, markerfacecolor=st["facecolor"],
