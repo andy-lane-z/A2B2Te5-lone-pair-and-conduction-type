@@ -287,3 +287,79 @@ Pb2Bi2Te5,1.25,DeltaELF(B) = ELF(-1A)-ELF(+1A) along c,+0.0534,-,02_能量与ELF
 Pb2Bi2Te5,1.25,|DeltaELF(A)|,0.001,-,02_能量与ELF/能量与ELF.csv
 Pb2Bi2Te5,1.25,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (B),+0.0397,-,02_能量与ELF/能量与ELF.csv
 Pb2Bi2Te5,1.25,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (A),-0.0038,-,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,lambda_1.00,LOBSTER abs. charge spilling,1.57,%,03_轨道分解COHP/结果.json
+Sn2Sb2Te5,lambda_1.00,"PBE gap (12x12x2, ISYM=0, no SOC)",0.0268,eV,03_轨道分解COHP/结果.json
+Sn2Sb2Te5,lambda_1.00,VBM - E_F (LOBSTER E_F),-0.0131,eV,03_轨道分解COHP/结果.json
+Sn2Sb2Te5,lambda_1.00,ICOHP(E_F) B-Te1,-2.0060,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Sb2Te5,lambda_1.00,"window [E_VBM-1,E_F] B-Te1",0.1298,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Sb2Te5,lambda_1.00,sumrule rel diff B-Te1,0.003,%,03_轨道分解COHP/结果.json
+Sn2Sb2Te5,lambda_1.00,ICOHP(E_F) A-Te2,-1.6864,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Sb2Te5,lambda_1.00,"window [E_VBM-1,E_F] A-Te2",0.1703,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Sb2Te5,lambda_1.00,sumrule rel diff A-Te2,0.009,%,03_轨道分解COHP/结果.json
+Sn2Sb2Te5,lambda_1.00,ICOHP(E_F) A-Te3,-1.5646,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Sb2Te5,lambda_1.00,"window [E_VBM-1,E_F] A-Te3",0.1298,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Sb2Te5,lambda_1.00,sumrule rel diff A-Te3,0.016,%,03_轨道分解COHP/结果.json
+Sn2Sb2Te5,lambda_1.00,ICOHP(E_F) B-Te2,-1.2098,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Sb2Te5,lambda_1.00,"window [E_VBM-1,E_F] B-Te2",0.0870,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Sb2Te5,lambda_1.00,sumrule rel diff B-Te2,0.008,%,03_轨道分解COHP/结果.json
+Sn2Sb2Te5,lambda_1.00,ICOHP(E_F) Te1...Te1,-0.3026,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Sb2Te5,lambda_1.00,"window [E_VBM-1,E_F] Te1...Te1",0.0997,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Sb2Te5,lambda_1.00,sumrule rel diff Te1...Te1,0.077,%,03_轨道分解COHP/结果.json
+Sn2Sb2Te5,lambda_1.00,COGITO total-COHP antibonding onset E-E_F,-3.289,eV,03_轨道分解COHP/结果.json
+Sn2Bi2Te5,lambda_1.00,LOBSTER abs. charge spilling,1.34,%,03_轨道分解COHP/结果.json
+Sn2Bi2Te5,lambda_1.00,"PBE gap (12x12x2, ISYM=0, no SOC)",0.2618,eV,03_轨道分解COHP/结果.json
+Sn2Bi2Te5,lambda_1.00,VBM - E_F (LOBSTER E_F),-0.1309,eV,03_轨道分解COHP/结果.json
+Sn2Bi2Te5,lambda_1.00,ICOHP(E_F) B-Te1,-1.9642,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Bi2Te5,lambda_1.00,"window [E_VBM-1,E_F] B-Te1",0.1102,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Bi2Te5,lambda_1.00,sumrule rel diff B-Te1,0.006,%,03_轨道分解COHP/结果.json
+Sn2Bi2Te5,lambda_1.00,ICOHP(E_F) A-Te2,-1.6659,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Bi2Te5,lambda_1.00,"window [E_VBM-1,E_F] A-Te2",0.2290,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Bi2Te5,lambda_1.00,sumrule rel diff A-Te2,0.003,%,03_轨道分解COHP/结果.json
+Sn2Bi2Te5,lambda_1.00,ICOHP(E_F) A-Te3,-1.5556,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Bi2Te5,lambda_1.00,"window [E_VBM-1,E_F] A-Te3",0.1540,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Bi2Te5,lambda_1.00,sumrule rel diff A-Te3,0.004,%,03_轨道分解COHP/结果.json
+Sn2Bi2Te5,lambda_1.00,ICOHP(E_F) B-Te2,-1.1203,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Bi2Te5,lambda_1.00,"window [E_VBM-1,E_F] B-Te2",0.0618,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Bi2Te5,lambda_1.00,sumrule rel diff B-Te2,0.006,%,03_轨道分解COHP/结果.json
+Sn2Bi2Te5,lambda_1.00,ICOHP(E_F) Te1...Te1,-0.2872,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Bi2Te5,lambda_1.00,"window [E_VBM-1,E_F] Te1...Te1",0.1481,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Bi2Te5,lambda_1.00,sumrule rel diff Te1...Te1,0.075,%,03_轨道分解COHP/结果.json
+Sn2Bi2Te5,lambda_1.00,COGITO total-COHP antibonding onset E-E_F,-2.850,eV,03_轨道分解COHP/结果.json
+Pb2Sb2Te5,lambda_1.00,LOBSTER abs. charge spilling,1.82,%,03_轨道分解COHP/结果.json
+Pb2Sb2Te5,lambda_1.00,"PBE gap (12x12x2, ISYM=0, no SOC)",0.2265,eV,03_轨道分解COHP/结果.json
+Pb2Sb2Te5,lambda_1.00,VBM - E_F (LOBSTER E_F),-0.1132,eV,03_轨道分解COHP/结果.json
+Pb2Sb2Te5,lambda_1.00,ICOHP(E_F) B-Te1,-2.0067,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Sb2Te5,lambda_1.00,"window [E_VBM-1,E_F] B-Te1",0.1206,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Sb2Te5,lambda_1.00,sumrule rel diff B-Te1,0.001,%,03_轨道分解COHP/结果.json
+Pb2Sb2Te5,lambda_1.00,ICOHP(E_F) B-Te2,-1.2301,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Sb2Te5,lambda_1.00,"window [E_VBM-1,E_F] B-Te2",0.1972,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Sb2Te5,lambda_1.00,sumrule rel diff B-Te2,0.001,%,03_轨道分解COHP/结果.json
+Pb2Sb2Te5,lambda_1.00,ICOHP(E_F) A-Te2,-1.5318,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Sb2Te5,lambda_1.00,"window [E_VBM-1,E_F] A-Te2",0.0842,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Sb2Te5,lambda_1.00,sumrule rel diff A-Te2,0.006,%,03_轨道分解COHP/结果.json
+Pb2Sb2Te5,lambda_1.00,ICOHP(E_F) A-Te3,-1.4694,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Sb2Te5,lambda_1.00,"window [E_VBM-1,E_F] A-Te3",0.1148,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Sb2Te5,lambda_1.00,sumrule rel diff A-Te3,0.014,%,03_轨道分解COHP/结果.json
+Pb2Sb2Te5,lambda_1.00,ICOHP(E_F) Te1...Te1,-0.3009,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Sb2Te5,lambda_1.00,"window [E_VBM-1,E_F] Te1...Te1",0.1800,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Sb2Te5,lambda_1.00,sumrule rel diff Te1...Te1,0.037,%,03_轨道分解COHP/结果.json
+Pb2Sb2Te5,lambda_1.00,COGITO total-COHP antibonding onset E-E_F,-2.877,eV,03_轨道分解COHP/结果.json
+Pb2Bi2Te5,lambda_1.00,LOBSTER abs. charge spilling,1.53,%,03_轨道分解COHP/结果.json
+Pb2Bi2Te5,lambda_1.00,"PBE gap (12x12x2, ISYM=0, no SOC)",0.4859,eV,03_轨道分解COHP/结果.json
+Pb2Bi2Te5,lambda_1.00,VBM - E_F (LOBSTER E_F),-0.0986,eV,03_轨道分解COHP/结果.json
+Pb2Bi2Te5,lambda_1.00,ICOHP(E_F) B-Te1,-1.9683,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Bi2Te5,lambda_1.00,"window [E_VBM-1,E_F] B-Te1",0.0735,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Bi2Te5,lambda_1.00,sumrule rel diff B-Te1,0.000,%,03_轨道分解COHP/结果.json
+Pb2Bi2Te5,lambda_1.00,ICOHP(E_F) A-Te2,-1.5325,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Bi2Te5,lambda_1.00,"window [E_VBM-1,E_F] A-Te2",0.1319,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Bi2Te5,lambda_1.00,sumrule rel diff A-Te2,0.003,%,03_轨道分解COHP/结果.json
+Pb2Bi2Te5,lambda_1.00,ICOHP(E_F) A-Te3,-1.4670,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Bi2Te5,lambda_1.00,"window [E_VBM-1,E_F] A-Te3",0.1322,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Bi2Te5,lambda_1.00,sumrule rel diff A-Te3,0.009,%,03_轨道分解COHP/结果.json
+Pb2Bi2Te5,lambda_1.00,ICOHP(E_F) B-Te2,-1.1452,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Bi2Te5,lambda_1.00,"window [E_VBM-1,E_F] B-Te2",0.1678,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Bi2Te5,lambda_1.00,sumrule rel diff B-Te2,0.017,%,03_轨道分解COHP/结果.json
+Pb2Bi2Te5,lambda_1.00,ICOHP(E_F) Te1...Te1,-0.2738,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Bi2Te5,lambda_1.00,"window [E_VBM-1,E_F] Te1...Te1",0.2550,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Bi2Te5,lambda_1.00,sumrule rel diff Te1...Te1,0.000,%,03_轨道分解COHP/结果.json
+Pb2Bi2Te5,lambda_1.00,COGITO total-COHP antibonding onset E-E_F,-2.461,eV,03_轨道分解COHP/结果.json

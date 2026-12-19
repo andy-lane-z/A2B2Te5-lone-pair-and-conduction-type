@@ -114,7 +114,99 @@ HanHai 作业 656417–656420（Sn₂Sb₂Te₅、Sn₂Bi₂Te₅、Pb₂Sb₂Te
 每格 ±1.5 Å，色标为各格的对称范围（图示 max|odd| 标在标题上）。Sn 位在两种 λ 下都几乎对称（中心附近仅 ~0.005 的小斑），
 Bi 位在 λ 下沿 c 出现明显的正负交替（孤对侧/背侧不对称）。
 
-## 三、四、五、六 状态
+## 三、轨道分解 COHP（LOBSTER；λ=1 完成，λ=0 未做）
+
+### 3.1 VASP（`03_轨道分解COHP/<材料>/lambda_1.00/`）
+
+同第二步 PBE-D3 设置（06 源 INCAR/KPOINTS 照抄），另加 **ISYM=0、LWAVE=.TRUE.、NSW=0、NBANDS=64**
+（≥ 基组函数总数：Sn₂Sb₂Te₅ 46、Sn₂Bi₂Te₅ 56、Pb₂Sb₂Te₅ 46、Pb₂Bi₂Te₅ 56）。12×12×2 k 网格（ISYM=0 后
+NKPTS=148，含时间反演）。HanHai 16 核、约 3–8 min/材料；WAVECAR（~350 MB）留 HanHai。生成脚本
+`脚本/gen_cohp_inputs.py`（同时写 `lobsterin`）。
+
+### 3.2 LOBSTER 5.1.1（无 SOC）
+
+`lobsterin`：`COHPstartEnergy -10`、`COHPendEnergy 5`、`basisSet pbeVaspFit2015`、
+`basisfunctions Bi 5d 6s 6p / Pb 5d 6s 6p / Sn 4d 5s 5p / Sb 5s 5p / Te 5s 5p`（按实际 POTCAR 价电子：
+Bi_d、Pb_d、Sn_d 含半芯 d → 加入基组）、`cohpGenerator from 2.8 to 3.7 orbitalWise`。
+HanHai 作业（16 线程，约 25–35 s/材料）；输出 `ICO*LIST.lobster`、`COHPCAR.lobster`（301 能量点 × 940 通道，
+每通道两列：pCOHP(E) 与 running integral）、`lobsterout`。入库：`ICOHPLIST.lobster, COHPCAR.lobster.gz,
+lobsterout, EIGENVAL`（每材料 ~1 MB；COBICAR/COOPCAR/CHARGE 等留 HanHai）。
+
+**质量门槛（如实报告）**
+
+| 材料 | abs. charge spilling | 轨道对和 vs 总 pCOHP（[−6,2] eV） | 门槛（<1.5% / <2%） |
+|---|---:|---:|---|
+| Sn₂Sb₂Te₅ | **1.57 %** | 0.00–0.02 % | spilling **未过**（超 0.07 %）|
+| Sn₂Bi₂Te₅ | **1.34 %** | 0.00–0.01 % | 过 |
+| Pb₂Sb₂Te₅ | **1.82 %** | 0.00–0.04 % | spilling **未过** |
+| Pb₂Bi₂Te₅ | **1.53 %** | 0.00–0.02 % | spilling **未过**（超 0.03 %）|
+
+* 轨道对 pCOHP 之和与键总 pCOHP 的积分差 ≤0.08 %（远小于 2 %）→ 轨道分解自洽 ✓。
+* **charge spilling 门槛未过**：LOBSTER 5.1.1 只打印 `abs. charge spilling`（total 未打印；电子回收 88.0000/88）。
+  三材料 1.53–1.82 % 略超过 1.5 %；按任务要求「不达标先换基组或加 NBANDS」，已核对 NBANDS=64 ≥ 基组函数数
+  （46–56），且 LOBSTER 对超出基组数的 PAW 带（from 57 upwards）本就忽略，加 NBANDS 不改变投影；基组按规则必须与
+  POTCAR 价电子一致（不能自行加 Te 4d 等 POTCAR 没有的壳层）。因此这是该基组在本体系下的固有 spilling，
+  结果全部报告并标注此门槛未过；突破需放宽「基组=POTCAR 价电子」限制（如加 Te 4d 或换基组），本轮未做。
+* 另：LOBSTER 报 9/148 个 k 点重叠矩阵正交化精度 <1e-5、并用 Gaussian smearing 积分（非四面体法）；见 lobsterout。
+
+### 3.3 键积分（每键，eV；正 = 反键）
+
+* `ICOHP(E_F)` = ∫_{-10}^{E_F} pCOHP dE（`ICOHPLIST.lobster` 的 ICOHP (at) eF）；
+* `window [E_VBM−1, E_F]` = ∫_{E_VBM−1}^{E_F} pCOHP dE（COHPCAR running integral 取差；E_VBM 取 EIGENVAL 最高占据带）。
+* E_F 用 LOBSTER 的 E_F（= VASP E-fermi = 6.7247 eV，COHPCAR 头部第 3 个数）。
+
+| 材料 | gap (eV) | E_VBM−E_F (eV) | 键组 | d (Å) | n | ICOHP(E_F) | window |
+|---|---:|---:|---|---:|---:|---:|---:|
+| Sn₂Sb₂Te₅ | 0.027 | −0.013 | B–Te1 | 3.013 | 6 | −2.006 | +0.130 |
+| | | | B–Te2 | 3.176 | 6 | −1.210 | +0.087 |
+| | | | A–Te2 | 3.122 | 6 | −1.686 | +0.170 |
+| | | | A–Te3 | 3.143 | 6 | −1.565 | +0.130 |
+| | | | Te1···Te1 | 3.576 | 3 | −0.303 | +0.100 |
+| Sn₂Bi₂Te₅ | 0.262 | −0.131 | B–Te1 | 3.070 | 6 | −1.964 | +0.110 |
+| | | | B–Te2 | 3.257 | 6 | −1.120 | +0.062 |
+| | | | A–Te2 | 3.133 | 6 | −1.666 | +0.229 |
+| | | | A–Te3 | 3.150 | 6 | −1.556 | +0.154 |
+| | | | Te1···Te1 | 3.590 | 3 | −0.287 | +0.148 |
+| Pb₂Sb₂Te₅ | 0.227 | −0.113 | B–Te1 | 3.017 | 6 | −2.007 | +0.121 |
+| | | | B–Te2 | 3.174 | 6 | −1.230 | +0.197 |
+| | | | A–Te2 | 3.202 | 6 | −1.532 | +0.084 |
+| | | | A–Te3 | 3.211 | 6 | −1.469 | +0.115 |
+| | | | Te1···Te1 | 3.576 | 3 | −0.301 | +0.180 |
+| Pb₂Bi₂Te₅ | 0.486 | −0.099 | B–Te1 | 3.075 | 6 | −1.968 | +0.074 |
+| | | | B–Te2 | 3.255 | 6 | −1.145 | +0.168 |
+| | | | A–Te2 | 3.210 | 6 | −1.533 | +0.132 |
+| | | | A–Te3 | 3.219 | 6 | −1.467 | +0.132 |
+| | | | Te1···Te1 | 3.608 | 3 | −0.274 | +0.255 |
+
+**与参考对比**：参考「B–Te 短键 ICOHP 1.43–1.74 eV、长键 0.50–0.70 eV（与 COGITO 同量级）」是 COGITO 的量级
+（COGITO 对 Sn₂Bi₂Te₅：Bi–Te 3.07 → −1.610，3.26 → −0.663 eV）。本 LOBSTER（含 d 基组）给短键 1.96–2.01、
+长键 1.12–1.23 eV——量级相同但绝对值更大（约 ×1.2 / ×1.7）；短/长键之比 0.57–0.61（COGITO 0.41）；Sb→Bi
+短键略弱、长键基本不变的趋势与 COGITO 一致。差异来自投影方法（LOBSTER + pbeVaspFit2015 + 含 d 基组）与 COGITO
+不同，按「同量级」理解，不能逐位对上。（同 LOBSTER 里 Bi_d/Pb_d 的 5d 与 Sn_d 4d 的 d 贡献 ≤0.01 %。）
+
+**轨道对拆分**（每键平均；完整字段在 `COHP_键积分.csv` 的 `orbital_classes`：`icohp_EF, window, fraction_icohp_EF,
+fraction_window`；类别 `cation_s-Te_s`, `cation_s-Te_p`, `cation_p-Te_s`, `cation_p-Te_p`, `cation_d-Te_s`,
+`cation_d-Te_p`）。主导项 **cation p – Te p**：占 ICOHP(E_F) 的 68–95 %（B–Te 78–82 %；A–Te 68–70 %；
+Te–Te 94–95 %），其次 cation p–Te s（B–Te 16–17 %；A–Te 24–26 %）、cation s–Te p（B–Te 4–5 %）、
+cation s–Te s（≤0.3 %）、d 贡献 ≤0.01 %。
+
+### 3.4 与 COGITO 总 COHP 对比反键区起点
+
+用 `06_COGITO成键分析与COHP/审核与重绘/<材料>_total_COHP.csv`（E−E_F, COHP）：从 VBM 向下找第一个符号变化
+（VBM 下方为正值 = 反键，深处为负值 = 成键），起点 E：
+
+| 材料 | 反键区起点 E−E_F (eV) | E−E_VBM (eV) |
+|---|---:|---:|
+| Sn₂Sb₂Te₅ | −3.289 | −3.275 |
+| Sn₂Bi₂Te₅ | −2.850 | −2.719 |
+| Pb₂Sb₂Te₅ | −2.877 | −2.764 |
+| Pb₂Bi₂Te₅ | −2.461 | −2.362 |
+
+参考「−2.47 至 −3.33 eV」= 相对 E_F 的四个值范围 → 本计算 −2.46 至 −3.29 ✓（差 ≤0.04 eV）。
+
+**本轮未做（三）**：λ=0 的 VASP/LOBSTER；三.4c 的 s–p / p–p −pCOHP 曲线图；spilling 门槛的基组突破。
+
+## 四、五、六 状态
 
 见文末「进度与未完成项」；`summary.csv`（每行：材料、λ、量、数值、单位、来源文件）由 `build_summary.py` 生成。
 
@@ -141,6 +233,7 @@ Bi 位在 λ 下沿 c 出现明显的正负交替（孤对侧/背侧不对称）
 
 * **一、冻结畸变结构**：完成（24 个结构 + 检查，参考全部复现）。
 * **二、能量与 ELF**：完成（24 个 PBE-D3 单点，E(λ)、B 受力、ΔELF、奇部最大值、Sn₂Bi₂Te₅ 奇部图；参考复现）。
-* **三、轨道分解 COHP**：进行中（VASP ISYM=0/LWAVE/NBANDS=64 的 λ=1 已提交 HanHai 656468–656471；LOBSTER 后续步骤见文末更新）。
-* **四、能带/介电**：未开始。
+* **三、轨道分解 COHP**：**λ=1 完成**（四材料：VASP ISYM=0/LWAVE/NBANDS=64 + LOBSTER 5.1.1；ICOHP + 窗口积分 + 轨道对拆分 + 与 COGITO 反键起点对比）；**未完成**：λ=0 的 VASP/LOBSTER、三.4c 曲线图、spilling 门槛（SnSb/PbSb/PbBi 1.53–1.82 % 略超 1.5 %，见 §3.2）。原始 WAVECAR/COBICAR/COOPCAR 留 HanHai。
+* **四、能带/介电**：未开始（四.1 PBE+SOC 能带/DOS 8 个 VASP 未提交；四.2 SOC DFPT 未提交）。
 * **五、AMSET**：未开始。
+* **六、交付**：`summary.csv` + 本 README 已覆盖一、二、三（λ=1）；四、五空缺，原因=本轮时间/预算用尽。
