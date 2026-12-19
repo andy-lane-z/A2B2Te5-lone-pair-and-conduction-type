@@ -1,0 +1,579 @@
+#!/usr/bin/env python3
+"""
+Six small panels for the paper thread, in the style of the MnIn2Se4 / Mn2In2Se5 reference
+figure (polyhedral renders + compact plots). Text is kept to labels; caveats live in the caption.
+
+  a  structure: Sn2Bi2Te5 nonuple layer, terminal Te1 vs bridging Te2/Te3   (render)
+  b  SnTe6 (A) vs BiTe6 (B): same 3m site, B off-centre with a lone-pair lobe (render)
+  c  both s2 pairs active: A s-Te p and B s-Te p COHP near the VBM          (line)
+  d  only B is lopsided: ELF asymmetry along c vs distance from the cation   (line)
+  e  B-site antisites -> p-type: log10(p/n) at every chemical-potential vertex (dot strip)
+  f  holes win: PF holes vs electrons (dumbbell); A = Sn > Pb: hole mobility vs p (line)
+
+Data come from repository files only, through
+14_论点证据链与本地补算清单_20261219/脚本/verify_thread_evidence.py and the ELF reader of
+13_孤对冻结畸变与轨道COHP_20261219/02_能量与ELF/脚本/analyze_energy_elf.py (both imported).
+No DFT is run.
+
+    python 10_脚本/fig_lone_pair_thread.py .
+
+Writes 02_图表/图_孤对主线_位点选择与输运.{png,pdf,svg}, one file per panel in
+02_图表/图_孤对主线_分图/, and 02_图表/图_孤对主线_源数据.json.
+"""
+import gzip
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
+from matplotlib.patches import Ellipse, FancyArrowPatch, Polygon
+from scipy.spatial import ConvexHull
+
+ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
+OUTDIR = ROOT / "02_图表"
+PANELDIR = OUTDIR / "图_孤对主线_分图"
+STEM = "图_孤对主线_位点选择与输运"
+
+
+def load(name, rel):
+    spec = importlib.util.spec_from_file_location(name, ROOT / rel)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+sys.argv = [sys.argv[0], str(ROOT)]
+vte = load("vte", "14_论点证据链与本地补算清单_20261219/脚本/verify_thread_evidence.py")
+ael = load("ael", "13_孤对冻结畸变与轨道COHP_20261219/02_能量与ELF/脚本/analyze_energy_elf.py")
+
+MATS = ["Pb2Sb2Te5", "Pb2Bi2Te5", "Sn2Sb2Te5", "Sn2Bi2Te5"]   # top to bottom in row charts
+
+# palette: red/blue/green pass the adjacent-pair CVD check; orange is a labelled highlight
+RED, BLUE, GREEN, ORANGE = "#D2453F", "#3B6FB6", "#2E9E5B", "#E08A1E"
+GRAY, INK, MUTED = "#9AA0A6", "#1F2328", "#5F6368"
+LP_PURPLE = "#8E6CC4"
+
+plt.rcParams.update({
+    "font.family": "Liberation Sans", "font.size": 7, "axes.linewidth": 0.6,
+    "axes.edgecolor": INK, "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK,
+    "xtick.major.width": 0.6, "ytick.major.width": 0.6, "xtick.major.size": 2.5, "ytick.major.size": 2.5,
+    "xtick.minor.size": 1.5, "xtick.labelsize": 6.5, "ytick.labelsize": 6.5, "axes.labelsize": 6.8,
+    "svg.fonttype": "none", "pdf.fonttype": 42, "mathtext.default": "regular",
+})
+
+
+def fml(m):
+    return "".join(f"$_{c}$" if c.isdigit() else c for c in m)
+
+
+# =========================================================================== data
+def read_poscar(path):
+    L = Path(path).read_text().split("\n")
+    s = float(L[1])
+    lat = np.array([[float(x) for x in L[i].split()[:3]] for i in (2, 3, 4)]) * s
+    el, n = L[5].split(), [int(x) for x in L[6].split()]
+    sp = [e for e, k in zip(el, n) for _ in range(k)]
+    fr = np.array([[float(x) for x in L[8 + i].split()[:3]] for i in range(sum(n))])
+    return lat, sp, fr
+
+
+def octahedra(m):
+    """Off-centre shift of A and B from their Te6 centroid, and the six bond lengths (lambda = 1)."""
+    lat, sp, fr = read_poscar(vte.L13 / f"01_冻结畸变结构/{m}/lambda_1.00/POSCAR")
+    cart = fr @ lat
+    shifts = np.array([[a, b, c] for a in (-1, 0, 1) for b in (-1, 0, 1) for c in (-1, 0, 1)]) @ lat
+    te = np.array([cart[i] + t for i, s in enumerate(sp) if s == "Te" for t in shifts])
+    out = {}
+    for i, s in enumerate(sp):
+        if s == "Te":
+            continue
+        d = np.linalg.norm(te - cart[i], axis=1)
+        idx = np.argsort(d)[:6]
+        out["A" if s == vte.A_of(m) else "B"] = {
+            "delta_A": round(float(np.linalg.norm(te[idx].mean(0) - cart[i])), 4),
+            "bonds_A": [round(float(x), 4) for x in sorted(d[idx])]}
+    return out
+
+
+def cohp_curves(m):
+    """Summed pCOHP of cation s - Te p pairs, A and B separately (LOBSTER, PBE, lambda = 1).
+    LOBSTER sign: positive pCOHP = antibonding. Energies returned relative to the VBM."""
+    res = json.loads((vte.L13 / "03_轨道分解COHP/结果.json").read_text(encoding="utf-8"))[m]
+    L = gzip.open(vte.L13 / f"03_轨道分解COHP/{m}/lambda_1.00/COHPCAR.lobster.gz", "rt").read().splitlines()
+    nc, _, ne = (int(x) for x in L[1].split()[:3])
+    labels = L[2:2 + nc]
+    D = np.array([list(map(float, l.split())) for l in L[2 + nc:2 + nc + ne]])
+    A, B = vte.A_of(m), vte.B_of(m)
+    a, b = np.zeros(ne), np.zeros(ne)
+    for i, lab in enumerate(labels[1:], start=1):
+        mm = vte.LAB.match(lab)
+        if not mm or mm.group(4) is None:
+            continue
+        e1, o1, e2, o2 = mm.group(2), mm.group(4), mm.group(5), mm.group(7)
+        if e1 == "Te" and e2 == "Te":
+            continue
+        cat, co, to = (e1, o1, o2) if e1 != "Te" else (e2, o2, o1)
+        if co[1] == "s" and to[1] == "p":
+            if cat == A:
+                a += D[:, 1 + 2 * i]
+            elif cat == B:
+                b += D[:, 1 + 2 * i]
+    vbm = res["VBM_minus_EF_eV"]
+    return {"E_minus_VBM_eV": (D[:, 0] - vbm).tolist(), "A_s-Te_p": a.tolist(), "B_s-Te_p": b.tolist(),
+            "gap_eV_PBE_noSOC": res["gap_eV"]}
+
+
+T_ELF = np.round(np.arange(0.45, 1.7001, 0.05), 3)
+
+
+def elf_asymmetry(m):
+    """ELF(r0 - t c) - ELF(r0 + t c) through the B and A atom at z < 0.5 (same atoms and sign as
+    02_能量与ELF/结果.json: for B, -c is the long-bond Te2 side). lambda = 1."""
+    d = vte.L13 / f"02_能量与ELF/{m}/lambda_1.00"
+    lat, species, counts, coords = ael.read_poscar(d / "POSCAR")
+    elat, _, _, arr = ael.read_elf(d / "ELFCAR.gz")
+    elf = ael.ELF(elat, arr)
+    sl, i = {}, 0
+    for s, c in zip(species, counts):
+        sl[s] = list(range(i, i + c)); i += c
+    z = np.array([0.0, 0.0, 1.0])
+    out = {}
+    for site, sp in (("B", species[0]), ("A", species[2])):
+        k = [j for j in sl[sp] if coords[j, 2] < 0.5][0]
+        r0 = coords[k] @ lat
+        out[site] = (elf(r0[None, :] - T_ELF[:, None] * z) - elf(r0[None, :] + T_ELF[:, None] * z)).round(4).tolist()
+    return out
+
+
+def mobility_vs_p(m, T=300):
+    t = json.loads((ROOT / f"05_SOC_AMSET补算/{m}/04_AMSET输运/transport.json").read_text())
+    it = t["temperatures"].index(T)
+    dop = np.array(t["doping"])
+    rows = []
+    for i in np.argsort(dop):
+        if dop[i] <= 0:
+            continue
+        mob = {k: float(np.mean(np.diag(np.array(v)[i, it]))) for k, v in t["mobility"].items()}
+        rows.append({"p_cm3": float(dop[i]), "mu_total": round(mob["overall"], 1), "mu_IMP": round(mob["IMP"], 1),
+                     "mu_POP": round(mob["POP"], 1)})
+    return rows
+
+
+def collect():
+    d = {k: {} for k in ("octa", "cohp", "elf_asym", "anti_pct", "defects", "pf", "mu_vs_p", "imp_over_pop")}
+    d["elf_t_A"] = T_ELF.tolist()
+    for m in MATS:
+        d["octa"][m] = octahedra(m)
+        d["elf_asym"][m] = elf_asymmetry(m)
+        rows, _ = vte.lobster(m, windows=(1.0,))
+        d["anti_pct"][m] = rows[0]["cation_s-Te_p_percent"]
+        d["defects"][m] = [{"vertex": r["vertex"], "lowest": r["lowest"], "class": r["class"],
+                            "type": r["type"], "log10_p_over_n": r["log10_p_over_n"]} for r in vte.defects(m)]
+        tr = {r["doping_cm3"]: r for r in vte.transport(m)}
+        d["pf"][m] = {"p": tr["+1e+20"]["PF_avg_mW_mK2"], "n": tr["-1e+20"]["PF_avg_mW_mK2"]}
+        d["imp_over_pop"][m] = tr["+1e+20"]["IMP_over_POP_xx"]
+        d["mu_vs_p"][m] = mobility_vs_p(m)
+    d["cohp"]["Sn2Bi2Te5"] = cohp_curves("Sn2Bi2Te5")
+    return d
+
+
+# =========================================================================== polyhedral render
+def te_kind(fz):
+    a = abs(fz)
+    return "Te3" if a < 0.1 else ("Te2" if a < 0.3 else "Te1")
+
+
+def slab(lat, sp, fr, nx, ny, A):
+    cats, tes = [], []
+    for i in range(-1, nx + 1):
+        for j in range(-1, ny + 1):
+            for s, f in zip(sp, fr):
+                fz = f[2] - round(f[2])
+                p = np.array([f[0] + i, f[1] + j, fz]) @ lat
+                if s == "Te":
+                    tes.append((te_kind(fz), p))
+                elif 0 <= i < nx and 0 <= j < ny:
+                    cats.append(("A" if s == A else "B", p))
+    return cats, tes
+
+
+def rot(azim, elev):
+    a, e = np.radians(azim), np.radians(elev)
+    Rz = np.array([[np.cos(a), -np.sin(a), 0], [np.sin(a), np.cos(a), 0], [0, 0, 1]])
+    Rx = np.array([[1, 0, 0], [0, np.cos(e), -np.sin(e)], [0, np.sin(e), np.cos(e)]])
+    return Rx @ Rz
+
+
+def sphere_rgba(color, n=96):
+    c = np.array(matplotlib.colors.to_rgb(color))
+    u, v = np.meshgrid(np.linspace(-1, 1, n), np.linspace(1, -1, n))
+    r2 = u ** 2 + v ** 2
+    z = np.sqrt(np.clip(1 - r2, 0, 1))
+    L = np.array([-0.45, 0.55, 0.70]); L /= np.linalg.norm(L)
+    diff = np.clip(u * L[0] + v * L[1] + z * L[2], 0, 1)
+    H = L + np.array([0, 0, 1]); H /= np.linalg.norm(H)
+    spec_ = np.clip(u * H[0] + v * H[1] + z * H[2], 0, 1) ** 40
+    rgb = np.clip(c[None, None, :] * (0.38 + 0.62 * diff[..., None]) + 0.55 * spec_[..., None], 0, 1)
+    rgb = rgb * (1 - 0.35 * np.clip((np.sqrt(r2) - 0.9) * 10, 0, 1)[..., None])
+    return np.dstack([rgb, np.clip((1 - np.sqrt(r2)) * n / 3, 0, 1)])
+
+
+SPHERES = {}
+
+
+def draw_sphere(ax, xy, r, color, z):
+    if color not in SPHERES:
+        SPHERES[color] = sphere_rgba(color)
+    ax.imshow(SPHERES[color], extent=(xy[0] - r, xy[0] + r, xy[1] - r, xy[1] + r),
+              zorder=z, interpolation="bilinear")
+
+
+def octa_faces(verts):
+    c = verts.mean(axis=0)
+    faces = []
+    for simp in ConvexHull(verts).simplices:
+        tri = verts[simp]
+        nrm = np.cross(tri[1] - tri[0], tri[2] - tri[0])
+        nrm /= np.linalg.norm(nrm)
+        if np.dot(nrm, tri.mean(axis=0) - c) < 0:
+            nrm = -nrm
+        faces.append((tri, nrm))
+    return faces
+
+
+def shade(color, nrm):
+    L = np.array([-0.35, -0.75, 0.55]); L /= np.linalg.norm(L)
+    f = 0.64 + 0.36 * max(0.0, float(np.dot(nrm, L)))
+    return tuple(np.clip(np.array(matplotlib.colors.to_rgb(color)) * f, 0, 1))
+
+
+TE_COLOR = {"Te1": GREEN, "Te2": ORANGE, "Te3": ORANGE}
+POLY = {"A": "#7A98D0", "B": "#DE8079"}
+EDGE = {"A": "#2F3E5C", "B": "#5A2E2A"}
+CAT = {"A": BLUE, "B": RED}
+VIEW = rot(-22, 9)
+
+
+def render(ax, cats, tes, R, rad_te, rad_cat, alpha, bonds=False, long_cut=None):
+    """Painter's algorithm in the rotated frame (depth = +y after R, far first).
+    Returns projected (x, z, r) of every atom drawn."""
+    te_pos = np.array([p for _, p in tes])
+    items, used, drawn = [], set(), []
+    for kind, p in cats:
+        dd = np.linalg.norm(te_pos - p, axis=1)
+        idx = np.argsort(dd)[:6]
+        used.update(idx.tolist())
+        for tri, nrm in octa_faces(te_pos[idx] @ R.T):
+            items.append((tri[:, 1].mean(), "face", (tri, nrm, kind)))
+        q = R @ p
+        items.append((q[1], "atom", (q, rad_cat, CAT[kind])))
+        if bonds:
+            for k in idx:
+                t = R @ te_pos[k]
+                col = ORANGE if (long_cut is not None and dd[k] > long_cut) else "#3A3F45"
+                items.append(((q[1] + t[1]) / 2, "bond", (q, t, col)))
+    for k in used:
+        items.append(((R @ te_pos[k])[1], "atom", (R @ te_pos[k], rad_te, TE_COLOR[tes[k][0]])))
+    items.sort(key=lambda t: -t[0])
+    for z, (_, typ, obj) in enumerate(items):
+        zo = 1 + z * 0.01
+        if typ == "face":
+            tri, nrm, kind = obj
+            ax.add_patch(Polygon(tri[:, [0, 2]], closed=True, facecolor=shade(POLY[kind], nrm),
+                                 edgecolor=matplotlib.colors.to_rgba(EDGE[kind], 0.5), lw=0.35,
+                                 alpha=alpha, zorder=zo))
+        elif typ == "bond":
+            q, t, col = obj
+            ax.plot([q[0], t[0]], [q[2], t[2]], color=col, lw=1.7 if col == ORANGE else 1.3,
+                    solid_capstyle="round", zorder=zo)
+        else:
+            q, r, col = obj
+            draw_sphere(ax, (q[0], q[2]), r, col, zo)
+            drawn.append((q[0], q[2], r))
+    return np.array(drawn)
+
+
+# =========================================================================== layout helpers
+FIG_W, FIG_H = 7.2, 4.75
+# panel boxes in inches on the full figure: (x0, y0, w, h)
+BOX = {"a": (0.00, 2.40, 2.62, 2.35), "b": (2.64, 2.40, 2.16, 2.35), "c": (4.80, 2.40, 2.40, 2.35),
+       "d": (0.00, 0.00, 2.22, 2.32), "e": (2.22, 0.00, 2.16, 2.32), "f": (4.38, 0.00, 2.82, 2.32)}
+FRAME = [0.0, 0.0, FIG_W, FIG_H]   # the region of the full figure the current canvas shows
+
+
+def ax_in(fig, x, y, w, h):
+    ox, oy, W, H = FRAME
+    return fig.add_axes([(x - ox) / W, (y - oy) / H, w / W, h / H])
+
+
+def ftext(fig, x, y, s, **kw):
+    kw.setdefault("color", INK)
+    ox, oy, W, H = FRAME
+    return fig.text((x - ox) / W, (y - oy) / H, s, **kw)
+
+
+def letter(fig, k, x, y):
+    ftext(fig, x, y, k, fontsize=11, fontweight="bold", va="top", ha="left")
+
+
+def title(ax, s):
+    ax.set_title(s, fontsize=7.2, loc="left", pad=4, color=INK)
+
+
+def clean(ax):
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+
+
+def rows_axis(ax, show=True):
+    ax.set_yticks(range(len(MATS)))
+    ax.set_yticklabels([fml(m) for m in MATS] if show else [])
+    ax.set_ylim(len(MATS) - 0.5, -0.5)
+    ax.tick_params(axis="y", length=0)
+    clean(ax)
+
+
+# =========================================================================== a  structure
+def panel_a(fig, lat, sp, fr):
+    x0, y0, w, h = BOX["a"]
+    letter(fig, "a", x0 + 0.03, y0 + h - 0.02)
+    c = lat[2, 2]
+    cats, tes = slab(lat, sp, fr, 2, 2, "Sn")
+    y_of = lambda fz: (VIEW @ np.array([0, 0, fz * c]))[2]
+    tmp = plt.figure()
+    pts = render(tmp.add_subplot(), cats, tes, VIEW, 0.44, 0.38, 0.36)
+    plt.close(tmp)
+    xmin, xmax = (pts[:, 0] - pts[:, 2]).min(), (pts[:, 0] + pts[:, 2]).max()
+    ytop, ybot = y_of(0.5) + 0.3, y_of(-0.5) - 0.3
+    H = 1.92
+    s = H / (ytop - ybot)                       # inches per Angstrom: equal aspect by construction
+    lab_w, left_w = 0.86 / s, 0.30 / s
+    ax = ax_in(fig, x0 + 0.06, y0 + 0.22, (xmax - xmin + lab_w + left_w) * s, H)
+    ax.set_axis_off()
+    render(ax, cats, tes, VIEW, 0.44, 0.38, 0.36)
+    ax.set_xlim(xmin - left_w, xmax + lab_w)
+    ax.set_ylim(ybot, ytop)
+    ax.set_aspect("equal")
+    xr = xmax + 0.2
+    rows = [("Te1", "Te1  terminal", GREEN, 0.427), ("B", "B", RED, 0.329), ("Te2", "Te2  bridging", ORANGE, 0.212),
+            ("A", "A", BLUE, 0.107), ("Te3", "Te3  bridging", ORANGE, 0.0)]
+    for key, text, col, fz in rows:
+        yy = y_of(fz)
+        ax.plot([xr, xr + 0.35], [yy, yy], color=MUTED, lw=0.6)
+        if key.startswith("Te"):
+            ax.add_patch(Ellipse((xr + 0.85, yy), 0.62, 0.62, facecolor=col, edgecolor="none"))
+            ax.text(xr + 1.35, yy, text, va="center", ha="left", fontsize=6.6)
+        else:
+            ax.text(xr + 0.6, yy, text, va="center", ha="left", fontsize=7.2, color=col, fontweight="bold")
+    for fz in (0.5, -0.5):
+        yy = y_of(fz)
+        ax.plot([xmin - 0.1, xmax + 0.1], [yy, yy], ls=(0, (3, 2)), color=MUTED, lw=0.7)
+        ax.text(xr + 0.6, yy, "vdW gap", va="center", ha="left", fontsize=6.4, color=MUTED, style="italic")
+    xa = xmin - left_w * 0.45
+    ax.add_patch(FancyArrowPatch((xa, y_of(-0.17)), (xa, y_of(0.17)), arrowstyle="-|>", mutation_scale=7,
+                                 lw=0.8, color=INK))
+    ax.text(xa - 0.6, y_of(0.0), "c", style="italic", fontsize=8, ha="center", va="center")
+    ftext(fig, x0 + 0.06 + (left_w + (xmax - xmin) / 2) * s, y0 + 0.13, "Sn$_2$Bi$_2$Te$_5$",
+          ha="center", va="top", fontsize=7.4, fontweight="bold")
+
+
+# =========================================================================== b  octahedra
+def panel_b(fig, d, lat, sp, fr):
+    x0, y0, w, h = BOX["b"]
+    letter(fig, "b", x0, y0 + h - 0.02)
+    o = d["octa"]["Sn2Bi2Te5"]
+    cw = w / 2
+    cats, tes = slab(lat, sp, fr, 1, 1, "Sn")
+    for i, which in enumerate(("A", "B")):
+        ax = ax_in(fig, x0 + i * cw + 0.02, y0 + 0.62, cw - 0.04, 1.50)
+        ax.set_axis_off()
+        target = [(k, p) for k, p in cats if k == which and p[2] > 0][0]
+        te_pos = np.array([p for _, p in tes])
+        dd = np.linalg.norm(te_pos - target[1], axis=1)
+        idx = np.argsort(dd)[:6]
+        long_cut = (dd[idx].min() + dd[idx].max()) / 2 if which == "B" else None
+        pts = render(ax, [target], [tes[k] for k in idx], VIEW, 0.46, 0.42, 0.28, bonds=True, long_cut=long_cut)
+        ax.set_aspect("equal")
+        q = VIEW @ target[1]
+        cx = ((pts[:, 0] - pts[:, 2]).min() + (pts[:, 0] + pts[:, 2]).max()) / 2
+        ymn, ymx = (pts[:, 1] - pts[:, 2]).min(), (pts[:, 1] + pts[:, 2]).max()
+        ax.set_xlim(cx - 3.3, cx + 3.3)
+        ax.set_ylim(ymn - 0.3, ymx + 0.3)
+        if which == "B":
+            ax.add_patch(Ellipse((q[0] + 0.05, q[2] - 0.95), 0.62, 1.10, facecolor=LP_PURPLE, alpha=0.6,
+                                 edgecolor="none", zorder=50))
+            ax.text(q[0] + 0.42, q[2] - 1.3, "s$^2$", color="#5B3E96", fontsize=6.8, fontweight="bold",
+                    zorder=51, va="center")
+            ax.add_patch(FancyArrowPatch((q[0] - 1.05, q[2] - 0.45), (q[0] - 1.05, q[2] + 0.55),
+                                         arrowstyle="-|>", mutation_scale=7, lw=0.9, color=INK, zorder=52))
+            ax.text(q[0] - 1.22, q[2] + 0.05, "δ", fontsize=7.5, style="italic", ha="right", va="center", zorder=52)
+        cxi = x0 + i * cw + cw / 2
+        name = "SnTe$_6$ (A)" if which == "A" else "BiTe$_6$ (B)"
+        b = o[which]["bonds_A"]
+        ftext(fig, cxi, y0 + h - 0.08, name, ha="center", va="top", fontsize=7.4, fontweight="bold")
+        ftext(fig, cxi, y0 + 0.55, f"δ = {o[which]['delta_A']:.3f} Å", ha="center", va="top", fontsize=7.0,
+              fontweight="bold")
+        ftext(fig, cxi, y0 + 0.37, f"{b[0]:.2f} / {b[-1]:.2f} Å", ha="center", va="top", fontsize=6.4,
+              color=MUTED)
+
+
+# =========================================================================== c  COHP
+def panel_c(fig, d):
+    x0, y0, w, h = BOX["c"]
+    letter(fig, "c", x0, y0 + h - 0.02)
+    cv = d["cohp"]["Sn2Bi2Te5"]
+    E = np.array(cv["E_minus_VBM_eV"])
+    ax = ax_in(fig, x0 + 0.55, y0 + 0.40, 1.72, 1.62)
+    sel = (E > -2.6) & (E < 0.12)
+    for key, col in (("B_s-Te_p", RED), ("A_s-Te_p", BLUE)):
+        y = -np.array(cv[key])                    # plot -COHP: antibonding < 0
+        ax.fill_betweenx(E[sel], 0, y[sel], color=col, alpha=0.12, lw=0)
+        ax.plot(y[sel], E[sel], color=col, lw=1.6)
+    ax.text(-2.35, -0.52, "A s–Te p", fontsize=6.6, ha="center", va="center")
+    xb = np.interp(-1.95, E, -np.array(cv["B_s-Te_p"]))
+    ax.text(xb - 0.12, -1.95, "B s–Te p", fontsize=6.6, ha="right", va="center")
+    ax.axhline(0, color=MUTED, lw=0.7, ls=(0, (3, 2)))
+    ax.axvline(0, color=INK, lw=0.5)
+    ax.text(-3.9, 0.06, "VBM", fontsize=6.3, color=MUTED, va="bottom")
+    ax.set_xlim(-4.0, 1.0)
+    ax.set_ylim(-2.5, 0.35)
+    ax.set_xlabel("−COHP")
+    ax.set_ylabel("E − E$_{VBM}$ (eV)")
+    ax.annotate("", xy=(-3.9, -2.32), xytext=(-2.6, -2.32),
+                arrowprops=dict(arrowstyle="-|>", lw=0.7, color=MUTED, mutation_scale=6))
+    ax.text(-2.5, -2.32, "antibonding", fontsize=6.3, color=MUTED, ha="left", va="center")
+    pct = [d["anti_pct"][m] for m in MATS]
+    ax.text(-3.9, -1.45, f"cation s–Te p:\n{int(min(pct) + 0.5)}–{int(max(pct) + 0.5)}% of VBM\nantibonding", fontsize=6.4,
+            ha="left", va="center", linespacing=1.25)
+    clean(ax)
+    title(ax, "Both s$^2$ pairs active")
+
+
+# =========================================================================== d  ELF asymmetry
+def panel_d(fig, d):
+    x0, y0, w, h = BOX["d"]
+    letter(fig, "d", x0 + 0.03, y0 + h - 0.02)
+    ax = ax_in(fig, x0 + 0.50, y0 + 0.40, 1.60, 1.55)
+    t = np.array(d["elf_t_A"])
+    for m in MATS:
+        ax.plot(t, d["elf_asym"][m]["A"], color=BLUE, lw=1.3, alpha=0.9)
+        ax.plot(t, d["elf_asym"][m]["B"], color=RED, lw=1.5)
+    ax.axhline(0, color=MUTED, lw=0.6)
+    ax.set_xlim(0.45, 1.7)
+    ax.set_ylim(-0.03, 0.17)
+    ax.set_xticks([0.5, 1.0, 1.5])
+    ax.set_yticks([0, 0.05, 0.10, 0.15])
+    ax.set_xlabel("distance from cation along c (Å)")
+    ax.set_ylabel("ELF asymmetry")
+    i = int(np.argmin(abs(t - 1.1)))
+    ax.text(t[i] - 0.05, d["elf_asym"]["Sn2Sb2Te5"]["B"][i] + 0.012, "B = Sb", ha="right", fontsize=6.6)
+    ax.text(1.3, 0.097, "B = Bi", ha="center", va="center", fontsize=6.6)
+    ax.text(1.0, -0.019, "A = Sn, Pb", ha="center", va="center", fontsize=6.6)
+    clean(ax)
+    title(ax, "Only B is lopsided")
+
+
+# =========================================================================== e  defects
+def panel_e(fig, d):
+    x0, y0, w, h = BOX["e"]
+    letter(fig, "e", x0, y0 + h - 0.02)
+    ax = ax_in(fig, x0 + 0.78, y0 + 0.40, 1.28, 1.55)
+    style = {"A_B": dict(facecolor=RED, edgecolor=RED), "B_Te": dict(facecolor="white", edgecolor=RED),
+             "B_A": dict(facecolor=BLUE, edgecolor=BLUE)}
+    ax.axvspan(-6, 0, color="#EEF0F2", lw=0, zorder=0)
+    for i, m in enumerate(MATS):
+        vs = sorted(d["defects"][m], key=lambda r: r["log10_p_over_n"])
+        for k, r in enumerate(vs):
+            ax.scatter(r["log10_p_over_n"], i + (0.16 if k % 2 else -0.16), s=26, lw=1.1, zorder=3,
+                       **style[r["class"]])
+    ax.axvline(0, color=INK, lw=0.6)
+    rows_axis(ax)
+    ax.set_ylim(3.85, -0.5)
+    ax.text(-0.6, 3.72, "n-type", ha="right", va="center", fontsize=6.6, color=MUTED)
+    ax.text(0.6, 3.72, "p-type", ha="left", va="center", fontsize=6.6, fontweight="bold")
+    ax.set_xlim(-5, 13.5)
+    ax.set_xticks([0, 5, 10])
+    ax.set_xlabel("log$_{10}$(p / n)")
+    handles = [Line2D([], [], ls="", marker="o", ms=4.6, mew=1.1, markerfacecolor=st["facecolor"],
+                      markeredgecolor=st["edgecolor"]) for st in style.values()]
+    ax.legend(handles, ["A$_B$", "B$_{Te}$", "B$_A$"], ncol=3, frameon=False, fontsize=6.6, loc="lower left",
+              bbox_to_anchor=(-0.04, 1.0), handletextpad=0.1, columnspacing=0.7, borderaxespad=0.1)
+
+
+# =========================================================================== f  transport
+def panel_f(fig, d):
+    x0, y0, w, h = BOX["f"]
+    letter(fig, "f", x0, y0 + h - 0.02)
+    ax1 = ax_in(fig, x0 + 0.78, y0 + 0.40, 0.80, 1.55)
+    for i, m in enumerate(MATS):
+        p, n = d["pf"][m]["p"], d["pf"][m]["n"]
+        ax1.plot([n, p], [i, i], color="#C9CDD2", lw=1.6, zorder=1)
+        ax1.scatter(n, i, s=26, color=GRAY, zorder=3)
+        ax1.scatter(p, i, s=30, color=ORANGE, zorder=3)
+        ax1.text(p + 0.8, i, f"×{p / n:.1f}", va="center", fontsize=6.6, fontweight="bold")
+    rows_axis(ax1)
+    ax1.set_xlim(0, 15.5)
+    ax1.set_xticks([0, 5, 10, 15])
+    ax1.set_xlabel("PF (mW m$^{-1}$ K$^{-2}$)")
+    ax1.legend([Line2D([], [], ls="", marker="o", ms=4.6, color=ORANGE),
+                Line2D([], [], ls="", marker="o", ms=4.6, color=GRAY)], ["holes", "electrons"], ncol=2,
+               frameon=False, fontsize=6.6, loc="lower left", bbox_to_anchor=(-0.06, 1.0), handletextpad=0.1,
+               columnspacing=0.7, borderaxespad=0.1)
+    ax2 = ax_in(fig, x0 + 2.04, y0 + 0.40, 0.64, 1.55)
+    for m in MATS:
+        r = [x for x in d["mu_vs_p"][m] if x["p_cm3"] <= 1.05e20]
+        col = ORANGE if m.startswith("Sn") else GRAY
+        ax2.plot([x["p_cm3"] for x in r], [x["mu_total"] for x in r], color=col, lw=1.5)
+    ax2.set_xscale("log")
+    ax2.set_xlim(1e17, 1.3e20)
+    ax2.set_xticks([1e17, 1e18, 1e19, 1e20])
+    ax2.set_xticklabels(["10$^{17}$", "", "", "10$^{20}$"])
+    ax2.set_ylim(0, 900)
+    ax2.set_yticks([0, 400, 800])
+    ax2.set_xlabel("p (cm$^{-3}$)")
+    ax2.set_ylabel("hole μ (cm$^2$/V s)", labelpad=1)
+    ax2.text(1.3e17, 775, "A = Sn", fontsize=6.6, va="bottom")
+    ax2.text(1.3e17, 310, "A = Pb", fontsize=6.6, va="bottom")
+    clean(ax2)
+    ax1.set_title("Holes win", fontsize=7.2, loc="left", pad=14, color=INK)
+    ax2.set_title("Sn > Pb", fontsize=7.2, loc="left", pad=14, color=INK)
+
+
+# =========================================================================== main
+def main():
+    d = collect()
+    lat, sp, fr = read_poscar(vte.L13 / "01_冻结畸变结构/Sn2Bi2Te5/lambda_1.00/POSCAR")
+    draw = {"a": lambda f: panel_a(f, lat, sp, fr), "b": lambda f: panel_b(f, d, lat, sp, fr),
+            "c": lambda f: panel_c(f, d), "d": lambda f: panel_d(f, d), "e": lambda f: panel_e(f, d),
+            "f": lambda f: panel_f(f, d)}
+    FRAME[:] = [0.0, 0.0, FIG_W, FIG_H]
+    fig = plt.figure(figsize=(FIG_W, FIG_H))
+    for k in "abcdef":
+        draw[k](fig)
+    for ext in ("png", "pdf", "svg"):
+        fig.savefig(OUTDIR / f"{STEM}.{ext}", dpi=300)
+    plt.close(fig)
+    # each panel on its own canvas, same size and layout as in the full figure
+    PANELDIR.mkdir(exist_ok=True)
+    names = {"a": "a_结构", "b": "b_八面体对比", "c": "c_价带顶COHP", "d": "d_ELF不对称",
+             "e": "e_缺陷与导电类型", "f": "f_功率因子与空穴迁移率"}
+    for k in "abcdef":
+        FRAME[:] = list(BOX[k])
+        fig = plt.figure(figsize=BOX[k][2:])
+        draw[k](fig)
+        for ext in ("png", "pdf", "svg"):
+            fig.savefig(PANELDIR / f"{names[k]}.{ext}", dpi=300)
+        plt.close(fig)
+    (OUTDIR / "图_孤对主线_源数据.json").write_text(
+        json.dumps(d, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
+    print("wrote", OUTDIR / f"{STEM}.png")
+
+
+if __name__ == "__main__":
+    main()
