@@ -97,5 +97,38 @@
     "B_s_percent": 4.36,
     "Te_p_percent": 39.03,
     "total_DOS_integral": 4.011
+  },
+  {
+    "material": "Pb2Bi2Te5",
+    "basis": "PBE(no SOC)",
+    "window_eV": 0.2,
+    "E_VBM_eV": 5.4837,
+    "E_Fermi_eV": 5.5823,
+    "A_s_percent": 4.67,
+    "B_s_percent": 5.7,
+    "Te_p_percent": 38.6,
+    "total_DOS_integral": 0.0086
+  },
+  {
+    "material": "Pb2Bi2Te5",
+    "basis": "PBE(no SOC)",
+    "window_eV": 0.5,
+    "E_VBM_eV": 5.4837,
+    "E_Fermi_eV": 5.5823,
+    "A_s_percent": 5.58,
+    "B_s_percent": 3.07,
+    "Te_p_percent": 40.35,
+    "total_DOS_integral": 0.3343
+  },
+  {
+    "material": "Pb2Bi2Te5",
+    "basis": "PBE(no SOC)",
+    "window_eV": 1.0,
+    "E_VBM_eV": 5.4837,
+    "E_Fermi_eV": 5.5823,
+    "A_s_percent": 4.87,
+    "B_s_percent": 2.56,
+    "Te_p_percent": 40.74,
+    "total_DOS_integral": 3.9596
   }
 ]
