@@ -358,7 +358,7 @@ def panel_a(fig, structs):
         pts = render(tmp.add_subplot(), cats, tes, VIEW, 0.44, 0.38, 0.36)
         plt.close(tmp)
         prep[m] = (cats, tes, pts, lat[2, 2])
-        span = max(span, (VIEW @ np.array([0, 0, lat[2, 2]]))[2] + 0.7)
+        span = max(span, (VIEW @ np.array([0, 0, lat[2, 2]]))[2] + 1.6)
     H = 2.05
     s = H / span                                   # inches per Angstrom, same for all four
     yb = y0 + 0.30                                 # bottom of the structure axes
@@ -372,9 +372,10 @@ def panel_a(fig, structs):
         ax.set_xlim(xmin, xmax)
         ax.set_ylim(-span / 2, span / 2)
         ax.set_aspect("equal")
-        for fz in (0.5, -0.5):
-            yy = (VIEW @ np.array([0, 0, fz * c]))[2]
-            ax.plot([xmin, xmax], [yy, yy], ls=(0, (3, 2)), color=MUTED, lw=0.7)
+        # van der Waals gap: empty space between this nonuple layer and the next one
+        g = (VIEW @ np.array([0, 0, 0.47 * c]))[2]
+        for lo, hi in ((g, span / 2), (-span / 2, -g)):
+            ax.axhspan(lo, hi, color="#E6E8EB", lw=0, zorder=0)
         ftext(fig, slot_cx(i), yb - 0.04, fml(m), ha="center", va="top", fontsize=7.4, fontweight="bold")
     # layer labels in the left column, in inches (heights of the first compound)
     lab = ax_in(fig, 0.0, yb, LABEL_W, H)
@@ -383,20 +384,28 @@ def panel_a(fig, structs):
     lab.set_ylim(-H / 2, H / 2)
     c0 = prep[MATS[0]][3]
     yin = lambda fz: (VIEW @ np.array([0, 0, fz * c0]))[2] * s
-    rows = [("Te1", "Te1 terminal", GREEN, 0.427), ("B", "B", RED, 0.329), ("Te2", "Te2 bridging", ORANGE, 0.217),
-            ("A", "A", BLUE, 0.110), ("Te3", "Te3 bridging", ORANGE, 0.0)]
-    for key, text, col, fz in rows:
+    # all nine atomic planes of one layer, top to bottom
+    planes = [("Te1", GREEN, 0.426), ("B", RED, 0.330), ("Te2", ORANGE, 0.217), ("A", BLUE, 0.110),
+              ("Te3", ORANGE, 0.0), ("A", BLUE, -0.110), ("Te2", ORANGE, -0.217), ("B", RED, -0.330),
+              ("Te1", GREEN, -0.426)]
+    for name, col, fz in planes:
         yy = yin(fz)
-        if key.startswith("Te"):
-            lab.add_patch(Ellipse((0.14, yy), 0.075, 0.075, facecolor=col, edgecolor="none"))
-            lab.text(0.21, yy, text, va="center", ha="left", fontsize=6.5)
+        if name.startswith("Te"):
+            lab.add_patch(Ellipse((0.27, yy), 0.075, 0.075, facecolor=col, edgecolor="none"))
+            lab.text(0.34, yy, name, va="center", ha="left", fontsize=6.5)
         else:
-            lab.text(0.10, yy, text, va="center", ha="left", fontsize=7.2, color=col, fontweight="bold")
-    for fz in (0.5, -0.5):
-        lab.text(0.10, yin(fz), "vdW gap", va="center", ha="left", fontsize=6.3, color=MUTED, style="italic")
-    lab.add_patch(FancyArrowPatch((0.16, yin(-0.40)), (0.16, yin(-0.15)), arrowstyle="-|>", mutation_scale=7,
+            lab.text(0.24, yy, name, va="center", ha="left", fontsize=7.2, color=col, fontweight="bold")
+    g = yin(0.47)
+    for lo, hi in ((g, H / 2), (-H / 2, -g)):
+        lab.axhspan(lo, hi, xmin=0.18, color="#E6E8EB", lw=0, zorder=0)
+        lab.text(0.24, (lo + hi) / 2, "vdW gap", va="center", ha="left", fontsize=6.3, color=MUTED, style="italic")
+    lab.add_patch(FancyArrowPatch((0.08, yin(-0.15)), (0.08, yin(0.15)), arrowstyle="-|>", mutation_scale=7,
                                   lw=0.8, color=INK))
-    lab.text(0.26, yin(-0.28), "c", style="italic", fontsize=8, ha="left", va="center")
+    lab.text(0.08, yin(0.2), "c", style="italic", fontsize=8, ha="center", va="bottom")
+    for k, (col, t) in enumerate(((GREEN, "terminal Te"), (ORANGE, "bridging Te"))):
+        yy = -H / 2 - 0.10 - k * 0.14
+        lab.add_patch(Ellipse((0.27, yy), 0.075, 0.075, facecolor=col, edgecolor="none", clip_on=False))
+        lab.text(0.34, yy, t, va="center", ha="left", fontsize=6.3)
 
 
 # =========================================================================== b  octahedra
@@ -405,14 +414,14 @@ def panel_b(fig, d, structs):
     letter(fig, "b", x0 + 0.03, y0 + h - 0.02)
     ftext(fig, 0.10, y0 + 0.62, "δ: shift from\nthe Te$_6$ centre", fontsize=6.3, color=MUTED, va="center",
           linespacing=1.25)
-    ow, oh = 0.70, 0.80
+    ow, oh = 0.70, 0.76
     for i, m in enumerate(MATS):
         lat, sp, fr = structs[m]
         cats, tes = slab(lat, sp, fr, 1, 1, vte.A_of(m))
         te_pos = np.array([p for _, p in tes])
         for j, which in enumerate(("A", "B")):
             xc = slot_cx(i) + (j - 0.5) * 0.74
-            ax = ax_in(fig, xc - ow / 2, y0 + 0.26, ow, oh)
+            ax = ax_in(fig, xc - ow / 2, y0 + 0.24, ow, oh)
             ax.set_axis_off()
             target = [(k, p) for k, p in cats if k == which and p[2] > 0][0]
             dd = np.linalg.norm(te_pos - target[1], axis=1)
@@ -434,6 +443,8 @@ def panel_b(fig, d, structs):
                                                  arrowstyle="-|>", mutation_scale=6, lw=0.8, color=INK, zorder=52))
                     ax.text(q[0] - 1.2, q[2] + 0.05, "δ", fontsize=7, style="italic", ha="right", va="center",
                             zorder=52)
+            ftext(fig, xc, y0 + 1.01, which, ha="center", va="bottom", fontsize=7.2, fontweight="bold",
+                  color=CAT[which])
             ftext(fig, xc, y0 + 0.22, f"δ = {d['octa'][m][which]['delta_A']:.3f} Å", ha="center", va="top",
                   fontsize=6.4, fontweight="bold" if which == "B" else "normal")
 
