@@ -1,0 +1,15 @@
+﻿material,target,S_uV_K,m_c_avg_me,m_c_inplane_me,m_c_zz_me,reliability
+Pb2Bi2Te5,n_1e19,-190.2,0.232,0.16,2.527,A_single_carrier_like
+Pb2Bi2Te5,n_1e20,-101.1,0.293,0.212,1.282,A_single_carrier_like
+Pb2Bi2Te5,p_1e19,292.8,0.134,0.104,0.305,A_single_carrier_like
+Pb2Bi2Te5,p_1e20,125.1,0.159,0.124,0.352,A_single_carrier_like
+Pb2Sb2Te5,n_1e20,-114.9,0.227,0.182,0.447,A_single_carrier_like
+Pb2Sb2Te5,p_1e19,241.1,0.115,0.089,0.275,A_single_carrier_like
+Pb2Sb2Te5,p_1e20,125.6,0.161,0.127,0.35,A_single_carrier_like
+Sn2Bi2Te5,n_1e20,-103.5,0.387,0.278,1.783,A_single_carrier_like
+Sn2Bi2Te5,p_1e19,278.1,0.11,0.096,0.154,A_single_carrier_like
+Sn2Bi2Te5,p_1e20,125.2,0.134,0.118,0.184,A_single_carrier_like
+Sn2Sb2Te5,n_1e19,-196.7,0.241,0.181,0.71,A_single_carrier_like
+Sn2Sb2Te5,n_1e20,-114.0,0.349,0.261,1.079,A_single_carrier_like
+Sn2Sb2Te5,p_1e19,278.6,0.094,0.084,0.122,A_single_carrier_like
+Sn2Sb2Te5,p_1e20,112.9,0.11,0.096,0.152,A_single_carrier_like

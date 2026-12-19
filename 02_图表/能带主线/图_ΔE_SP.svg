@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="ΔE_SP 随 A 位和 B 位取代的变化" style="width:100%;max-width:640px;height:auto;display:block;margin:auto;font-family:'Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums">
+<rect x="90" y="30" width="380" height="81.6" fill="#f47230" opacity="0.10"/>
+<rect x="90" y="111.6" width="380" height="228.4" fill="#257de0" opacity="0.08"/>
+<text x="98" y="48" font-size="12" fill="#243747">价带顶在 S 谷（多重谷）</text>
+<text x="98" y="332" font-size="12" fill="#243747">价带顶在 P 谷（Γ 附近）</text>
+<line x1="90" x2="470" y1="57.2" y2="57.2" stroke="#d2dee5" stroke-width="1"/>
+<text x="82" y="61.2" font-size="12" fill="#61717e" text-anchor="end">+100</text>
+<line x1="90" x2="470" y1="111.6" y2="111.6" stroke="#243747" stroke-width="1.5"/>
+<text x="82" y="115.6" font-size="12" fill="#61717e" text-anchor="end">0</text>
+<line x1="90" x2="470" y1="166.0" y2="166.0" stroke="#d2dee5" stroke-width="1"/>
+<text x="82" y="170.0" font-size="12" fill="#61717e" text-anchor="end">−100</text>
+<line x1="90" x2="470" y1="220.4" y2="220.4" stroke="#d2dee5" stroke-width="1"/>
+<text x="82" y="224.4" font-size="12" fill="#61717e" text-anchor="end">−200</text>
+<line x1="90" x2="470" y1="274.7" y2="274.7" stroke="#d2dee5" stroke-width="1"/>
+<text x="82" y="278.7" font-size="12" fill="#61717e" text-anchor="end">−300</text>
+<line x1="90" x2="470" y1="329.1" y2="329.1" stroke="#d2dee5" stroke-width="1"/>
+<text x="82" y="333.1" font-size="12" fill="#61717e" text-anchor="end">−400</text>
+<text x="22" y="185" font-size="13" fill="#61717e" text-anchor="middle" transform="rotate(-90 22 185)">ΔE_SP = E(S 谷) − E(P 谷)（meV）</text>
+<text x="170" y="362" font-size="13" font-weight="bold" fill="#243747" text-anchor="middle">B = Sb</text>
+<text x="400" y="362" font-size="13" font-weight="bold" fill="#243747" text-anchor="middle">B = Bi</text>
+<line x1="170" y1="211.1" x2="400" y2="69.2" stroke="#243747" stroke-width="2"/>
+<text x="266.6" y="141.5" font-size="12" fill="#243747" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">Sb→Bi +261</text>
+<g><title>Sn₂Sb₂Te₅：ΔE_SP = −183 meV</title><circle cx="170" cy="211.1" r="6" fill="#243747" stroke="#fff" stroke-width="2"/></g>
+<text x="158" y="215.1" font-size="12" fill="#243747" text-anchor="end">−183</text>
+<g><title>Sn₂Bi₂Te₅：ΔE_SP = +78 meV</title><circle cx="400" cy="69.2" r="6" fill="#243747" stroke="#fff" stroke-width="2"/></g>
+<text x="412" y="73.2" font-size="12" fill="#243747" text-anchor="start">+78</text>
+<text x="460" y="73.2" font-size="13" font-weight="bold" fill="#243747">A = Sn</text>
+<line x1="170" y1="305.7" x2="400" y2="231.8" stroke="#243747" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="312.6" y="279.9" font-size="12" fill="#243747" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">Sb→Bi +136</text>
+<g><title>Pb₂Sb₂Te₅：ΔE_SP = −357 meV</title><rect x="164" y="299.7" width="12" height="12" fill="#fff" stroke="#243747" stroke-width="2"/></g>
+<text x="158" y="309.7" font-size="12" fill="#243747" text-anchor="end">−357</text>
+<g><title>Pb₂Bi₂Te₅：ΔE_SP = −221 meV</title><rect x="394" y="225.8" width="12" height="12" fill="#fff" stroke="#243747" stroke-width="2"/></g>
+<text x="412" y="235.8" font-size="12" fill="#243747" text-anchor="start">−221</text>
+<text x="460" y="235.8" font-size="13" font-weight="bold" fill="#243747">A = Pb</text>
+<path d="M190,211.1 H194 V305.7 H190" fill="none" stroke="#61717e" stroke-width="1.2"/>
+<text x="200" y="262.4" font-size="12" fill="#61717e" text-anchor="start">Sn→Pb −174</text>
+<path d="M448,69.2 H452 V231.8 H448" fill="none" stroke="#61717e" stroke-width="1.2"/>
+<text x="458" y="154.5" font-size="12" fill="#61717e" text-anchor="start">Sn→Pb −299</text>
+<g font-size="12" fill="#61717e"><circle cx="96" cy="386" r="5" fill="#243747"/><text x="106" y="390">A = Sn（实线）</text><rect x="220" y="381" width="10" height="10" fill="#fff" stroke="#243747" stroke-width="2"/><text x="236" y="390">A = Pb（虚线）</text></g>
+</svg>

@@ -1,0 +1,365 @@
+material,lambda,quantity,value,unit,source_file
+Sn2Sb2Te5,0.00,"B-Te bonds (6, A)",3.0924 / 3.0924 / 3.0924 / 3.0924 / 3.0924 / 3.0924,A,01_冻结畸变结构/结构检查.csv
+Sn2Sb2Te5,0.00,delta_B,+0.000000,A,01_冻结畸变结构/结构检查.csv
+Sn2Sb2Te5,0.00,B-Te bond spread (max-min),0.000000,A,01_冻结畸变结构/结构检查.csv
+Sn2Sb2Te5,0.00,spglib space group number,164,-,01_冻结畸变结构/结构检查.csv
+Sn2Sb2Te5,0.00,max |frac diff| vs input POSCAR,8.09e-03,-,01_冻结畸变结构/结构检查.csv
+Sn2Sb2Te5,0.25,"B-Te bonds (6, A)",3.0722 / 3.0722 / 3.0722 / 3.1128 / 3.1128 / 3.1128,A,01_冻结畸变结构/结构检查.csv
+Sn2Sb2Te5,0.25,delta_B,+0.034829,A,01_冻结畸变结构/结构检查.csv
+Sn2Sb2Te5,0.25,B-Te bond spread (max-min),0.040560,A,01_冻结畸变结构/结构检查.csv
+Sn2Sb2Te5,0.25,spglib space group number,164,-,01_冻结畸变结构/结构检查.csv
+Sn2Sb2Te5,0.25,max |frac diff| vs input POSCAR,6.07e-03,-,01_冻结畸变结构/结构检查.csv
+Sn2Sb2Te5,0.50,"B-Te bonds (6, A)",3.0524 / 3.0524 / 3.0524 / 3.1335 / 3.1335 / 3.1335,A,01_冻结畸变结构/结构检查.csv
+Sn2Sb2Te5,0.50,delta_B,+0.069658,A,01_冻结畸变结构/结构检查.csv
+Sn2Sb2Te5,0.50,B-Te bond spread (max-min),0.081109,A,01_冻结畸变结构/结构检查.csv
+Sn2Sb2Te5,0.50,spglib space group number,164,-,01_冻结畸变结构/结构检查.csv
+Sn2Sb2Te5,0.50,max |frac diff| vs input POSCAR,4.05e-03,-,01_冻结畸变结构/结构检查.csv
+Sn2Sb2Te5,0.75,"B-Te bonds (6, A)",3.0327 / 3.0327 / 3.0327 / 3.1544 / 3.1544 / 3.1544,A,01_冻结畸变结构/结构检查.csv
+Sn2Sb2Te5,0.75,delta_B,+0.104488,A,01_冻结畸变结构/结构检查.csv
+Sn2Sb2Te5,0.75,B-Te bond spread (max-min),0.121638,A,01_冻结畸变结构/结构检查.csv
+Sn2Sb2Te5,0.75,spglib space group number,164,-,01_冻结畸变结构/结构检查.csv
+Sn2Sb2Te5,0.75,max |frac diff| vs input POSCAR,2.02e-03,-,01_冻结畸变结构/结构检查.csv
+Sn2Sb2Te5,1.00,"B-Te bonds (6, A)",3.0134 / 3.0134 / 3.0134 / 3.1755 / 3.1755 / 3.1755,A,01_冻结畸变结构/结构检查.csv
+Sn2Sb2Te5,1.00,delta_B,+0.139317,A,01_冻结畸变结构/结构检查.csv
+Sn2Sb2Te5,1.00,B-Te bond spread (max-min),0.162136,A,01_冻结畸变结构/结构检查.csv
+Sn2Sb2Te5,1.00,spglib space group number,164,-,01_冻结畸变结构/结构检查.csv
+Sn2Sb2Te5,1.00,max |frac diff| vs input POSCAR,0.00e+00,-,01_冻结畸变结构/结构检查.csv
+Sn2Sb2Te5,1.25,"B-Te bonds (6, A)",2.9943 / 2.9943 / 2.9943 / 3.1969 / 3.1969 / 3.1969,A,01_冻结畸变结构/结构检查.csv
+Sn2Sb2Te5,1.25,delta_B,+0.174146,A,01_冻结畸变结构/结构检查.csv
+Sn2Sb2Te5,1.25,B-Te bond spread (max-min),0.202594,A,01_冻结畸变结构/结构检查.csv
+Sn2Sb2Te5,1.25,spglib space group number,164,-,01_冻结畸变结构/结构检查.csv
+Sn2Sb2Te5,1.25,max |frac diff| vs input POSCAR,2.02e-03,-,01_冻结畸变结构/结构检查.csv
+Sn2Bi2Te5,0.00,"B-Te bonds (6, A)",3.1609 / 3.1609 / 3.1609 / 3.1609 / 3.1609 / 3.1609,A,01_冻结畸变结构/结构检查.csv
+Sn2Bi2Te5,0.00,delta_B,+0.000000,A,01_冻结畸变结构/结构检查.csv
+Sn2Bi2Te5,0.00,B-Te bond spread (max-min),0.000000,A,01_冻结畸变结构/结构检查.csv
+Sn2Bi2Te5,0.00,spglib space group number,164,-,01_冻结畸变结构/结构检查.csv
+Sn2Bi2Te5,0.00,max |frac diff| vs input POSCAR,9.14e-03,-,01_冻结畸变结构/结构检查.csv
+Sn2Bi2Te5,0.25,"B-Te bonds (6, A)",3.1376 / 3.1376 / 3.1376 / 3.1845 / 3.1845 / 3.1845,A,01_冻结畸变结构/结构检查.csv
+Sn2Bi2Te5,0.25,delta_B,+0.039672,A,01_冻结畸变结构/结构检查.csv
+Sn2Bi2Te5,0.25,B-Te bond spread (max-min),0.046931,A,01_冻结畸变结构/结构检查.csv
+Sn2Bi2Te5,0.25,spglib space group number,164,-,01_冻结畸变结构/结构检查.csv
+Sn2Bi2Te5,0.25,max |frac diff| vs input POSCAR,6.86e-03,-,01_冻结畸变结构/结构检查.csv
+Sn2Bi2Te5,0.50,"B-Te bonds (6, A)",3.1146 / 3.1146 / 3.1146 / 3.2085 / 3.2085 / 3.2085,A,01_冻结畸变结构/结构检查.csv
+Sn2Bi2Te5,0.50,delta_B,+0.079344,A,01_冻结畸变结构/结构检查.csv
+Sn2Bi2Te5,0.50,B-Te bond spread (max-min),0.093848,A,01_冻结畸变结构/结构检查.csv
+Sn2Bi2Te5,0.50,spglib space group number,164,-,01_冻结畸变结构/结构检查.csv
+Sn2Bi2Te5,0.50,max |frac diff| vs input POSCAR,4.57e-03,-,01_冻结畸变结构/结构检查.csv
+Sn2Bi2Te5,0.75,"B-Te bonds (6, A)",3.0920 / 3.0920 / 3.0920 / 3.2327 / 3.2327 / 3.2327,A,01_冻结畸变结构/结构检查.csv
+Sn2Bi2Te5,0.75,delta_B,+0.119016,A,01_冻结畸变结构/结构检查.csv
+Sn2Bi2Te5,0.75,B-Te bond spread (max-min),0.140736,A,01_冻结畸变结构/结构检查.csv
+Sn2Bi2Te5,0.75,spglib space group number,164,-,01_冻结畸变结构/结构检查.csv
+Sn2Bi2Te5,0.75,max |frac diff| vs input POSCAR,2.29e-03,-,01_冻结畸变结构/结构检查.csv
+Sn2Bi2Te5,1.00,"B-Te bonds (6, A)",3.0697 / 3.0697 / 3.0697 / 3.2573 / 3.2573 / 3.2573,A,01_冻结畸变结构/结构检查.csv
+Sn2Bi2Te5,1.00,delta_B,+0.158687,A,01_冻结畸变结构/结构检查.csv
+Sn2Bi2Te5,1.00,B-Te bond spread (max-min),0.187581,A,01_冻结畸变结构/结构检查.csv
+Sn2Bi2Te5,1.00,spglib space group number,164,-,01_冻结畸变结构/结构检查.csv
+Sn2Bi2Te5,1.00,max |frac diff| vs input POSCAR,0.00e+00,-,01_冻结畸变结构/结构检查.csv
+Sn2Bi2Te5,1.25,"B-Te bonds (6, A)",3.0478 / 3.0478 / 3.0478 / 3.2821 / 3.2821 / 3.2821,A,01_冻结畸变结构/结构检查.csv
+Sn2Bi2Te5,1.25,delta_B,+0.198359,A,01_冻结畸变结构/结构检查.csv
+Sn2Bi2Te5,1.25,B-Te bond spread (max-min),0.234369,A,01_冻结畸变结构/结构检查.csv
+Sn2Bi2Te5,1.25,spglib space group number,164,-,01_冻结畸变结构/结构检查.csv
+Sn2Bi2Te5,1.25,max |frac diff| vs input POSCAR,2.29e-03,-,01_冻结畸变结构/结构检查.csv
+Pb2Sb2Te5,0.00,"B-Te bonds (6, A)",3.0932 / 3.0932 / 3.0932 / 3.0932 / 3.0932 / 3.0932,A,01_冻结畸变结构/结构检查.csv
+Pb2Sb2Te5,0.00,delta_B,+0.000000,A,01_冻结畸变结构/结构检查.csv
+Pb2Sb2Te5,0.00,B-Te bond spread (max-min),0.000000,A,01_冻结畸变结构/结构检查.csv
+Pb2Sb2Te5,0.00,spglib space group number,164,-,01_冻结畸变结构/结构检查.csv
+Pb2Sb2Te5,0.00,max |frac diff| vs input POSCAR,7.87e-03,-,01_冻结畸变结构/结构检查.csv
+Pb2Sb2Te5,0.25,"B-Te bonds (6, A)",3.0737 / 3.0737 / 3.0737 / 3.1129 / 3.1129 / 3.1129,A,01_冻结畸变结构/结构检查.csv
+Pb2Sb2Te5,0.25,delta_B,+0.034286,A,01_冻结畸变结构/结构检查.csv
+Pb2Sb2Te5,0.25,B-Te bond spread (max-min),0.039215,A,01_冻结畸变结构/结构检查.csv
+Pb2Sb2Te5,0.25,spglib space group number,164,-,01_冻结畸变结构/结构检查.csv
+Pb2Sb2Te5,0.25,max |frac diff| vs input POSCAR,5.90e-03,-,01_冻结畸变结构/结构检查.csv
+Pb2Sb2Te5,0.50,"B-Te bonds (6, A)",3.0545 / 3.0545 / 3.0545 / 3.1329 / 3.1329 / 3.1329,A,01_冻结畸变结构/结构检查.csv
+Pb2Sb2Te5,0.50,delta_B,+0.068571,A,01_冻结畸变结构/结构检查.csv
+Pb2Sb2Te5,0.50,B-Te bond spread (max-min),0.078419,A,01_冻结畸变结构/结构检查.csv
+Pb2Sb2Te5,0.50,spglib space group number,164,-,01_冻结畸变结构/结构检查.csv
+Pb2Sb2Te5,0.50,max |frac diff| vs input POSCAR,3.93e-03,-,01_冻结畸变结构/结构检查.csv
+Pb2Sb2Te5,0.75,"B-Te bonds (6, A)",3.0356 / 3.0356 / 3.0356 / 3.1532 / 3.1532 / 3.1532,A,01_冻结畸变结构/结构检查.csv
+Pb2Sb2Te5,0.75,delta_B,+0.102857,A,01_冻结畸变结构/结构检查.csv
+Pb2Sb2Te5,0.75,B-Te bond spread (max-min),0.117604,A,01_冻结畸变结构/结构检查.csv
+Pb2Sb2Te5,0.75,spglib space group number,164,-,01_冻结畸变结构/结构检查.csv
+Pb2Sb2Te5,0.75,max |frac diff| vs input POSCAR,1.97e-03,-,01_冻结畸变结构/结构检查.csv
+Pb2Sb2Te5,1.00,"B-Te bonds (6, A)",3.0169 / 3.0169 / 3.0169 / 3.1736 / 3.1736 / 3.1736,A,01_冻结畸变结构/结构检查.csv
+Pb2Sb2Te5,1.00,delta_B,+0.137143,A,01_冻结畸变结构/结构检查.csv
+Pb2Sb2Te5,1.00,B-Te bond spread (max-min),0.156760,A,01_冻结畸变结构/结构检查.csv
+Pb2Sb2Te5,1.00,spglib space group number,164,-,01_冻结畸变结构/结构检查.csv
+Pb2Sb2Te5,1.00,max |frac diff| vs input POSCAR,0.00e+00,-,01_冻结畸变结构/结构检查.csv
+Pb2Sb2Te5,1.25,"B-Te bonds (6, A)",2.9985 / 2.9985 / 2.9985 / 3.1943 / 3.1943 / 3.1943,A,01_冻结畸变结构/结构检查.csv
+Pb2Sb2Te5,1.25,delta_B,+0.171429,A,01_冻结畸变结构/结构检查.csv
+Pb2Sb2Te5,1.25,B-Te bond spread (max-min),0.195878,A,01_冻结畸变结构/结构检查.csv
+Pb2Sb2Te5,1.25,spglib space group number,164,-,01_冻结畸变结构/结构检查.csv
+Pb2Sb2Te5,1.25,max |frac diff| vs input POSCAR,1.97e-03,-,01_冻结畸变结构/结构检查.csv
+Pb2Bi2Te5,0.00,"B-Te bonds (6, A)",3.1625 / 3.1625 / 3.1625 / 3.1625 / 3.1625 / 3.1625,A,01_冻结畸变结构/结构检查.csv
+Pb2Bi2Te5,0.00,delta_B,+0.000000,A,01_冻结畸变结构/结构检查.csv
+Pb2Bi2Te5,0.00,B-Te bond spread (max-min),0.000000,A,01_冻结畸变结构/结构检查.csv
+Pb2Bi2Te5,0.00,spglib space group number,164,-,01_冻结畸变结构/结构检查.csv
+Pb2Bi2Te5,0.00,max |frac diff| vs input POSCAR,8.83e-03,-,01_冻结畸变结构/结构检查.csv
+Pb2Bi2Te5,0.25,"B-Te bonds (6, A)",3.1401 / 3.1401 / 3.1401 / 3.1851 / 3.1851 / 3.1851,A,01_冻结畸变结构/结构检查.csv
+Pb2Bi2Te5,0.25,delta_B,+0.038776,A,01_冻结畸变结构/结构检查.csv
+Pb2Bi2Te5,0.25,B-Te bond spread (max-min),0.045022,A,01_冻结畸变结构/结构检查.csv
+Pb2Bi2Te5,0.25,spglib space group number,164,-,01_冻结畸变结构/结构检查.csv
+Pb2Bi2Te5,0.25,max |frac diff| vs input POSCAR,6.62e-03,-,01_冻结畸变结构/结构检查.csv
+Pb2Bi2Te5,0.50,"B-Te bonds (6, A)",3.1181 / 3.1181 / 3.1181 / 3.2081 / 3.2081 / 3.2081,A,01_冻结畸变结构/结构检查.csv
+Pb2Bi2Te5,0.50,delta_B,+0.077552,A,01_冻结畸变结构/结构检查.csv
+Pb2Bi2Te5,0.50,B-Te bond spread (max-min),0.090030,A,01_冻结畸变结构/结构检查.csv
+Pb2Bi2Te5,0.50,spglib space group number,164,-,01_冻结畸变结构/结构检查.csv
+Pb2Bi2Te5,0.50,max |frac diff| vs input POSCAR,4.42e-03,-,01_冻结畸变结构/结构检查.csv
+Pb2Bi2Te5,0.75,"B-Te bonds (6, A)",3.0964 / 3.0964 / 3.0964 / 3.2314 / 3.2314 / 3.2314,A,01_冻结畸变结构/结构检查.csv
+Pb2Bi2Te5,0.75,delta_B,+0.116328,A,01_冻结畸变结构/结构检查.csv
+Pb2Bi2Te5,0.75,B-Te bond spread (max-min),0.135011,A,01_冻结畸变结构/结构检查.csv
+Pb2Bi2Te5,0.75,spglib space group number,164,-,01_冻结畸变结构/结构检查.csv
+Pb2Bi2Te5,0.75,max |frac diff| vs input POSCAR,2.21e-03,-,01_冻结畸变结构/结构检查.csv
+Pb2Bi2Te5,1.00,"B-Te bonds (6, A)",3.0750 / 3.0750 / 3.0750 / 3.2550 / 3.2550 / 3.2550,A,01_冻结畸变结构/结构检查.csv
+Pb2Bi2Te5,1.00,delta_B,+0.155103,A,01_冻结畸变结构/结构检查.csv
+Pb2Bi2Te5,1.00,B-Te bond spread (max-min),0.179952,A,01_冻结畸变结构/结构检查.csv
+Pb2Bi2Te5,1.00,spglib space group number,164,-,01_冻结畸变结构/结构检查.csv
+Pb2Bi2Te5,1.00,max |frac diff| vs input POSCAR,0.00e+00,-,01_冻结畸变结构/结构检查.csv
+Pb2Bi2Te5,1.25,"B-Te bonds (6, A)",3.0540 / 3.0540 / 3.0540 / 3.2788 / 3.2788 / 3.2788,A,01_冻结畸变结构/结构检查.csv
+Pb2Bi2Te5,1.25,delta_B,+0.193879,A,01_冻结畸变结构/结构检查.csv
+Pb2Bi2Te5,1.25,B-Te bond spread (max-min),0.224839,A,01_冻结畸变结构/结构检查.csv
+Pb2Bi2Te5,1.25,spglib space group number,164,-,01_冻结畸变结构/结构检查.csv
+Pb2Bi2Te5,1.25,max |frac diff| vs input POSCAR,2.21e-03,-,01_冻结畸变结构/结构检查.csv
+Sn2Sb2Te5,0.00,E0 (energy without entropy),-37.091502,eV,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,0.00,E(lambda)-E(1) per B,+75.860,meV/B,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,0.00,Fz(B) (atom 1),+1.0777,eV/A,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,0.00,DeltaELF(B) = ELF(-1A)-ELF(+1A) along c,+0.0906,-,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,0.00,|DeltaELF(A)|,0.0009,-,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,0.00,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (B),+0.0564,-,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,0.00,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (A),-0.0032,-,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,0.25,E0 (energy without entropy),-37.157335,eV,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,0.25,E(lambda)-E(1) per B,+42.944,meV/B,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,0.25,Fz(B) (atom 1),+0.8133,eV/A,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,0.25,DeltaELF(B) = ELF(-1A)-ELF(+1A) along c,+0.0977,-,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,0.25,|DeltaELF(A)|,0.0002,-,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,0.25,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (B),+0.0610,-,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,0.25,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (A),-0.0031,-,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,0.50,E0 (energy without entropy),-37.204607,eV,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,0.50,E(lambda)-E(1) per B,+19.308,meV/B,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,0.50,Fz(B) (atom 1),+0.5458,eV/A,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,0.50,DeltaELF(B) = ELF(-1A)-ELF(+1A) along c,+0.1044,-,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,0.50,|DeltaELF(A)|,0.0012,-,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,0.50,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (B),+0.0654,-,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,0.50,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (A),-0.0031,-,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,0.75,E0 (energy without entropy),-37.233226,eV,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,0.75,E(lambda)-E(1) per B,+4.998,meV/B,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,0.75,Fz(B) (atom 1),+0.2776,eV/A,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,0.75,DeltaELF(B) = ELF(-1A)-ELF(+1A) along c,+0.1106,-,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,0.75,|DeltaELF(A)|,0.0022,-,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,0.75,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (B),+0.0695,-,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,0.75,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (A),-0.0031,-,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,1.00,E0 (energy without entropy),-37.243222,eV,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,1.00,E(lambda)-E(1) per B,+0.000,meV/B,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,1.00,Fz(B) (atom 1),+0.0100,eV/A,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,1.00,DeltaELF(B) = ELF(-1A)-ELF(+1A) along c,+0.1165,-,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,1.00,|DeltaELF(A)|,0.0032,-,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,1.00,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (B),+0.0736,-,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,1.00,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (A),+0.0034,-,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,1.25,E0 (energy without entropy),-37.234695,eV,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,1.25,E(lambda)-E(1) per B,+4.264,meV/B,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,1.25,Fz(B) (atom 1),-0.2562,eV/A,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,1.25,DeltaELF(B) = ELF(-1A)-ELF(+1A) along c,+0.1219,-,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,1.25,|DeltaELF(A)|,0.0042,-,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,1.25,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (B),+0.0776,-,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,1.25,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (A),+0.0041,-,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,0.00,E0 (energy without entropy),-37.070472,eV,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,0.00,E(lambda)-E(1) per B,+96.134,meV/B,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,0.00,Fz(B) (atom 1),+1.1993,eV/A,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,0.00,DeltaELF(B) = ELF(-1A)-ELF(+1A) along c,+0.0448,-,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,0.00,|DeltaELF(A)|,0.0008,-,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,0.00,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (B),+0.0331,-,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,0.00,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (A),-0.0031,-,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,0.25,E0 (energy without entropy),-37.154089,eV,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,0.25,E(lambda)-E(1) per B,+54.325,meV/B,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,0.25,Fz(B) (atom 1),+0.9054,eV/A,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,0.25,DeltaELF(B) = ELF(-1A)-ELF(+1A) along c,+0.0476,-,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,0.25,|DeltaELF(A)|,0.0019,-,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,0.25,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (B),+0.0343,-,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,0.25,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (A),-0.0031,-,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,0.50,E0 (energy without entropy),-37.214170,eV,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,0.50,E(lambda)-E(1) per B,+24.285,meV/B,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,0.50,Fz(B) (atom 1),+0.6086,eV/A,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,0.50,DeltaELF(B) = ELF(-1A)-ELF(+1A) along c,+0.0499,-,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,0.50,|DeltaELF(A)|,0.0029,-,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,0.50,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (B),+0.0360,-,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,0.50,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (A),-0.0031,-,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,0.75,E0 (energy without entropy),-37.250483,eV,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,0.75,E(lambda)-E(1) per B,+6.129,meV/B,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,0.75,Fz(B) (atom 1),+0.3056,eV/A,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,0.75,DeltaELF(B) = ELF(-1A)-ELF(+1A) along c,+0.0517,-,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,0.75,|DeltaELF(A)|,0.004,-,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,0.75,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (B),+0.0384,-,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,0.75,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (A),+0.0034,-,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,1.00,E0 (energy without entropy),-37.262740,eV,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,1.00,E(lambda)-E(1) per B,+0.000,meV/B,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,1.00,Fz(B) (atom 1),+0.0026,eV/A,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,1.00,DeltaELF(B) = ELF(-1A)-ELF(+1A) along c,+0.0538,-,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,1.00,|DeltaELF(A)|,0.0051,-,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,1.00,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (B),+0.0408,-,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,1.00,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (A),+0.0041,-,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,1.25,E0 (energy without entropy),-37.250962,eV,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,1.25,E(lambda)-E(1) per B,+5.889,meV/B,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,1.25,Fz(B) (atom 1),-0.3011,eV/A,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,1.25,DeltaELF(B) = ELF(-1A)-ELF(+1A) along c,+0.0558,-,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,1.25,|DeltaELF(A)|,0.0061,-,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,1.25,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (B),+0.0416,-,02_能量与ELF/能量与ELF.csv
+Sn2Bi2Te5,1.25,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (A),+0.0049,-,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,0.00,E0 (energy without entropy),-36.939009,eV,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,0.00,E(lambda)-E(1) per B,+71.907,meV/B,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,0.00,Fz(B) (atom 1),+1.0416,eV/A,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,0.00,DeltaELF(B) = ELF(-1A)-ELF(+1A) along c,+0.0880,-,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,0.00,|DeltaELF(A)|,0.0017,-,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,0.00,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (B),+0.0542,-,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,0.00,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (A),+0.0041,-,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,0.25,E0 (energy without entropy),-37.001674,eV,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,0.25,E(lambda)-E(1) per B,+40.574,meV/B,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,0.25,Fz(B) (atom 1),+0.7842,eV/A,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,0.25,DeltaELF(B) = ELF(-1A)-ELF(+1A) along c,+0.0941,-,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,0.25,|DeltaELF(A)|,0.0011,-,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,0.25,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (B),+0.0583,-,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,0.25,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (A),+0.0042,-,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,0.50,E0 (energy without entropy),-37.046608,eV,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,0.50,E(lambda)-E(1) per B,+18.107,meV/B,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,0.50,Fz(B) (atom 1),+0.5244,eV/A,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,0.50,DeltaELF(B) = ELF(-1A)-ELF(+1A) along c,+0.0998,-,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,0.50,|DeltaELF(A)|,0.0005,-,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,0.50,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (B),+0.0623,-,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,0.50,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (A),+0.0043,-,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,0.75,E0 (energy without entropy),-37.073705,eV,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,0.75,E(lambda)-E(1) per B,+4.559,meV/B,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,0.75,Fz(B) (atom 1),+0.2628,eV/A,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,0.75,DeltaELF(B) = ELF(-1A)-ELF(+1A) along c,+0.1052,-,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,0.75,|DeltaELF(A)|,0.0,-,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,0.75,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (B),+0.0661,-,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,0.75,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (A),+0.0044,-,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,1.00,E0 (energy without entropy),-37.082822,eV,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,1.00,E(lambda)-E(1) per B,+0.000,meV/B,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,1.00,Fz(B) (atom 1),+0.0021,eV/A,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,1.00,DeltaELF(B) = ELF(-1A)-ELF(+1A) along c,+0.1103,-,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,1.00,|DeltaELF(A)|,0.0007,-,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,1.00,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (B),+0.0696,-,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,1.00,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (A),+0.0045,-,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,1.25,E0 (energy without entropy),-37.074075,eV,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,1.25,E(lambda)-E(1) per B,+4.374,meV/B,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,1.25,Fz(B) (atom 1),-0.2588,eV/A,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,1.25,DeltaELF(B) = ELF(-1A)-ELF(+1A) along c,+0.1148,-,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,1.25,|DeltaELF(A)|,0.0013,-,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,1.25,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (B),+0.0728,-,02_能量与ELF/能量与ELF.csv
+Pb2Sb2Te5,1.25,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (A),+0.0046,-,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,0.00,E0 (energy without entropy),-33.102623,eV,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,0.00,E(lambda)-E(1) per B,+91.411,meV/B,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,0.00,Fz(B) (atom 1),+1.1670,eV/A,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,0.00,DeltaELF(B) = ELF(-1A)-ELF(+1A) along c,+0.0456,-,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,0.00,|DeltaELF(A)|,0.002,-,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,0.00,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (B),+0.0322,-,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,0.00,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (A),-0.0037,-,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,0.25,E0 (energy without entropy),-33.181998,eV,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,0.25,E(lambda)-E(1) per B,+51.724,meV/B,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,0.25,Fz(B) (atom 1),+0.8809,eV/A,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,0.25,DeltaELF(B) = ELF(-1A)-ELF(+1A) along c,+0.0468,-,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,0.25,|DeltaELF(A)|,0.0014,-,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,0.25,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (B),+0.0335,-,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,0.25,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (A),-0.0037,-,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,0.50,E0 (energy without entropy),-33.239181,eV,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,0.50,E(lambda)-E(1) per B,+23.132,meV/B,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,0.50,Fz(B) (atom 1),+0.5917,eV/A,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,0.50,DeltaELF(B) = ELF(-1A)-ELF(+1A) along c,+0.0477,-,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,0.50,|DeltaELF(A)|,0.0008,-,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,0.50,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (B),+0.0357,-,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,0.50,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (A),-0.0037,-,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,0.75,E0 (energy without entropy),-33.273617,eV,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,0.75,E(lambda)-E(1) per B,+5.914,meV/B,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,0.75,Fz(B) (atom 1),+0.2976,eV/A,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,0.75,DeltaELF(B) = ELF(-1A)-ELF(+1A) along c,+0.0502,-,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,0.75,|DeltaELF(A)|,0.0002,-,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,0.75,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (B),+0.0368,-,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,0.75,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (A),-0.0038,-,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,1.00,E0 (energy without entropy),-33.285445,eV,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,1.00,E(lambda)-E(1) per B,+0.000,meV/B,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,1.00,Fz(B) (atom 1),+0.0045,eV/A,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,1.00,DeltaELF(B) = ELF(-1A)-ELF(+1A) along c,+0.0527,-,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,1.00,|DeltaELF(A)|,0.0004,-,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,1.00,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (B),+0.0383,-,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,1.00,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (A),-0.0038,-,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,1.25,E0 (energy without entropy),-33.274311,eV,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,1.25,E(lambda)-E(1) per B,+5.567,meV/B,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,1.25,Fz(B) (atom 1),-0.2905,eV/A,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,1.25,DeltaELF(B) = ELF(-1A)-ELF(+1A) along c,+0.0534,-,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,1.25,|DeltaELF(A)|,0.001,-,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,1.25,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (B),+0.0397,-,02_能量与ELF/能量与ELF.csv
+Pb2Bi2Te5,1.25,odd max |0.5[ELF(r)-ELF(-r)]| shell 0.45-1.3A (A),-0.0038,-,02_能量与ELF/能量与ELF.csv
+Sn2Sb2Te5,lambda_1.00,LOBSTER abs. charge spilling,1.57,%,03_轨道分解COHP/结果.json
+Sn2Sb2Te5,lambda_1.00,"PBE gap (12x12x2, ISYM=0, no SOC)",0.0268,eV,03_轨道分解COHP/结果.json
+Sn2Sb2Te5,lambda_1.00,VBM - E_F (LOBSTER E_F),-0.0131,eV,03_轨道分解COHP/结果.json
+Sn2Sb2Te5,lambda_1.00,ICOHP(E_F) B-Te1,-2.0060,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Sb2Te5,lambda_1.00,"window [E_VBM-1,E_F] B-Te1",0.1298,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Sb2Te5,lambda_1.00,sumrule rel diff B-Te1,0.003,%,03_轨道分解COHP/结果.json
+Sn2Sb2Te5,lambda_1.00,ICOHP(E_F) A-Te2,-1.6864,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Sb2Te5,lambda_1.00,"window [E_VBM-1,E_F] A-Te2",0.1703,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Sb2Te5,lambda_1.00,sumrule rel diff A-Te2,0.009,%,03_轨道分解COHP/结果.json
+Sn2Sb2Te5,lambda_1.00,ICOHP(E_F) A-Te3,-1.5646,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Sb2Te5,lambda_1.00,"window [E_VBM-1,E_F] A-Te3",0.1298,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Sb2Te5,lambda_1.00,sumrule rel diff A-Te3,0.016,%,03_轨道分解COHP/结果.json
+Sn2Sb2Te5,lambda_1.00,ICOHP(E_F) B-Te2,-1.2098,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Sb2Te5,lambda_1.00,"window [E_VBM-1,E_F] B-Te2",0.0870,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Sb2Te5,lambda_1.00,sumrule rel diff B-Te2,0.008,%,03_轨道分解COHP/结果.json
+Sn2Sb2Te5,lambda_1.00,ICOHP(E_F) Te1...Te1,-0.3026,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Sb2Te5,lambda_1.00,"window [E_VBM-1,E_F] Te1...Te1",0.0997,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Sb2Te5,lambda_1.00,sumrule rel diff Te1...Te1,0.077,%,03_轨道分解COHP/结果.json
+Sn2Sb2Te5,lambda_1.00,COGITO total-COHP antibonding onset E-E_F,-3.289,eV,03_轨道分解COHP/结果.json
+Sn2Bi2Te5,lambda_1.00,LOBSTER abs. charge spilling,1.34,%,03_轨道分解COHP/结果.json
+Sn2Bi2Te5,lambda_1.00,"PBE gap (12x12x2, ISYM=0, no SOC)",0.2618,eV,03_轨道分解COHP/结果.json
+Sn2Bi2Te5,lambda_1.00,VBM - E_F (LOBSTER E_F),-0.1309,eV,03_轨道分解COHP/结果.json
+Sn2Bi2Te5,lambda_1.00,ICOHP(E_F) B-Te1,-1.9642,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Bi2Te5,lambda_1.00,"window [E_VBM-1,E_F] B-Te1",0.1102,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Bi2Te5,lambda_1.00,sumrule rel diff B-Te1,0.006,%,03_轨道分解COHP/结果.json
+Sn2Bi2Te5,lambda_1.00,ICOHP(E_F) A-Te2,-1.6659,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Bi2Te5,lambda_1.00,"window [E_VBM-1,E_F] A-Te2",0.2290,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Bi2Te5,lambda_1.00,sumrule rel diff A-Te2,0.003,%,03_轨道分解COHP/结果.json
+Sn2Bi2Te5,lambda_1.00,ICOHP(E_F) A-Te3,-1.5556,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Bi2Te5,lambda_1.00,"window [E_VBM-1,E_F] A-Te3",0.1540,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Bi2Te5,lambda_1.00,sumrule rel diff A-Te3,0.004,%,03_轨道分解COHP/结果.json
+Sn2Bi2Te5,lambda_1.00,ICOHP(E_F) B-Te2,-1.1203,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Bi2Te5,lambda_1.00,"window [E_VBM-1,E_F] B-Te2",0.0618,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Bi2Te5,lambda_1.00,sumrule rel diff B-Te2,0.006,%,03_轨道分解COHP/结果.json
+Sn2Bi2Te5,lambda_1.00,ICOHP(E_F) Te1...Te1,-0.2872,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Bi2Te5,lambda_1.00,"window [E_VBM-1,E_F] Te1...Te1",0.1481,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Sn2Bi2Te5,lambda_1.00,sumrule rel diff Te1...Te1,0.075,%,03_轨道分解COHP/结果.json
+Sn2Bi2Te5,lambda_1.00,COGITO total-COHP antibonding onset E-E_F,-2.850,eV,03_轨道分解COHP/结果.json
+Pb2Sb2Te5,lambda_1.00,LOBSTER abs. charge spilling,1.82,%,03_轨道分解COHP/结果.json
+Pb2Sb2Te5,lambda_1.00,"PBE gap (12x12x2, ISYM=0, no SOC)",0.2265,eV,03_轨道分解COHP/结果.json
+Pb2Sb2Te5,lambda_1.00,VBM - E_F (LOBSTER E_F),-0.1132,eV,03_轨道分解COHP/结果.json
+Pb2Sb2Te5,lambda_1.00,ICOHP(E_F) B-Te1,-2.0067,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Sb2Te5,lambda_1.00,"window [E_VBM-1,E_F] B-Te1",0.1206,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Sb2Te5,lambda_1.00,sumrule rel diff B-Te1,0.001,%,03_轨道分解COHP/结果.json
+Pb2Sb2Te5,lambda_1.00,ICOHP(E_F) B-Te2,-1.2301,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Sb2Te5,lambda_1.00,"window [E_VBM-1,E_F] B-Te2",0.1972,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Sb2Te5,lambda_1.00,sumrule rel diff B-Te2,0.001,%,03_轨道分解COHP/结果.json
+Pb2Sb2Te5,lambda_1.00,ICOHP(E_F) A-Te2,-1.5318,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Sb2Te5,lambda_1.00,"window [E_VBM-1,E_F] A-Te2",0.0842,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Sb2Te5,lambda_1.00,sumrule rel diff A-Te2,0.006,%,03_轨道分解COHP/结果.json
+Pb2Sb2Te5,lambda_1.00,ICOHP(E_F) A-Te3,-1.4694,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Sb2Te5,lambda_1.00,"window [E_VBM-1,E_F] A-Te3",0.1148,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Sb2Te5,lambda_1.00,sumrule rel diff A-Te3,0.014,%,03_轨道分解COHP/结果.json
+Pb2Sb2Te5,lambda_1.00,ICOHP(E_F) Te1...Te1,-0.3009,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Sb2Te5,lambda_1.00,"window [E_VBM-1,E_F] Te1...Te1",0.1800,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Sb2Te5,lambda_1.00,sumrule rel diff Te1...Te1,0.037,%,03_轨道分解COHP/结果.json
+Pb2Sb2Te5,lambda_1.00,COGITO total-COHP antibonding onset E-E_F,-2.877,eV,03_轨道分解COHP/结果.json
+Pb2Bi2Te5,lambda_1.00,LOBSTER abs. charge spilling,1.53,%,03_轨道分解COHP/结果.json
+Pb2Bi2Te5,lambda_1.00,"PBE gap (12x12x2, ISYM=0, no SOC)",0.4859,eV,03_轨道分解COHP/结果.json
+Pb2Bi2Te5,lambda_1.00,VBM - E_F (LOBSTER E_F),-0.0986,eV,03_轨道分解COHP/结果.json
+Pb2Bi2Te5,lambda_1.00,ICOHP(E_F) B-Te1,-1.9683,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Bi2Te5,lambda_1.00,"window [E_VBM-1,E_F] B-Te1",0.0735,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Bi2Te5,lambda_1.00,sumrule rel diff B-Te1,0.000,%,03_轨道分解COHP/结果.json
+Pb2Bi2Te5,lambda_1.00,ICOHP(E_F) A-Te2,-1.5325,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Bi2Te5,lambda_1.00,"window [E_VBM-1,E_F] A-Te2",0.1319,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Bi2Te5,lambda_1.00,sumrule rel diff A-Te2,0.003,%,03_轨道分解COHP/结果.json
+Pb2Bi2Te5,lambda_1.00,ICOHP(E_F) A-Te3,-1.4670,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Bi2Te5,lambda_1.00,"window [E_VBM-1,E_F] A-Te3",0.1322,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Bi2Te5,lambda_1.00,sumrule rel diff A-Te3,0.009,%,03_轨道分解COHP/结果.json
+Pb2Bi2Te5,lambda_1.00,ICOHP(E_F) B-Te2,-1.1452,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Bi2Te5,lambda_1.00,"window [E_VBM-1,E_F] B-Te2",0.1678,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Bi2Te5,lambda_1.00,sumrule rel diff B-Te2,0.017,%,03_轨道分解COHP/结果.json
+Pb2Bi2Te5,lambda_1.00,ICOHP(E_F) Te1...Te1,-0.2738,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Bi2Te5,lambda_1.00,"window [E_VBM-1,E_F] Te1...Te1",0.2550,eV/bond,03_轨道分解COHP/COHP_键积分.csv
+Pb2Bi2Te5,lambda_1.00,sumrule rel diff Te1...Te1,0.000,%,03_轨道分解COHP/结果.json
+Pb2Bi2Te5,lambda_1.00,COGITO total-COHP antibonding onset E-E_F,-2.461,eV,03_轨道分解COHP/结果.json

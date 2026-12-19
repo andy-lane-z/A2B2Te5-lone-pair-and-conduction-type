@@ -1,0 +1,380 @@
+{
+ "claim1_both_sites_electronically_active": {
+  "window_1eV_cation_s-p_percent": [
+   80.9,
+   79.9,
+   80.2,
+   74.5
+  ],
+  "window_0.5eV_cation_s-p_percent": [
+   70.6,
+   78.7,
+   74.3,
+   66.4
+  ],
+  "pairwise_per_bond_ranking_1eV": [
+   "Sn2Sb2Te5: Sn > Sb",
+   "Sn2Bi2Te5: Sn > Bi",
+   "Pb2Sb2Te5: Sb > Pb",
+   "Pb2Bi2Te5: Pb > Bi"
+  ]
+ },
+ "claim2_only_B_expressed": {
+  "onsite_s-p_mixing": {
+   "Sn2Sb2Te5:Sb": 0.1204,
+   "Sn2Sb2Te5:Sn": 0.0063,
+   "Sn2Bi2Te5:Bi": 0.1017,
+   "Sn2Bi2Te5:Sn": 0.0077,
+   "Pb2Sb2Te5:Sb": 0.1158,
+   "Pb2Sb2Te5:Pb": 0.004,
+   "Pb2Bi2Te5:Bi": 0.0986,
+   "Pb2Bi2Te5:Pb": 0.0014
+  },
+  "LOBSTER_B_short/long": [
+   1.658,
+   1.753,
+   1.631,
+   1.719
+  ],
+  "LOBSTER_A_Te2/Te3": [
+   1.078,
+   1.071,
+   1.042,
+   1.045
+  ],
+  "frozen_distortion": [
+   {
+    "material": "Sn2Sb2Te5",
+    "delta_B_A": 0.1393,
+    "E_lambda0_minus_E1_meV_per_B": 75.86,
+    "E(0.5)/E(0)_harmonic=0.25": 0.2545,
+    "Fz_B_lambda0_eV_per_A": 1.0777,
+    "k_from_energy_eV_per_A2": 7.82,
+    "k_from_force_eV_per_A2": 7.74,
+    "thermal_rms_300K_A": 0.058,
+    "DeltaELF_B_lambda1": 0.1165,
+    "DeltaELF_B_lambda0": 0.0906,
+    "DeltaELF_retained_at_lambda0": 0.778,
+    "shell_odd_retained_at_lambda0": 0.766,
+    "shell_odd_max_at_r_A(lambda0,lambda1)": "1.25,1.25",
+    "max_abs_DeltaELF_A": 0.0042
+   },
+   {
+    "material": "Sn2Bi2Te5",
+    "delta_B_A": 0.1587,
+    "E_lambda0_minus_E1_meV_per_B": 96.13,
+    "E(0.5)/E(0)_harmonic=0.25": 0.2526,
+    "Fz_B_lambda0_eV_per_A": 1.1993,
+    "k_from_energy_eV_per_A2": 7.64,
+    "k_from_force_eV_per_A2": 7.56,
+    "thermal_rms_300K_A": 0.058,
+    "DeltaELF_B_lambda1": 0.0538,
+    "DeltaELF_B_lambda0": 0.0448,
+    "DeltaELF_retained_at_lambda0": 0.833,
+    "shell_odd_retained_at_lambda0": 0.811,
+    "shell_odd_max_at_r_A(lambda0,lambda1)": "1.30,1.30",
+    "max_abs_DeltaELF_A": 0.0061
+   },
+   {
+    "material": "Pb2Sb2Te5",
+    "delta_B_A": 0.1371,
+    "E_lambda0_minus_E1_meV_per_B": 71.91,
+    "E(0.5)/E(0)_harmonic=0.25": 0.2518,
+    "Fz_B_lambda0_eV_per_A": 1.0416,
+    "k_from_energy_eV_per_A2": 7.65,
+    "k_from_force_eV_per_A2": 7.6,
+    "thermal_rms_300K_A": 0.058,
+    "DeltaELF_B_lambda1": 0.1103,
+    "DeltaELF_B_lambda0": 0.088,
+    "DeltaELF_retained_at_lambda0": 0.798,
+    "shell_odd_retained_at_lambda0": 0.778,
+    "shell_odd_max_at_r_A(lambda0,lambda1)": "1.20,1.25",
+    "max_abs_DeltaELF_A": 0.0017
+   },
+   {
+    "material": "Pb2Bi2Te5",
+    "delta_B_A": 0.1551,
+    "E_lambda0_minus_E1_meV_per_B": 91.41,
+    "E(0.5)/E(0)_harmonic=0.25": 0.2531,
+    "Fz_B_lambda0_eV_per_A": 1.167,
+    "k_from_energy_eV_per_A2": 7.6,
+    "k_from_force_eV_per_A2": 7.52,
+    "thermal_rms_300K_A": 0.059,
+    "DeltaELF_B_lambda1": 0.0527,
+    "DeltaELF_B_lambda0": 0.0456,
+    "DeltaELF_retained_at_lambda0": 0.864,
+    "shell_odd_retained_at_lambda0": 0.841,
+    "shell_odd_max_at_r_A(lambda0,lambda1)": "1.25,1.25",
+    "max_abs_DeltaELF_A": 0.002
+   }
+  ]
+ },
+ "claim5_polar_lattice": {
+  "born": [
+   {
+    "material": "Sn2Sb2Te5",
+    "site": "A",
+    "Zxx": 7.58,
+    "Zzz": 7.41,
+    "Zzz/Zxx": 0.98
+   },
+   {
+    "material": "Sn2Sb2Te5",
+    "site": "B",
+    "Zxx": 11.11,
+    "Zzz": 5.57,
+    "Zzz/Zxx": 0.5
+   },
+   {
+    "material": "Sn2Sb2Te5",
+    "site": "Te1",
+    "Zxx": -6.73,
+    "Zzz": -1.94,
+    "Zzz/Zxx": 0.29
+   },
+   {
+    "material": "Sn2Sb2Te5",
+    "site": "Te2",
+    "Zxx": -8.09,
+    "Zzz": -7.35,
+    "Zzz/Zxx": 0.91
+   },
+   {
+    "material": "Sn2Sb2Te5",
+    "site": "Te3",
+    "Zxx": -7.73,
+    "Zzz": -7.38,
+    "Zzz/Zxx": 0.95
+   },
+   {
+    "material": "Sn2Bi2Te5",
+    "site": "A",
+    "Zxx": 7.86,
+    "Zzz": 6.92,
+    "Zzz/Zxx": 0.88
+   },
+   {
+    "material": "Sn2Bi2Te5",
+    "site": "B",
+    "Zxx": 10.95,
+    "Zzz": 6.12,
+    "Zzz/Zxx": 0.56
+   },
+   {
+    "material": "Sn2Bi2Te5",
+    "site": "Te1",
+    "Zxx": -6.54,
+    "Zzz": -2.12,
+    "Zzz/Zxx": 0.32
+   },
+   {
+    "material": "Sn2Bi2Te5",
+    "site": "Te2",
+    "Zxx": -8.27,
+    "Zzz": -7.38,
+    "Zzz/Zxx": 0.89
+   },
+   {
+    "material": "Sn2Bi2Te5",
+    "site": "Te3",
+    "Zxx": -8.01,
+    "Zzz": -7.06,
+    "Zzz/Zxx": 0.88
+   },
+   {
+    "material": "Pb2Sb2Te5",
+    "site": "A",
+    "Zxx": 6.77,
+    "Zzz": 7.99,
+    "Zzz/Zxx": 1.18
+   },
+   {
+    "material": "Pb2Sb2Te5",
+    "site": "B",
+    "Zxx": 10.07,
+    "Zzz": 4.79,
+    "Zzz/Zxx": 0.48
+   },
+   {
+    "material": "Pb2Sb2Te5",
+    "site": "Te1",
+    "Zxx": -5.78,
+    "Zzz": -1.68,
+    "Zzz/Zxx": 0.29
+   },
+   {
+    "material": "Pb2Sb2Te5",
+    "site": "Te2",
+    "Zxx": -7.51,
+    "Zzz": -7.14,
+    "Zzz/Zxx": 0.95
+   },
+   {
+    "material": "Pb2Sb2Te5",
+    "site": "Te3",
+    "Zxx": -7.12,
+    "Zzz": -7.92,
+    "Zzz/Zxx": 1.11
+   },
+   {
+    "material": "Pb2Bi2Te5",
+    "site": "A",
+    "Zxx": 7.2,
+    "Zzz": 7.26,
+    "Zzz/Zxx": 1.01
+   },
+   {
+    "material": "Pb2Bi2Te5",
+    "site": "B",
+    "Zxx": 10.81,
+    "Zzz": 5.55,
+    "Zzz/Zxx": 0.51
+   },
+   {
+    "material": "Pb2Bi2Te5",
+    "site": "Te1",
+    "Zxx": -6.12,
+    "Zzz": -1.84,
+    "Zzz/Zxx": 0.3
+   },
+   {
+    "material": "Pb2Bi2Te5",
+    "site": "Te2",
+    "Zxx": -8.18,
+    "Zzz": -7.28,
+    "Zzz/Zxx": 0.89
+   },
+   {
+    "material": "Pb2Bi2Te5",
+    "site": "Te3",
+    "Zxx": -7.42,
+    "Zzz": -7.39,
+    "Zzz/Zxx": 1.0
+   }
+  ],
+  "dielectric": [
+   {
+    "material": "Sn2Sb2Te5",
+    "pop_frequency_THz": 2.05,
+    "eps_inf_xx": 100.8,
+    "eps_ion_xx": 291.0,
+    "eps_0_xx": 391.8,
+    "Frohlich_1/einf-1/e0_xx_x1e3": 7.37,
+    "eps_inf_zz": 72.4,
+    "eps_ion_zz": 54.8,
+    "eps_0_zz": 127.1,
+    "Frohlich_1/einf-1/e0_zz_x1e3": 5.95
+   },
+   {
+    "material": "Sn2Bi2Te5",
+    "pop_frequency_THz": 1.95,
+    "eps_inf_xx": 112.8,
+    "eps_ion_xx": 244.8,
+    "eps_0_xx": 357.6,
+    "Frohlich_1/einf-1/e0_xx_x1e3": 6.07,
+    "eps_inf_zz": 66.0,
+    "eps_ion_zz": 53.0,
+    "eps_0_zz": 119.0,
+    "Frohlich_1/einf-1/e0_zz_x1e3": 6.75
+   },
+   {
+    "material": "Pb2Sb2Te5",
+    "pop_frequency_THz": 2.15,
+    "eps_inf_xx": 91.8,
+    "eps_ion_xx": 206.6,
+    "eps_0_xx": 298.4,
+    "Frohlich_1/einf-1/e0_xx_x1e3": 7.54,
+    "eps_inf_zz": 55.4,
+    "eps_ion_zz": 57.1,
+    "eps_0_zz": 112.5,
+    "Frohlich_1/einf-1/e0_zz_x1e3": 9.16
+   },
+   {
+    "material": "Pb2Bi2Te5",
+    "pop_frequency_THz": 1.9,
+    "eps_inf_xx": 121.3,
+    "eps_ion_xx": 224.4,
+    "eps_0_xx": 345.7,
+    "Frohlich_1/einf-1/e0_xx_x1e3": 5.35,
+    "eps_inf_zz": 61.0,
+    "eps_ion_zz": 54.8,
+    "eps_0_zz": 115.8,
+    "Frohlich_1/einf-1/e0_zz_x1e3": 7.75
+   }
+  ]
+ },
+ "claim4_p_vs_n_1e20": {
+  "Sn2Sb2Te5": {
+   "PF_p/PF_n": 3.78,
+   "S_p/S_n": 1.3,
+   "sigma_p/sigma_n": 2.46
+  },
+  "Sn2Bi2Te5": {
+   "PF_p/PF_n": 2.31,
+   "S_p/S_n": 0.99,
+   "sigma_p/sigma_n": 2.54
+  },
+  "Pb2Sb2Te5": {
+   "PF_p/PF_n": 1.64,
+   "S_p/S_n": 1.35,
+   "sigma_p/sigma_n": 0.86
+  },
+  "Pb2Bi2Te5": {
+   "PF_p/PF_n": 2.97,
+   "S_p/S_n": 2.19,
+   "sigma_p/sigma_n": 0.7
+  }
+ },
+ "claim3_defects": {
+  "class_counts": {
+   "A_B": 11,
+   "B_A": 1,
+   "B_Te": 6
+  },
+  "p_type_vertices": 17,
+  "vertices": 18,
+  "negative_lowest_Ef": 15
+ },
+ "claim6_A_sets_hole_mobility": {
+  "hole_mobility_avg_1e20_AMSET": {
+   "Sn2Sb2Te5": 455.0,
+   "Sn2Bi2Te5": 353.0,
+   "Pb2Sb2Te5": 239.0,
+   "Pb2Bi2Te5": 215.0
+  },
+  "hole_m_c_1e20_BoltzTraP2": {
+   "Pb2Bi2Te5": [
+    0.159,
+    0.124,
+    0.352
+   ],
+   "Pb2Sb2Te5": [
+    0.161,
+    0.127,
+    0.35
+   ],
+   "Sn2Bi2Te5": [
+    0.134,
+    0.118,
+    0.184
+   ],
+   "Sn2Sb2Te5": [
+    0.11,
+    0.096,
+    0.152
+   ]
+  },
+  "A_share_of_cation_s-p_0.5eV_percent": {
+   "Sn2Sb2Te5": 64.4,
+   "Sn2Bi2Te5": 82.8,
+   "Pb2Sb2Te5": 34.3,
+   "Pb2Bi2Te5": 57.5
+  }
+ },
+ "materials_order": [
+  "Sn2Sb2Te5",
+  "Sn2Bi2Te5",
+  "Pb2Sb2Te5",
+  "Pb2Bi2Te5"
+ ]
+}

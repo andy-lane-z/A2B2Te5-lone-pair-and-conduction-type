@@ -1,0 +1,410 @@
+[
+ {
+  "material": "Sn2Sb2Te5",
+  "lambda": "0.00",
+  "dir": "Sn2Sb2Te5/lambda_0.00",
+  "incar_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Sn2Sb2Te5/INCAR",
+  "kpoints_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Sn2Sb2Te5/KPOINTS",
+  "potcar": [
+   "Sb",
+   "Te",
+   "Sn_d"
+  ],
+  "dir_files": [
+   "INCAR",
+   "KPOINTS",
+   "POSCAR"
+  ]
+ },
+ {
+  "material": "Sn2Sb2Te5",
+  "lambda": "0.25",
+  "dir": "Sn2Sb2Te5/lambda_0.25",
+  "incar_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Sn2Sb2Te5/INCAR",
+  "kpoints_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Sn2Sb2Te5/KPOINTS",
+  "potcar": [
+   "Sb",
+   "Te",
+   "Sn_d"
+  ],
+  "dir_files": [
+   "INCAR",
+   "KPOINTS",
+   "POSCAR"
+  ]
+ },
+ {
+  "material": "Sn2Sb2Te5",
+  "lambda": "0.50",
+  "dir": "Sn2Sb2Te5/lambda_0.50",
+  "incar_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Sn2Sb2Te5/INCAR",
+  "kpoints_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Sn2Sb2Te5/KPOINTS",
+  "potcar": [
+   "Sb",
+   "Te",
+   "Sn_d"
+  ],
+  "dir_files": [
+   "INCAR",
+   "KPOINTS",
+   "POSCAR"
+  ]
+ },
+ {
+  "material": "Sn2Sb2Te5",
+  "lambda": "0.75",
+  "dir": "Sn2Sb2Te5/lambda_0.75",
+  "incar_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Sn2Sb2Te5/INCAR",
+  "kpoints_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Sn2Sb2Te5/KPOINTS",
+  "potcar": [
+   "Sb",
+   "Te",
+   "Sn_d"
+  ],
+  "dir_files": [
+   "INCAR",
+   "KPOINTS",
+   "POSCAR"
+  ]
+ },
+ {
+  "material": "Sn2Sb2Te5",
+  "lambda": "1.00",
+  "dir": "Sn2Sb2Te5/lambda_1.00",
+  "incar_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Sn2Sb2Te5/INCAR",
+  "kpoints_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Sn2Sb2Te5/KPOINTS",
+  "potcar": [
+   "Sb",
+   "Te",
+   "Sn_d"
+  ],
+  "dir_files": [
+   "INCAR",
+   "KPOINTS",
+   "POSCAR"
+  ]
+ },
+ {
+  "material": "Sn2Sb2Te5",
+  "lambda": "1.25",
+  "dir": "Sn2Sb2Te5/lambda_1.25",
+  "incar_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Sn2Sb2Te5/INCAR",
+  "kpoints_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Sn2Sb2Te5/KPOINTS",
+  "potcar": [
+   "Sb",
+   "Te",
+   "Sn_d"
+  ],
+  "dir_files": [
+   "INCAR",
+   "KPOINTS",
+   "POSCAR"
+  ]
+ },
+ {
+  "material": "Sn2Bi2Te5",
+  "lambda": "0.00",
+  "dir": "Sn2Bi2Te5/lambda_0.00",
+  "incar_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Sn2Bi2Te5/INCAR",
+  "kpoints_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Sn2Bi2Te5/KPOINTS",
+  "potcar": [
+   "Bi_d",
+   "Te",
+   "Sn_d"
+  ],
+  "dir_files": [
+   "INCAR",
+   "KPOINTS",
+   "POSCAR"
+  ]
+ },
+ {
+  "material": "Sn2Bi2Te5",
+  "lambda": "0.25",
+  "dir": "Sn2Bi2Te5/lambda_0.25",
+  "incar_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Sn2Bi2Te5/INCAR",
+  "kpoints_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Sn2Bi2Te5/KPOINTS",
+  "potcar": [
+   "Bi_d",
+   "Te",
+   "Sn_d"
+  ],
+  "dir_files": [
+   "INCAR",
+   "KPOINTS",
+   "POSCAR"
+  ]
+ },
+ {
+  "material": "Sn2Bi2Te5",
+  "lambda": "0.50",
+  "dir": "Sn2Bi2Te5/lambda_0.50",
+  "incar_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Sn2Bi2Te5/INCAR",
+  "kpoints_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Sn2Bi2Te5/KPOINTS",
+  "potcar": [
+   "Bi_d",
+   "Te",
+   "Sn_d"
+  ],
+  "dir_files": [
+   "INCAR",
+   "KPOINTS",
+   "POSCAR"
+  ]
+ },
+ {
+  "material": "Sn2Bi2Te5",
+  "lambda": "0.75",
+  "dir": "Sn2Bi2Te5/lambda_0.75",
+  "incar_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Sn2Bi2Te5/INCAR",
+  "kpoints_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Sn2Bi2Te5/KPOINTS",
+  "potcar": [
+   "Bi_d",
+   "Te",
+   "Sn_d"
+  ],
+  "dir_files": [
+   "INCAR",
+   "KPOINTS",
+   "POSCAR"
+  ]
+ },
+ {
+  "material": "Sn2Bi2Te5",
+  "lambda": "1.00",
+  "dir": "Sn2Bi2Te5/lambda_1.00",
+  "incar_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Sn2Bi2Te5/INCAR",
+  "kpoints_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Sn2Bi2Te5/KPOINTS",
+  "potcar": [
+   "Bi_d",
+   "Te",
+   "Sn_d"
+  ],
+  "dir_files": [
+   "INCAR",
+   "KPOINTS",
+   "POSCAR"
+  ]
+ },
+ {
+  "material": "Sn2Bi2Te5",
+  "lambda": "1.25",
+  "dir": "Sn2Bi2Te5/lambda_1.25",
+  "incar_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Sn2Bi2Te5/INCAR",
+  "kpoints_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Sn2Bi2Te5/KPOINTS",
+  "potcar": [
+   "Bi_d",
+   "Te",
+   "Sn_d"
+  ],
+  "dir_files": [
+   "INCAR",
+   "KPOINTS",
+   "POSCAR"
+  ]
+ },
+ {
+  "material": "Pb2Sb2Te5",
+  "lambda": "0.00",
+  "dir": "Pb2Sb2Te5/lambda_0.00",
+  "incar_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Pb2Sb2Te5/INCAR",
+  "kpoints_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Pb2Sb2Te5/KPOINTS",
+  "potcar": [
+   "Sb",
+   "Te",
+   "Pb_d"
+  ],
+  "dir_files": [
+   "INCAR",
+   "KPOINTS",
+   "POSCAR"
+  ]
+ },
+ {
+  "material": "Pb2Sb2Te5",
+  "lambda": "0.25",
+  "dir": "Pb2Sb2Te5/lambda_0.25",
+  "incar_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Pb2Sb2Te5/INCAR",
+  "kpoints_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Pb2Sb2Te5/KPOINTS",
+  "potcar": [
+   "Sb",
+   "Te",
+   "Pb_d"
+  ],
+  "dir_files": [
+   "INCAR",
+   "KPOINTS",
+   "POSCAR"
+  ]
+ },
+ {
+  "material": "Pb2Sb2Te5",
+  "lambda": "0.50",
+  "dir": "Pb2Sb2Te5/lambda_0.50",
+  "incar_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Pb2Sb2Te5/INCAR",
+  "kpoints_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Pb2Sb2Te5/KPOINTS",
+  "potcar": [
+   "Sb",
+   "Te",
+   "Pb_d"
+  ],
+  "dir_files": [
+   "INCAR",
+   "KPOINTS",
+   "POSCAR"
+  ]
+ },
+ {
+  "material": "Pb2Sb2Te5",
+  "lambda": "0.75",
+  "dir": "Pb2Sb2Te5/lambda_0.75",
+  "incar_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Pb2Sb2Te5/INCAR",
+  "kpoints_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Pb2Sb2Te5/KPOINTS",
+  "potcar": [
+   "Sb",
+   "Te",
+   "Pb_d"
+  ],
+  "dir_files": [
+   "INCAR",
+   "KPOINTS",
+   "POSCAR"
+  ]
+ },
+ {
+  "material": "Pb2Sb2Te5",
+  "lambda": "1.00",
+  "dir": "Pb2Sb2Te5/lambda_1.00",
+  "incar_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Pb2Sb2Te5/INCAR",
+  "kpoints_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Pb2Sb2Te5/KPOINTS",
+  "potcar": [
+   "Sb",
+   "Te",
+   "Pb_d"
+  ],
+  "dir_files": [
+   "INCAR",
+   "KPOINTS",
+   "POSCAR"
+  ]
+ },
+ {
+  "material": "Pb2Sb2Te5",
+  "lambda": "1.25",
+  "dir": "Pb2Sb2Te5/lambda_1.25",
+  "incar_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Pb2Sb2Te5/INCAR",
+  "kpoints_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Pb2Sb2Te5/KPOINTS",
+  "potcar": [
+   "Sb",
+   "Te",
+   "Pb_d"
+  ],
+  "dir_files": [
+   "INCAR",
+   "KPOINTS",
+   "POSCAR"
+  ]
+ },
+ {
+  "material": "Pb2Bi2Te5",
+  "lambda": "0.00",
+  "dir": "Pb2Bi2Te5/lambda_0.00",
+  "incar_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Pb2Bi2Te5/INCAR",
+  "kpoints_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Pb2Bi2Te5/KPOINTS",
+  "potcar": [
+   "Bi_d",
+   "Te",
+   "Pb_d"
+  ],
+  "dir_files": [
+   "INCAR",
+   "KPOINTS",
+   "POSCAR"
+  ]
+ },
+ {
+  "material": "Pb2Bi2Te5",
+  "lambda": "0.25",
+  "dir": "Pb2Bi2Te5/lambda_0.25",
+  "incar_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Pb2Bi2Te5/INCAR",
+  "kpoints_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Pb2Bi2Te5/KPOINTS",
+  "potcar": [
+   "Bi_d",
+   "Te",
+   "Pb_d"
+  ],
+  "dir_files": [
+   "INCAR",
+   "KPOINTS",
+   "POSCAR"
+  ]
+ },
+ {
+  "material": "Pb2Bi2Te5",
+  "lambda": "0.50",
+  "dir": "Pb2Bi2Te5/lambda_0.50",
+  "incar_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Pb2Bi2Te5/INCAR",
+  "kpoints_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Pb2Bi2Te5/KPOINTS",
+  "potcar": [
+   "Bi_d",
+   "Te",
+   "Pb_d"
+  ],
+  "dir_files": [
+   "INCAR",
+   "KPOINTS",
+   "POSCAR"
+  ]
+ },
+ {
+  "material": "Pb2Bi2Te5",
+  "lambda": "0.75",
+  "dir": "Pb2Bi2Te5/lambda_0.75",
+  "incar_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Pb2Bi2Te5/INCAR",
+  "kpoints_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Pb2Bi2Te5/KPOINTS",
+  "potcar": [
+   "Bi_d",
+   "Te",
+   "Pb_d"
+  ],
+  "dir_files": [
+   "INCAR",
+   "KPOINTS",
+   "POSCAR"
+  ]
+ },
+ {
+  "material": "Pb2Bi2Te5",
+  "lambda": "1.00",
+  "dir": "Pb2Bi2Te5/lambda_1.00",
+  "incar_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Pb2Bi2Te5/INCAR",
+  "kpoints_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Pb2Bi2Te5/KPOINTS",
+  "potcar": [
+   "Bi_d",
+   "Te",
+   "Pb_d"
+  ],
+  "dir_files": [
+   "INCAR",
+   "KPOINTS",
+   "POSCAR"
+  ]
+ },
+ {
+  "material": "Pb2Bi2Te5",
+  "lambda": "1.25",
+  "dir": "Pb2Bi2Te5/lambda_1.25",
+  "incar_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Pb2Bi2Te5/INCAR",
+  "kpoints_from": "06_COGITO成键分析与COHP/源数据/Bader_TET_ES原始密度/Pb2Bi2Te5/KPOINTS",
+  "potcar": [
+   "Bi_d",
+   "Te",
+   "Pb_d"
+  ],
+  "dir_files": [
+   "INCAR",
+   "KPOINTS",
+   "POSCAR"
+  ]
+ }
+]

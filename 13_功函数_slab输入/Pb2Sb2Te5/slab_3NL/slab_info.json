@@ -1,0 +1,14 @@
+{
+  "n_NL": 3,
+  "natoms": 27,
+  "c_bulk_A": 17.436717,
+  "vdW_gap_z_A": 2.5199,
+  "slab_thickness_A": 49.7902,
+  "vacuum_A": 20.0,
+  "c_slab_A": 69.7902,
+  "slab_center_z_frac": 0.5,
+  "slab_z_range_frac": [
+    0.143287,
+    0.856713
+  ]
+}

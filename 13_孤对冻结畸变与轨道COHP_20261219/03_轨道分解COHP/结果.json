@@ -1,0 +1,1062 @@
+{
+ "Sn2Sb2Te5": {
+  "VBM_abs_eV": 6.984425,
+  "CBM_abs_eV": 7.011218,
+  "gap_eV": 0.02679300000000051,
+  "E_F_abs_eV": 6.99756,
+  "VBM_minus_EF_eV": -0.013135000000000119,
+  "window_low_rel_eV": -1.0131350000000001,
+  "groups": {
+   "B-Te1": {
+    "elements": [
+     "Sb",
+     "Te"
+    ],
+    "distance_A": 3.013,
+    "n_bonds": 6,
+    "icohp_EF_mean_eV": -2.005965,
+    "window_mean_eV": 0.12983506527805466,
+    "orbital_classes": {
+     "cation_s-Te_s": {
+      "icohp_EF": -0.008173333333333333,
+      "window": -0.002338697760946118,
+      "fraction_icohp_EF": 0.004074514427386984,
+      "fraction_window": -0.018012836177480753
+     },
+     "cation_s-Te_p": {
+      "icohp_EF": -0.11480166666666665,
+      "window": 0.10675978871835763,
+      "fraction_icohp_EF": 0.05723014442757807,
+      "fraction_window": 0.8222723845035311
+     },
+     "cation_p-Te_s": {
+      "icohp_EF": -0.31602833333333336,
+      "window": 0.02032244817620094,
+      "fraction_icohp_EF": 0.1575442908192981,
+      "fraction_window": 0.15652511232368854
+     },
+     "cation_p-Te_p": {
+      "icohp_EF": -1.5634750000000006,
+      "window": 0.005092216630124247,
+      "fraction_icohp_EF": 0.7794129010227,
+      "fraction_window": 0.03922065752590612
+     }
+    }
+   },
+   "A-Te2": {
+    "elements": [
+     "Sn",
+     "Te"
+    ],
+    "distance_A": 3.122,
+    "n_bonds": 6,
+    "icohp_EF_mean_eV": -1.6864350000000001,
+    "window_mean_eV": 0.17031109029300384,
+    "orbital_classes": {
+     "cation_s-Te_s": {
+      "icohp_EF": 0.0023783333333333334,
+      "window": 0.008415808916351075,
+      "fraction_icohp_EF": -0.0014102727548546687,
+      "fraction_window": 0.04941433292378368
+     },
+     "cation_p-Te_s": {
+      "icohp_EF": -0.4130716666666667,
+      "window": 0.013365648794100076,
+      "fraction_icohp_EF": 0.24493779283913503,
+      "fraction_window": 0.0784778535038779
+     },
+     "cation_d-Te_s": {
+      "icohp_EF": 0.0004133333333333334,
+      "window": 9.309514317985533e-06,
+      "fraction_icohp_EF": -0.0002450929524905101,
+      "fraction_window": 5.466182091823503e-05
+     },
+     "cation_s-Te_p": {
+      "icohp_EF": -0.13632333333333332,
+      "window": 0.14217643196465354,
+      "fraction_icohp_EF": 0.08083521353229346,
+      "fraction_window": 0.8348043085159791
+     },
+     "cation_p-Te_p": {
+      "icohp_EF": -1.1334166666666665,
+      "window": 0.004115201149425279,
+      "fraction_icohp_EF": 0.6720784771821424,
+      "fraction_window": 0.024162848950972433
+     },
+     "cation_d-Te_p": {
+      "icohp_EF": -0.005411666666666669,
+      "window": 0.002226293103448277,
+      "fraction_icohp_EF": 0.003208938777164058,
+      "fraction_window": 0.013071920916119755
+     }
+    }
+   },
+   "A-Te3": {
+    "elements": [
+     "Sn",
+     "Te"
+    ],
+    "distance_A": 3.143,
+    "n_bonds": 6,
+    "icohp_EF_mean_eV": -1.5646466666666667,
+    "window_mean_eV": 0.1297694106703873,
+    "orbital_classes": {
+     "cation_s-Te_s": {
+      "icohp_EF": 0.003495,
+      "window": 0.006348935951099595,
+      "fraction_icohp_EF": -0.002233731151229031,
+      "fraction_window": 0.04892474981816642
+     },
+     "cation_p-Te_s": {
+      "icohp_EF": -0.3693516666666667,
+      "window": 0.009960093681482953,
+      "fraction_icohp_EF": 0.23606075067001284,
+      "fraction_window": 0.07675224561804837
+     },
+     "cation_d-Te_s": {
+      "icohp_EF": 0.0005833333333333334,
+      "window": -1.6666666666666674e-05,
+      "fraction_icohp_EF": -0.0003728211268145737,
+      "fraction_window": -0.0001284329379363508
+     },
+     "cation_s-Te_p": {
+      "icohp_EF": -0.1331733333333333,
+      "window": 0.14047152830376722,
+      "fraction_icohp_EF": 0.08511399804854769,
+      "fraction_window": 1.0824702645877244
+     },
+     "cation_p-Te_p": {
+      "icohp_EF": -1.0601883333333335,
+      "window": -0.029403495947113143,
+      "fraction_icohp_EF": 0.6775896155468542,
+      "fraction_window": -0.2265826422052394
+     },
+     "cation_d-Te_p": {
+      "icohp_EF": -0.004681666666666663,
+      "window": 0.002394951830443161,
+      "fraction_icohp_EF": 0.0029921558434918187,
+      "fraction_window": 0.01845544198799137
+     }
+    }
+   },
+   "B-Te2": {
+    "elements": [
+     "Sb",
+     "Te"
+    ],
+    "distance_A": 3.176,
+    "n_bonds": 6,
+    "icohp_EF_mean_eV": -1.2098,
+    "window_mean_eV": 0.08702028984785067,
+    "orbital_classes": {
+     "cation_s-Te_s": {
+      "icohp_EF": 0.00469,
+      "window": 0.0017204998006776961,
+      "fraction_icohp_EF": -0.0038766738303851874,
+      "fraction_window": 0.01977124879365351
+     },
+     "cation_s-Te_p": {
+      "icohp_EF": -0.058589999999999996,
+      "window": 0.06935300046508541,
+      "fraction_icohp_EF": 0.048429492478095554,
+      "fraction_window": 0.7969750570395092
+     },
+     "cation_p-Te_s": {
+      "icohp_EF": -0.18159499999999998,
+      "window": 0.014116045777689186,
+      "fraction_icohp_EF": 0.15010332286328318,
+      "fraction_window": 0.1622155683734239
+     },
+     "cation_p-Te_p": {
+      "icohp_EF": -0.9722933333333331,
+      "window": 0.0018377755630855312,
+      "fraction_icohp_EF": 0.8036810492092356,
+      "fraction_window": 0.0211189317606131
+     }
+    }
+   },
+   "Te1...Te1": {
+    "elements": [
+     "Te",
+     "Te"
+    ],
+    "distance_A": 3.576,
+    "n_bonds": 3,
+    "icohp_EF_mean_eV": -0.3026433333333333,
+    "window_mean_eV": 0.0996712205169092,
+    "orbital_classes": {
+     "cation_s-Te_s": {
+      "icohp_EF": 0.0022933333333333334,
+      "window": 0.00013390472393860894,
+      "fraction_icohp_EF": -0.007577676693137136,
+      "fraction_window": 0.0013434642742825853
+     },
+     "cation_p-Te_s": {
+      "icohp_EF": -0.009646666666666666,
+      "window": 0.01151152149358847,
+      "fraction_icohp_EF": 0.03187470399700417,
+      "fraction_window": 0.11549493859800326
+     },
+     "cation_s-Te_p": {
+      "icohp_EF": -0.00965,
+      "window": 0.01152152149358847,
+      "fraction_icohp_EF": 0.031885718061965135,
+      "fraction_window": 0.11559526846201153
+     },
+     "cation_p-Te_p": {
+      "icohp_EF": -0.28592666666666666,
+      "window": 0.07648362201847056,
+      "fraction_icohp_EF": 0.94476446422081,
+      "fraction_window": 0.7673591395973237
+     }
+    }
+   }
+  },
+  "sumrule": {
+   "B-Te1": {
+    "I_total": 0.39961234602352,
+    "I_orbital_sum": 0.39959901335459447,
+    "rel_diff_percent": 0.0033364006538411355
+   },
+   "A-Te2": {
+    "I_total": -0.1872787960932829,
+    "I_orbital_sum": -0.1872627964919276,
+    "rel_diff_percent": 0.008543199598178789
+   },
+   "A-Te3": {
+    "I_total": -0.08448421566673292,
+    "I_orbital_sum": -0.0844975483356587,
+    "rel_diff_percent": 0.015781254309532082
+   },
+   "B-Te2": {
+    "I_total": -0.0573448235997609,
+    "I_orbital_sum": -0.057340157464620276,
+    "rel_diff_percent": 0.008136977058624631
+   },
+   "Te1...Te1": {
+    "I_total": 0.01035394259517644,
+    "I_orbital_sum": 0.010361943392465614,
+    "rel_diff_percent": 0.07727295390743764
+   }
+  },
+  "spilling": {
+   "abs_percent": 1.57,
+   "electrons_recovered": [
+    "68.0001",
+    "68"
+   ]
+  },
+  "cogito_total_COHP_antibonding_onset": {
+   "E_rel_eV": -3.288629804827441,
+   "E_minus_VBM_eV": -3.275494804827441,
+   "sign_above": "positive(antibonding)"
+  }
+ },
+ "Sn2Bi2Te5": {
+  "VBM_abs_eV": 6.59384,
+  "CBM_abs_eV": 6.855591,
+  "gap_eV": 0.2617510000000003,
+  "E_F_abs_eV": 6.72472,
+  "VBM_minus_EF_eV": -0.13087999999999944,
+  "window_low_rel_eV": -1.1308799999999994,
+  "groups": {
+   "B-Te1": {
+    "elements": [
+     "Bi",
+     "Te"
+    ],
+    "distance_A": 3.07,
+    "n_bonds": 6,
+    "icohp_EF_mean_eV": -1.9642416666666669,
+    "window_mean_eV": 0.11020998438641942,
+    "orbital_classes": {
+     "cation_s-Te_s": {
+      "icohp_EF": -0.00497,
+      "window": -0.0031425669390738116,
+      "fraction_icohp_EF": 0.002530238556864608,
+      "fraction_window": -0.0285143579011436
+     },
+     "cation_s-Te_p": {
+      "icohp_EF": -0.072685,
+      "window": 0.08366226994884052,
+      "fraction_icohp_EF": 0.03700410251623824,
+      "fraction_window": 0.7591169748786369
+     },
+     "cation_p-Te_s": {
+      "icohp_EF": -0.3328216666666666,
+      "window": 0.026389148229353513,
+      "fraction_icohp_EF": 0.16944028441849904,
+      "fraction_window": 0.2394442606654185
+     },
+     "cation_p-Te_p": {
+      "icohp_EF": -1.5429200000000005,
+      "window": -0.0018516935751776442,
+      "fraction_icohp_EF": 0.78550415979025,
+      "fraction_window": -0.01680150474103341
+     },
+     "cation_d-Te_s": {
+      "icohp_EF": -0.00027000000000000006,
+      "window": -0.00011779084446216169,
+      "fraction_icohp_EF": 0.00013745762783771518,
+      "fraction_window": -0.0010687856015763706
+     },
+     "cation_d-Te_p": {
+      "icohp_EF": -0.010355000000000001,
+      "window": 0.005275196000265758,
+      "fraction_icohp_EF": 0.0052717545787390385,
+      "fraction_window": 0.04786495551773068
+     }
+    }
+   },
+   "A-Te2": {
+    "elements": [
+     "Sn",
+     "Te"
+    ],
+    "distance_A": 3.133,
+    "n_bonds": 6,
+    "icohp_EF_mean_eV": -1.6658983333333335,
+    "window_mean_eV": 0.22896285030894944,
+    "orbital_classes": {
+     "cation_s-Te_s": {
+      "icohp_EF": 0.0016566666666666667,
+      "window": 0.008923854561158726,
+      "fraction_icohp_EF": -0.0009944584453433032,
+      "fraction_window": 0.038975119977399754
+     },
+     "cation_p-Te_s": {
+      "icohp_EF": -0.41073166666666666,
+      "window": 0.013200669722942001,
+      "fraction_icohp_EF": 0.246552660776618,
+      "fraction_window": 0.05765419894594153
+     },
+     "cation_d-Te_s": {
+      "icohp_EF": 0.00041000000000000005,
+      "window": 2.6666666666666656e-05,
+      "fraction_icohp_EF": -0.00024611345830427827,
+      "fraction_window": 0.00011646722003453475
+     },
+     "cation_s-Te_p": {
+      "icohp_EF": -0.12539833333333333,
+      "window": 0.1878929204039598,
+      "fraction_icohp_EF": 0.07527370117624224,
+      "fraction_window": 0.8206262288857245
+     },
+     "cation_p-Te_p": {
+      "icohp_EF": -1.1267883333333335,
+      "window": 0.015981995548468582,
+      "fraction_icohp_EF": 0.6763848133989769,
+      "fraction_window": 0.06980169720504172
+     },
+     "cation_d-Te_p": {
+      "icohp_EF": -0.005018333333333334,
+      "window": 0.002931462361304893,
+      "fraction_icohp_EF": 0.0030123887111958613,
+      "fraction_window": 0.01280322269463952
+     }
+    }
+   },
+   "A-Te3": {
+    "elements": [
+     "Sn",
+     "Te"
+    ],
+    "distance_A": 3.15,
+    "n_bonds": 6,
+    "icohp_EF_mean_eV": -1.555555,
+    "window_mean_eV": 0.15400198591455705,
+    "orbital_classes": {
+     "cation_s-Te_s": {
+      "icohp_EF": 0.003795,
+      "window": 0.0075103790445817525,
+      "fraction_icohp_EF": -0.0024396437284441887,
+      "fraction_window": 0.048768066203695844
+     },
+     "cation_p-Te_s": {
+      "icohp_EF": -0.3706716666666667,
+      "window": 0.00860222045046841,
+      "fraction_icohp_EF": 0.23828901367464775,
+      "fraction_window": 0.05585785403599321
+     },
+     "cation_d-Te_s": {
+      "icohp_EF": 0.00057,
+      "window": -6.666666666666666e-06,
+      "fraction_icohp_EF": -0.0003664287022959651,
+      "fraction_window": -4.328948504836455e-05
+     },
+     "cation_s-Te_p": {
+      "icohp_EF": -0.12664,
+      "window": 0.18230314763138655,
+      "fraction_icohp_EF": 0.08141145764694915,
+      "fraction_window": 1.1837714075488057
+     },
+     "cation_p-Te_p": {
+      "icohp_EF": -1.0578966666666667,
+      "window": -0.04765723174539898,
+      "fraction_icohp_EF": 0.6800766714559541,
+      "fraction_window": -0.3094585531633341
+     },
+     "cation_d-Te_p": {
+      "icohp_EF": -0.004561666666666664,
+      "window": 0.003264575111288283,
+      "fraction_icohp_EF": 0.002932501047321801,
+      "fraction_window": 0.021198266320406577
+     }
+    }
+   },
+   "B-Te2": {
+    "elements": [
+     "Bi",
+     "Te"
+    ],
+    "distance_A": 3.257,
+    "n_bonds": 6,
+    "icohp_EF_mean_eV": -1.1202933333333334,
+    "window_mean_eV": 0.061758674838881054,
+    "orbital_classes": {
+     "cation_s-Te_s": {
+      "icohp_EF": 0.0038,
+      "window": 0.0005958823333997728,
+      "fraction_icohp_EF": -0.0033919687700840256,
+      "fraction_window": 0.00964856086945419
+     },
+     "cation_s-Te_p": {
+      "icohp_EF": -0.02678666666666667,
+      "window": 0.04877105142515442,
+      "fraction_icohp_EF": 0.023910404417890555,
+      "fraction_window": 0.7897036578649176
+     },
+     "cation_p-Te_s": {
+      "icohp_EF": -0.18139666666666673,
+      "window": 0.013519045578366869,
+      "fraction_icohp_EF": 0.16191890219228303,
+      "fraction_window": 0.21890116026025483
+     },
+     "cation_p-Te_p": {
+      "icohp_EF": -0.9134900000000002,
+      "window": -0.0057261165371071815,
+      "fraction_icohp_EF": 0.8154025136273835,
+      "fraction_window": -0.09271760691183456
+     },
+     "cation_d-Te_s": {
+      "icohp_EF": 0.0009433333333333335,
+      "window": -4.576307222111496e-05,
+      "fraction_icohp_EF": -0.0008420413701173503,
+      "fraction_window": -0.000740998286321781
+     },
+     "cation_d-Te_p": {
+      "icohp_EF": -0.0031383333333333337,
+      "window": 0.004614715633512719,
+      "fraction_icohp_EF": 0.0028013496465211494,
+      "fraction_window": 0.07472173982929212
+     }
+    }
+   },
+   "Te1...Te1": {
+    "elements": [
+     "Te",
+     "Te"
+    ],
+    "distance_A": 3.59,
+    "n_bonds": 3,
+    "icohp_EF_mean_eV": -0.2872433333333333,
+    "window_mean_eV": 0.1480764487409473,
+    "orbital_classes": {
+     "cation_s-Te_s": {
+      "icohp_EF": 0.00238,
+      "window": 0.0005534934555843461,
+      "fraction_icohp_EF": -0.008285657920694418,
+      "fraction_window": 0.0037378898554803713
+     },
+     "cation_p-Te_s": {
+      "icohp_EF": -0.00878,
+      "window": 0.017006650056474636,
+      "fraction_icohp_EF": 0.03056641871583907,
+      "fraction_window": 0.11485047217891456
+     },
+     "cation_s-Te_p": {
+      "icohp_EF": -0.00878,
+      "window": 0.017003597767590174,
+      "fraction_icohp_EF": 0.03056641871583907,
+      "fraction_window": 0.11482985925288605
+     },
+     "cation_p-Te_p": {
+      "icohp_EF": -0.27233,
+      "window": 0.11351700485017595,
+      "fraction_icohp_EF": 0.9480811855221475,
+      "fraction_window": 0.7666108001331701
+     }
+    }
+   }
+  },
+  "sumrule": {
+   "B-Te1": {
+    "I_total": 0.24239494319314336,
+    "I_orbital_sum": 0.24241027705800286,
+    "rel_diff_percent": 0.006325983808695885
+   },
+   "A-Te2": {
+    "I_total": -0.2138274506677298,
+    "I_orbital_sum": -0.2138207853298785,
+    "rel_diff_percent": 0.0031171572361160097
+   },
+   "A-Te3": {
+    "I_total": -0.133984221646402,
+    "I_orbital_sum": -0.13397822204504684,
+    "rel_diff_percent": 0.004477841705122711
+   },
+   "B-Te2": {
+    "I_total": -0.14185485349810634,
+    "I_orbital_sum": -0.14184618696432127,
+    "rel_diff_percent": 0.006109437619755398
+   },
+   "Te1...Te1": {
+    "I_total": -0.0213087422762607,
+    "I_orbital_sum": -0.02129274267490529,
+    "rel_diff_percent": 0.07508468190182051
+   }
+  },
+  "spilling": {
+   "abs_percent": 1.34,
+   "electrons_recovered": [
+    "88.0000",
+    "88"
+   ]
+  },
+  "cogito_total_COHP_antibonding_onset": {
+   "E_rel_eV": -2.849993302000001,
+   "E_minus_VBM_eV": -2.7191133020000016,
+   "sign_above": "positive(antibonding)"
+  }
+ },
+ "Pb2Sb2Te5": {
+  "VBM_abs_eV": 6.457251,
+  "CBM_abs_eV": 6.683706,
+  "gap_eV": 0.22645499999999963,
+  "E_F_abs_eV": 6.57048,
+  "VBM_minus_EF_eV": -0.11322899999999958,
+  "window_low_rel_eV": -1.1132289999999996,
+  "groups": {
+   "B-Te1": {
+    "elements": [
+     "Sb",
+     "Te"
+    ],
+    "distance_A": 3.017,
+    "n_bonds": 6,
+    "icohp_EF_mean_eV": -2.00666,
+    "window_mean_eV": 0.12064800494983707,
+    "orbital_classes": {
+     "cation_s-Te_s": {
+      "icohp_EF": -0.007324999999999999,
+      "window": -0.004080740083715369,
+      "fraction_icohp_EF": 0.0036503443533034987,
+      "fraction_window": -0.03382351896670033
+     },
+     "cation_s-Te_p": {
+      "icohp_EF": -0.10688833333333331,
+      "window": 0.16728214005713896,
+      "fraction_icohp_EF": 0.05326678826175501,
+      "fraction_window": 1.386530511852984
+     },
+     "cation_p-Te_s": {
+      "icohp_EF": -0.32273833333333335,
+      "window": 0.024733097867251325,
+      "fraction_icohp_EF": 0.1608335908092718,
+      "fraction_window": 0.2050021289414179
+     },
+     "cation_p-Te_p": {
+      "icohp_EF": -1.5695133333333333,
+      "window": -0.06728324011693569,
+      "fraction_icohp_EF": 0.7821521001730902,
+      "fraction_window": -0.5576821609682702
+     }
+    }
+   },
+   "B-Te2": {
+    "elements": [
+     "Sb",
+     "Te"
+    ],
+    "distance_A": 3.174,
+    "n_bonds": 6,
+    "icohp_EF_mean_eV": -1.2300966666666666,
+    "window_mean_eV": 0.19724067643345947,
+    "orbital_classes": {
+     "cation_s-Te_s": {
+      "icohp_EF": 0.004135,
+      "window": 0.002689909408012756,
+      "fraction_icohp_EF": -0.003361524433039138,
+      "fraction_window": 0.01363770119151977
+     },
+     "cation_s-Te_p": {
+      "icohp_EF": -0.053081666666666666,
+      "window": 0.11954511012557296,
+      "fraction_icohp_EF": 0.043152435174471385,
+      "fraction_window": 0.6060875083537971
+     },
+     "cation_p-Te_s": {
+      "icohp_EF": -0.19045333333333334,
+      "window": 0.012126269483755218,
+      "fraction_icohp_EF": 0.1548279403515713,
+      "fraction_window": 0.06147955737642231
+     },
+     "cation_p-Te_p": {
+      "icohp_EF": -0.9904499999999996,
+      "window": 0.06287637130423226,
+      "fraction_icohp_EF": 0.8051806226610914,
+      "fraction_window": 0.3187799415474224
+     }
+    }
+   },
+   "A-Te2": {
+    "elements": [
+     "Pb",
+     "Te"
+    ],
+    "distance_A": 3.202,
+    "n_bonds": 6,
+    "icohp_EF_mean_eV": -1.5317749999999999,
+    "window_mean_eV": 0.08420480144176472,
+    "orbital_classes": {
+     "cation_s-Te_s": {
+      "icohp_EF": 0.00462,
+      "window": 0.002934486545744467,
+      "fraction_icohp_EF": -0.003016108762709928,
+      "fraction_window": 0.03484939689304928
+     },
+     "cation_p-Te_s": {
+      "icohp_EF": -0.4021266666666667,
+      "window": 0.01195004102717426,
+      "fraction_icohp_EF": 0.2625233253360753,
+      "fraction_window": 0.14191638508213572
+     },
+     "cation_d-Te_s": {
+      "icohp_EF": 0.0007633333333333333,
+      "window": -1.833333333333336e-05,
+      "fraction_icohp_EF": -0.0004983325444881483,
+      "fraction_window": -0.0002177231347788704
+     },
+     "cation_s-Te_p": {
+      "icohp_EF": -0.06836333333333333,
+      "window": 0.0983495152149358,
+      "fraction_icohp_EF": 0.044630140414442944,
+      "fraction_window": 1.1679798958133456
+     },
+     "cation_p-Te_p": {
+      "icohp_EF": -1.056828333333333,
+      "window": -0.036767459305029525,
+      "fraction_icohp_EF": 0.6899370555945443,
+      "fraction_window": -0.4366432635133944
+     },
+     "cation_d-Te_p": {
+      "icohp_EF": -0.009725,
+      "window": 0.007770680187362956,
+      "fraction_icohp_EF": 0.006348843661764946,
+      "fraction_window": 0.0922831008958211
+     }
+    }
+   },
+   "A-Te3": {
+    "elements": [
+     "Pb",
+     "Te"
+    ],
+    "distance_A": 3.211,
+    "n_bonds": 6,
+    "icohp_EF_mean_eV": -1.4694200000000002,
+    "window_mean_eV": 0.11480849833898073,
+    "orbital_classes": {
+     "cation_s-Te_s": {
+      "icohp_EF": 0.004535,
+      "window": 0.002130936615507274,
+      "fraction_icohp_EF": -0.0030862517183650687,
+      "fraction_window": 0.018560791634217907
+     },
+     "cation_p-Te_s": {
+      "icohp_EF": -0.36966666666666664,
+      "window": 0.012304310976014888,
+      "fraction_icohp_EF": 0.25157318306996407,
+      "fraction_window": 0.10717247550512754
+     },
+     "cation_d-Te_s": {
+      "icohp_EF": 0.0010600000000000002,
+      "window": 2.7301109560826477e-05,
+      "fraction_icohp_EF": -0.0007213730587578773,
+      "fraction_window": 0.00023779693973714294
+     },
+     "cation_s-Te_p": {
+      "icohp_EF": -0.07214,
+      "window": 0.10147511956016209,
+      "fraction_icohp_EF": 0.04909420043282383,
+      "fraction_window": 0.8838641827763408
+     },
+     "cation_p-Te_p": {
+      "icohp_EF": -1.024185,
+      "window": -0.008599049531592571,
+      "fraction_icohp_EF": 0.69699949639994,
+      "fraction_window": -0.0748990680655297
+     },
+     "cation_d-Te_p": {
+      "icohp_EF": -0.008898333333333333,
+      "window": 0.0074375784997674525,
+      "fraction_icohp_EF": 0.006055677296711173,
+      "fraction_window": 0.06478247348734971
+     }
+    }
+   },
+   "Te1...Te1": {
+    "elements": [
+     "Te",
+     "Te"
+    ],
+    "distance_A": 3.576,
+    "n_bonds": 3,
+    "icohp_EF_mean_eV": -0.30088000000000004,
+    "window_mean_eV": 0.18000159770114932,
+    "orbital_classes": {
+     "cation_s-Te_s": {
+      "icohp_EF": 0.00238,
+      "window": 0.0005476133147299181,
+      "fraction_icohp_EF": -0.007910130284498803,
+      "fraction_window": 0.003042269189405209
+     },
+     "cation_p-Te_s": {
+      "icohp_EF": -0.010096666666666665,
+      "window": 0.018404059265165095,
+      "fraction_icohp_EF": 0.033557121332978807,
+      "fraction_window": 0.10224386616679228
+     },
+     "cation_s-Te_p": {
+      "icohp_EF": -0.01008,
+      "window": 0.018396919274466798,
+      "fraction_icohp_EF": 0.033501728263759634,
+      "fraction_window": 0.10220419990388414
+     },
+     "cation_p-Te_p": {
+      "icohp_EF": -0.28333,
+      "window": 0.14265967251345418,
+      "fraction_icohp_EF": 0.9416710981122042,
+      "fraction_window": 0.7925467014482133
+     }
+    }
+   }
+  },
+  "sumrule": {
+   "B-Te1": {
+    "I_total": 0.29438094877416787,
+    "I_orbital_sum": 0.29437828184173814,
+    "rel_diff_percent": 0.0009059459998462597
+   },
+   "B-Te2": {
+    "I_total": -0.1146715108630656,
+    "I_orbital_sum": -0.11467017739685068,
+    "rel_diff_percent": 0.0011628574568206252
+   },
+   "A-Te2": {
+    "I_total": -0.28824079529599345,
+    "I_orbital_sum": -0.28825946182977863,
+    "rel_diff_percent": 0.006476020774926964
+   },
+   "A-Te3": {
+    "I_total": -0.19043353398445295,
+    "I_orbital_sum": -0.19046019932230412,
+    "rel_diff_percent": 0.014002438170028247
+   },
+   "Te1...Te1": {
+    "I_total": -0.012604078134343222,
+    "I_orbital_sum": -0.012599411999202698,
+    "rel_diff_percent": 0.03702083635779768
+   }
+  },
+  "spilling": {
+   "abs_percent": 1.82,
+   "electrons_recovered": [
+    "68.0000",
+    "68"
+   ]
+  },
+  "cogito_total_COHP_antibonding_onset": {
+   "E_rel_eV": -2.877473990261299,
+   "E_minus_VBM_eV": -2.7642449902612993,
+   "sign_above": "positive(antibonding)"
+  }
+ },
+ "Pb2Bi2Te5": {
+  "VBM_abs_eV": 6.060719,
+  "CBM_abs_eV": 6.546583,
+  "gap_eV": 0.4858640000000003,
+  "E_F_abs_eV": 6.15927,
+  "VBM_minus_EF_eV": -0.0985510000000005,
+  "window_low_rel_eV": -1.0985510000000005,
+  "groups": {
+   "B-Te1": {
+    "elements": [
+     "Bi",
+     "Te"
+    ],
+    "distance_A": 3.075,
+    "n_bonds": 6,
+    "icohp_EF_mean_eV": -1.9683000000000002,
+    "window_mean_eV": 0.0734844029632582,
+    "orbital_classes": {
+     "cation_s-Te_s": {
+      "icohp_EF": -0.0045,
+      "window": -0.004646400305627532,
+      "fraction_icohp_EF": 0.0022862368541380885,
+      "fraction_window": -0.06322974833109425
+     },
+     "cation_s-Te_p": {
+      "icohp_EF": -0.06720666666666668,
+      "window": 0.12502356986246768,
+      "fraction_icohp_EF": 0.034144524039357145,
+      "fraction_window": 1.7013619873182992
+     },
+     "cation_p-Te_s": {
+      "icohp_EF": -0.33799,
+      "window": 0.03557694731247094,
+      "fraction_icohp_EF": 0.17171670985114057,
+      "fraction_window": 0.4841428368174839
+     },
+     "cation_p-Te_p": {
+      "icohp_EF": -1.54823,
+      "window": -0.09070303368546946,
+      "fraction_icohp_EF": 0.7865823299293806,
+      "fraction_window": -1.2343168077560687
+     },
+     "cation_d-Te_s": {
+      "icohp_EF": -0.00023999999999999998,
+      "window": -0.00036475519899010074,
+      "fraction_icohp_EF": 0.00012193263222069805,
+      "fraction_window": -0.004963709090383116
+     },
+     "cation_d-Te_p": {
+      "icohp_EF": -0.010133333333333328,
+      "window": 0.008592904591057078,
+      "fraction_icohp_EF": 0.005148266693762804,
+      "fraction_window": 0.11693508070486038
+     }
+    }
+   },
+   "A-Te2": {
+    "elements": [
+     "Pb",
+     "Te"
+    ],
+    "distance_A": 3.21,
+    "n_bonds": 6,
+    "icohp_EF_mean_eV": -1.5325049999999998,
+    "window_mean_eV": 0.13192834552521426,
+    "orbital_classes": {
+     "cation_s-Te_s": {
+      "icohp_EF": 0.0038499999999999997,
+      "window": 0.0034643987774898694,
+      "fraction_icohp_EF": -0.0025122267137790743,
+      "fraction_window": 0.026259700018960296
+     },
+     "cation_p-Te_s": {
+      "icohp_EF": -0.4011,
+      "window": 0.016726359643877507,
+      "fraction_icohp_EF": 0.26172834672643813,
+      "fraction_window": 0.1267836686444366
+     },
+     "cation_d-Te_s": {
+      "icohp_EF": 0.0007566666666666668,
+      "window": -4.615550461763343e-05,
+      "fraction_icohp_EF": -0.000493744990500303,
+      "fraction_window": -0.0003498528268044728
+     },
+     "cation_s-Te_p": {
+      "icohp_EF": -0.06392833333333332,
+      "window": 0.13270549451863664,
+      "fraction_icohp_EF": 0.04171492643308396,
+      "fraction_window": 1.00589069005852
+     },
+     "cation_p-Te_p": {
+      "icohp_EF": -1.063001666666667,
+      "window": -0.03180459391402566,
+      "fraction_icohp_EF": 0.6936366711147222,
+      "fraction_window": -0.24107475756941965
+     },
+     "cation_d-Te_p": {
+      "icohp_EF": -0.009083333333333332,
+      "window": 0.010871819679755507,
+      "fraction_icohp_EF": 0.005927114974067512,
+      "fraction_window": 0.08240700386618337
+     }
+    }
+   },
+   "A-Te3": {
+    "elements": [
+     "Pb",
+     "Te"
+    ],
+    "distance_A": 3.219,
+    "n_bonds": 6,
+    "icohp_EF_mean_eV": -1.4669916666666667,
+    "window_mean_eV": 0.13215951149425284,
+    "orbital_classes": {
+     "cation_s-Te_s": {
+      "icohp_EF": 0.004479999999999999,
+      "window": 0.0026946651385290027,
+      "fraction_icohp_EF": -0.003053868744994006,
+      "fraction_window": 0.020389490760535874
+     },
+     "cation_p-Te_s": {
+      "icohp_EF": -0.3692216666666666,
+      "window": 0.013394457909773456,
+      "fraction_icohp_EF": 0.2516862740642698,
+      "fraction_window": 0.10135069173856574
+     },
+     "cation_d-Te_s": {
+      "icohp_EF": 0.0010433333333333334,
+      "window": 3.265178393462239e-05,
+      "fraction_icohp_EF": -0.0007112060395707769,
+      "fraction_window": 0.00024706344299738357
+     },
+     "cation_s-Te_p": {
+      "icohp_EF": -0.06810999999999998,
+      "window": 0.13583392382565948,
+      "fraction_icohp_EF": 0.046428348263737,
+      "fraction_window": 1.0278028595131907
+     },
+     "cation_p-Te_p": {
+      "icohp_EF": -1.026676666666667,
+      "window": -0.03068883722011827,
+      "fraction_icohp_EF": 0.6998517373990992,
+      "fraction_window": -0.23221058305328876
+     },
+     "cation_d-Te_p": {
+      "icohp_EF": -0.008508333333333335,
+      "window": 0.010883635173742618,
+      "fraction_icohp_EF": 0.0057998511693431575,
+      "fraction_window": 0.08235226546078683
+     }
+    }
+   },
+   "B-Te2": {
+    "elements": [
+     "Bi",
+     "Te"
+    ],
+    "distance_A": 3.255,
+    "n_bonds": 6,
+    "icohp_EF_mean_eV": -1.1451533333333332,
+    "window_mean_eV": 0.16781514583748605,
+    "orbital_classes": {
+     "cation_s-Te_s": {
+      "icohp_EF": 0.00352,
+      "window": 0.0013658578499767475,
+      "fraction_icohp_EF": -0.0030738241749285397,
+      "fraction_window": 0.00813906184188797
+     },
+     "cation_s-Te_p": {
+      "icohp_EF": -0.024246666666666663,
+      "window": 0.07781104498040002,
+      "fraction_icohp_EF": 0.02117329265949829,
+      "fraction_window": 0.4636711697986608
+     },
+     "cation_p-Te_s": {
+      "icohp_EF": -0.18862833333333331,
+      "window": 0.01570308889774767,
+      "fraction_icohp_EF": 0.16471884405581785,
+      "fraction_window": 0.0935737285176554
+     },
+     "cation_p-Te_p": {
+      "icohp_EF": -0.9337499999999999,
+      "window": 0.06569767061989241,
+      "fraction_icohp_EF": 0.8153929895850919,
+      "fraction_window": 0.39148832658712895
+     },
+     "cation_d-Te_s": {
+      "icohp_EF": 0.0009433333333333334,
+      "window": 3.282217128430004e-05,
+      "fraction_icohp_EF": -0.0008237615923340688,
+      "fraction_window": 0.00019558527402577464
+     },
+     "cation_d-Te_p": {
+      "icohp_EF": -0.0029950000000000007,
+      "window": 0.0071833726330476425,
+      "fraction_icohp_EF": 0.0026153702852019824,
+      "fraction_window": 0.04280527003208695
+     }
+    }
+   },
+   "Te1...Te1": {
+    "elements": [
+     "Te",
+     "Te"
+    ],
+    "distance_A": 3.608,
+    "n_bonds": 3,
+    "icohp_EF_mean_eV": -0.27384,
+    "window_mean_eV": 0.2550183936615508,
+    "orbital_classes": {
+     "cation_s-Te_s": {
+      "icohp_EF": 0.0022833333333333334,
+      "window": 0.0009778809381436454,
+      "fraction_icohp_EF": -0.008338202356607266,
+      "fraction_window": 0.0038345506145782016
+     },
+     "cation_p-Te_s": {
+      "icohp_EF": -0.00812,
+      "window": 0.02557285974353865,
+      "fraction_icohp_EF": 0.029652351738241312,
+      "fraction_window": 0.1002784911957285
+     },
+     "cation_s-Te_p": {
+      "icohp_EF": -0.008126666666666667,
+      "window": 0.025559526410205317,
+      "fraction_icohp_EF": 0.02967669685461097,
+      "fraction_window": 0.10022620738536528
+     },
+     "cation_p-Te_p": {
+      "icohp_EF": -0.2598866666666667,
+      "window": 0.20290111912829722,
+      "fraction_icohp_EF": 0.9490456714383098,
+      "fraction_window": 0.7956332726241647
+     }
+    }
+   }
+  },
+  "sumrule": {
+   "B-Te1": {
+    "I_total": 0.04960761012557313,
+    "I_orbital_sum": 0.04960761012557306,
+    "rel_diff_percent": 1.3987559340880586e-13
+   },
+   "A-Te2": {
+    "I_total": -0.3232820829180787,
+    "I_orbital_sum": -0.3232907494518637,
+    "rel_diff_percent": 0.002680796197172129
+   },
+   "A-Te3": {
+    "I_total": -0.2757281562686864,
+    "I_orbital_sum": -0.275752822403827,
+    "rel_diff_percent": 0.008945816587746565
+   },
+   "B-Te2": {
+    "I_total": -0.23332881602551325,
+    "I_orbital_sum": -0.23336748255929834,
+    "rel_diff_percent": 0.016571692448336187
+   },
+   "Te1...Te1": {
+    "I_total": -0.04953674108032688,
+    "I_orbital_sum": -0.04953674108032689,
+    "rel_diff_percent": 2.801514089372728e-14
+   }
+  },
+  "spilling": {
+   "abs_percent": 1.53,
+   "electrons_recovered": [
+    "88.0000",
+    "88"
+   ]
+  },
+  "cogito_total_COHP_antibonding_onset": {
+   "E_rel_eV": -2.4608520486544467,
+   "E_minus_VBM_eV": -2.3623010486544462,
+   "sign_above": "positive(antibonding)"
+  }
+ }
+}

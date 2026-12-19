@@ -1,0 +1,5 @@
+﻿material,PBE_gap_eV_noSOC,E_VBM_minus_E_F_eV,abs_charge_spilling_percent,B_short_over_long_ICOHP,A_Te2_over_Te3_ICOHP,Te1-Te1_ICOHP_at_EF_eV
+Sn2Sb2Te5,0.0268,-0.0131,1.57,1.658,1.078,-0.303
+Sn2Bi2Te5,0.2618,-0.1309,1.34,1.753,1.071,-0.287
+Pb2Sb2Te5,0.2265,-0.1132,1.82,1.631,1.042,-0.301
+Pb2Bi2Te5,0.4859,-0.0986,1.53,1.719,1.045,-0.274

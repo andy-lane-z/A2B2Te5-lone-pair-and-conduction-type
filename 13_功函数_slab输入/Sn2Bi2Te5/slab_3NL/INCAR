@@ -1,0 +1,37 @@
+SYSTEM   = Sn2Bi2Te5 (0001) slab 3NL, vac 20 A, PBE+SOC, work function
+# ---- 电子结构：与体相 HSE 能带同一套 ENCUT/POTCAR，泛函用 PBE（只为得到静电势差 ΔV）
+ISTART   = 0
+ICHARG   = 2
+PREC     = Accurate
+ENCUT    = 370
+GGA      = PE
+LASPH    = .TRUE.
+LREAL    = .FALSE.
+ALGO     = Normal
+EDIFF    = 1E-6
+NELM     = 200
+NELMIN   = 6
+ISMEAR   = 0
+SIGMA    = 0.01
+# ---- 单点，冻结体相几何（vdW 解理面弛豫很小，第一轮不弛豫）
+IBRION   = -1
+NSW      = 0
+ISYM     = 0
+# ---- SOC（与体相一致；只要 ΔV 可关 SOC 省时，ΔV 几乎不变）
+LSORBIT  = .TRUE.
+GGA_COMPAT = .FALSE.
+LMAXMIX  = 4
+SAXIS    = 0 0 1
+MAGMOM   = 81*0
+# ---- 输出：LVHAR 只写静电势 (Hartree+离子) 到 LOCPOT，功函数标准做法
+LVHAR    = .TRUE.
+LCHARG   = .FALSE.
+LWAVE    = .FALSE.
+LORBIT   = 11
+NEDOS    = 3001
+# ---- slab 上下对称、无净偶极，默认不加偶极修正；若改成非对称表面再打开：
+# LDIPOL = .TRUE.
+# IDIPOL = 3
+# ---- 并行按集群调整
+# NCORE  = 8
+# KPAR   = 4

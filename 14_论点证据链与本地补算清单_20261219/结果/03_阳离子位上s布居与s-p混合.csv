@@ -1,0 +1,9 @@
+﻿material,element,site,mulliken_s,onsite_s_occupation,s_orbital_energy_eV,onsite_s-p_mixing
+Sn2Sb2Te5,Sb,B,1.955,2.239,-12.26,0.1204
+Sn2Sb2Te5,Sn,A,1.901,2.135,-9.85,0.0063
+Sn2Bi2Te5,Bi,B,1.978,2.198,-13.98,0.1017
+Sn2Bi2Te5,Sn,A,1.91,2.144,-9.98,0.0077
+Pb2Sb2Te5,Sb,B,1.959,2.243,-12.45,0.1158
+Pb2Sb2Te5,Pb,A,1.956,2.152,-11.37,0.004
+Pb2Bi2Te5,Bi,B,1.98,2.202,-14.18,0.0986
+Pb2Bi2Te5,Pb,A,1.958,2.156,-11.52,0.0014

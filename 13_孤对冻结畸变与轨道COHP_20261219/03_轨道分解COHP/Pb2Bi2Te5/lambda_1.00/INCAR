@@ -1,0 +1,33 @@
+SYSTEM = Pb2Bi2Te5_B PBE ELF+Bader on PBE-D3 geometry
+
+
+PREC   = Accurate
+ENCUT  = 370
+GGA    = PE
+EDIFF  = 1E-6
+NELM   = 150
+NELMIN = 6
+ALGO   = Normal
+
+ISMEAR = -5
+
+ISPIN  = 1
+
+IBRION = -1
+
+LREAL  = .FALSE.
+LASPH  = .TRUE.
+
+LCHARG = .TRUE.
+LAECHG = .TRUE.
+LELF   = .TRUE.
+
+NPAR   = 1
+ISYM   = 0
+LWAVE  = .TRUE.
+LCHARG = .TRUE.
+NBANDS = 64
+ISTART = 0
+ICHARG = 2
+NSW    = 0
+IBRION = -1

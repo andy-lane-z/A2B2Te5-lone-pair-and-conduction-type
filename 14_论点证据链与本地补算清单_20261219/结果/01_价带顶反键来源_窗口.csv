@@ -1,0 +1,13 @@
+﻿material,window_eV,grid_points_in_window,total_antibonding_eV_per_cell,A_s-Te_p_eV_per_cell,B_s-Te_p_eV_per_cell,Te1-Te1_eV_per_cell,cation_s-Te_p_percent,A_share_of_cation_s-p_percent,A_element,B_element,A_s-p_per_bond_eV,B_s-p_per_bond_eV,reliable
+Sn2Sb2Te5,0.2,5,0.122,0.031,0.023,0.009,44.4,57.8,Sn,Sb,0.0026,0.0019,False
+Sn2Sb2Te5,0.5,11,0.627,0.285,0.158,0.059,70.6,64.4,Sn,Sb,0.0238,0.0131,True
+Sn2Sb2Te5,1.0,21,3.401,1.696,1.057,0.299,80.9,61.6,Sn,Sb,0.1413,0.0881,True
+Sn2Bi2Te5,0.2,7,0.205,0.118,0.034,0.025,74.0,77.8,Sn,Bi,0.0098,0.0028,False
+Sn2Bi2Te5,0.5,13,1.277,0.831,0.173,0.129,78.7,82.8,Sn,Bi,0.0693,0.0144,True
+Sn2Bi2Te5,1.0,23,3.774,2.221,0.795,0.444,79.9,73.7,Sn,Bi,0.1851,0.0662,True
+Pb2Sb2Te5,0.2,7,0.091,0.021,0.038,0.017,65.6,35.5,Pb,Sb,0.0018,0.0032,False
+Pb2Sb2Te5,0.5,13,0.719,0.183,0.351,0.119,74.3,34.3,Pb,Sb,0.0153,0.0292,True
+Pb2Sb2Te5,1.0,23,3.641,1.199,1.721,0.54,80.2,41.1,Pb,Sb,0.0999,0.1434,True
+Pb2Bi2Te5,0.2,6,0.048,0.01,0.014,0.016,50.4,41.3,Pb,Bi,0.0008,0.0012,False
+Pb2Bi2Te5,0.5,12,0.68,0.259,0.192,0.168,66.4,57.5,Pb,Bi,0.0216,0.016,True
+Pb2Bi2Te5,1.0,22,3.797,1.611,1.217,0.765,74.5,57.0,Pb,Bi,0.1343,0.1014,True

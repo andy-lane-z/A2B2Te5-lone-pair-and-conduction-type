@@ -1,0 +1,5 @@
+﻿material,delta_B_A,E_lambda0_minus_E1_meV_per_B,E(0.5)/E(0)_harmonic=0.25,Fz_B_lambda0_eV_per_A,k_from_energy_eV_per_A2,k_from_force_eV_per_A2,thermal_rms_300K_A,DeltaELF_B_lambda1,DeltaELF_B_lambda0,DeltaELF_retained_at_lambda0,shell_odd_retained_at_lambda0,"shell_odd_max_at_r_A(lambda0,lambda1)",max_abs_DeltaELF_A
+Sn2Sb2Te5,0.1393,75.86,0.2545,1.0777,7.82,7.74,0.058,0.1165,0.0906,0.778,0.766,"1.25,1.25",0.0042
+Sn2Bi2Te5,0.1587,96.13,0.2526,1.1993,7.64,7.56,0.058,0.0538,0.0448,0.833,0.811,"1.30,1.30",0.0061
+Pb2Sb2Te5,0.1371,71.91,0.2518,1.0416,7.65,7.6,0.058,0.1103,0.088,0.798,0.778,"1.20,1.25",0.0017
+Pb2Bi2Te5,0.1551,91.41,0.2531,1.167,7.6,7.52,0.059,0.0527,0.0456,0.864,0.841,"1.25,1.25",0.002

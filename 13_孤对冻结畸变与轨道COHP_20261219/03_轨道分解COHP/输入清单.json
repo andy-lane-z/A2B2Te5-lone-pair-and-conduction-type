@@ -1,0 +1,202 @@
+[
+ {
+  "material": "Sn2Sb2Te5",
+  "lambda": "1.00",
+  "dir": "Sn2Sb2Te5/lambda_1.00",
+  "NBANDS": 64,
+  "potcar": [
+   "Sb",
+   "Te",
+   "Sn_d"
+  ],
+  "lobster_basis": [
+   [
+    "Sb",
+    "5s 5p"
+   ],
+   [
+    "Te",
+    "5s 5p"
+   ],
+   [
+    "Sn",
+    "4d 5s 5p"
+   ]
+  ]
+ },
+ {
+  "material": "Sn2Sb2Te5",
+  "lambda": "0.00",
+  "dir": "Sn2Sb2Te5/lambda_0.00",
+  "NBANDS": 64,
+  "potcar": [
+   "Sb",
+   "Te",
+   "Sn_d"
+  ],
+  "lobster_basis": [
+   [
+    "Sb",
+    "5s 5p"
+   ],
+   [
+    "Te",
+    "5s 5p"
+   ],
+   [
+    "Sn",
+    "4d 5s 5p"
+   ]
+  ]
+ },
+ {
+  "material": "Sn2Bi2Te5",
+  "lambda": "1.00",
+  "dir": "Sn2Bi2Te5/lambda_1.00",
+  "NBANDS": 64,
+  "potcar": [
+   "Bi_d",
+   "Te",
+   "Sn_d"
+  ],
+  "lobster_basis": [
+   [
+    "Bi",
+    "5d 6s 6p"
+   ],
+   [
+    "Te",
+    "5s 5p"
+   ],
+   [
+    "Sn",
+    "4d 5s 5p"
+   ]
+  ]
+ },
+ {
+  "material": "Sn2Bi2Te5",
+  "lambda": "0.00",
+  "dir": "Sn2Bi2Te5/lambda_0.00",
+  "NBANDS": 64,
+  "potcar": [
+   "Bi_d",
+   "Te",
+   "Sn_d"
+  ],
+  "lobster_basis": [
+   [
+    "Bi",
+    "5d 6s 6p"
+   ],
+   [
+    "Te",
+    "5s 5p"
+   ],
+   [
+    "Sn",
+    "4d 5s 5p"
+   ]
+  ]
+ },
+ {
+  "material": "Pb2Sb2Te5",
+  "lambda": "1.00",
+  "dir": "Pb2Sb2Te5/lambda_1.00",
+  "NBANDS": 64,
+  "potcar": [
+   "Sb",
+   "Te",
+   "Pb_d"
+  ],
+  "lobster_basis": [
+   [
+    "Sb",
+    "5s 5p"
+   ],
+   [
+    "Te",
+    "5s 5p"
+   ],
+   [
+    "Pb",
+    "5d 6s 6p"
+   ]
+  ]
+ },
+ {
+  "material": "Pb2Sb2Te5",
+  "lambda": "0.00",
+  "dir": "Pb2Sb2Te5/lambda_0.00",
+  "NBANDS": 64,
+  "potcar": [
+   "Sb",
+   "Te",
+   "Pb_d"
+  ],
+  "lobster_basis": [
+   [
+    "Sb",
+    "5s 5p"
+   ],
+   [
+    "Te",
+    "5s 5p"
+   ],
+   [
+    "Pb",
+    "5d 6s 6p"
+   ]
+  ]
+ },
+ {
+  "material": "Pb2Bi2Te5",
+  "lambda": "1.00",
+  "dir": "Pb2Bi2Te5/lambda_1.00",
+  "NBANDS": 64,
+  "potcar": [
+   "Bi_d",
+   "Te",
+   "Pb_d"
+  ],
+  "lobster_basis": [
+   [
+    "Bi",
+    "5d 6s 6p"
+   ],
+   [
+    "Te",
+    "5s 5p"
+   ],
+   [
+    "Pb",
+    "5d 6s 6p"
+   ]
+  ]
+ },
+ {
+  "material": "Pb2Bi2Te5",
+  "lambda": "0.00",
+  "dir": "Pb2Bi2Te5/lambda_0.00",
+  "NBANDS": 64,
+  "potcar": [
+   "Bi_d",
+   "Te",
+   "Pb_d"
+  ],
+  "lobster_basis": [
+   [
+    "Bi",
+    "5d 6s 6p"
+   ],
+   [
+    "Te",
+    "5s 5p"
+   ],
+   [
+    "Pb",
+    "5d 6s 6p"
+   ]
+  ]
+ }
+]
