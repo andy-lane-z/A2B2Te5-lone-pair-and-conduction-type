@@ -1,0 +1,8 @@
+COHPstartEnergy -10
+COHPendEnergy   5
+basisSet pbeVaspFit2015
+basisfunctions Sb 5s 5p
+basisfunctions Te 5s 5p
+basisfunctions Pb 5d 6s 6p
+cohpGenerator from 2.8 to 3.7 orbitalWise
+COHPSteps 3001
