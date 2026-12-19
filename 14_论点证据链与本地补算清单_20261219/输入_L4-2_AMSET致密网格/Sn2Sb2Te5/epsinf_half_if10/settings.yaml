@@ -1,0 +1,74 @@
+doping:
+- 1.0e+20
+- -1.0e+20
+temperatures:
+- 300
+scattering_type:
+- ADP
+- IMP
+- POP
+deformation_potential: deformation.h5
+interpolation_factor: 10
+pop_frequency: 2.05
+high_frequency_dielectric:
+- - 50.383778
+  - 1.35e-05
+  - -7.0e-06
+- - 1.35e-05
+  - 50.3837595
+  - -2.5e-06
+- - -7.0e-06
+  - 5.5e-05
+  - 36.19108
+static_dielectric:
+- - 391.81417
+  - -0.000387
+  - 0.00040699999999999997
+- - -0.000387
+  - 391.83405999999997
+  - 0.000479
+- - 0.00040699999999999997
+  - 0.000594
+  - 127.137834
+bandgap: 0.1352
+elastic_constant:
+- - 83.434
+  - 18.26
+  - 29.841
+  - -21.924
+  - 0
+  - 0
+- - 18.26
+  - 83.434
+  - 29.841
+  - 21.924
+  - 0
+  - 0
+- - 29.841
+  - 29.841
+  - 57.588
+  - 0
+  - 0
+  - 0
+- - -21.924
+  - 21.924
+  - 0
+  - 44.3
+  - 0
+  - 0
+- - 0
+  - 0
+  - 0
+  - 0
+  - 44.301
+  - -21.924
+- - 0
+  - 0
+  - 0
+  - 0
+  - -21.924
+  - 32.587
+soc: true
+nworkers: 24
+cache_wavefunction: false
+wavefunction_coefficients: wavefunction.h5

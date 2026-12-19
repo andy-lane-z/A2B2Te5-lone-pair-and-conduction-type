@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+"""L4-2 input generator: rerun AMSET on the dense PBE+SOC mesh (task sheet section 9).
+
+Why: the AMSET results in 05_SOC_AMSET补算 were interpolated from a Gamma 12x12x2
+PBE+SOC calculation, which samples only the kz = 0 and kz = 1/2 planes.  The dense
+28x28x7 (Sb) / 28x28x6 (Bi) PBE+SOC calculation in A2B2Te5_SOC_dense puts the band
+edges at kz = 1/7 - 3/7.  The two calculations use the same INCAR (apart from
+LCHARG), POTCAR and POSCAR, so the k mesh is the only difference.  This script
+checks that, then writes:
+
+  输入_L4-2_AMSET致密网格/
+    manifest.json                       hashes, meshes, cluster paths, run list
+    submit_vasp.sh / submit_amset_wave.sh / submit_amset_run.sh   (ASCII templates)
+    <m>/dft_coarse/{INCAR,KPOINTS,POSCAR}   the original 12x12x2 base (for R0)
+    <m>/dft_dense/{INCAR,KPOINTS,POSCAR}    the dense base (only if its WAVECAR is gone)
+    <m>/R0_coarse/settings.yaml          original settings.yaml, byte copy
+    <m>/dense_if10/settings.yaml         original settings, interpolation_factor 10
+    <m>/dense_if20/settings.yaml         same, interpolation_factor 20
+    Pb2Bi2Te5/conv_if{5,10,20}/settings.yaml   convergence test, +-1e20 cm-3, 300 K
+    {Sn2Sb2Te5,Pb2Bi2Te5}/epsinf_half_if{10,20}/settings.yaml   optional: eps_inf x 0.5
+
+Every settings.yaml is the original with only the listed keys changed; the script
+re-reads each file it writes and asserts that.  POTCAR is not copied: use the one in
+the dense run directory (its sha256 equals the one recorded for the 12x12x2 run).
+
+Usage:  python 14_论点证据链与本地补算清单_20261219/脚本/make_amset_dense.py [repo_root]
+"""
+import hashlib
+import json
+import shutil
+import sys
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
+HERE = ROOT / "14_论点证据链与本地补算清单_20261219"
+OUT = HERE / "输入_L4-2_AMSET致密网格"
+MATS = ["Sn2Sb2Te5", "Sn2Bi2Te5", "Pb2Sb2Te5", "Pb2Bi2Te5"]
+CLUSTER_DENSE = "/public/home/wangchao/ke_soc_dense_20261008/{m}/ke-dft-cpu/step3_uniform"
+
+CONV_MAT = "Pb2Bi2Te5"                 # largest AMSET / BoltzTraP2 mismatch (electron S 58 vs 101)
+EPS_MATS = ["Sn2Sb2Te5", "Pb2Bi2Te5"]  # optional eps_inf sensitivity
+SHORT = {"doping": [1.0e20, -1.0e20], "temperatures": [300]}
+
+
+def sha(p):
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def incar_dict(p):
+    d = {}
+    for line in Path(p).read_text().splitlines():
+        line = line.split("#")[0].split("!")[0].strip()
+        if "=" in line:
+            k, v = line.split("=", 1)
+            d[k.strip().upper()] = v.strip()
+    return d
+
+
+def poscar_block(p):
+    lines = Path(p).read_text().splitlines()
+    n = sum(int(x) for x in lines[6].split())
+    return [l.split()[:3] for l in lines[1:5]] + [lines[5].split(), lines[6].split()] + \
+           [l.split()[:3] for l in lines[8:8 + n]]
+
+
+def mesh(p):
+    lines = Path(p).read_text().splitlines()
+    assert lines[2].strip().lower().startswith("g"), (p, lines[2])
+    return [int(x) for x in lines[3].split()[:3]]
+
+
+def num(x):
+    """settings.yaml writes some numbers as e.g. -1e-05; PyYAML (YAML 1.1) reads those as
+    strings, AMSET's loader (ruamel, YAML 1.2) as floats.  Compare and scale as floats."""
+    return float(x) if isinstance(x, str) else x
+
+
+def numeric(v):
+    return [numeric(x) for x in v] if isinstance(v, list) else num(v)
+
+
+def replace_block(text, key, value):
+    """Replace one top-level key of settings.yaml in place; every other line is kept verbatim."""
+    lines = text.splitlines(keepends=True)
+    i = [n for n, l in enumerate(lines) if l.startswith(key + ":")]
+    assert len(i) == 1, key
+    j = i[0] + 1
+    while j < len(lines) and (lines[j].startswith((" ", "-")) or not lines[j].strip()):
+        j += 1
+    snippet = yaml.safe_dump({key: value}, sort_keys=False, default_flow_style=False)
+    return "".join(lines[:i[0]]) + snippet + "".join(lines[j:])
+
+
+def write_settings(path, base_text, changes):
+    base = yaml.safe_load(base_text)
+    text = base_text
+    for k, v in changes.items():
+        text = replace_block(text, k, v)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+    back = yaml.safe_load(path.read_text())
+    assert set(back) == set(base), path
+    for k in base:
+        if k in changes:
+            assert numeric(back[k]) == numeric(changes[k]), (path, k)
+        else:
+            assert back[k] == base[k], (path, k)
+    # unchanged keys must be byte-identical lines
+    kept = [l for l in base_text.splitlines() if l.startswith(tuple(f"{k}:" for k in base if k not in changes))]
+    assert all(l in text.splitlines() for l in kept), path
+    return sorted(changes)
+
+
+TEMPLATE_HEAD = """#!/bin/bash
+#SBATCH --partition=cpu192
+#SBATCH --job-name={job}
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=24
+#SBATCH --output=queue.out
+#SBATCH --error=queue.err
+#SBATCH --qos=regular
+# L4-2 template. Same cluster settings as 05_SOC_AMSET补算/<m>/04_AMSET输运/submit.sh.
+# Submit from an ASCII-only path. Replace {job} with e.g. Pb2Bi2Te5-L42-conv_if10.
+cd $SLURM_SUBMIT_DIR
+"""
+AMSET_ENV = """source /public/home/wangchao/miniconda3/etc/profile.d/conda.sh
+conda activate amset_clean
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+echo "[amset] env=$CONDA_DEFAULT_ENV which=$(which amset)"
+amset --version || true
+"""
+TEMPLATES = {
+    "submit_vasp.sh": TEMPLATE_HEAD + """# VASP: copy the module/mpirun lines from the dense run's own submit.sh
+# (A2B2Te5_SOC_dense/materials/<m>/ke-dft-cpu/result/step3_uniform/submit.sh);
+# HanHai 6.4.3, no OMPI_MCA_* overrides. POTCAR: the dense run's POTCAR (sha256 in manifest.json).
+""",
+    "submit_amset_wave.sh": TEMPLATE_HEAD + AMSET_ENV + """# Run in a NEW directory that holds WAVECAR, vasprun.xml, POTCAR, POSCAR (symlinks are fine).
+amset wave > amset_wave.log 2>&1
+ls -l wavefunction.h5 >> amset_wave.log
+sha256sum wavefunction.h5 >> amset_wave.log
+""",
+    "submit_amset_run.sh": TEMPLATE_HEAD + AMSET_ENV + """# Run directory: settings.yaml (from this folder), vasprun.xml of the matching DFT run,
+# wavefunction.h5 made from that same run, deformation.h5 (sha256 in manifest.json).
+amset run > amset.log 2>&1 && cp "$(ls -t transport_*.json | head -1)" transport.json
+""",
+}
+
+
+def main():
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir(parents=True)
+    man = {"purpose": "L4-2: AMSET on the dense PBE+SOC mesh; R0 reproduces the 12x12x2 result first",
+           "short_conditions": SHORT, "materials": {}}
+    for m in MATS:
+        amset = ROOT / "05_SOC_AMSET补算" / m / "04_AMSET输运"
+        snap = amset / "本次输入快照"
+        dense = ROOT / "A2B2Te5_SOC_dense/materials" / m / "ke-dft-cpu/result/step3_uniform"
+        deform = ROOT / "05_SOC_AMSET补算" / m / "03_SOC形变势/deformation.h5"
+        seed = json.loads((ROOT / "05_SOC_AMSET补算" / m / "01_结构与输入/seed_manifest.json").read_text())
+
+        # ---- the two base calculations differ only in the k mesh (and LCHARG)
+        ic, idn = incar_dict(snap / "INCAR"), incar_dict(dense / "INCAR")
+        diff = {k for k in set(ic) | set(idn) if ic.get(k) != idn.get(k)} - {"LCHARG", "SYSTEM"}
+        assert not diff, (m, diff)
+        assert poscar_block(snap / "POSCAR") == poscar_block(dense / "POSCAR"), m
+        seed_potcar = [f["sha256"] for f in seed["files"] if f["source"].endswith("POTCAR")][0]
+        assert sha(dense / "POTCAR") == seed_potcar, m
+        mc, md = mesh(snap / "KPOINTS"), mesh(dense / "KPOINTS")
+        assert mc == [12, 12, 2], (m, mc)
+        nb = int(idn["NBANDS"])
+        assert nb == int(incar_dict(ROOT / "05_SOC_AMSET补算" / m / "03_SOC形变势/INCAR")["NBANDS"]), m
+
+        # ---- DFT inputs
+        for name, src in (("dft_coarse", snap), ("dft_dense", dense)):
+            d = OUT / m / name
+            d.mkdir(parents=True)
+            for f in ("INCAR", "KPOINTS", "POSCAR"):
+                shutil.copy2(src / f, d / f)
+
+        # ---- AMSET settings
+        base_text = (amset / "settings.yaml").read_text()
+        base = yaml.safe_load(base_text)
+        assert base["interpolation_factor"] == 10 and base["wavefunction_coefficients"] == "wavefunction.h5"
+        assert base["deformation_potential"] == "deformation.h5"
+        runs = {}
+        (OUT / m / "R0_coarse").mkdir(parents=True)
+        (OUT / m / "R0_coarse/settings.yaml").write_text(base_text)
+        runs["R0_coarse"] = dict(dft="dft_coarse", changed=[], required=(m == CONV_MAT),
+                                 note="byte copy of the original settings.yaml")
+        for f in (10, 20):
+            ch = write_settings(OUT / m / f"dense_if{f}/settings.yaml", base_text, {"interpolation_factor": f})
+            runs[f"dense_if{f}"] = dict(dft="dft_dense", changed=ch, required="the factor chosen by the convergence test")
+        if m == CONV_MAT:
+            for f in (5, 10, 20):
+                ch = write_settings(OUT / m / f"conv_if{f}/settings.yaml", base_text,
+                                    {"interpolation_factor": f, **SHORT})
+                runs[f"conv_if{f}"] = dict(dft="dft_dense", changed=ch, required=(f != 20),
+                                           note="if20 only if if5 -> if10 is not converged")
+        if m in EPS_MATS:
+            eps = [[0.5 * num(x) for x in row] for row in base["high_frequency_dielectric"]]
+            for f in (10, 20):
+                ch = write_settings(OUT / m / f"epsinf_half_if{f}/settings.yaml", base_text,
+                                    {"interpolation_factor": f, "high_frequency_dielectric": eps, **SHORT})
+                runs[f"epsinf_half_if{f}"] = dict(dft="dft_dense", changed=ch, required=False,
+                                                  note="optional sensitivity bound; use the chosen factor")
+
+        man["materials"][m] = dict(
+            dense_mesh=md, coarse_mesh=mc, nbands=nb,
+            kpoints_full_bz=dict(coarse=mc[0] * mc[1] * mc[2], dense=md[0] * md[1] * md[2]),
+            cluster_dense_dir=CLUSTER_DENSE.format(m=m),
+            potcar_sha256=seed_potcar,
+            deformation_h5_sha256=sha(deform),
+            original_settings_sha256=sha(amset / "settings.yaml"),
+            original_transport_sha256=sha(amset / "transport.json"),
+            incar_identical_except=["LCHARG", "SYSTEM", "comments"],
+            runs=runs)
+
+    for name, text in TEMPLATES.items():
+        (OUT / name).write_text(text)
+    (OUT / "manifest.json").write_text(json.dumps(man, ensure_ascii=False, indent=1))
+    n = sum(len(v["runs"]) for v in man["materials"].values())
+    print(f"wrote {OUT.relative_to(ROOT)}: {n} AMSET settings, {2 * len(MATS)} DFT input sets")
+    for m, v in man["materials"].items():
+        print(f"  {m}: coarse {v['coarse_mesh']} -> dense {v['dense_mesh']} "
+              f"({v['kpoints_full_bz']['coarse']} -> {v['kpoints_full_bz']['dense']} k), NBANDS {v['nbands']}, "
+              f"runs {', '.join(v['runs'])}")
+
+
+if __name__ == "__main__":
+    main()

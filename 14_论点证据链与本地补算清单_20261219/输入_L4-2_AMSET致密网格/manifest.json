@@ -1,0 +1,284 @@
+{
+ "purpose": "L4-2: AMSET on the dense PBE+SOC mesh; R0 reproduces the 12x12x2 result first",
+ "short_conditions": {
+  "doping": [
+   1e+20,
+   -1e+20
+  ],
+  "temperatures": [
+   300
+  ]
+ },
+ "materials": {
+  "Sn2Sb2Te5": {
+   "dense_mesh": [
+    28,
+    28,
+    7
+   ],
+   "coarse_mesh": [
+    12,
+    12,
+    2
+   ],
+   "nbands": 120,
+   "kpoints_full_bz": {
+    "coarse": 288,
+    "dense": 5488
+   },
+   "cluster_dense_dir": "/public/home/wangchao/ke_soc_dense_20261008/Sn2Sb2Te5/ke-dft-cpu/step3_uniform",
+   "potcar_sha256": "eb742db71183e04ab5c9d59e52730493bf60cf7f1f28dc11638ff07fa7090ecf",
+   "deformation_h5_sha256": "72a189e2e40c9586bd11b56ae70f6b2af0f220283e5ac0e76cac38f31e49f47f",
+   "original_settings_sha256": "0ec35d43738062b27a4894bd855be11bbeedd6279a2383d09244ded2492e4e28",
+   "original_transport_sha256": "97087a81327b00cc0c6804bff3188a50c6421ccd444816b7b0060c1b5df6aa2b",
+   "incar_identical_except": [
+    "LCHARG",
+    "SYSTEM",
+    "comments"
+   ],
+   "runs": {
+    "R0_coarse": {
+     "dft": "dft_coarse",
+     "changed": [],
+     "required": false,
+     "note": "byte copy of the original settings.yaml"
+    },
+    "dense_if10": {
+     "dft": "dft_dense",
+     "changed": [
+      "interpolation_factor"
+     ],
+     "required": "the factor chosen by the convergence test"
+    },
+    "dense_if20": {
+     "dft": "dft_dense",
+     "changed": [
+      "interpolation_factor"
+     ],
+     "required": "the factor chosen by the convergence test"
+    },
+    "epsinf_half_if10": {
+     "dft": "dft_dense",
+     "changed": [
+      "doping",
+      "high_frequency_dielectric",
+      "interpolation_factor",
+      "temperatures"
+     ],
+     "required": false,
+     "note": "optional sensitivity bound; use the chosen factor"
+    },
+    "epsinf_half_if20": {
+     "dft": "dft_dense",
+     "changed": [
+      "doping",
+      "high_frequency_dielectric",
+      "interpolation_factor",
+      "temperatures"
+     ],
+     "required": false,
+     "note": "optional sensitivity bound; use the chosen factor"
+    }
+   }
+  },
+  "Sn2Bi2Te5": {
+   "dense_mesh": [
+    28,
+    28,
+    6
+   ],
+   "coarse_mesh": [
+    12,
+    12,
+    2
+   ],
+   "nbands": 144,
+   "kpoints_full_bz": {
+    "coarse": 288,
+    "dense": 4704
+   },
+   "cluster_dense_dir": "/public/home/wangchao/ke_soc_dense_20261008/Sn2Bi2Te5/ke-dft-cpu/step3_uniform",
+   "potcar_sha256": "b747260942d7a17d4968c808aa0758ef6a3502fc2761ab0efa5cf4358076082b",
+   "deformation_h5_sha256": "3d0031e50e51285212f860463bfb180b0262807e54f6759095e66a7c93724335",
+   "original_settings_sha256": "8a53d8731ac8aaee20090e0445ef27056f242a870ccc7262dc39e724e9387e04",
+   "original_transport_sha256": "6b2cf2591e67c7e3e26cdbd880a9229e5f0c9e056325130492e5aaf5cf16e323",
+   "incar_identical_except": [
+    "LCHARG",
+    "SYSTEM",
+    "comments"
+   ],
+   "runs": {
+    "R0_coarse": {
+     "dft": "dft_coarse",
+     "changed": [],
+     "required": false,
+     "note": "byte copy of the original settings.yaml"
+    },
+    "dense_if10": {
+     "dft": "dft_dense",
+     "changed": [
+      "interpolation_factor"
+     ],
+     "required": "the factor chosen by the convergence test"
+    },
+    "dense_if20": {
+     "dft": "dft_dense",
+     "changed": [
+      "interpolation_factor"
+     ],
+     "required": "the factor chosen by the convergence test"
+    }
+   }
+  },
+  "Pb2Sb2Te5": {
+   "dense_mesh": [
+    28,
+    28,
+    7
+   ],
+   "coarse_mesh": [
+    12,
+    12,
+    2
+   ],
+   "nbands": 120,
+   "kpoints_full_bz": {
+    "coarse": 288,
+    "dense": 5488
+   },
+   "cluster_dense_dir": "/public/home/wangchao/ke_soc_dense_20261008/Pb2Sb2Te5/ke-dft-cpu/step3_uniform",
+   "potcar_sha256": "0757924e21929a9cbeddaf83954060990f7d7b81fdd633f70672f6851bbf49b6",
+   "deformation_h5_sha256": "ec2e213108e3bd5cf7690b2ab3421822c4a49db9989784631fea0c38bcfc97e8",
+   "original_settings_sha256": "781a2810f9dbf261db7c56e845beb86e0702ecd2a8a5dc2af48d477c74263846",
+   "original_transport_sha256": "476726cd26602c8fdad8f72907b7c3a607021104c5ab757230f50b7a69e0979a",
+   "incar_identical_except": [
+    "LCHARG",
+    "SYSTEM",
+    "comments"
+   ],
+   "runs": {
+    "R0_coarse": {
+     "dft": "dft_coarse",
+     "changed": [],
+     "required": false,
+     "note": "byte copy of the original settings.yaml"
+    },
+    "dense_if10": {
+     "dft": "dft_dense",
+     "changed": [
+      "interpolation_factor"
+     ],
+     "required": "the factor chosen by the convergence test"
+    },
+    "dense_if20": {
+     "dft": "dft_dense",
+     "changed": [
+      "interpolation_factor"
+     ],
+     "required": "the factor chosen by the convergence test"
+    }
+   }
+  },
+  "Pb2Bi2Te5": {
+   "dense_mesh": [
+    28,
+    28,
+    6
+   ],
+   "coarse_mesh": [
+    12,
+    12,
+    2
+   ],
+   "nbands": 144,
+   "kpoints_full_bz": {
+    "coarse": 288,
+    "dense": 4704
+   },
+   "cluster_dense_dir": "/public/home/wangchao/ke_soc_dense_20261008/Pb2Bi2Te5/ke-dft-cpu/step3_uniform",
+   "potcar_sha256": "cf6da00e6f9e5e364faf6e96cb1dba2c8eab11d55d833652878e5ac565ba2b3f",
+   "deformation_h5_sha256": "844f84b687e05a2fc4a209abac15b340bb4c2e34248bff7a4653e5397e85f741",
+   "original_settings_sha256": "882fc6c8c94aa37864c480af92f9667bc698c0c9b519cd8afad198eb5214ceaf",
+   "original_transport_sha256": "eb534fa9be15ff74e9bfd9179aad5d27abe1cb01f10f6958db6771e4275b45e5",
+   "incar_identical_except": [
+    "LCHARG",
+    "SYSTEM",
+    "comments"
+   ],
+   "runs": {
+    "R0_coarse": {
+     "dft": "dft_coarse",
+     "changed": [],
+     "required": true,
+     "note": "byte copy of the original settings.yaml"
+    },
+    "dense_if10": {
+     "dft": "dft_dense",
+     "changed": [
+      "interpolation_factor"
+     ],
+     "required": "the factor chosen by the convergence test"
+    },
+    "dense_if20": {
+     "dft": "dft_dense",
+     "changed": [
+      "interpolation_factor"
+     ],
+     "required": "the factor chosen by the convergence test"
+    },
+    "conv_if5": {
+     "dft": "dft_dense",
+     "changed": [
+      "doping",
+      "interpolation_factor",
+      "temperatures"
+     ],
+     "required": true,
+     "note": "if20 only if if5 -> if10 is not converged"
+    },
+    "conv_if10": {
+     "dft": "dft_dense",
+     "changed": [
+      "doping",
+      "interpolation_factor",
+      "temperatures"
+     ],
+     "required": true,
+     "note": "if20 only if if5 -> if10 is not converged"
+    },
+    "conv_if20": {
+     "dft": "dft_dense",
+     "changed": [
+      "doping",
+      "interpolation_factor",
+      "temperatures"
+     ],
+     "required": false,
+     "note": "if20 only if if5 -> if10 is not converged"
+    },
+    "epsinf_half_if10": {
+     "dft": "dft_dense",
+     "changed": [
+      "doping",
+      "high_frequency_dielectric",
+      "interpolation_factor",
+      "temperatures"
+     ],
+     "required": false,
+     "note": "optional sensitivity bound; use the chosen factor"
+    },
+    "epsinf_half_if20": {
+     "dft": "dft_dense",
+     "changed": [
+      "doping",
+      "high_frequency_dielectric",
+      "interpolation_factor",
+      "temperatures"
+     ],
+     "required": false,
+     "note": "optional sensitivity bound; use the chosen factor"
+    }
+   }
+  }
+ }
+}
