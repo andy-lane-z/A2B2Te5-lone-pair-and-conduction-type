@@ -59,6 +59,16 @@ RED, BLUE, GREEN, ORANGE = "#D2453F", "#3B6FB6", "#2E9E5B", "#E08A1E"
 GRAY, INK, MUTED = "#9AA0A6", "#1F2328", "#5F6368"
 LP_PURPLE = "#8E6CC4"
 
+# one colour per compound (validated, CVD-safe as a set): hue = A element (Sn violet, Pb teal),
+# shade = B element (Sb dark, Bi light); Pb compounds are also dashed so overlapping curves stay visible
+MAT_COLOR = {"Sn2Sb2Te5": "#5B3FC4", "Sn2Bi2Te5": "#A48CF0", "Pb2Sb2Te5": "#00806A", "Pb2Bi2Te5": "#4FC7A8"}
+MAT_STYLE = {m: dict(color=c, ls="-" if m.startswith("Sn") else (0, (4, 1.6))) for m, c in MAT_COLOR.items()}
+
+
+def mat_handles():
+    return ([Line2D([], [], lw=1.6, **MAT_STYLE[m]) for m in MAT_COLOR],
+            ["".join(f"$_{c}$" if c.isdigit() else c for c in m) for m in MAT_COLOR])
+
 plt.rcParams.update({
     "font.family": "Liberation Sans", "font.size": 7, "axes.linewidth": 0.6,
     "axes.edgecolor": INK, "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK,
@@ -495,31 +505,35 @@ def panel_c(fig, d):
 def panel_d(fig, d):
     x0, y0, w, h = BOX["d"]
     letter(fig, "d", x0, y0 + h - 0.02)
-    ax = ax_in(fig, x0 + 0.62, y0 + 0.40, 2.38, 1.15)
     t = np.array(d["elf_t_A"])
-    for m in MATS:
-        ax.plot(t, d["elf_asym"][m]["A"], color=BLUE, lw=1.3, alpha=0.9)
-        ax.plot(t, d["elf_asym"][m]["B"], color=RED, lw=1.5)
-    ax.axhline(0, color=MUTED, lw=0.6)
-    ax.set_xlim(0.45, 1.7)
-    ax.set_ylim(-0.03, 0.17)
-    ax.set_xticks([0.5, 1.0, 1.5])
-    ax.set_yticks([0, 0.05, 0.10, 0.15])
-    ax.set_xlabel("distance from cation along c (Å)")
-    ax.set_ylabel("ELF asymmetry")
-    i = int(np.argmin(abs(t - 1.1)))
-    ax.text(t[i] - 0.05, d["elf_asym"]["Sn2Sb2Te5"]["B"][i] + 0.012, "B = Sb", ha="right", fontsize=6.6)
-    ax.text(1.3, 0.099, "B = Bi", ha="center", va="center", fontsize=6.6)
-    ax.text(1.0, -0.019, "A = Sn, Pb", ha="center", va="center", fontsize=6.6)
-    clean(ax)
-    title(ax, "Only B is lopsided", pad=10)
+    axes = []
+    for k, (site, ttl) in enumerate((("B", "B site (Sb, Bi): lopsided"), ("A", "A site (Sn, Pb): symmetric"))):
+        ax = ax_in(fig, x0 + 0.62 + k * 1.30, y0 + 0.40, 1.18, 1.15)
+        for m in MATS:
+            ax.plot(t, d["elf_asym"][m][site], **MAT_STYLE[m], lw=1.5)
+        ax.axhline(0, color=MUTED, lw=0.6)
+        ax.set_xlim(0.45, 1.7)
+        ax.set_ylim(-0.03, 0.17)
+        ax.set_xticks([0.5, 1.0, 1.5])
+        ax.set_yticks([0, 0.05, 0.10, 0.15])
+        if k == 0:
+            ax.set_ylabel("ELF asymmetry")
+        else:
+            ax.set_yticklabels([])
+        clean(ax)
+        title(ax, ttl, pad=4)
+        axes.append(ax)
+    axes[1].legend(*mat_handles(), ncol=1, frameon=False, fontsize=6.2, loc="upper right",
+                   bbox_to_anchor=(1.02, 1.0), handlelength=2.0, labelspacing=0.3, borderaxespad=0.1)
+    ftext(fig, x0 + 0.62 + 1.24, y0 + 0.10, "distance from cation along c (Å)", ha="center", va="center",
+          fontsize=6.8)
 
 
 # =========================================================================== e  defects
 def panel_e(fig, d):
     x0, y0, w, h = BOX["e"]
     letter(fig, "e", x0 + 0.03, y0 + h - 0.02)
-    ax = ax_in(fig, x0 + 0.85, y0 + 0.38, 1.98, 1.10)
+    ax = ax_in(fig, x0 + 0.85, y0 + 0.40, 1.98, 1.02)
     style = {"A_B": dict(facecolor=RED, edgecolor=RED), "B_Te": dict(facecolor="white", edgecolor=RED),
              "B_A": dict(facecolor=BLUE, edgecolor=BLUE)}
     ax.axvspan(-6, 0, color="#EEF0F2", lw=0, zorder=0)
@@ -535,18 +549,20 @@ def panel_e(fig, d):
     ax.text(0.6, 3.72, "p-type", ha="left", va="center", fontsize=6.5, fontweight="bold")
     ax.set_xlim(-5, 13.5)
     ax.set_xticks([0, 5, 10])
-    ax.set_xlabel("log$_{10}$(p / n)")
+    ax.set_xlabel("log$_{10}$(holes / electrons)  per growth condition", labelpad=2)
     handles = [Line2D([], [], ls="", marker="o", ms=4.6, mew=1.1, markerfacecolor=st["facecolor"],
                       markeredgecolor=st["edgecolor"]) for st in style.values()]
-    ax.legend(handles, ["A$_B$", "B$_{Te}$", "B$_A$"], ncol=3, frameon=False, fontsize=6.6, loc="lower left",
-              bbox_to_anchor=(-0.03, 1.0), handletextpad=0.1, columnspacing=0.9, borderaxespad=0.1)
+    ax.legend(handles, ["A on B site (acceptor)", "B on Te site (acceptor)", "B on A site (donor)"], ncol=1,
+              frameon=False, fontsize=6.3, loc="lower left", bbox_to_anchor=(-0.03, 1.0), handletextpad=0.2,
+              labelspacing=0.2, borderaxespad=0.1, title="lowest-energy defect", title_fontsize=6.3,
+              alignment="left")
 
 
 # =========================================================================== f  transport
 def panel_f(fig, d):
     x0, y0, w, h = BOX["f"]
     letter(fig, "f", x0, y0 + h - 0.02)
-    ax1 = ax_in(fig, x0 + 0.95, y0 + 0.38, 1.35, 1.10)
+    ax1 = ax_in(fig, x0 + 0.95, y0 + 0.40, 1.15, 1.02)
     for i, m in enumerate(MATS):
         p, n = d["pf"][m]["p"], d["pf"][m]["n"]
         ax1.plot([n, p], [i, i], color="#C9CDD2", lw=1.6, zorder=1)
@@ -554,31 +570,30 @@ def panel_f(fig, d):
         ax1.scatter(p, i, s=28, color=ORANGE, zorder=3)
         ax1.text(p + 0.6, i, f"×{p / n:.1f}", va="center", fontsize=6.6, fontweight="bold")
     rows_axis(ax1)
-    ax1.set_xlim(0, 15.5)
+    ax1.set_xlim(0, 16)
     ax1.set_xticks([0, 5, 10, 15])
     ax1.set_xlabel("PF (mW m$^{-1}$ K$^{-2}$)")
     ax1.legend([Line2D([], [], ls="", marker="o", ms=4.6, color=ORANGE),
-                Line2D([], [], ls="", marker="o", ms=4.6, color=GRAY)], ["holes", "electrons"], ncol=2,
-               frameon=False, fontsize=6.6, loc="lower left", bbox_to_anchor=(-0.05, 1.0), handletextpad=0.1,
-               columnspacing=0.9, borderaxespad=0.1)
-    ax2 = ax_in(fig, x0 + 2.85, y0 + 0.38, 1.22, 1.10)
+                Line2D([], [], ls="", marker="o", ms=4.6, color=GRAY)], ["holes", "electrons"], ncol=1,
+               frameon=False, fontsize=6.5, loc="lower left", bbox_to_anchor=(-0.05, 1.0), handletextpad=0.1,
+               labelspacing=0.2, borderaxespad=0.1)
+    ax2 = ax_in(fig, x0 + 2.62, y0 + 0.40, 1.48, 1.02)
     for m in MATS:
         r = [x for x in d["mu_vs_p"][m] if x["p_cm3"] <= 1.05e20]
-        col = ORANGE if m.startswith("Sn") else GRAY
-        ax2.plot([x["p_cm3"] for x in r], [x["mu_total"] for x in r], color=col, lw=1.5)
+        ax2.plot([x["p_cm3"] for x in r], [x["mu_total"] for x in r], **MAT_STYLE[m], lw=1.6)
     ax2.set_xscale("log")
     ax2.set_xlim(1e17, 1.3e20)
     ax2.set_xticks([1e17, 1e18, 1e19, 1e20])
     ax2.set_xticklabels(["10$^{17}$", "10$^{18}$", "10$^{19}$", "10$^{20}$"])
-    ax2.set_ylim(0, 900)
+    ax2.set_ylim(0, 850)
     ax2.set_yticks([0, 400, 800])
-    ax2.set_xlabel("p (cm$^{-3}$)")
+    ax2.set_xlabel("hole concentration (cm$^{-3}$)")
     ax2.set_ylabel("hole μ (cm$^2$/V s)", labelpad=1)
-    ax2.text(1.3e17, 775, "A = Sn", fontsize=6.6, va="bottom")
-    ax2.text(1.3e17, 310, "A = Pb", fontsize=6.6, va="bottom")
+    ax2.legend(*mat_handles(), ncol=2, frameon=False, fontsize=6.0, loc="lower left", bbox_to_anchor=(-0.04, 1.0),
+               handlelength=1.8, columnspacing=0.6, labelspacing=0.2, handletextpad=0.3, borderaxespad=0.1)
     clean(ax2)
-    ax1.set_title("Holes win", fontsize=7.2, loc="left", pad=14, color=INK)
-    ax2.set_title("Sn > Pb", fontsize=7.2, loc="left", pad=14, color=INK)
+    ftext(fig, x0 + 0.95, y0 + h - 0.05, "Holes win", fontsize=7.2, va="top")
+    ftext(fig, x0 + 2.62, y0 + h - 0.05, "Hole mobility: A sets most of it", fontsize=7.2, va="top")
 
 
 # =========================================================================== main
