@@ -52,7 +52,7 @@ sys.argv = [sys.argv[0], str(ROOT)]
 vte = load("vte", "14_论点证据链与本地补算清单_20261219/脚本/verify_thread_evidence.py")
 ael = load("ael", "13_孤对冻结畸变与轨道COHP_20261219/02_能量与ELF/脚本/analyze_energy_elf.py")
 
-MATS = ["Pb2Sb2Te5", "Pb2Bi2Te5", "Sn2Sb2Te5", "Sn2Bi2Te5"]   # top to bottom in row charts
+MATS = ["Sn2Sb2Te5", "Sn2Bi2Te5", "Pb2Sb2Te5", "Pb2Bi2Te5"]   # left to right, top to bottom
 
 # palette: red/blue/green pass the adjacent-pair CVD check; orange is a labelled highlight
 RED, BLUE, GREEN, ORANGE = "#D2453F", "#3B6FB6", "#2E9E5B", "#E08A1E"
@@ -179,7 +179,7 @@ def collect():
         d["pf"][m] = {"p": tr["+1e+20"]["PF_avg_mW_mK2"], "n": tr["-1e+20"]["PF_avg_mW_mK2"]}
         d["imp_over_pop"][m] = tr["+1e+20"]["IMP_over_POP_xx"]
         d["mu_vs_p"][m] = mobility_vs_p(m)
-    d["cohp"]["Sn2Bi2Te5"] = cohp_curves("Sn2Bi2Te5")
+        d["cohp"][m] = cohp_curves(m)
     return d
 
 
@@ -300,11 +300,18 @@ def render(ax, cats, tes, R, rad_te, rad_cat, alpha, bonds=False, long_cut=None)
 
 
 # =========================================================================== layout helpers
-FIG_W, FIG_H = 7.2, 4.75
+FIG_W, FIG_H = 7.2, 7.55
 # panel boxes in inches on the full figure: (x0, y0, w, h)
-BOX = {"a": (0.00, 2.40, 2.62, 2.35), "b": (2.64, 2.40, 2.16, 2.35), "c": (4.80, 2.40, 2.40, 2.35),
-       "d": (0.00, 0.00, 2.22, 2.32), "e": (2.22, 0.00, 2.16, 2.32), "f": (4.38, 0.00, 2.82, 2.32)}
+BOX = {"a": (0.00, 4.95, 7.20, 2.60), "b": (0.00, 3.85, 7.20, 1.10),
+       "c": (0.00, 1.90, 4.05, 1.95), "d": (4.05, 1.90, 3.15, 1.95),
+       "e": (0.00, 0.00, 3.00, 1.90), "f": (3.00, 0.00, 4.20, 1.90)}
 FRAME = [0.0, 0.0, FIG_W, FIG_H]   # the region of the full figure the current canvas shows
+LABEL_W = 0.95                     # left label column of panels a and b
+SLOT = (FIG_W - LABEL_W) / 4       # one column per compound in panels a and b
+
+
+def slot_cx(i):
+    return LABEL_W + SLOT * (i + 0.5)
 
 
 def ax_in(fig, x, y, w, h):
@@ -322,8 +329,8 @@ def letter(fig, k, x, y):
     ftext(fig, x, y, k, fontsize=11, fontweight="bold", va="top", ha="left")
 
 
-def title(ax, s):
-    ax.set_title(s, fontsize=7.2, loc="left", pad=4, color=INK)
+def title(ax, s, pad=4):
+    ax.set_title(s, fontsize=7.2, loc="left", pad=pad, color=INK)
 
 
 def clean(ax):
@@ -339,127 +346,140 @@ def rows_axis(ax, show=True):
     clean(ax)
 
 
-# =========================================================================== a  structure
-def panel_a(fig, lat, sp, fr):
+# =========================================================================== a  four structures
+def panel_a(fig, structs):
     x0, y0, w, h = BOX["a"]
     letter(fig, "a", x0 + 0.03, y0 + h - 0.02)
-    c = lat[2, 2]
-    cats, tes = slab(lat, sp, fr, 2, 2, "Sn")
-    y_of = lambda fz: (VIEW @ np.array([0, 0, fz * c]))[2]
-    tmp = plt.figure()
-    pts = render(tmp.add_subplot(), cats, tes, VIEW, 0.44, 0.38, 0.36)
-    plt.close(tmp)
-    xmin, xmax = (pts[:, 0] - pts[:, 2]).min(), (pts[:, 0] + pts[:, 2]).max()
-    ytop, ybot = y_of(0.5) + 0.3, y_of(-0.5) - 0.3
-    H = 1.92
-    s = H / (ytop - ybot)                       # inches per Angstrom: equal aspect by construction
-    lab_w, left_w = 0.86 / s, 0.30 / s
-    ax = ax_in(fig, x0 + 0.06, y0 + 0.22, (xmax - xmin + lab_w + left_w) * s, H)
-    ax.set_axis_off()
-    render(ax, cats, tes, VIEW, 0.44, 0.38, 0.36)
-    ax.set_xlim(xmin - left_w, xmax + lab_w)
-    ax.set_ylim(ybot, ytop)
-    ax.set_aspect("equal")
-    xr = xmax + 0.2
-    rows = [("Te1", "Te1  terminal", GREEN, 0.427), ("B", "B", RED, 0.329), ("Te2", "Te2  bridging", ORANGE, 0.212),
-            ("A", "A", BLUE, 0.107), ("Te3", "Te3  bridging", ORANGE, 0.0)]
+    prep, span = {}, 0.0
+    for m in MATS:
+        lat, sp, fr = structs[m]
+        cats, tes = slab(lat, sp, fr, 2, 2, vte.A_of(m))
+        tmp = plt.figure()
+        pts = render(tmp.add_subplot(), cats, tes, VIEW, 0.44, 0.38, 0.36)
+        plt.close(tmp)
+        prep[m] = (cats, tes, pts, lat[2, 2])
+        span = max(span, (VIEW @ np.array([0, 0, lat[2, 2]]))[2] + 0.7)
+    H = 2.05
+    s = H / span                                   # inches per Angstrom, same for all four
+    yb = y0 + 0.30                                 # bottom of the structure axes
+    for i, m in enumerate(MATS):
+        cats, tes, pts, c = prep[m]
+        xmin, xmax = (pts[:, 0] - pts[:, 2]).min(), (pts[:, 0] + pts[:, 2]).max()
+        Wd = (xmax - xmin) * s
+        ax = ax_in(fig, slot_cx(i) - Wd / 2, yb, Wd, H)
+        ax.set_axis_off()
+        render(ax, cats, tes, VIEW, 0.44, 0.38, 0.36)
+        ax.set_xlim(xmin, xmax)
+        ax.set_ylim(-span / 2, span / 2)
+        ax.set_aspect("equal")
+        for fz in (0.5, -0.5):
+            yy = (VIEW @ np.array([0, 0, fz * c]))[2]
+            ax.plot([xmin, xmax], [yy, yy], ls=(0, (3, 2)), color=MUTED, lw=0.7)
+        ftext(fig, slot_cx(i), yb - 0.04, fml(m), ha="center", va="top", fontsize=7.4, fontweight="bold")
+    # layer labels in the left column, in inches (heights of the first compound)
+    lab = ax_in(fig, 0.0, yb, LABEL_W, H)
+    lab.set_axis_off()
+    lab.set_xlim(0, LABEL_W)
+    lab.set_ylim(-H / 2, H / 2)
+    c0 = prep[MATS[0]][3]
+    yin = lambda fz: (VIEW @ np.array([0, 0, fz * c0]))[2] * s
+    rows = [("Te1", "Te1 terminal", GREEN, 0.427), ("B", "B", RED, 0.329), ("Te2", "Te2 bridging", ORANGE, 0.217),
+            ("A", "A", BLUE, 0.110), ("Te3", "Te3 bridging", ORANGE, 0.0)]
     for key, text, col, fz in rows:
-        yy = y_of(fz)
-        ax.plot([xr, xr + 0.35], [yy, yy], color=MUTED, lw=0.6)
+        yy = yin(fz)
         if key.startswith("Te"):
-            ax.add_patch(Ellipse((xr + 0.85, yy), 0.62, 0.62, facecolor=col, edgecolor="none"))
-            ax.text(xr + 1.35, yy, text, va="center", ha="left", fontsize=6.6)
+            lab.add_patch(Ellipse((0.14, yy), 0.075, 0.075, facecolor=col, edgecolor="none"))
+            lab.text(0.21, yy, text, va="center", ha="left", fontsize=6.5)
         else:
-            ax.text(xr + 0.6, yy, text, va="center", ha="left", fontsize=7.2, color=col, fontweight="bold")
+            lab.text(0.10, yy, text, va="center", ha="left", fontsize=7.2, color=col, fontweight="bold")
     for fz in (0.5, -0.5):
-        yy = y_of(fz)
-        ax.plot([xmin - 0.1, xmax + 0.1], [yy, yy], ls=(0, (3, 2)), color=MUTED, lw=0.7)
-        ax.text(xr + 0.6, yy, "vdW gap", va="center", ha="left", fontsize=6.4, color=MUTED, style="italic")
-    xa = xmin - left_w * 0.45
-    ax.add_patch(FancyArrowPatch((xa, y_of(-0.17)), (xa, y_of(0.17)), arrowstyle="-|>", mutation_scale=7,
-                                 lw=0.8, color=INK))
-    ax.text(xa - 0.6, y_of(0.0), "c", style="italic", fontsize=8, ha="center", va="center")
-    ftext(fig, x0 + 0.06 + (left_w + (xmax - xmin) / 2) * s, y0 + 0.13, "Sn$_2$Bi$_2$Te$_5$",
-          ha="center", va="top", fontsize=7.4, fontweight="bold")
+        lab.text(0.10, yin(fz), "vdW gap", va="center", ha="left", fontsize=6.3, color=MUTED, style="italic")
+    lab.add_patch(FancyArrowPatch((0.16, yin(-0.40)), (0.16, yin(-0.15)), arrowstyle="-|>", mutation_scale=7,
+                                  lw=0.8, color=INK))
+    lab.text(0.26, yin(-0.28), "c", style="italic", fontsize=8, ha="left", va="center")
 
 
 # =========================================================================== b  octahedra
-def panel_b(fig, d, lat, sp, fr):
+def panel_b(fig, d, structs):
     x0, y0, w, h = BOX["b"]
-    letter(fig, "b", x0, y0 + h - 0.02)
-    o = d["octa"]["Sn2Bi2Te5"]
-    cw = w / 2
-    cats, tes = slab(lat, sp, fr, 1, 1, "Sn")
-    for i, which in enumerate(("A", "B")):
-        ax = ax_in(fig, x0 + i * cw + 0.02, y0 + 0.62, cw - 0.04, 1.50)
-        ax.set_axis_off()
-        target = [(k, p) for k, p in cats if k == which and p[2] > 0][0]
+    letter(fig, "b", x0 + 0.03, y0 + h - 0.02)
+    ftext(fig, 0.10, y0 + 0.62, "δ: shift from\nthe Te$_6$ centre", fontsize=6.3, color=MUTED, va="center",
+          linespacing=1.25)
+    ow, oh = 0.70, 0.80
+    for i, m in enumerate(MATS):
+        lat, sp, fr = structs[m]
+        cats, tes = slab(lat, sp, fr, 1, 1, vte.A_of(m))
         te_pos = np.array([p for _, p in tes])
-        dd = np.linalg.norm(te_pos - target[1], axis=1)
-        idx = np.argsort(dd)[:6]
-        long_cut = (dd[idx].min() + dd[idx].max()) / 2 if which == "B" else None
-        pts = render(ax, [target], [tes[k] for k in idx], VIEW, 0.46, 0.42, 0.28, bonds=True, long_cut=long_cut)
-        ax.set_aspect("equal")
-        q = VIEW @ target[1]
-        cx = ((pts[:, 0] - pts[:, 2]).min() + (pts[:, 0] + pts[:, 2]).max()) / 2
-        ymn, ymx = (pts[:, 1] - pts[:, 2]).min(), (pts[:, 1] + pts[:, 2]).max()
-        ax.set_xlim(cx - 3.3, cx + 3.3)
-        ax.set_ylim(ymn - 0.3, ymx + 0.3)
-        if which == "B":
-            ax.add_patch(Ellipse((q[0] + 0.05, q[2] - 0.95), 0.62, 1.10, facecolor=LP_PURPLE, alpha=0.6,
-                                 edgecolor="none", zorder=50))
-            ax.text(q[0] + 0.42, q[2] - 1.3, "s$^2$", color="#5B3E96", fontsize=6.8, fontweight="bold",
-                    zorder=51, va="center")
-            ax.add_patch(FancyArrowPatch((q[0] - 1.05, q[2] - 0.45), (q[0] - 1.05, q[2] + 0.55),
-                                         arrowstyle="-|>", mutation_scale=7, lw=0.9, color=INK, zorder=52))
-            ax.text(q[0] - 1.22, q[2] + 0.05, "δ", fontsize=7.5, style="italic", ha="right", va="center", zorder=52)
-        cxi = x0 + i * cw + cw / 2
-        name = "SnTe$_6$ (A)" if which == "A" else "BiTe$_6$ (B)"
-        b = o[which]["bonds_A"]
-        ftext(fig, cxi, y0 + h - 0.08, name, ha="center", va="top", fontsize=7.4, fontweight="bold")
-        ftext(fig, cxi, y0 + 0.55, f"δ = {o[which]['delta_A']:.3f} Å", ha="center", va="top", fontsize=7.0,
-              fontweight="bold")
-        ftext(fig, cxi, y0 + 0.37, f"{b[0]:.2f} / {b[-1]:.2f} Å", ha="center", va="top", fontsize=6.4,
-              color=MUTED)
+        for j, which in enumerate(("A", "B")):
+            xc = slot_cx(i) + (j - 0.5) * 0.74
+            ax = ax_in(fig, xc - ow / 2, y0 + 0.26, ow, oh)
+            ax.set_axis_off()
+            target = [(k, p) for k, p in cats if k == which and p[2] > 0][0]
+            dd = np.linalg.norm(te_pos - target[1], axis=1)
+            idx = np.argsort(dd)[:6]
+            long_cut = (dd[idx].min() + dd[idx].max()) / 2 if which == "B" else None
+            pts = render(ax, [target], [tes[k] for k in idx], VIEW, 0.46, 0.42, 0.28, bonds=True,
+                         long_cut=long_cut)
+            q = VIEW @ target[1]
+            cx = ((pts[:, 0] - pts[:, 2]).min() + (pts[:, 0] + pts[:, 2]).max()) / 2
+            cy = ((pts[:, 1] - pts[:, 2]).min() + (pts[:, 1] + pts[:, 2]).max()) / 2
+            ax.set_xlim(cx - 3.0, cx + 3.0)
+            ax.set_ylim(cy - 3.0 * oh / ow, cy + 3.0 * oh / ow)
+            ax.set_aspect("equal")
+            if which == "B":
+                ax.add_patch(Ellipse((q[0] + 0.05, q[2] - 1.0), 0.75, 1.25, facecolor=LP_PURPLE, alpha=0.8,
+                                     edgecolor="none", zorder=50))
+                if i == 0:
+                    ax.add_patch(FancyArrowPatch((q[0] - 1.05, q[2] - 0.45), (q[0] - 1.05, q[2] + 0.55),
+                                                 arrowstyle="-|>", mutation_scale=6, lw=0.8, color=INK, zorder=52))
+                    ax.text(q[0] - 1.2, q[2] + 0.05, "δ", fontsize=7, style="italic", ha="right", va="center",
+                            zorder=52)
+            ftext(fig, xc, y0 + 0.22, f"δ = {d['octa'][m][which]['delta_A']:.3f} Å", ha="center", va="top",
+                  fontsize=6.4, fontweight="bold" if which == "B" else "normal")
 
 
-# =========================================================================== c  COHP
+# =========================================================================== c  COHP, four compounds
 def panel_c(fig, d):
     x0, y0, w, h = BOX["c"]
-    letter(fig, "c", x0, y0 + h - 0.02)
-    cv = d["cohp"]["Sn2Bi2Te5"]
-    E = np.array(cv["E_minus_VBM_eV"])
-    ax = ax_in(fig, x0 + 0.55, y0 + 0.40, 1.72, 1.62)
-    sel = (E > -2.6) & (E < 0.12)
-    for key, col in (("B_s-Te_p", RED), ("A_s-Te_p", BLUE)):
-        y = -np.array(cv[key])                    # plot -COHP: antibonding < 0
-        ax.fill_betweenx(E[sel], 0, y[sel], color=col, alpha=0.12, lw=0)
-        ax.plot(y[sel], E[sel], color=col, lw=1.6)
-    ax.text(-2.35, -0.52, "A s–Te p", fontsize=6.6, ha="center", va="center")
-    xb = np.interp(-1.95, E, -np.array(cv["B_s-Te_p"]))
-    ax.text(xb - 0.12, -1.95, "B s–Te p", fontsize=6.6, ha="right", va="center")
-    ax.axhline(0, color=MUTED, lw=0.7, ls=(0, (3, 2)))
-    ax.axvline(0, color=INK, lw=0.5)
-    ax.text(-3.9, 0.06, "VBM", fontsize=6.3, color=MUTED, va="bottom")
-    ax.set_xlim(-4.0, 1.0)
-    ax.set_ylim(-2.5, 0.35)
-    ax.set_xlabel("−COHP")
-    ax.set_ylabel("E − E$_{VBM}$ (eV)")
-    ax.annotate("", xy=(-3.9, -2.32), xytext=(-2.6, -2.32),
-                arrowprops=dict(arrowstyle="-|>", lw=0.7, color=MUTED, mutation_scale=6))
-    ax.text(-2.5, -2.32, "antibonding", fontsize=6.3, color=MUTED, ha="left", va="center")
-    pct = [d["anti_pct"][m] for m in MATS]
-    ax.text(-3.9, -1.45, f"cation s–Te p:\n{int(min(pct) + 0.5)}–{int(max(pct) + 0.5)}% of VBM\nantibonding", fontsize=6.4,
-            ha="left", va="center", linespacing=1.25)
-    clean(ax)
-    title(ax, "Both s$^2$ pairs active")
+    letter(fig, "c", x0 + 0.03, y0 + h - 0.02)
+    ftext(fig, x0 + 0.25, y0 + h - 0.06, "Both s$^2$ pairs active", fontsize=7.2, va="top")
+    aw, gap, left = 0.80, 0.10, x0 + 0.58
+    for i, m in enumerate(MATS):
+        cv = d["cohp"][m]
+        E = np.array(cv["E_minus_VBM_eV"])
+        sel = (E > -2.6) & (E < 0.12)
+        ax = ax_in(fig, left + i * (aw + gap), y0 + 0.40, aw, 1.15)
+        for key, col in (("B_s-Te_p", RED), ("A_s-Te_p", BLUE)):
+            y = -np.array(cv[key])                    # plot -COHP: antibonding < 0
+            ax.fill_betweenx(E[sel], 0, y[sel], color=col, alpha=0.12, lw=0)
+            ax.plot(y[sel], E[sel], color=col, lw=1.4)
+        ax.axhline(0, color=MUTED, lw=0.7, ls=(0, (3, 2)))
+        ax.axvline(0, color=INK, lw=0.5)
+        ax.set_xlim(-4.0, 0.6)
+        ax.set_ylim(-2.5, 0.35)
+        ax.set_xticks([-3, 0])
+        ax.set_yticks([-2, -1, 0])
+        if i == 0:
+            ax.set_ylabel("E − E$_{VBM}$ (eV)")
+            ax.text(-3.85, 0.05, "VBM", fontsize=6.0, color=MUTED, va="bottom")
+        else:
+            ax.set_yticklabels([])
+        ax.set_title(fml(m), fontsize=6.6, pad=3)
+        ax.text(-3.85, -2.35, f"{int(d['anti_pct'][m] + 0.5)}%", fontsize=7, fontweight="bold", va="bottom")
+        clean(ax)
+        if i == 2:
+            ax.legend([Line2D([], [], color=BLUE, lw=1.6), Line2D([], [], color=RED, lw=1.6)],
+                      ["A s–Te p", "B s–Te p"], ncol=2, frameon=False, fontsize=6.5, loc="lower center",
+                      bbox_to_anchor=(0.55, 1.16), handlelength=1.4, columnspacing=0.8, borderaxespad=0.1)
+    ftext(fig, left + 2 * (aw + gap) - gap / 2, y0 + 0.14, "−COHP   (% = cation s–Te p share of VBM antibonding)",
+          ha="center", va="center", fontsize=6.5)
 
 
 # =========================================================================== d  ELF asymmetry
 def panel_d(fig, d):
     x0, y0, w, h = BOX["d"]
-    letter(fig, "d", x0 + 0.03, y0 + h - 0.02)
-    ax = ax_in(fig, x0 + 0.50, y0 + 0.40, 1.60, 1.55)
+    letter(fig, "d", x0, y0 + h - 0.02)
+    ax = ax_in(fig, x0 + 0.62, y0 + 0.40, 2.38, 1.15)
     t = np.array(d["elf_t_A"])
     for m in MATS:
         ax.plot(t, d["elf_asym"][m]["A"], color=BLUE, lw=1.3, alpha=0.9)
@@ -473,59 +493,59 @@ def panel_d(fig, d):
     ax.set_ylabel("ELF asymmetry")
     i = int(np.argmin(abs(t - 1.1)))
     ax.text(t[i] - 0.05, d["elf_asym"]["Sn2Sb2Te5"]["B"][i] + 0.012, "B = Sb", ha="right", fontsize=6.6)
-    ax.text(1.3, 0.097, "B = Bi", ha="center", va="center", fontsize=6.6)
+    ax.text(1.3, 0.099, "B = Bi", ha="center", va="center", fontsize=6.6)
     ax.text(1.0, -0.019, "A = Sn, Pb", ha="center", va="center", fontsize=6.6)
     clean(ax)
-    title(ax, "Only B is lopsided")
+    title(ax, "Only B is lopsided", pad=10)
 
 
 # =========================================================================== e  defects
 def panel_e(fig, d):
     x0, y0, w, h = BOX["e"]
-    letter(fig, "e", x0, y0 + h - 0.02)
-    ax = ax_in(fig, x0 + 0.78, y0 + 0.40, 1.28, 1.55)
+    letter(fig, "e", x0 + 0.03, y0 + h - 0.02)
+    ax = ax_in(fig, x0 + 0.85, y0 + 0.38, 1.98, 1.10)
     style = {"A_B": dict(facecolor=RED, edgecolor=RED), "B_Te": dict(facecolor="white", edgecolor=RED),
              "B_A": dict(facecolor=BLUE, edgecolor=BLUE)}
     ax.axvspan(-6, 0, color="#EEF0F2", lw=0, zorder=0)
     for i, m in enumerate(MATS):
         vs = sorted(d["defects"][m], key=lambda r: r["log10_p_over_n"])
         for k, r in enumerate(vs):
-            ax.scatter(r["log10_p_over_n"], i + (0.16 if k % 2 else -0.16), s=26, lw=1.1, zorder=3,
+            ax.scatter(r["log10_p_over_n"], i + (0.16 if k % 2 else -0.16), s=24, lw=1.1, zorder=3,
                        **style[r["class"]])
     ax.axvline(0, color=INK, lw=0.6)
     rows_axis(ax)
-    ax.set_ylim(3.85, -0.5)
-    ax.text(-0.6, 3.72, "n-type", ha="right", va="center", fontsize=6.6, color=MUTED)
-    ax.text(0.6, 3.72, "p-type", ha="left", va="center", fontsize=6.6, fontweight="bold")
+    ax.set_ylim(3.9, -0.5)
+    ax.text(-0.6, 3.72, "n-type", ha="right", va="center", fontsize=6.5, color=MUTED)
+    ax.text(0.6, 3.72, "p-type", ha="left", va="center", fontsize=6.5, fontweight="bold")
     ax.set_xlim(-5, 13.5)
     ax.set_xticks([0, 5, 10])
     ax.set_xlabel("log$_{10}$(p / n)")
     handles = [Line2D([], [], ls="", marker="o", ms=4.6, mew=1.1, markerfacecolor=st["facecolor"],
                       markeredgecolor=st["edgecolor"]) for st in style.values()]
     ax.legend(handles, ["A$_B$", "B$_{Te}$", "B$_A$"], ncol=3, frameon=False, fontsize=6.6, loc="lower left",
-              bbox_to_anchor=(-0.04, 1.0), handletextpad=0.1, columnspacing=0.7, borderaxespad=0.1)
+              bbox_to_anchor=(-0.03, 1.0), handletextpad=0.1, columnspacing=0.9, borderaxespad=0.1)
 
 
 # =========================================================================== f  transport
 def panel_f(fig, d):
     x0, y0, w, h = BOX["f"]
     letter(fig, "f", x0, y0 + h - 0.02)
-    ax1 = ax_in(fig, x0 + 0.78, y0 + 0.40, 0.80, 1.55)
+    ax1 = ax_in(fig, x0 + 0.95, y0 + 0.38, 1.35, 1.10)
     for i, m in enumerate(MATS):
         p, n = d["pf"][m]["p"], d["pf"][m]["n"]
         ax1.plot([n, p], [i, i], color="#C9CDD2", lw=1.6, zorder=1)
-        ax1.scatter(n, i, s=26, color=GRAY, zorder=3)
-        ax1.scatter(p, i, s=30, color=ORANGE, zorder=3)
-        ax1.text(p + 0.8, i, f"×{p / n:.1f}", va="center", fontsize=6.6, fontweight="bold")
+        ax1.scatter(n, i, s=24, color=GRAY, zorder=3)
+        ax1.scatter(p, i, s=28, color=ORANGE, zorder=3)
+        ax1.text(p + 0.6, i, f"×{p / n:.1f}", va="center", fontsize=6.6, fontweight="bold")
     rows_axis(ax1)
     ax1.set_xlim(0, 15.5)
     ax1.set_xticks([0, 5, 10, 15])
     ax1.set_xlabel("PF (mW m$^{-1}$ K$^{-2}$)")
     ax1.legend([Line2D([], [], ls="", marker="o", ms=4.6, color=ORANGE),
                 Line2D([], [], ls="", marker="o", ms=4.6, color=GRAY)], ["holes", "electrons"], ncol=2,
-               frameon=False, fontsize=6.6, loc="lower left", bbox_to_anchor=(-0.06, 1.0), handletextpad=0.1,
-               columnspacing=0.7, borderaxespad=0.1)
-    ax2 = ax_in(fig, x0 + 2.04, y0 + 0.40, 0.64, 1.55)
+               frameon=False, fontsize=6.6, loc="lower left", bbox_to_anchor=(-0.05, 1.0), handletextpad=0.1,
+               columnspacing=0.9, borderaxespad=0.1)
+    ax2 = ax_in(fig, x0 + 2.85, y0 + 0.38, 1.22, 1.10)
     for m in MATS:
         r = [x for x in d["mu_vs_p"][m] if x["p_cm3"] <= 1.05e20]
         col = ORANGE if m.startswith("Sn") else GRAY
@@ -533,7 +553,7 @@ def panel_f(fig, d):
     ax2.set_xscale("log")
     ax2.set_xlim(1e17, 1.3e20)
     ax2.set_xticks([1e17, 1e18, 1e19, 1e20])
-    ax2.set_xticklabels(["10$^{17}$", "", "", "10$^{20}$"])
+    ax2.set_xticklabels(["10$^{17}$", "10$^{18}$", "10$^{19}$", "10$^{20}$"])
     ax2.set_ylim(0, 900)
     ax2.set_yticks([0, 400, 800])
     ax2.set_xlabel("p (cm$^{-3}$)")
@@ -548,8 +568,8 @@ def panel_f(fig, d):
 # =========================================================================== main
 def main():
     d = collect()
-    lat, sp, fr = read_poscar(vte.L13 / "01_冻结畸变结构/Sn2Bi2Te5/lambda_1.00/POSCAR")
-    draw = {"a": lambda f: panel_a(f, lat, sp, fr), "b": lambda f: panel_b(f, d, lat, sp, fr),
+    structs = {m: read_poscar(vte.L13 / f"01_冻结畸变结构/{m}/lambda_1.00/POSCAR") for m in MATS}
+    draw = {"a": lambda f: panel_a(f, structs), "b": lambda f: panel_b(f, d, structs),
             "c": lambda f: panel_c(f, d), "d": lambda f: panel_d(f, d), "e": lambda f: panel_e(f, d),
             "f": lambda f: panel_f(f, d)}
     FRAME[:] = [0.0, 0.0, FIG_W, FIG_H]
@@ -561,8 +581,10 @@ def main():
     plt.close(fig)
     # each panel on its own canvas, same size and layout as in the full figure
     PANELDIR.mkdir(exist_ok=True)
-    names = {"a": "a_结构", "b": "b_八面体对比", "c": "c_价带顶COHP", "d": "d_ELF不对称",
+    names = {"a": "a_四个结构", "b": "b_八面体对比", "c": "c_价带顶COHP", "d": "d_ELF不对称",
              "e": "e_缺陷与导电类型", "f": "f_功率因子与空穴迁移率"}
+    for old in PANELDIR.glob("*"):
+        old.unlink()
     for k in "abcdef":
         FRAME[:] = list(BOX[k])
         fig = plt.figure(figsize=BOX[k][2:])
