@@ -1,0 +1,1657 @@
+{
+ "supercell": [
+  3,
+  3,
+  1
+ ],
+ "required_compounds": [
+  "Sn2Sb2Te5",
+  "Pb2Bi2Te5"
+ ],
+ "potcar": {
+  "Sn": "Sn",
+  "Sb": "Sb",
+  "Pb": "Pb",
+  "Bi": "Bi",
+  "Te": "Te",
+  "In": "In",
+  "Cd": "Cd",
+  "Sr": "Sr_sv",
+  "La": "La"
+ },
+ "sign": "delta_c > 0: outward (+c for these lower-half sites); B site: toward Te1, A site: toward Te2",
+ "compounds": {
+  "Sn2Sb2Te5": {
+   "A": "Sn",
+   "B": "Sb",
+   "runs": {
+    "bulk": {
+     "label": "bulk",
+     "element": null,
+     "site": null,
+     "start": "host",
+     "required": true,
+     "defect_index": null,
+     "host_B_index": 0,
+     "host_A_index": 63,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Sn"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Sn"
+     ],
+     "counts": [
+      18,
+      45,
+      18
+     ]
+    },
+    "A_B@host": {
+     "label": "A_B",
+     "element": "Sn",
+     "site": "B",
+     "start": "host",
+     "required": true,
+     "defect_index": 62,
+     "host_B_index": 62,
+     "host_A_index": 63,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Sn"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Sn"
+     ],
+     "counts": [
+      17,
+      45,
+      19
+     ]
+    },
+    "A_B@cen": {
+     "label": "A_B",
+     "element": "Sn",
+     "site": "B",
+     "start": "cen",
+     "required": true,
+     "defect_index": 62,
+     "host_B_index": 62,
+     "host_A_index": 63,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Sn"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Sn"
+     ],
+     "counts": [
+      17,
+      45,
+      19
+     ]
+    },
+    "B_A@host": {
+     "label": "B_A",
+     "element": "Sb",
+     "site": "A",
+     "start": "host",
+     "required": true,
+     "defect_index": 2,
+     "host_B_index": 0,
+     "host_A_index": 2,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Sn"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Sn"
+     ],
+     "counts": [
+      19,
+      45,
+      17
+     ]
+    },
+    "B_A@out": {
+     "label": "B_A",
+     "element": "Sb",
+     "site": "A",
+     "start": "out",
+     "required": true,
+     "defect_index": 2,
+     "host_B_index": 0,
+     "host_A_index": 2,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Sn"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Sn"
+     ],
+     "counts": [
+      19,
+      45,
+      17
+     ]
+    },
+    "B_A@in": {
+     "label": "B_A",
+     "element": "Sb",
+     "site": "A",
+     "start": "in",
+     "required": true,
+     "defect_index": 2,
+     "host_B_index": 0,
+     "host_A_index": 2,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Sn"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Sn"
+     ],
+     "counts": [
+      19,
+      45,
+      17
+     ]
+    },
+    "Cd_B@host": {
+     "label": "Cd_B",
+     "element": "Cd",
+     "site": "B",
+     "start": "host",
+     "required": true,
+     "defect_index": 80,
+     "host_B_index": 80,
+     "host_A_index": 62,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Sn",
+      "Cd"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Sn",
+      "Cd"
+     ],
+     "counts": [
+      17,
+      45,
+      18,
+      1
+     ]
+    },
+    "Cd_B@cen": {
+     "label": "Cd_B",
+     "element": "Cd",
+     "site": "B",
+     "start": "cen",
+     "required": true,
+     "defect_index": 80,
+     "host_B_index": 80,
+     "host_A_index": 62,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Sn",
+      "Cd"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Sn",
+      "Cd"
+     ],
+     "counts": [
+      17,
+      45,
+      18,
+      1
+     ]
+    },
+    "Cd_A@host": {
+     "label": "Cd_A",
+     "element": "Cd",
+     "site": "A",
+     "start": "host",
+     "required": true,
+     "defect_index": 80,
+     "host_B_index": 0,
+     "host_A_index": 80,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Sn",
+      "Cd"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Sn",
+      "Cd"
+     ],
+     "counts": [
+      18,
+      45,
+      17,
+      1
+     ]
+    },
+    "In_B@host": {
+     "label": "In_B",
+     "element": "In",
+     "site": "B",
+     "start": "host",
+     "required": true,
+     "defect_index": 80,
+     "host_B_index": 80,
+     "host_A_index": 62,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Sn",
+      "In"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Sn",
+      "In"
+     ],
+     "counts": [
+      17,
+      45,
+      18,
+      1
+     ]
+    },
+    "In_B@cen": {
+     "label": "In_B",
+     "element": "In",
+     "site": "B",
+     "start": "cen",
+     "required": true,
+     "defect_index": 80,
+     "host_B_index": 80,
+     "host_A_index": 62,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Sn",
+      "In"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Sn",
+      "In"
+     ],
+     "counts": [
+      17,
+      45,
+      18,
+      1
+     ]
+    },
+    "In_A@host": {
+     "label": "In_A",
+     "element": "In",
+     "site": "A",
+     "start": "host",
+     "required": true,
+     "defect_index": 80,
+     "host_B_index": 0,
+     "host_A_index": 80,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Sn",
+      "In"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Sn",
+      "In"
+     ],
+     "counts": [
+      18,
+      45,
+      17,
+      1
+     ]
+    }
+   }
+  },
+  "Sn2Bi2Te5": {
+   "A": "Sn",
+   "B": "Bi",
+   "runs": {
+    "bulk": {
+     "label": "bulk",
+     "element": null,
+     "site": null,
+     "start": "host",
+     "required": true,
+     "defect_index": null,
+     "host_B_index": 0,
+     "host_A_index": 63,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Sn"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Sn"
+     ],
+     "counts": [
+      18,
+      45,
+      18
+     ]
+    },
+    "A_B@host": {
+     "label": "A_B",
+     "element": "Sn",
+     "site": "B",
+     "start": "host",
+     "required": true,
+     "defect_index": 62,
+     "host_B_index": 62,
+     "host_A_index": 63,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Sn"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Sn"
+     ],
+     "counts": [
+      17,
+      45,
+      19
+     ]
+    },
+    "A_B@cen": {
+     "label": "A_B",
+     "element": "Sn",
+     "site": "B",
+     "start": "cen",
+     "required": true,
+     "defect_index": 62,
+     "host_B_index": 62,
+     "host_A_index": 63,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Sn"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Sn"
+     ],
+     "counts": [
+      17,
+      45,
+      19
+     ]
+    },
+    "B_A@host": {
+     "label": "B_A",
+     "element": "Bi",
+     "site": "A",
+     "start": "host",
+     "required": true,
+     "defect_index": 2,
+     "host_B_index": 0,
+     "host_A_index": 2,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Sn"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Sn"
+     ],
+     "counts": [
+      19,
+      45,
+      17
+     ]
+    },
+    "B_A@out": {
+     "label": "B_A",
+     "element": "Bi",
+     "site": "A",
+     "start": "out",
+     "required": true,
+     "defect_index": 2,
+     "host_B_index": 0,
+     "host_A_index": 2,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Sn"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Sn"
+     ],
+     "counts": [
+      19,
+      45,
+      17
+     ]
+    },
+    "B_A@in": {
+     "label": "B_A",
+     "element": "Bi",
+     "site": "A",
+     "start": "in",
+     "required": true,
+     "defect_index": 2,
+     "host_B_index": 0,
+     "host_A_index": 2,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Sn"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Sn"
+     ],
+     "counts": [
+      19,
+      45,
+      17
+     ]
+    },
+    "Cd_B@host": {
+     "label": "Cd_B",
+     "element": "Cd",
+     "site": "B",
+     "start": "host",
+     "required": true,
+     "defect_index": 80,
+     "host_B_index": 80,
+     "host_A_index": 62,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Sn",
+      "Cd"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Sn",
+      "Cd"
+     ],
+     "counts": [
+      17,
+      45,
+      18,
+      1
+     ]
+    },
+    "Cd_B@cen": {
+     "label": "Cd_B",
+     "element": "Cd",
+     "site": "B",
+     "start": "cen",
+     "required": true,
+     "defect_index": 80,
+     "host_B_index": 80,
+     "host_A_index": 62,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Sn",
+      "Cd"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Sn",
+      "Cd"
+     ],
+     "counts": [
+      17,
+      45,
+      18,
+      1
+     ]
+    },
+    "Cd_A@host": {
+     "label": "Cd_A",
+     "element": "Cd",
+     "site": "A",
+     "start": "host",
+     "required": true,
+     "defect_index": 80,
+     "host_B_index": 0,
+     "host_A_index": 80,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Sn",
+      "Cd"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Sn",
+      "Cd"
+     ],
+     "counts": [
+      18,
+      45,
+      17,
+      1
+     ]
+    },
+    "In_B@host": {
+     "label": "In_B",
+     "element": "In",
+     "site": "B",
+     "start": "host",
+     "required": true,
+     "defect_index": 80,
+     "host_B_index": 80,
+     "host_A_index": 62,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Sn",
+      "In"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Sn",
+      "In"
+     ],
+     "counts": [
+      17,
+      45,
+      18,
+      1
+     ]
+    },
+    "In_B@cen": {
+     "label": "In_B",
+     "element": "In",
+     "site": "B",
+     "start": "cen",
+     "required": true,
+     "defect_index": 80,
+     "host_B_index": 80,
+     "host_A_index": 62,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Sn",
+      "In"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Sn",
+      "In"
+     ],
+     "counts": [
+      17,
+      45,
+      18,
+      1
+     ]
+    },
+    "In_A@host": {
+     "label": "In_A",
+     "element": "In",
+     "site": "A",
+     "start": "host",
+     "required": true,
+     "defect_index": 80,
+     "host_B_index": 0,
+     "host_A_index": 80,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Sn",
+      "In"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Sn",
+      "In"
+     ],
+     "counts": [
+      18,
+      45,
+      17,
+      1
+     ]
+    },
+    "La_B@host": {
+     "label": "La_B",
+     "element": "La",
+     "site": "B",
+     "start": "host",
+     "required": false,
+     "defect_index": 80,
+     "host_B_index": 80,
+     "host_A_index": 62,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Sn",
+      "La"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Sn",
+      "La"
+     ],
+     "counts": [
+      17,
+      45,
+      18,
+      1
+     ]
+    },
+    "La_B@cen": {
+     "label": "La_B",
+     "element": "La",
+     "site": "B",
+     "start": "cen",
+     "required": false,
+     "defect_index": 80,
+     "host_B_index": 80,
+     "host_A_index": 62,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Sn",
+      "La"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Sn",
+      "La"
+     ],
+     "counts": [
+      17,
+      45,
+      18,
+      1
+     ]
+    },
+    "La_A@host": {
+     "label": "La_A",
+     "element": "La",
+     "site": "A",
+     "start": "host",
+     "required": false,
+     "defect_index": 80,
+     "host_B_index": 0,
+     "host_A_index": 80,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Sn",
+      "La"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Sn",
+      "La"
+     ],
+     "counts": [
+      18,
+      45,
+      17,
+      1
+     ]
+    }
+   }
+  },
+  "Pb2Sb2Te5": {
+   "A": "Pb",
+   "B": "Sb",
+   "runs": {
+    "bulk": {
+     "label": "bulk",
+     "element": null,
+     "site": null,
+     "start": "host",
+     "required": true,
+     "defect_index": null,
+     "host_B_index": 0,
+     "host_A_index": 63,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Pb"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Pb"
+     ],
+     "counts": [
+      18,
+      45,
+      18
+     ]
+    },
+    "A_B@host": {
+     "label": "A_B",
+     "element": "Pb",
+     "site": "B",
+     "start": "host",
+     "required": true,
+     "defect_index": 62,
+     "host_B_index": 62,
+     "host_A_index": 63,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Pb"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Pb"
+     ],
+     "counts": [
+      17,
+      45,
+      19
+     ]
+    },
+    "A_B@cen": {
+     "label": "A_B",
+     "element": "Pb",
+     "site": "B",
+     "start": "cen",
+     "required": true,
+     "defect_index": 62,
+     "host_B_index": 62,
+     "host_A_index": 63,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Pb"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Pb"
+     ],
+     "counts": [
+      17,
+      45,
+      19
+     ]
+    },
+    "B_A@host": {
+     "label": "B_A",
+     "element": "Sb",
+     "site": "A",
+     "start": "host",
+     "required": true,
+     "defect_index": 2,
+     "host_B_index": 0,
+     "host_A_index": 2,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Pb"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Pb"
+     ],
+     "counts": [
+      19,
+      45,
+      17
+     ]
+    },
+    "B_A@out": {
+     "label": "B_A",
+     "element": "Sb",
+     "site": "A",
+     "start": "out",
+     "required": true,
+     "defect_index": 2,
+     "host_B_index": 0,
+     "host_A_index": 2,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Pb"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Pb"
+     ],
+     "counts": [
+      19,
+      45,
+      17
+     ]
+    },
+    "B_A@in": {
+     "label": "B_A",
+     "element": "Sb",
+     "site": "A",
+     "start": "in",
+     "required": true,
+     "defect_index": 2,
+     "host_B_index": 0,
+     "host_A_index": 2,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Pb"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Pb"
+     ],
+     "counts": [
+      19,
+      45,
+      17
+     ]
+    },
+    "Cd_B@host": {
+     "label": "Cd_B",
+     "element": "Cd",
+     "site": "B",
+     "start": "host",
+     "required": true,
+     "defect_index": 80,
+     "host_B_index": 80,
+     "host_A_index": 62,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Pb",
+      "Cd"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Pb",
+      "Cd"
+     ],
+     "counts": [
+      17,
+      45,
+      18,
+      1
+     ]
+    },
+    "Cd_B@cen": {
+     "label": "Cd_B",
+     "element": "Cd",
+     "site": "B",
+     "start": "cen",
+     "required": true,
+     "defect_index": 80,
+     "host_B_index": 80,
+     "host_A_index": 62,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Pb",
+      "Cd"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Pb",
+      "Cd"
+     ],
+     "counts": [
+      17,
+      45,
+      18,
+      1
+     ]
+    },
+    "Cd_A@host": {
+     "label": "Cd_A",
+     "element": "Cd",
+     "site": "A",
+     "start": "host",
+     "required": true,
+     "defect_index": 80,
+     "host_B_index": 0,
+     "host_A_index": 80,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Pb",
+      "Cd"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Pb",
+      "Cd"
+     ],
+     "counts": [
+      18,
+      45,
+      17,
+      1
+     ]
+    },
+    "In_B@host": {
+     "label": "In_B",
+     "element": "In",
+     "site": "B",
+     "start": "host",
+     "required": true,
+     "defect_index": 80,
+     "host_B_index": 80,
+     "host_A_index": 62,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Pb",
+      "In"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Pb",
+      "In"
+     ],
+     "counts": [
+      17,
+      45,
+      18,
+      1
+     ]
+    },
+    "In_B@cen": {
+     "label": "In_B",
+     "element": "In",
+     "site": "B",
+     "start": "cen",
+     "required": true,
+     "defect_index": 80,
+     "host_B_index": 80,
+     "host_A_index": 62,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Pb",
+      "In"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Pb",
+      "In"
+     ],
+     "counts": [
+      17,
+      45,
+      18,
+      1
+     ]
+    },
+    "In_A@host": {
+     "label": "In_A",
+     "element": "In",
+     "site": "A",
+     "start": "host",
+     "required": true,
+     "defect_index": 80,
+     "host_B_index": 0,
+     "host_A_index": 80,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Pb",
+      "In"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Pb",
+      "In"
+     ],
+     "counts": [
+      18,
+      45,
+      17,
+      1
+     ]
+    },
+    "Sr_B@host": {
+     "label": "Sr_B",
+     "element": "Sr",
+     "site": "B",
+     "start": "host",
+     "required": false,
+     "defect_index": 80,
+     "host_B_index": 80,
+     "host_A_index": 62,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Pb",
+      "Sr"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Pb",
+      "Sr_sv"
+     ],
+     "counts": [
+      17,
+      45,
+      18,
+      1
+     ]
+    },
+    "Sr_B@cen": {
+     "label": "Sr_B",
+     "element": "Sr",
+     "site": "B",
+     "start": "cen",
+     "required": false,
+     "defect_index": 80,
+     "host_B_index": 80,
+     "host_A_index": 62,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Pb",
+      "Sr"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Pb",
+      "Sr_sv"
+     ],
+     "counts": [
+      17,
+      45,
+      18,
+      1
+     ]
+    },
+    "Sr_A@host": {
+     "label": "Sr_A",
+     "element": "Sr",
+     "site": "A",
+     "start": "host",
+     "required": false,
+     "defect_index": 80,
+     "host_B_index": 0,
+     "host_A_index": 80,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Pb",
+      "Sr"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Pb",
+      "Sr_sv"
+     ],
+     "counts": [
+      18,
+      45,
+      17,
+      1
+     ]
+    }
+   }
+  },
+  "Pb2Bi2Te5": {
+   "A": "Pb",
+   "B": "Bi",
+   "runs": {
+    "bulk": {
+     "label": "bulk",
+     "element": null,
+     "site": null,
+     "start": "host",
+     "required": true,
+     "defect_index": null,
+     "host_B_index": 0,
+     "host_A_index": 63,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Pb"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Pb"
+     ],
+     "counts": [
+      18,
+      45,
+      18
+     ]
+    },
+    "A_B@host": {
+     "label": "A_B",
+     "element": "Pb",
+     "site": "B",
+     "start": "host",
+     "required": true,
+     "defect_index": 62,
+     "host_B_index": 62,
+     "host_A_index": 63,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Pb"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Pb"
+     ],
+     "counts": [
+      17,
+      45,
+      19
+     ]
+    },
+    "A_B@cen": {
+     "label": "A_B",
+     "element": "Pb",
+     "site": "B",
+     "start": "cen",
+     "required": true,
+     "defect_index": 62,
+     "host_B_index": 62,
+     "host_A_index": 63,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Pb"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Pb"
+     ],
+     "counts": [
+      17,
+      45,
+      19
+     ]
+    },
+    "B_A@host": {
+     "label": "B_A",
+     "element": "Bi",
+     "site": "A",
+     "start": "host",
+     "required": true,
+     "defect_index": 2,
+     "host_B_index": 0,
+     "host_A_index": 2,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Pb"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Pb"
+     ],
+     "counts": [
+      19,
+      45,
+      17
+     ]
+    },
+    "B_A@out": {
+     "label": "B_A",
+     "element": "Bi",
+     "site": "A",
+     "start": "out",
+     "required": true,
+     "defect_index": 2,
+     "host_B_index": 0,
+     "host_A_index": 2,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Pb"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Pb"
+     ],
+     "counts": [
+      19,
+      45,
+      17
+     ]
+    },
+    "B_A@in": {
+     "label": "B_A",
+     "element": "Bi",
+     "site": "A",
+     "start": "in",
+     "required": true,
+     "defect_index": 2,
+     "host_B_index": 0,
+     "host_A_index": 2,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Pb"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Pb"
+     ],
+     "counts": [
+      19,
+      45,
+      17
+     ]
+    },
+    "Cd_B@host": {
+     "label": "Cd_B",
+     "element": "Cd",
+     "site": "B",
+     "start": "host",
+     "required": true,
+     "defect_index": 80,
+     "host_B_index": 80,
+     "host_A_index": 62,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Pb",
+      "Cd"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Pb",
+      "Cd"
+     ],
+     "counts": [
+      17,
+      45,
+      18,
+      1
+     ]
+    },
+    "Cd_B@cen": {
+     "label": "Cd_B",
+     "element": "Cd",
+     "site": "B",
+     "start": "cen",
+     "required": true,
+     "defect_index": 80,
+     "host_B_index": 80,
+     "host_A_index": 62,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Pb",
+      "Cd"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Pb",
+      "Cd"
+     ],
+     "counts": [
+      17,
+      45,
+      18,
+      1
+     ]
+    },
+    "Cd_A@host": {
+     "label": "Cd_A",
+     "element": "Cd",
+     "site": "A",
+     "start": "host",
+     "required": true,
+     "defect_index": 80,
+     "host_B_index": 0,
+     "host_A_index": 80,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Pb",
+      "Cd"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Pb",
+      "Cd"
+     ],
+     "counts": [
+      18,
+      45,
+      17,
+      1
+     ]
+    },
+    "In_B@host": {
+     "label": "In_B",
+     "element": "In",
+     "site": "B",
+     "start": "host",
+     "required": true,
+     "defect_index": 80,
+     "host_B_index": 80,
+     "host_A_index": 62,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Pb",
+      "In"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Pb",
+      "In"
+     ],
+     "counts": [
+      17,
+      45,
+      18,
+      1
+     ]
+    },
+    "In_B@cen": {
+     "label": "In_B",
+     "element": "In",
+     "site": "B",
+     "start": "cen",
+     "required": true,
+     "defect_index": 80,
+     "host_B_index": 80,
+     "host_A_index": 62,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Pb",
+      "In"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Pb",
+      "In"
+     ],
+     "counts": [
+      17,
+      45,
+      18,
+      1
+     ]
+    },
+    "In_A@host": {
+     "label": "In_A",
+     "element": "In",
+     "site": "A",
+     "start": "host",
+     "required": true,
+     "defect_index": 80,
+     "host_B_index": 0,
+     "host_A_index": 80,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Pb",
+      "In"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Pb",
+      "In"
+     ],
+     "counts": [
+      18,
+      45,
+      17,
+      1
+     ]
+    },
+    "Sr_B@host": {
+     "label": "Sr_B",
+     "element": "Sr",
+     "site": "B",
+     "start": "host",
+     "required": false,
+     "defect_index": 80,
+     "host_B_index": 80,
+     "host_A_index": 62,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Pb",
+      "Sr"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Pb",
+      "Sr_sv"
+     ],
+     "counts": [
+      17,
+      45,
+      18,
+      1
+     ]
+    },
+    "Sr_B@cen": {
+     "label": "Sr_B",
+     "element": "Sr",
+     "site": "B",
+     "start": "cen",
+     "required": false,
+     "defect_index": 80,
+     "host_B_index": 80,
+     "host_A_index": 62,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Pb",
+      "Sr"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Pb",
+      "Sr_sv"
+     ],
+     "counts": [
+      17,
+      45,
+      18,
+      1
+     ]
+    },
+    "Sr_A@host": {
+     "label": "Sr_A",
+     "element": "Sr",
+     "site": "A",
+     "start": "host",
+     "required": false,
+     "defect_index": 80,
+     "host_B_index": 0,
+     "host_A_index": 80,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Pb",
+      "Sr"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Pb",
+      "Sr_sv"
+     ],
+     "counts": [
+      18,
+      45,
+      17,
+      1
+     ]
+    },
+    "La_B@host": {
+     "label": "La_B",
+     "element": "La",
+     "site": "B",
+     "start": "host",
+     "required": false,
+     "defect_index": 80,
+     "host_B_index": 80,
+     "host_A_index": 62,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Pb",
+      "La"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Pb",
+      "La"
+     ],
+     "counts": [
+      17,
+      45,
+      18,
+      1
+     ]
+    },
+    "La_B@cen": {
+     "label": "La_B",
+     "element": "La",
+     "site": "B",
+     "start": "cen",
+     "required": false,
+     "defect_index": 80,
+     "host_B_index": 80,
+     "host_A_index": 62,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Pb",
+      "La"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Pb",
+      "La"
+     ],
+     "counts": [
+      17,
+      45,
+      18,
+      1
+     ]
+    },
+    "La_A@host": {
+     "label": "La_A",
+     "element": "La",
+     "site": "A",
+     "start": "host",
+     "required": false,
+     "defect_index": 80,
+     "host_B_index": 0,
+     "host_A_index": 80,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Pb",
+      "La"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Pb",
+      "La"
+     ],
+     "counts": [
+      18,
+      45,
+      17,
+      1
+     ]
+    }
+   }
+  }
+ }
+}

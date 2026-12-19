@@ -13,6 +13,8 @@ figure (polyhedral renders + compact plots). Text is kept to labels; caveats liv
 Data come from repository files only, through
 14_论点证据链与本地补算清单_20261219/脚本/verify_thread_evidence.py and the ELF reader of
 13_孤对冻结畸变与轨道COHP_20261219/02_能量与ELF/脚本/analyze_energy_elf.py (both imported).
+c: Pb2Bi2Te5 is read from 13_…/13_Pb2Bi2Te5_LOBSTER统一设置/lobster_03设置 (same INCAR as the other three:
+ISMEAR 0, IVDW 12); its 03 run used ISMEAR -5 without vdW and gave a spiky curve.
 No DFT is run.
 
     python 10_脚本/fig_lone_pair_thread.py .
@@ -111,32 +113,66 @@ def octahedra(m):
     return out
 
 
-def cohp_curves(m):
-    """Summed pCOHP of cation s - Te p pairs, A and B separately (LOBSTER, PBE, lambda = 1).
-    LOBSTER sign: positive pCOHP = antibonding. Energies returned relative to the VBM."""
-    res = json.loads((vte.L13 / "03_轨道分解COHP/结果.json").read_text(encoding="utf-8"))[m]
-    L = gzip.open(vte.L13 / f"03_轨道分解COHP/{m}/lambda_1.00/COHPCAR.lobster.gz", "rt").read().splitlines()
+# Pb2Bi2Te5 COHP from the rerun with the other three compounds' INCAR (L3-3); the 03 run used ISMEAR -5
+COHP_RERUN = {"Pb2Bi2Te5": "13_Pb2Bi2Te5_LOBSTER统一设置"}
+
+
+def cohp_source(m):
+    if m in COHP_RERUN:
+        d = vte.L13 / COHP_RERUN[m]
+        return d / "lobster_03设置/COHPCAR.lobster.gz", d / "结果.json", f"13_…/{COHP_RERUN[m]}/lobster_03设置"
+    return (vte.L13 / f"03_轨道分解COHP/{m}/lambda_1.00/COHPCAR.lobster.gz", vte.L13 / "03_轨道分解COHP/结果.json",
+            f"13_…/03_轨道分解COHP/{m}/lambda_1.00")
+
+
+def cohp_read(m):
+    """Summed pCOHP and integrated pCOHP of cation s - Te p pairs (A, B) and of all orbital pairs.
+    LOBSTER sign: positive pCOHP = antibonding; energies relative to E_F."""
+    car, resf, src = cohp_source(m)
+    res = json.loads(resf.read_text(encoding="utf-8"))[m]
+    L = gzip.open(car, "rt").read().splitlines()
     nc, _, ne = (int(x) for x in L[1].split()[:3])
     labels = L[2:2 + nc]
     D = np.array([list(map(float, l.split())) for l in L[2 + nc:2 + nc + ne]])
     A, B = vte.A_of(m), vte.B_of(m)
-    a, b = np.zeros(ne), np.zeros(ne)
+    out = {k: np.zeros(ne) for k in ("a", "b", "ia", "ib", "itot")}
     for i, lab in enumerate(labels[1:], start=1):
         mm = vte.LAB.match(lab)
         if not mm or mm.group(4) is None:
             continue
         e1, o1, e2, o2 = mm.group(2), mm.group(4), mm.group(5), mm.group(7)
+        out["itot"] += D[:, 2 + 2 * i]
         if e1 == "Te" and e2 == "Te":
             continue
         cat, co, to = (e1, o1, o2) if e1 != "Te" else (e2, o2, o1)
         if co[1] == "s" and to[1] == "p":
-            if cat == A:
-                a += D[:, 1 + 2 * i]
-            elif cat == B:
-                b += D[:, 1 + 2 * i]
+            k = "a" if cat == A else ("b" if cat == B else None)
+            if k:
+                out[k] += D[:, 1 + 2 * i]
+                out["i" + k] += D[:, 2 + 2 * i]
+    return D[:, 0], out, res, src
+
+
+def anti_pct(m, w=1.0):
+    """Cation s - Te p share of the antibonding integral from E_VBM - w to E_F, as in
+    verify_thread_evidence.lobster(); checked equal to it where both read the same run."""
+    E, o, res, _ = cohp_read(m)
     vbm = res["VBM_minus_EF_eV"]
-    return {"E_minus_VBM_eV": (D[:, 0] - vbm).tolist(), "A_s-Te_p": a.tolist(), "B_s-Te_p": b.tolist(),
-            "gap_eV_PBE_noSOC": res["gap_eV"]}
+    win = {k: np.interp(0.0, E, o[k]) - np.interp(vbm - w, E, o[k]) for k in ("ia", "ib", "itot")}
+    pct = round(100 * (win["ia"] + win["ib"]) / win["itot"], 1)
+    if m not in COHP_RERUN:
+        ref = vte.lobster(m, windows=(w,))[0][0]["cation_s-Te_p_percent"]
+        assert abs(pct - ref) < 0.05, (m, pct, ref)
+    return pct
+
+
+def cohp_curves(m):
+    """Summed pCOHP of cation s - Te p pairs, A and B separately (LOBSTER, PBE, lambda = 1).
+    Energies returned relative to the VBM."""
+    E, o, res, src = cohp_read(m)
+    vbm = res["VBM_minus_EF_eV"]
+    return {"E_minus_VBM_eV": (E - vbm).tolist(), "A_s-Te_p": o["a"].tolist(), "B_s-Te_p": o["b"].tolist(),
+            "gap_eV_PBE_noSOC": res["gap_eV"], "source": src}
 
 
 T_ELF = np.round(np.arange(0.45, 1.7001, 0.05), 3)
@@ -189,8 +225,7 @@ def collect():
     for m in MATS:
         d["octa"][m] = octahedra(m)
         d["elf_asym"][m] = elf_asymmetry(m)
-        rows, _ = vte.lobster(m, windows=(1.0,))
-        d["anti_pct"][m] = rows[0]["cation_s-Te_p_percent"]
+        d["anti_pct"][m] = anti_pct(m, 1.0)
         d["defects"][m] = [{"vertex": r["vertex"], "lowest": r["lowest"], "class": r["class"],
                             "type": r["type"], "log10_p_over_n": r["log10_p_over_n"]} for r in vte.defects(m)]
         tr = {r["doping_cm3"]: r for r in vte.transport(m)}
