@@ -94,6 +94,12 @@ python 14_论点证据链与本地补算清单_20261219/脚本/verify_thread_evi
     - **只算声学散射本来就不是这些化合物的实际情况**：AMSET 中 POP 主导（注意 13），且 AMSET 只算 ADP 时，空穴与电子的迁移率比为 1.56 / 0.63 / 0.51 / 0.17，三个化合物反而电子占优。BT2 × DPT 的绝对迁移率、PF 和 p/n 比都不进正文。
     - **风险提示**：AMSET 中两个 Pb 化合物的电子迁移率高于空穴（面内 p/n 0.84、0.57）。把这个 τ 比粗略套到上面 τ 相同的结果上，Pb 系 PF_p/PF_n 只剩约 1.1–1.2（两套能带混用，只作量级判断）。是否成立由 L4-2 决定。
     - **正文建议**：写“在相同弛豫时间下，空穴 PF 高 1.9–5 倍，主要因为价带（Te p 与阳离子 s 的反键态）色散更大、空穴更轻”。散射对 p/n 的影响等 L4-2。结果 `结果/13_BT2xDPT_p与n对比.{csv,json}`。
+15. **原 AMSET 结果可能是 0.4.19 算的（2026-12-20 发现，待本地确认）。** 05 的 `submit.sh` 激活的是 `amset_clean` 环境（分区 cpu192，即 jzzn），形变势步骤的 `skill_rev` 是 2026-08-29。集群流程代码（`A2B2Te5_SOC_dense/…/templates/step8.1_boltztrap/ke_common.py`）记有 “amset_clean：jzzn 上 0.4.19 的环境，2026-09-30 已删”，现在的环境 `amset051` 是 0.5.1。
+    - **0.4.19 → 0.5.0 的物理改动**（PyPI 源码逐文件比较，`scattering/calculate.py` 和 `interpolation/wavefunction.py`）：0.5.0 修正了跨布里渊区边界跃迁的波函数重叠（k′ 越过区边界时平面波系数要平移一个倒格矢，0.4.19 没有平移）。官方更新说明：“can alter transport properties for systems where the band edge is located at a reciprocal zone-boundary and the dominant scattering type is from polar optical phonons”。其余差别是格式、`np.product` → `np.prod` 和复数精度（complex64 → complex128）。默认参数（`defaults.yaml`）相同。
+    - **对我们的影响**：四个化合物都是 POP 为主（注意 13、14）。在 12×12×2 底网格上，Pb₂Bi₂Te₅ 空穴和电子的带边都在 A = (0, 0, 1/2)，即区边界；另外三个空穴在 (1/6, 0, 0)、电子在 Γ，但 12×12×2 沿 c 只有 Γ、A 两层，区边界附近的跃迁仍占一部分。所以主图 f、能带图、C4–C6 和注意 13、14 引用的 AMSET 数字（PF_p/PF_n、迁移率、μ_IMP/μ_POP、μ_ADP 的 p/n）都可能变，Pb₂Bi₂Te₅ 最可能。变的方向现在不能判断。
+    - **不受影响的**：形变势。0.4.19 的形变势减半错误只出现在 ISPIN = 2（自旋循环里重复累加归一化），我们的 SOC 计算 deformation.h5 只有一个自旋道；0.5.1 读这个文件的代码只改了 `np.prod`。BoltzTraP2 的结果（注意 14 的相同 τ 比较）也不受影响。
+    - **处理**：L4-2 改为四个化合物都先用 AMSET 0.5.1 在原 12×12×2 能带上重跑（R0）。R0 与原结果之差就是版本影响，致密网格与 R0 比。`make_amset_dense.py` 生成的 AMSET 模板改为激活 `amset051`，版本不是 0.5.1 就退出；`analyze_amset_dense.py` 把 R0 的 S 当流程核对，σ、μ、PF 的变化记为版本影响（> 20 % 立即汇报）。同时请本地从原运行目录的 `amset.log` 横幅确认版本。
+    - **在确认之前**：正文里的 AMSET 数字照旧只写“AMSET（PBE+SOC 能带）给出……”（注意 13），主线一句话只用相同 τ 的 1.9–5 倍（注意 14），这一点不用改。
 
 ## 本目录文件
 
@@ -114,7 +120,7 @@ python 14_论点证据链与本地补算清单_20261219/脚本/verify_thread_evi
 | `脚本/make_defect_site_test.py` → `输入_L4-1缺陷位点/` | L4-1 的 3×3×1 超胞输入，共 60 个计算（必做 24 个），`manifest.json` 记录缺陷原子序号 |
 | `脚本/analyze_defect_site_test.py` | L4-1 后处理：δ_c、δ_ab、键长、ELF 不对称、ΔΔE₂₊ / ΔΔE₃₊ 与判读；`--dry-run` 检查起始结构。输出 `结果/11_缺陷位点因果检验_*` |
 | `脚本/make_amset_dense.py` → `输入_L4-2_AMSET致密网格/` | L4-2 输入：两次 PBE+SOC 的 INCAR / KPOINTS / POSCAR，19 份 settings.yaml（R0、收敛测试、主运行、可选 ε∞），提交模板；先核对两次计算只差 k 网格。`manifest.json` 记录 POTCAR、deformation.h5 的 sha256 |
-| `脚本/analyze_amset_dense.py` | L4-2 后处理：R0 复现、插值收敛、致密与原结果的 S / μ / PF、PF_p/PF_n、与 BoltzTraP2 的电子 S 比较；`--dry-run` 自检，`--eigcheck` 核对重跑的致密本征值。输出 `结果/12_AMSET致密网格复核_*` |
+| `脚本/analyze_amset_dense.py` | L4-2 后处理：R0（AMSET 0.5.1，S 作流程核对，σ / μ / PF 的变化记为版本影响，注意 15）、插值收敛、致密与原结果的 S / μ / PF、PF_p/PF_n、与 BoltzTraP2 的电子 S 比较；`--dry-run` 自检，`--eigcheck` 核对重跑的致密本征值。输出 `结果/12_AMSET致密网格复核_*` |
 | `脚本/bt2_dpt_pn.py` → `结果/13_BT2xDPT_p与n对比.{csv,json}` | 注意 14：致密网格 BoltzTraP2 × 声学形变势 τ。τ 相同时的 PF_p/PF_n 及其 S、σ/τ 分解；τ_p/τ_n 的四种算法（经典 BS / 全张量 × Seebeck 质量 / 电导质量）；与 AMSET 各机制迁移率对照 |
 | `结果/证据汇总.json` | C1–C6 的汇总数值 |
 | `本地补算任务单.md` | 还需本地计算的项目、输入路径、设置、输出、判读 |

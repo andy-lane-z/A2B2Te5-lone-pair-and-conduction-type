@@ -11,4 +11,5 @@
 cd $SLURM_SUBMIT_DIR
 # VASP: copy the module/mpirun lines from the dense run's own submit.sh
 # (A2B2Te5_SOC_dense/materials/<m>/ke-dft-cpu/result/step3_uniform/submit.sh);
-# HanHai 6.4.3, no OMPI_MCA_* overrides. POTCAR: the dense run's POTCAR (sha256 in manifest.json).
+# VASP 6.4.3 vasp_ncl (SOC); from 2026-12-20 on jzzn, not HanHai. No OMPI_MCA_* overrides.
+# POTCAR: the dense run's POTCAR (sha256 in manifest.json).

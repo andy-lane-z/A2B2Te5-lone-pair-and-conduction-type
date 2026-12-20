@@ -125,18 +125,23 @@ TEMPLATE_HEAD = """#!/bin/bash
 # Submit from an ASCII-only path. Replace {job} with e.g. Pb2Bi2Te5-L42-conv_if10.
 cd $SLURM_SUBMIT_DIR
 """
+# AMSET 0.5.1 only. The env name amset_clean was AMSET 0.4.19 (deleted on jzzn 2026-09-30); 0.4.19 lacks the
+# v0.5.0 fix of wavefunction overlaps across the zone boundary. `amset --version` is not a command in 0.5.1,
+# so the version is read from the package and the job stops if it is not 0.5.1.
 AMSET_ENV = """source /public/home/wangchao/miniconda3/etc/profile.d/conda.sh
-conda activate amset_clean
+conda activate amset051
 export OMP_NUM_THREADS=1
 export OPENBLAS_NUM_THREADS=1
 export MKL_NUM_THREADS=1
-echo "[amset] env=$CONDA_DEFAULT_ENV which=$(which amset)"
-amset --version || true
+AMSET_V=$(python -c "import amset; print(amset.__version__)")
+echo "[amset] env=$CONDA_DEFAULT_ENV which=$(which amset) version=$AMSET_V"
+if [ "$AMSET_V" != "0.5.1" ]; then echo "[amset] need AMSET 0.5.1, got '$AMSET_V'; stop"; exit 3; fi
 """
 TEMPLATES = {
     "submit_vasp.sh": TEMPLATE_HEAD + """# VASP: copy the module/mpirun lines from the dense run's own submit.sh
 # (A2B2Te5_SOC_dense/materials/<m>/ke-dft-cpu/result/step3_uniform/submit.sh);
-# HanHai 6.4.3, no OMPI_MCA_* overrides. POTCAR: the dense run's POTCAR (sha256 in manifest.json).
+# VASP 6.4.3 vasp_ncl (SOC); from 2026-12-20 on jzzn, not HanHai. No OMPI_MCA_* overrides.
+# POTCAR: the dense run's POTCAR (sha256 in manifest.json).
 """,
     "submit_amset_wave.sh": TEMPLATE_HEAD + AMSET_ENV + """# Run in a NEW directory that holds WAVECAR, vasprun.xml, POTCAR, POSCAR (symlinks are fine).
 amset wave > amset_wave.log 2>&1
@@ -154,7 +159,9 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
-    man = {"purpose": "L4-2: AMSET on the dense PBE+SOC mesh; R0 reproduces the 12x12x2 result first",
+    man = {"purpose": "L4-2: AMSET 0.5.1 on the dense PBE+SOC mesh; R0 reruns the 12x12x2 bands with "
+                       "AMSET 0.5.1 for all four compounds (version effect) and is the baseline for the mesh effect",
+           "amset": "0.5.1 (env amset051); the archived 05_ runs used env amset_clean = 0.4.19 (to confirm)",
            "short_conditions": SHORT, "materials": {}}
     for m in MATS:
         amset = ROOT / "05_SOC_AMSET补算" / m / "04_AMSET输运"
@@ -190,8 +197,9 @@ def main():
         runs = {}
         (OUT / m / "R0_coarse").mkdir(parents=True)
         (OUT / m / "R0_coarse/settings.yaml").write_text(base_text)
-        runs["R0_coarse"] = dict(dft="dft_coarse", changed=[], required=(m == CONV_MAT),
-                                 note="byte copy of the original settings.yaml")
+        runs["R0_coarse"] = dict(dft="dft_coarse", changed=[], required=True,
+                                 note="byte copy of the original settings.yaml; run with AMSET 0.5.1. "
+                                      "R0 vs archived = AMSET version effect; dense runs are compared with R0")
         for f in (10, 20):
             ch = write_settings(OUT / m / f"dense_if{f}/settings.yaml", base_text, {"interpolation_factor": f})
             runs[f"dense_if{f}"] = dict(dft="dft_dense", changed=ch, required="the factor chosen by the convergence test")

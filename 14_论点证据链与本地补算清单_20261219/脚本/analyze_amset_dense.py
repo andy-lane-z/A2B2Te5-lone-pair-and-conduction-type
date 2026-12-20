@@ -4,7 +4,9 @@
 Reads   13_孤对冻结畸变与轨道COHP_20261219/16_AMSET致密网格复核/<m>/<run>/transport.json
         run = R0_coarse | conv_if<N> | dense_if<N> | epsinf_half_if<N>
 Compares with
-        05_SOC_AMSET补算/<m>/04_AMSET输运/transport.json   (the numbers in the figures now)
+        05_SOC_AMSET补算/<m>/04_AMSET输运/transport.json   (the numbers in the figures now; run with
+                                                          the amset_clean env = AMSET 0.4.19, to be
+                                                          confirmed from its amset.log banner)
         11_续算审计_DeepSeek/csv/bt2_reliable_S_sigma.csv    (BoltzTraP2, dense mesh, CRTA)
 Writes  14_…/结果/12_AMSET致密网格复核_逐个计算.csv, _汇总.csv, _汇总.json
 
@@ -35,7 +37,13 @@ DOPINGS = (1e20, 1e19)
 MAIN = 1e20
 
 # decision thresholds (task sheet section 9, L4-2)
-R0_REPRO, R0_STOP = 0.02, 0.10          # |rel diff| of S, sigma, PF: R0 vs archived
+# R0 = the archived 12x12x2 bands rerun with AMSET 0.5.1. AMSET 0.5.0 fixed the wavefunction overlaps
+# for transitions across the zone boundary ("can alter transport properties where the band edge is at a
+# reciprocal zone-boundary and POP dominates"); Pb2Bi2Te5 has both edges at A = (0, 0, 1/2) on that mesh.
+# So R0 vs archived = version effect (+ wavefunction regeneration). S follows the bands and is the
+# pipeline check; sigma, mu and PF carry the version effect, which is reported, not a stop.
+R0_S_OK, R0_STOP = 0.05, 0.10           # |rel diff| of S at +-1e20: R0 vs archived
+VER_BIG = 0.20                          # |rel change| of PF or PF_p/PF_n from the version: report
 CONV_S, CONV_MU = 0.05, 0.10            # successive interpolation factors
 MESH_S, MESH_PF = 0.10, 0.20            # dense vs baseline
 BT2_FRAC = 0.85                         # electron S of Pb compounds reaches BoltzTraP2 level
@@ -122,16 +130,29 @@ def analyse(root, results, outdir):
     rows, summ = [], {}
     for m in MATS:
         s = dict(material=m, runs=sorted(runs[m]))
-        # ---- R0: does today's pipeline reproduce the archived 12x12x2 numbers?
-        base, base_name = arch[m], "archived_05"
+        # ---- R0: archived 12x12x2 bands, today's AMSET. Pipeline check (S) + version effect (sigma, mu, PF)
+        base, base_name = arch[m], "archived_05 (no R0: different AMSET version, comparison mixed)"
         if "R0_coarse" in runs[m]:
-            r0 = maxrel(runs[m]["R0_coarse"], arch[m], ("S_avg", "sigma", "PF"))
-            s["R0_max_rel_diff"] = r0
-            s["R0_verdict"] = ("reproduced" if r0 <= R0_REPRO else
-                               "small difference: use R0 as baseline" if r0 <= R0_STOP else
-                               "STOP: pipeline does not reproduce the archived result; report")
-            if r0 > R0_REPRO:
-                base, base_name = runs[m]["R0_coarse"], "R0_coarse"
+            r0 = runs[m]["R0_coarse"]
+            dS = maxrel(r0, arch[m], ("S_avg",))
+            s["R0_max_rel_dS"] = dS
+            s["R0_verdict"] = ("bands reproduced" if dS <= R0_S_OK else
+                               "S differs 5-10 %: report, continue" if dS <= R0_STOP else
+                               "STOP: S not reproduced, bands or pipeline differ; report")
+            a_sp, r_sp = pf_split(arch[m]), pf_split(r0)
+            ve = dict(max_rel_dsigma=maxrel(r0, arch[m], ("sigma",)), max_rel_dmu=maxrel(r0, arch[m], ("mu",)),
+                      max_rel_dPF=maxrel(r0, arch[m], ("PF",)),
+                      pf_ratio_archived=a_sp.get("pf_ratio"), pf_ratio_R0=r_sp.get("pf_ratio"))
+            for c in "pn":
+                if (c, MAIN) in r0 and (c, MAIN) in arch[m]:
+                    ve[f"mu_{c}_archived"], ve[f"mu_{c}_R0"] = arch[m][(c, MAIN)]["mu"], r0[(c, MAIN)]["mu"]
+            if ve["pf_ratio_archived"] and ve["pf_ratio_R0"]:
+                ve["rel_dpf_ratio"] = rel(ve["pf_ratio_R0"], ve["pf_ratio_archived"])
+            s["version_effect"] = ve
+            s["version_effect_large"] = bool((ve["max_rel_dPF"] or 0) > VER_BIG
+                                             or abs(ve.get("rel_dpf_ratio", 0)) > VER_BIG)
+            s["holes_win_R0"] = bool((ve["pf_ratio_R0"] or 0) > 1)
+            base, base_name = r0, "R0_coarse"
         s["baseline"] = base_name
         # ---- convergence in interpolation factor
         conv = sorted((int(RUN_RE.match(k).group(2)), v) for k, v in runs[m].items() if k.startswith("conv_"))
@@ -184,16 +205,20 @@ def analyse(root, results, outdir):
 
     # ---- across compounds: hole mobility Sn > Pb (C6)
     glob = {}
+    immediate = [m for m in MATS if str(summ[m].get("R0_verdict", "")).startswith("STOP")]
+    immediate += [m for m in MATS if summ[m].get("holes_win_R0") is False or summ[m].get("version_effect_large")]
+    if all("R0_coarse" in runs[m] for m in MATS):
+        mu_r = {m: runs[m]["R0_coarse"][("p", MAIN)]["mu"] for m in MATS}
+        glob["hole_mu_Sn_gt_Pb_R0"] = bool(min(mu_r[m] for m in SN) > max(mu_r[m] for m in PB))
     if all("dense_run" in summ[m] for m in MATS):
         mu_b = {m: summ[m]["mu_p_1e20"]["baseline"] for m in MATS}
         mu_d = {m: summ[m]["mu_p_1e20"]["dense"] for m in MATS}
-        glob = dict(hole_mu_Sn_gt_Pb_baseline=bool(min(mu_b[m] for m in SN) > max(mu_b[m] for m in PB)),
+        glob.update(hole_mu_Sn_gt_Pb_baseline=bool(min(mu_b[m] for m in SN) > max(mu_b[m] for m in PB)),
                     hole_mu_Sn_gt_Pb_dense=bool(min(mu_d[m] for m in SN) > max(mu_d[m] for m in PB)),
                     holes_win_all_dense=all(summ[m]["holes_win_dense"] for m in MATS),
                     mesh_ok_all=all(summ[m]["mesh_ok"] for m in MATS))
-        immediate = [m for m in MATS if not summ[m]["holes_win_dense"]]
-        immediate += [m for m in MATS if str(summ[m].get("R0_verdict", "")).startswith("STOP")]
-        glob["report_immediately"] = sorted(set(immediate))
+        immediate += [m for m in MATS if not summ[m]["holes_win_dense"]]
+    glob["report_immediately"] = sorted(set(immediate))
 
     outdir.mkdir(parents=True, exist_ok=True)
     keys = list(dict.fromkeys(k for r in rows for k in r))
@@ -211,7 +236,7 @@ def analyse(root, results, outdir):
         w.writeheader()
         w.writerows(flat)
     (outdir / "12_AMSET致密网格复核_汇总.json").write_text(
-        json.dumps(dict(thresholds=dict(R0_REPRO=R0_REPRO, R0_STOP=R0_STOP, CONV_S=CONV_S, CONV_MU=CONV_MU,
+        json.dumps(dict(thresholds=dict(R0_S_OK=R0_S_OK, R0_STOP=R0_STOP, VER_BIG=VER_BIG, CONV_S=CONV_S, CONV_MU=CONV_MU,
                                         MESH_S=MESH_S, MESH_PF=MESH_PF, BT2_FRAC=BT2_FRAC),
                         per_material=summ, across=glob), ensure_ascii=False, indent=1))
     return summ, glob
@@ -280,7 +305,10 @@ def main():
     for m, s in summ.items():
         line = f"{m}: runs={s['runs']}"
         if "R0_verdict" in s:
-            line += f" | R0 {s['R0_max_rel_diff']:.3f} ({s['R0_verdict']})"
+            ve = s["version_effect"]
+            line += (f" | R0 dS {s['R0_max_rel_dS']:.3f} ({s['R0_verdict']}); version effect: dPF "
+                     f"{ve['max_rel_dPF']:.3f}, PFp/PFn {ve['pf_ratio_archived']:.2f}->{ve['pf_ratio_R0']:.2f}"
+                     f"{' LARGE' if s['version_effect_large'] else ''}")
         if "chosen_factor" in s:
             line += f" | conv factor {s['chosen_factor']}"
         if "dense_run" in s:

@@ -1,5 +1,6 @@
 {
- "purpose": "L4-2: AMSET on the dense PBE+SOC mesh; R0 reproduces the 12x12x2 result first",
+ "purpose": "L4-2: AMSET 0.5.1 on the dense PBE+SOC mesh; R0 reruns the 12x12x2 bands with AMSET 0.5.1 for all four compounds (version effect) and is the baseline for the mesh effect",
+ "amset": "0.5.1 (env amset051); the archived 05_ runs used env amset_clean = 0.4.19 (to confirm)",
  "short_conditions": {
   "doping": [
    1e+20,
@@ -40,8 +41,8 @@
     "R0_coarse": {
      "dft": "dft_coarse",
      "changed": [],
-     "required": false,
-     "note": "byte copy of the original settings.yaml"
+     "required": true,
+     "note": "byte copy of the original settings.yaml; run with AMSET 0.5.1. R0 vs archived = AMSET version effect; dense runs are compared with R0"
     },
     "dense_if10": {
      "dft": "dft_dense",
@@ -111,8 +112,8 @@
     "R0_coarse": {
      "dft": "dft_coarse",
      "changed": [],
-     "required": false,
-     "note": "byte copy of the original settings.yaml"
+     "required": true,
+     "note": "byte copy of the original settings.yaml; run with AMSET 0.5.1. R0 vs archived = AMSET version effect; dense runs are compared with R0"
     },
     "dense_if10": {
      "dft": "dft_dense",
@@ -160,8 +161,8 @@
     "R0_coarse": {
      "dft": "dft_coarse",
      "changed": [],
-     "required": false,
-     "note": "byte copy of the original settings.yaml"
+     "required": true,
+     "note": "byte copy of the original settings.yaml; run with AMSET 0.5.1. R0 vs archived = AMSET version effect; dense runs are compared with R0"
     },
     "dense_if10": {
      "dft": "dft_dense",
@@ -210,7 +211,7 @@
      "dft": "dft_coarse",
      "changed": [],
      "required": true,
-     "note": "byte copy of the original settings.yaml"
+     "note": "byte copy of the original settings.yaml; run with AMSET 0.5.1. R0 vs archived = AMSET version effect; dense runs are compared with R0"
     },
     "dense_if10": {
      "dft": "dft_dense",
