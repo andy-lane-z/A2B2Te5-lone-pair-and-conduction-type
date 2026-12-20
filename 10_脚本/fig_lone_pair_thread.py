@@ -7,6 +7,7 @@ figure (polyhedral renders + compact plots). Text is kept to labels; caveats liv
   b  SnTe6 (A) vs BiTe6 (B): same 3m site, B off-centre with a lone-pair lobe (render)
   c  both s2 pairs active: A s-Te p and B s-Te p COHP near the VBM          (line)
   d  only B is lopsided: ELF asymmetry along c vs distance from the cation   (line)
+     + site swap (L4-1 supercells): the same cation on the B and the A site   (slope)
   e  B-site antisites -> p-type: log10(p/n) at every chemical-potential vertex (dot strip)
   f  holes win: PF holes vs electrons (dumbbell); A = Sn > Pb: hole mobility vs p (line)
 
@@ -205,6 +206,30 @@ def elf_asymmetry(m):
     return out
 
 
+SWAP_CSV = "14_论点证据链与本地补算清单_20261219/结果/14_L4-1补充判读.csv"
+SWAP_MATS = ["Sn2Sb2Te5", "Pb2Bi2Te5"]
+
+
+def swap_data():
+    """ELF asymmetry at t = 1 Å relative to the native B cation, for every cation on the B and the A site
+    of the relaxed 81-atom supercells (L4-1). Read from the follow-up table written by
+    14_…/脚本/l41_followup.py (one row per kind, lowest-energy start). A cation with only one site done
+    (La: La_A still running) gets None on the other site."""
+    import csv
+    rows = list(csv.DictReader(open(ROOT / SWAP_CSV, encoding="utf-8-sig")))
+    out = {}
+    for m in SWAP_MATS:
+        r = [x for x in rows if x["material"] == m]
+        out[m] = {}
+        for x in r:
+            c = out[m].setdefault(x["cation"], {"s2": x["s2"] == "True", "B": None, "A": None,
+                                                 "native": None})
+            c[x["site"]] = float(x["dELF_over_hostB"])
+            if x["kind"] == "host":
+                c["native"] = x["site"]
+    return out
+
+
 def mobility_vs_p(m, T=300):
     t = json.loads((ROOT / f"05_SOC_AMSET补算/{m}/04_AMSET输运/transport.json").read_text())
     it = t["temperatures"].index(T)
@@ -233,6 +258,7 @@ def collect():
         d["imp_over_pop"][m] = tr["+1e+20"]["IMP_over_POP_xx"]
         d["mu_vs_p"][m] = mobility_vs_p(m)
         d["cohp"][m] = cohp_curves(m)
+    d["swap_rel_ELF_t1"] = swap_data()
     return d
 
 
@@ -356,7 +382,7 @@ def render(ax, cats, tes, R, rad_te, rad_cat, alpha, bonds=False, long_cut=None)
 FIG_W, FIG_H = 7.2, 7.72
 # panel boxes in inches on the full figure: (x0, y0, w, h)
 BOX = {"a": (0.00, 5.10, 7.20, 2.62), "b": (0.00, 3.85, 7.20, 1.12),
-       "c": (0.00, 1.90, 4.05, 1.95), "d": (4.05, 1.90, 3.15, 1.95),
+       "c": (0.00, 1.90, 3.80, 1.95), "d": (3.80, 1.90, 3.40, 1.95),
        "e": (0.00, 0.00, 3.00, 1.90), "f": (3.00, 0.00, 4.20, 1.90)}
 FRAME = [0.0, 0.0, FIG_W, FIG_H]   # the region of the full figure the current canvas shows
 LABEL_W = 0.95                     # left label column of panels a and b
@@ -512,7 +538,7 @@ def panel_c(fig, d):
     x0, y0, w, h = BOX["c"]
     letter(fig, "c", x0 + 0.03, y0 + h - 0.02)
     ftext(fig, x0 + 0.25, y0 + h - 0.06, "Both s$^2$ pairs active", fontsize=7.2, va="top")
-    aw, gap, left = 0.80, 0.10, x0 + 0.58
+    aw, gap, left = 0.72, 0.10, x0 + 0.58
     for i, m in enumerate(MATS):
         cv = d["cohp"][m]
         E = np.array(cv["E_minus_VBM_eV"])
@@ -548,10 +574,12 @@ def panel_c(fig, d):
 def panel_d(fig, d):
     x0, y0, w, h = BOX["d"]
     letter(fig, "d", x0, y0 + h - 0.02)
+    ftext(fig, x0 + 0.25, y0 + h - 0.06, "Expression follows the site", fontsize=7.2, va="top")
     t = np.array(d["elf_t_A"])
+    aw, left = 0.82, x0 + 0.55
     axes = []
-    for k, (site, ttl) in enumerate((("B", "B site (Sb, Bi): lopsided"), ("A", "A site (Sn, Pb): symmetric"))):
-        ax = ax_in(fig, x0 + 0.62 + k * 1.30, y0 + 0.40, 1.18, 1.15)
+    for k, (site, ttl) in enumerate((("B", "B site (Sb, Bi)"), ("A", "A site (Sn, Pb)"))):
+        ax = ax_in(fig, left + k * (aw + 0.08), y0 + 0.40, aw, 1.10)
         for m in MATS:
             ax.plot(t, d["elf_asym"][m][site], **MAT_STYLE[m], lw=1.5)
         ax.axhline(0, color=MUTED, lw=0.6)
@@ -566,10 +594,57 @@ def panel_d(fig, d):
         clean(ax)
         title(ax, ttl, pad=4)
         axes.append(ax)
-    axes[1].legend(*mat_handles(), ncol=1, frameon=False, fontsize=6.2, loc="upper right",
-                   bbox_to_anchor=(1.02, 1.0), handlelength=2.0, labelspacing=0.3, borderaxespad=0.1)
-    ftext(fig, x0 + 0.62 + 1.24, y0 + 0.10, "distance from cation along c (Å)", ha="center", va="center",
+    axes[1].legend(*mat_handles(), ncol=1, frameon=False, fontsize=6.0, loc="upper right",
+                   bbox_to_anchor=(1.04, 1.02), handlelength=1.7, labelspacing=0.25, borderaxespad=0.1,
+                   handletextpad=0.4)
+    ftext(fig, left + aw + 0.04, y0 + 0.10, "distance from cation along c (Å)", ha="center", va="center",
           fontsize=6.8)
+
+    # site swap: each cation drawn on the B site and on the A site (t = 1 Å, relative to native B).
+    # s2 cations in the compound colour (filled = native site, open = swapped), closed-shell cations grey.
+    sw = d["swap_rel_ELF_t1"]
+    ax = ax_in(fig, x0 + 2.72, y0 + 0.40, 0.62, 1.10)
+    off = {"Sn2Sb2Te5": -0.08, "Pb2Bi2Te5": 0.08}
+    xs = {"B": 0.0, "A": 1.0}
+    for m in SWAP_MATS:
+        for el, c in sw[m].items():
+            if c["s2"]:
+                continue
+            pts = [(xs[s] + off[m], c[s]) for s in ("B", "A") if c[s] is not None]
+            ax.plot(*zip(*pts), color=GRAY, lw=0.7, zorder=1)
+            ax.scatter(*zip(*pts), s=7, color=GRAY, lw=0, zorder=2)
+    for m in SWAP_MATS:
+        col, ls = MAT_STYLE[m]["color"], MAT_STYLE[m]["ls"]
+        for el, c in sw[m].items():
+            if not c["s2"]:
+                continue
+            ax.plot([xs["B"] + off[m], xs["A"] + off[m]], [c["B"], c["A"]], color=col, ls=ls, lw=1.2, zorder=3)
+            for s in ("B", "A"):
+                nat = c["native"] == s
+                ax.scatter(xs[s] + off[m], c[s], s=16, zorder=4 + (not nat), linewidths=1.0,
+                           facecolors=col if nat else "white", edgecolors=col)
+    lab = dict(fontsize=6.0, va="center")
+    for m, el in (("Sn2Sb2Te5", "Sn"), ("Pb2Bi2Te5", "Pb")):          # A cations moved onto B
+        ax.text(xs["B"] + off[m] - 0.16, sw[m][el]["B"], el, ha="right", **lab)
+    for m, el, dy in (("Sn2Sb2Te5", "Sb", 0.07), ("Pb2Bi2Te5", "Bi", -0.07)):   # B cations moved onto A
+        ax.text(xs["A"] + 0.24, sw[m][el]["A"] + dy, el, ha="left", **lab)
+    ax.text(0.22, -0.37, "no s$^2$", ha="left", color=MUTED, **lab)
+    ax.axhline(0, color=MUTED, lw=0.6, zorder=0)
+    ax.set_xlim(-0.72, 1.62)
+    ax.set_xticks([0, 1])
+    ax.set_xticklabels(["B", "A"])
+    ax.tick_params(axis="x", length=0)
+    ax.set_ylim(-0.46, 1.18)
+    ax.set_yticks([0, 0.5, 1.0])
+    ax.set_yticklabels(["0", "0.5", "1"])
+    ax.set_ylabel("relative to native B", labelpad=1, fontsize=6.3)
+    clean(ax)
+    title(ax, "Site swap", pad=4)
+    ax.legend([Line2D([], [], ls="", marker="o", ms=4.0, mew=1.0, color=INK),
+               Line2D([], [], ls="", marker="o", ms=4.0, mew=1.0, markerfacecolor="white", markeredgecolor=INK)],
+              ["native", "swapped"], ncol=2, frameon=False, fontsize=6.0, loc="center",
+              bbox_to_anchor=(0.30, -0.27), handletextpad=0.1, columnspacing=0.6, borderaxespad=0.0,
+              handlelength=0.8)
 
 
 # =========================================================================== e  defects

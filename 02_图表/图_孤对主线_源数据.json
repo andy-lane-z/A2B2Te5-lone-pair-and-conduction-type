@@ -4386,5 +4386,71 @@
   1.6,
   1.65,
   1.7
- ]
+ ],
+ "swap_rel_ELF_t1": {
+  "Sn2Sb2Te5": {
+   "Sb": {
+    "s2": true,
+    "B": 1.0,
+    "A": 0.061,
+    "native": "B"
+   },
+   "Sn": {
+    "s2": true,
+    "B": 1.02,
+    "A": 0.075,
+    "native": "A"
+   },
+   "Cd": {
+    "s2": false,
+    "B": -0.174,
+    "A": -0.012,
+    "native": null
+   },
+   "In": {
+    "s2": false,
+    "B": 0.32,
+    "A": 0.071,
+    "native": null
+   }
+  },
+  "Pb2Bi2Te5": {
+   "Bi": {
+    "s2": true,
+    "B": 1.0,
+    "A": 0.004,
+    "native": "B"
+   },
+   "Pb": {
+    "s2": true,
+    "B": 0.724,
+    "A": -0.003,
+    "native": "A"
+   },
+   "Cd": {
+    "s2": false,
+    "B": -0.266,
+    "A": -0.006,
+    "native": null
+   },
+   "In": {
+    "s2": false,
+    "B": -0.198,
+    "A": -0.107,
+    "native": null
+   },
+   "La": {
+    "s2": false,
+    "B": -0.045,
+    "A": null,
+    "native": null
+   },
+   "Sr": {
+    "s2": false,
+    "B": -0.066,
+    "A": -0.017,
+    "native": null
+   }
+  }
+ }
 }
