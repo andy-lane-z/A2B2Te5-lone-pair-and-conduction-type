@@ -18,28 +18,50 @@ python 14_论点证据链与本地补算清单_20261219/脚本/verify_thread_evi
 
 ## 论点（本轮定稿的主线）
 
+**2026-12-20 按 L4-1 改写。** 旧版写的是“只有 B 位表达，因为 Te 环境不对称”，并把 C5、C6 放进主线。L4-1 的位点互换说明表达跟位点走、不跟元素走，所以主线改成“活性跟元素、表达跟位点”两条线。旧版全文见本节末尾。
+
+一句话：
+
+> 中文：A₂B₂Te₅ 中两种阳离子的 s² 孤对都是电子上活跃的，它们与 Te p 的反键态构成色散较大的价带顶，所以在相同弛豫时间下空穴的功率因子比电子高 1.9–5 倍；孤对是否立体表达则由位点决定：靠近范德华间隙的 B 位让任何 s² 阳离子表达孤对，A 位不让，而主导受主（A 占 B 位）正好落在 B 位上，本身带着一个表达的孤对。
+>
+> English: In A₂B₂Te₅ the s² lone pairs of both cations are electronically active, and their antibonding states with Te p form a dispersive valence-band top that makes holes the better carriers (1.9–5× higher power factor than electrons at equal relaxation time); whether a lone pair is stereochemically expressed is set by the site, not the element: the B site next to the van der Waals gap switches expression on for any s² cation, and the dominant acceptor, A on the B site, carries an expressed lone pair.
+
+段落版（引言或摘要用）：
+
+> In layered A₂B₂Te₅ both cations carry electronically active s² lone pairs: cation s–Te p states account for 74–81% of the antibonding COHP within 1 eV of the valence-band top. Whether a lone pair is stereochemically expressed is set by the site rather than by the element. The B site next to the van der Waals gap, bonded to terminal Te1 on one side and bridging Te2 on the other, switches expression on for any s² cation: Sn or Pb placed on the B site express a lone pair as strongly as the native Sb or Bi, Sb or Bi placed on the A site lose theirs, and closed-shell Cd²⁺, In³⁺, Sr²⁺ and La³⁺ show none on either site, even where they off-centre. The native s² cations are held on the B site: moving Sb or Bi to the A site costs 0.41–0.48 eV more than moving In³⁺. The dominant acceptor, A on the B site, therefore carries an expressed lone pair; these antisites are consistent with the p-type conduction. Independently of the site, the cation s–Te p antibonding valence band is more dispersive than the conduction band, so at equal relaxation time holes give a 1.9–5× higher power factor than electrons at 10²⁰ cm⁻³.
+
+写法上的界线：
+
+- **可以写**：表达由位点决定；B 位让任何 s² 阳离子表达；主导受主 A_B 带着一个表达的孤对；s² 的 B 阳离子被钉在 B 位（离开比 In³⁺ 多 0.41 / 0.48 eV）；相同 τ 下空穴 PF 高 1.9–5 倍，来自价带色散。
+- **不能写**：孤对造成 B 位偏心（Cd²⁺、In³⁺ 偏心更大却没有孤对瓣）；孤对让 A_B 更容易形成（A 进 B 位的代价与 Cd²⁺ 相同）；孤对造成 p 型（缺陷模型只是 “consistent with”，见 C3）；表达的孤对让输运更好（输运优势来自活性和色散，A、B 位的贡献没有分开）。
+- **“因为 Te 环境不对称”降为描述。** L4-1 证明的是“跟位点走”。B 位与 A 位的结构差别就是端位 Te1 与桥位 Te2，可以这样描述这个位点，但没有单独改变 Te 环境的计算，不要写成已证实的机理。
+- **暂不进主线，等 L4-2**：C5（极性晶格屏蔽带电反位）和 C6（A 阳离子决定空穴迁移率）都依赖 AMSET 的散射和 12×12×2 能带（注意 13）。L4-2 维持原结论时，可在段落末尾接一句：“The strongly polar lattice screens the charged antisites, and the A cation (Sn > Pb) sets the hole mobility.” 含散射的 PF_p/PF_n 也等 L4-2，见注意 14 的风险提示。
+- **图要跟上的地方**：主图 f 左画的是 AMSET 的 PF（1.6–3.8 倍），与上面的 1.9–5 倍（BoltzTraP2，相同 τ）不是同一个量。L4-2 出来前，正文引 1.9–5 倍时要写明 “at equal relaxation time”，图注 f 保持 AMSET 的说法；L4-2 后再定 f 画哪一个。
+
+旧版（2026-12-19，已停用）：
+
 > In layered A₂B₂Te₅ both cations carry electronically active s² lone pairs (cation s–Te p states account for ~75–80% of the antibonding interactions near the valence-band top). In the static structure, however, only the cation next to the van der Waals gap expresses its lone pair stereochemically, because its Te environment is asymmetric (terminal Te1 vs bridging Te2). This B site hosts acceptor antisites that make the compounds p-type. Holes are also the more favourable carriers (1.6–3.8× higher power factor than electrons at 10²⁰ cm⁻³), and the strongly polar lattice screens the charged antisites, so this self-doping costs little mobility. The A cation (Sn > Pb) then sets the hole mobility.
 
-按句拆成 C1–C6。材料顺序：Sn₂Sb₂Te₅ / Sn₂Bi₂Te₅ / Pb₂Sb₂Te₅ / Pb₂Bi₂Te₅（另有说明除外）。
+下面按论点拆成 C1–C6（C5、C6 暂不进主线）。材料顺序：Sn₂Sb₂Te₅ / Sn₂Bi₂Te₅ / Pb₂Sb₂Te₅ / Pb₂Bi₂Te₅（另有说明除外）。
 
 ## 证据表
 
 | # | 论点 | 已有证据（数值） | 来源文件 → 本目录结果 | 状态 | 还要算什么 |
 |---|---|---|---|---|---|
 | C1 | 两个阳离子都有电子上活跃的 s² 孤对 | LOBSTER：价带顶以下 1 eV 窗口内反键 COHP 中，阳离子 s–Te p 占 **80.9 / 79.9 / 80.2 / 74.5 %**；0.5 eV 窗口 **70.6 / 78.7 / 74.3 / 66.4 %**。每键 s–p 反键在每个化合物内都给出 **Sn > Sb > Pb > Bi**（Sn>Sb、Sn>Bi、Sb>Pb、Pb>Bi）。COGITO Mulliken s：Sn 1.90–1.91 < Pb 1.96 ≈ Sb 1.96 < Bi 1.98；s 能级 Sn −9.9…−10.0、Pb −11.4…−11.5、Sb −12.3…−12.5、Bi −14.0…−14.2 eV。稳健结论：Sn 最活跃、Bi 最弱，Sb 与 Pb 居中（两者先后随指标而变） | `13_…/03_轨道分解COHP/<m>/lambda_1.00/COHPCAR.lobster.gz`、`06_…/结果/<m>/all_atoms.json` → `结果/01_*.csv`、`03_*.csv` | **支持**。限制：PBE 无 SOC；0.2 eV 窗口只有 5–7 个能量格点，不可用 | L0-1 细能量网格；L0-2 SOC 下 s 占比 |
-| C2 | 静态结构中只有靠近范德华间隙的 B 位立体表达孤对，原因是 Te 环境不对称 | 偏心 δ：B 0.137–0.159 Å，A 0.007–0.018 Å。ELF 不对称 ΔELF（±1 Å，同一套不含半芯 d 的 POTCAR）：B 0.089–0.117，A ≤ 0.009；原混用 POTCAR 的 Bi 值 0.053–0.054 偏低，见注意 9。**位上 s–p 混合（修正孤对模型的判据）**：B 0.099–0.120，A 0.001–0.008（同一化合物内差 13–70 倍）。LOBSTER 键强比：B 短/长 1.63–1.75，A Te2/Te3 1.04–1.08。玻恩电荷各向异性 Z*zz/Z*xx：B 0.48–0.56，A 0.88–1.18。冻结畸变：B 居中能量 +72–96 meV/B，单阱谐振（E(0.5)/E(0)=0.252–0.255），k≈7.5–7.8 eV/Å²，300 K 热振幅 0.058 Å；B 居中后 ΔELF 仍保留 78–82 %（同一套不含半芯 d 的 POTCAR） | `13_…/01`、`13_…/02/结果.json`、`06_…/all_atoms.json`、`08_介电复核/源数据/<m>/OUTCAR.gz` → `结果/02–05_*.csv` | **“只有 B 位表达”强支持**；**“因为环境”部分支持**（见下方注意 2、3） | L1-1 A 位冻结扫描；L1-2 In³⁺ 替代 ELF 对照；L1-3 λ=0 LOBSTER；L0-3 键价和；L1-4 Pb₂Bi₂Te₅ 设置统一 |
-| C3 | B 位容纳受主反位缺陷，使化合物呈 p 型 | 18 个化学势顶点：最低缺陷 A_B ×11、B_Te ×6、B_A ×1；17/18 为 p 型。文献：Evang 2022 有序 PbSbTe 中 Pb_Sb 占优、p 型 | `03_缺陷形成能与PN型数据/<m>.zip` → `结果/08_*.csv` | **定性支持，定量不可靠**：15/18 顶点最低形成能为负（稀释极限失效）；带电缺陷未充分弛豫；72/81 原子超胞不一致 | L2-1 带电反位缺陷重算（用户 2026-12-19 决定本轮不做；论文中 C3 写作 “consistent with”） |
-| C4 | 空穴是更有利的载流子 | 10²⁰ cm⁻³、300 K：PF_p/PF_n = **3.78 / 2.31 / 1.64 / 2.97**。Pb 系靠 Seebeck（S_p/S_n 1.35、2.19），Sn 系靠电导（σ_p/σ_n 2.46、2.54） | `05_SOC_AMSET补算/<m>/04_AMSET输运/transport.json` → `结果/07_*.csv` | **支持**。只用比值；绝对 PF 是完美有序晶体的上限 | 无 |
+| C2 | 孤对是否立体表达由位点决定：靠近范德华间隙的 B 位让任何 s² 阳离子表达，A 位不让（2026-12-20 按 L4-1 改写；原为“只有 B 位表达，原因是 Te 环境不对称”） | **位点互换（L4-1，81 原子超胞弛豫，Sn₂Sb₂Te₅ / Pb₂Bi₂Te₅）**：t = 1 Å 的 ELF 不对称相对原 B，A_B 1.02 / 0.72，B_A 0.06 / 0.00，原 A 0.07 / 0.00；Cd²⁺、In³⁺、Sr²⁺、La³⁺ 在 B 位 ≤ 0.17 或反号（只有 Sn₂Sb₂Te₅ 的 In 为 0.32），在 A 位也没有。Cd、In 在 B 位偏心 0.16–0.27 Å 却没有孤对瓣。宿主数据：偏心 δ：B 0.137–0.159 Å，A 0.007–0.018 Å。ELF 不对称 ΔELF（±1 Å，同一套不含半芯 d 的 POTCAR）：B 0.089–0.117，A ≤ 0.009；原混用 POTCAR 的 Bi 值 0.053–0.054 偏低，见注意 9。**位上 s–p 混合（修正孤对模型的判据）**：B 0.099–0.120，A 0.001–0.008（同一化合物内差 13–70 倍）。LOBSTER 键强比：B 短/长 1.63–1.75，A Te2/Te3 1.04–1.08。玻恩电荷各向异性 Z*zz/Z*xx：B 0.48–0.56，A 0.88–1.18。冻结畸变：B 居中能量 +72–96 meV/B，单阱谐振（E(0.5)/E(0)=0.252–0.255），k≈7.5–7.8 eV/Å²，300 K 热振幅 0.058 Å；B 居中后 ΔELF 仍保留 78–82 %（同一套不含半芯 d 的 POTCAR） | `13_…/01`、`13_…/02/结果.json`、`06_…/all_atoms.json`、`08_介电复核/源数据/<m>/OUTCAR.gz`、`13_…/14_缺陷位点因果检验/` → `结果/02–05_*.csv`、`11_*`、`14_L4-1补充判读.*` | **“表达跟位点走”强支持**（两个化合物 2×2 一致）。“因为 Te 环境不对称”只作描述：B、A 两位的结构差别就是端位 Te1 与桥位 Te2，但没有单独改变 Te 环境的计算。δ 不是孤对量度（注意 4、12） | La_A@host、Sr_B@cen 两个计算收尾（L4-1）；其余已完成 |
+| C3 | 主导受主 A_B 落在 B 位上，本身带一个表达的孤对；这些反位与 p 型一致 | 18 个化学势顶点：最低缺陷 A_B ×11、B_Te ×6、B_A ×1；17/18 为 p 型。文献：Evang 2022 有序 PbSbTe 中 Pb_Sb 占优、p 型。**L4-1**：A_B 的孤对瓣为原 B 的 1.02 / 0.72；A 从 A 位移到 B 位的代价与 Cd²⁺ 相同（差 0.002 / 0.033 eV），所以孤对没有让 A_B 更容易形成；Sb、Bi 离开 B 位比 In³⁺ 多 0.41 / 0.48 eV（Pb₂Bi₂Te₅ 的尺寸对照 La³⁺ 待算完） | `03_缺陷形成能与PN型数据/<m>.zip` → `结果/08_*.csv` | **定性支持，定量不可靠**：15/18 顶点最低形成能为负（稀释极限失效）；带电缺陷未充分弛豫；72/81 原子超胞不一致 | L2-1 带电反位缺陷重算（用户 2026-12-19 决定本轮不做；论文中 C3 写作 “consistent with”） |
+| C4 | 相同弛豫时间下空穴是更有利的载流子，来自价带色散 | **主线引用**：致密网格 BoltzTraP2，相同 τ，10²⁰ cm⁻³、300 K：PF_p/PF_n = **3.8 / 5.0 / 1.9 / 3.6**；σ/τ 的 p/n 为 3.2 / 2.9 / 1.4 / 1.9，空穴面内电导质量 0.10–0.13 对电子 0.18–0.28 mₑ，两者 Seebeck 态密度质量相近（0.8–1.0 mₑ）。**含散射（AMSET，12×12×2 能带，待 L4-2）**：PF_p/PF_n = 3.78 / 2.31 / 1.64 / 2.97 | `A2B2Te5_SOC_dense/materials/<m>/ke-dft-cpu/result/step8.1_boltztrap/boltztrap_crta.json` → `结果/13_BT2xDPT_p与n对比.*`；`05_SOC_AMSET补算/<m>/04_AMSET输运/transport.json` → `结果/07_*.csv` | **相同 τ 下支持**。含散射的 p/n 比不进主线：Pb 系可能只剩约 1.1–1.2（注意 13、14） | L4-2 AMSET 致密网格复核 |
 | C5 | 强极性晶格屏蔽带电反位缺陷，自掺杂几乎不损失迁移率 | ε₀(xx) **392 / 358 / 298 / 346**；玻恩电荷面内 Z*xx：B 10.1–11.1（名义 +3），A 6.8–7.9（名义 +2），即 3.4–3.9 倍反常。10²⁰ 空穴：μ_IMP/μ_POP(xx) = **14.7 / 11.7 / 15.1 / 12.5**；10¹⁹ 时 38–162 | `08_介电复核/`、`05_…/transport.json` → `结果/05–07_*.csv` | **支持**，前提是 AMSET 默认 IMP 模型（杂质浓度 = 载流子浓度，电荷 1，无补偿） | L1-5 AMSET 补偿稳健性 |
 | C6 | A 阳离子（Sn > Pb）决定空穴迁移率 | 10²⁰ 空穴平均迁移率：Sn **455 / 353** vs Pb **239 / 215** cm²/Vs。BoltzTraP2 电导有效质量 m_c*（10²⁰ 空穴）：Sn 0.110 / 0.134（zz 0.152 / 0.184），Pb 0.161 / 0.159（zz 0.350 / 0.352）。价带顶 0.5 eV 内阳离子 s–p 反键中 A 位占比：Sn 系 64 / 83 %，Pb 系 34 / 58 % | `05_…`、`11_续算审计_DeepSeek/csv/bt2_reliable_S_sigma.csv`、COHPCAR → `结果/01、07、09_*.csv` | **支持（相关性，2 对 2）**；机制：Sn 系空穴更轻，尤其沿 c 轴轻约 2 倍 | 无（L0-2 可补 SOC 下的 A-s 占比） |
 
 ### 注意事项（写论文时要照此措辞）
 
 1. **“直接证实”改为“定量给出”。** LOBSTER 是 PBE 无 SOC；1 eV 窗口远宽于输运相关的 0.1–0.3 eV；价带顶的阳离子 s–Te p 反键是所有 s² 碲化物（PbTe、SnTe、Bi₂Te₃）的共性。
-2. **单阱谐振和“静态偏心”是对称性决定的。** B 位为 C3v，无反演中心，沿 c 位移不破坏任何对称，λ=0 本来就不是驻点（受力 1.04–1.20 eV/Å）。不要写“二阶 Jahn–Teller 失稳”，也不要把热振幅比较当作新发现。审稿人会给出不需要孤对的解释：端位 Te1 只连 3 个阳离子、欠键，把 B 拉过去（键价规则）。Bi（孤对较弱）偏心反而更大，与此一致。推荐表述：“偏心与孤对极化都是对端位/桥位不对称环境的响应”。
+2. **单阱谐振和“静态偏心”是对称性决定的。** B 位为 C3v，无反演中心，沿 c 位移不破坏任何对称，λ=0 本来就不是驻点（受力 1.04–1.20 eV/Å）。不要写“二阶 Jahn–Teller 失稳”，也不要把热振幅比较当作新发现。审稿人会给出不需要孤对的解释：端位 Te1 只连 3 个阳离子、欠键，把 B 拉过去（键价规则）。Bi（孤对较弱）偏心反而更大，与此一致。推荐表述：“偏心与孤对极化都是对端位/桥位不对称环境的响应”。**L4-1 后改为（2026-12-20）**：Cd²⁺、In³⁺ 放到 B 位也偏心，而且更大，但没有孤对瓣；孤对瓣只出现在坐在 B 位上的 s² 阳离子。所以写“偏心是 B 位对任何阳离子的响应；孤对表达还需要 s² 阳离子坐在这个位点上”。
 3. **“B 居中后保留 78–86 % 的孤对不对称”需要限定。** 奇部最大值在 λ=0 和 λ=1 都位于 r = 1.2–1.3 Å，即 Te1、Te2 三角面中心附近。端位 Te1 与桥位 Te2 自身电子密度就不同，残余不对称可能部分来自阴离子而不是 B 的孤对。A 位对照不能排除这一点（Te2、Te3 都是 6 配位）。在 L1-2 完成前，写作“B 周围的 ELF 不对称（含不等价 Te 面的贡献）”。
 4. **位上 s–p 混合是目前最干净的“立体表达”判据。** COGITO 已有的 `orb-orb dict / s-p / bond_occup`：B 0.099–0.120，A ≤ 0.008，与 ELF、键强比、玻恩电荷各向异性同向。建议论文用它与 ELF 并列，替代把 δ 当孤对量度。
-5. **元素与位点的分工（论文的核心表述）。** 电子活性跟元素走（Sn 最强、Bi 最弱）；是否立体表达跟位点走（只有 B 位）；表达幅度在 B 位内只随元素略有变化（同一 POTCAR 下 ELF：Sb 比 Bi 高 5–25 %，位点之间约差 10 倍）；偏心量也不跟孤对强弱（Bi > Sb）。**更正（2026-12-19）**：之前写的“Sb ≈ 2×Bi”是 POTCAR 混用造成的，见注意 9。
+5. **元素与位点的分工（论文的核心表述）。** 电子活性跟元素走（Sn 最强、Bi 最弱）；是否立体表达跟位点走（只有 B 位；L4-1 把 Sn/Pb 放到 B 位、Sb/Bi 放到 A 位，直接验证了这一点）；表达幅度在 B 位内只随元素略有变化（同一 POTCAR 下 ELF：Sb 比 Bi 高 5–25 %，位点之间约差 10 倍）；偏心量也不跟孤对强弱（Bi > Sb）。**更正（2026-12-19）**：之前写的“Sb ≈ 2×Bi”是 POTCAR 混用造成的，见注意 9。
 6. **键强比的方法差异。** B 短/长键 ICOHP 比：LOBSTER 1.63–1.75，COGITO 2.43–2.85。论文建议引用 LOBSTER。`02_图表/图2重绘_*` 的面板 c 目前用的是 COGITO 数值，如改用 LOBSTER 需重画。层间 Te1···Te1：LOBSTER −0.27…−0.30 eV（净弱成键），COGITO +0.36…+0.39 eV，不要写“层间净反键”。
 7. **Pb₂Bi₂Te₅ 的设置与其他三个不同。** `13_…` 中该化合物照抄了 06 源 INCAR：无 IVDW、ISMEAR=−5（其他三个为 IVDW=12、ISMEAR=0）。ELF 和 LOBSTER 不受 D3 影响（几何相同），但 E(λ) 不含 D3 项。见 L1-4。
 8. **电荷溢出。** 1.34 / 1.57 / 1.82 / 1.53 %。原设门槛 1.5 %，有三个略超；如改用 2 % 门槛，要在文中写明是事后调整，不要把“未过”直接改成“通过”。
