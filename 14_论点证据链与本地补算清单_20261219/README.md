@@ -34,6 +34,13 @@ python 14_论点证据链与本地补算清单_20261219/脚本/verify_thread_evi
 
 - **可以写**：表达由位点决定；B 位让任何 s² 阳离子表达；主导受主 A_B 带着一个表达的孤对；s² 的 B 阳离子被钉在 B 位（离开 B 位比尺寸相近的无孤对三价阳离子多 0.41 / 0.22 eV：Sn₂Sb₂Te₅ 对 In³⁺，Pb₂Bi₂Te₅ 对 La³⁺）；相同 τ 下空穴 PF 高 1.9–5 倍，来自价带色散。
 - **不能写**：孤对造成 B 位偏心（Cd²⁺、In³⁺ 偏心更大却没有孤对瓣）；孤对让 A_B 更容易形成（A 进 B 位的代价与 Cd²⁺ 相同）；孤对造成 p 型（缺陷模型只是 “consistent with”，见 C3）；表达的孤对让输运更好（输运优势来自活性和色散，A、B 位的贡献没有分开）。
+- **与文献的关系（2026-12-21）：不是与文献相反。**
+  - 文献中表达的主要作用在热输运：非谐增强，κ_L 降低。电输运上的孤对效应分两种：
+    - 活性：s–p 反键抬高价带顶、色散变大。按修正孤对模型（Walsh 2011），它不需要表达。
+    - 静态表达降低对称性：例如 GeTe 的菱方畸变劈裂能谷，对 PF 通常不利。
+  - 我们的空穴优势属于第一种，可以写“空穴优势来自活性”。两种位点都贡献；0.5 eV 窗口的价带顶 s–Te p 反键中，不表达的 A 位依次占 64 %、83 %、34 %、58 %（Sn₂Sb₂Te₅、Sn₂Bi₂Te₅、Pb₂Sb₂Te₅、Pb₂Bi₂Te₅）。Pb₂Sb₂Te₅ 以表达的 B 位为主，所以不要写成“与表达无关”。
+  - 不能写“表达对电输运没有影响”：B 位的偏心是结构本身就有的，没有同一位点表达与不表达的对照，第二种效应没有分开检验。
+  - “表达降低 κ_L”等 L5（任务单第十节）：按位点和键分解非谐性，判读规则已事先写定。L5 出结果前不写。
 - **“因为 Te 环境不对称”降为描述。** L4-1 证明的是“跟位点走”。B 位与 A 位的结构差别就是端位 Te1 与桥位 Te2，可以这样描述这个位点，但没有单独改变 Te 环境的计算，不要写成已证实的机理。
 - **暂不进主线，等 L4-2**：C5（极性晶格屏蔽带电反位）和 C6（A 阳离子决定空穴迁移率）都依赖 AMSET 的散射和 12×12×2 能带（注意 13）。L4-2 维持原结论时，可在段落末尾接一句：“The strongly polar lattice screens the charged antisites, and the A cation (Sn > Pb) sets the hole mobility.” 含散射的 PF_p/PF_n 也等 L4-2，见注意 14 的风险提示。
 - **图要跟上的地方**：主图 f 左画的是 AMSET 的 PF（1.6–3.8 倍），与上面的 1.9–5 倍（BoltzTraP2，相同 τ）不是同一个量。L4-2 出来前，正文引 1.9–5 倍时要写明 “at equal relaxation time”，图注 f 保持 AMSET 的说法；L4-2 后再定 f 画哪一个。
@@ -122,6 +129,8 @@ python 14_论点证据链与本地补算清单_20261219/脚本/verify_thread_evi
 | `脚本/make_amset_dense.py` → `输入_L4-2_AMSET致密网格/` | L4-2 输入：两次 PBE+SOC 的 INCAR / KPOINTS / POSCAR，19 份 settings.yaml（R0、收敛测试、主运行、可选 ε∞），提交模板；先核对两次计算只差 k 网格。`manifest.json` 记录 POTCAR、deformation.h5 的 sha256 |
 | `脚本/analyze_amset_dense.py` | L4-2 后处理：R0（AMSET 0.5.1，S 作流程核对，σ / μ / PF 的变化记为版本影响，注意 15）、插值收敛、致密与原结果的 S / μ / PF、PF_p/PF_n、与 BoltzTraP2 的电子 S 比较；`--dry-run` 自检，`--eigcheck` 核对重跑的致密本征值。输出 `结果/12_AMSET致密网格复核_*` |
 | `脚本/bt2_dpt_pn.py` → `结果/13_BT2xDPT_p与n对比.{csv,json}` | 注意 14：致密网格 BoltzTraP2 × 声学形变势 τ。τ 相同时的 PF_p/PF_n 及其 S、σ/τ 分解；τ_p/τ_n 的四种算法（经典 BS / 全张量 × Seebeck 质量 / 电导质量）；与 AMSET 各机制迁移率对照 |
+| `脚本/make_kl_inputs.py` → `输入_L5_晶格热导/` | L5 输入：四个化合物的 POSCAR（与电子输运链同一几何）；`conf_set.sh`，即 kl-dft-cpu 相对默认值的全部改动（PBE-D3、无 SOC、POTCAR、4×4×1、OVERSAMPLE 4、phono3py + symfc 拟合、phono3py LBTE）；`manifest.json`，记录参数理由、POSCAR 的 sha256、安全截断和 symfc 帧数估算（`--estimate`） |
+| `脚本/analyze_kl_site.py` | L5 后处理：按位点（A、B、Te1–Te3）分解三声子线宽、模式格林艾森参数和 κ 份额；按键给出 K2、K3、−K3/K2（B–Te2 孤对一侧、B–Te1 间隙一侧、A–Te）；按事先写定的规则判 H1 / H2；`--combine` 汇总四个化合物。已用对势弹簧的已知答案测试验证（H1、H2 各一组，RTA 与 LBTE） |
 | `结果/证据汇总.json` | C1–C6 的汇总数值 |
 | `本地补算任务单.md` | 还需本地计算的项目、输入路径、设置、输出、判读 |
 | `文献核查.md` | 已发表工作与本论点的关系 |
