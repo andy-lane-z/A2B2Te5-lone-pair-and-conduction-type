@@ -69,25 +69,25 @@ python 15_论文数据总览_20261221/核对数据完整性.py --write-md   # �
 | L4-1 | 表达跟元素还是跟位点（位点互换） | 完成（30/30） | `13_…/14_缺陷位点因果检验/`；`14_…/结果/11_*`、`14_L4-1补充判读.*` | 表达跟位点走；偏心不是孤对的指纹；孤对没有让 A_B 更容易形成 |
 | L4-2 | AMSET 版本（0.4.19 → 0.5.1）与沿 c 太粗的网格 | R0 的 PBE+SOC 已完成，R0 的 AMSET 在跑；收敛测试与致密主运行等 R0 判读 | 预留 `13_…/16_AMSET致密网格复核/` | 等结果 |
 | BT2 × DPT | 与散射无关的空穴优势 | 完成（本仓库后处理） | `14_…/结果/13_BT2xDPT_p与n对比.*` | 相同 τ 下 1.9–5 倍；τ_p/τ_n 定不下来，不写 |
-| L5 | 晶格热导；表达是否让 B 位更非谐 | L5-0 做了一半：版本、S3_nac、ALM 都核对过；项目要改到原控制端（WSL）上建，见任务单“L5-0 的回复”。判读规则已事先写定 | 输入 `14_…/输入_L5_晶格热导/`；结果预留 `13_…/17_晶格热导与位点非谐/` | 顺序 Pb₂Bi₂Te₅ → Sn₂Bi₂Te₅ → 两个 Sb |
+| L5 | 晶格热导；表达是否让 B 位更非谐 | L5-0 进行中：项目已在控制端建好，`conf_set.sh` 在跑；版本、S3_nac、ALM 核对过。判读规则已事先写定 | 输入 `14_…/输入_L5_晶格热导/`；结果预留 `13_…/17_晶格热导与位点非谐/` | 顺序 Pb₂Bi₂Te₅ → Sn₂Bi₂Te₅ → 两个 Sb |
 | 实验对照 | 样品物相、导电类型、Seebeck、κ_L | 完成 | `14_…/实验对照_20261221/` | 只有 Bi 样品是九层相，与计算一致 |
 | 功函数 | IP、EA、功函数 | 完成（2026-12-08） | `13_功函数_slab输入/结果_20261208/` | 不在主线 |
 
-## 四、本地正在跑的（截至本地汇报 commit 85ac170，2026-12-21，全部在 jzzn）
+## 四、本地正在跑的（截至本地汇报，2026-12-21 晚）
 
-| 作业 | 状态 |
-|---|---|
-| L4-0b：Sn₂Sb₂Te₅ 的 HSE+SOC（12×12×2，ISYM = 2） | 在跑，6.2 h，DMP 第 38 步（约 8 min/步） |
-| L4-2：R0（AMSET 0.5.1，原 12×12×2 能带） | 在跑，1.9 h，正在算散射率，还没有 transport.json |
-| L4-0b：6×6×2 的 ISYM = 0 对照 | 排队 |
-| L4-0c：Sn₂Bi₂Te₅、Pb₂Bi₂Te₅ 的 HSE+SOC 能带 | 排队 |
-| L5-0 | 版本与环境核对完成：phono3py 3.24.0 / phonopy 2.47.1；有 S3_nac；ALM 可用。jzzn 上没有 AutoZT 的 `setting/`，所以 `conf_set.sh` 跑不了 |
+| 作业 | 在哪 | 状态 |
+|---|---|---|
+| L4-0b：Sn₂Sb₂Te₅ 的 HSE+SOC（12×12×2，ISYM = 2） | jzzn | 在跑，7.2 h，DMP 第 44 步（约 6 min/步，估计还要约 5 h） |
+| L4-2：R0（AMSET 0.5.1，原 12×12×2 能带） | jzzn | 在跑，3 h，还没有 transport.json；出来后本地立即判读 |
+| L4-0b：6×6×2 的 ISYM = 0 对照；L4-0c 两个 Bi 能带 | jzzn | 排队 |
+| L5-0：项目与参数 | 控制端（WSL） | 项目已建在 `/mnt/e/tf_data/work_AutoZT/A2B2Te5_kl/<m>`，jzzn 端 `/public/home/wangchao/A2B2Te5_kl_20261221`；`conf_set.sh` 在跑（约 1.5–2 h） |
 
-- **L5-0 卡住的原因与处理（2026-12-21）**：AutoZT 是“控制端 + ssh”，集群配置只在控制端。`A2B2Te5_SOC_dense` 当初是从 WSL（`/mnt/d/tf_data/work_AutoZT/…`）通过 ssh 驱动 jzzn 的，jzzn 上那份 AutoZT 不是控制端，缺 `setting/` 是正常的。已回复本地：L5 改在那台控制端建项目，hpc 选 jzzn。详见任务单第十节“L5-0 的回复”。
+- **L5 的环境**：控制端 AutoZT `33c0690f`，有 jzzn 的 profile，`ssh jzzn` 免密；VASP 为 `/public/home/wangchao/software/vasp.6.4.3/bin/vasp_std`；声子环境 `atomate2_p_a`（phono3py 3.24.0 / phonopy 2.47.1，有 ALM，symfc 待确认）。D 盘（`/mnt/d`）在控制端没有挂载，原 `A2B2Te5_SOC_dense` 的本地副本在 `/mnt/e/backup/tf_data/`。
 - **phono3py 3.24**：`analyze_kl_site.py` 原来在 3.24 下会崩（格林艾森不接受 compact 力常数）。已修，修后 3.24 与 4.14 的已知答案测试结果相同。
 - 本地新增了 `13_…/14_缺陷位点因果检验/说明_LSCALAPACK.md`：jzzn 的 `vasp.6.4.3-optcell` 带 scaLAPACK，NPAR = 1 时要加 `LSCALAPACK = .FALSE.`。
+- jzzn 上 local 模式误建的 `~/.config/autozt/tf.yaml` 和 `~/AutoZT/work/A2B2Te5_kl/` 先留着，L5 做完后由用户决定是否清理。
 
-**下次要告诉本地的**：拉最新的 commit。L5 的结果目录是 `17_晶格热导与位点非谐`，因为 L4-2 已经用了 `16_`。L5 项目建在控制端，详见任务单“L5-0 的回复”。
+**下次本地要汇报的**：`conf` 的值与来源；`atomate2_p_a` 里 symfc 的版本；S1 的 submit.sh（VASP 路径、分区核数、MPI 变量）；然后投 S1–S3。R0 出了 transport.json 就判读。详见任务单第十节两段“L5-0 的回复”。
 
 ## 五、写论文前还缺什么
 
