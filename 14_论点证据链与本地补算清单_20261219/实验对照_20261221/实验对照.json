@@ -1,0 +1,112 @@
+{
+ "summary": {
+  "Sn2Sb2Te5": {
+   "kappa_tot_300": 3.39506,
+   "kappa_e_300_SPB": 2.26,
+   "kappa_L_300_SPB": 1.136,
+   "kappa_L_T_exponent_298_473": 0.87,
+   "kappa_e_share_300": 0.67,
+   "S_300": 16.2,
+   "sigma_300": 319800.0
+  },
+  "Sn2Bi2Te5": {
+   "kappa_tot_300": 2.07073,
+   "kappa_e_300_SPB": 1.645,
+   "kappa_L_300_SPB": 0.425,
+   "kappa_L_T_exponent_298_473": 1.51,
+   "kappa_e_share_300": 0.79,
+   "S_300": 29.0,
+   "sigma_300": 242200.0,
+   "hall_n_cm3": 1.04e+21,
+   "S_BT2_at_hall_n": 41.7,
+   "L_BT2": 2.24,
+   "kappa_L_300_BT2L": 0.455
+  },
+  "Pb2Sb2Te5": {
+   "kappa_tot_300": 2.78255,
+   "kappa_e_300_SPB": 1.595,
+   "kappa_L_300_SPB": 1.187,
+   "kappa_L_T_exponent_298_473": 1.03,
+   "kappa_e_share_300": 0.57,
+   "S_300": 6.0,
+   "sigma_300": 218100.0
+  },
+  "Pb2Bi2Te5": {
+   "kappa_tot_300": 1.03011,
+   "kappa_e_300_SPB": 0.459,
+   "kappa_L_300_SPB": 0.571,
+   "kappa_L_T_exponent_298_473": 0.54,
+   "kappa_e_share_300": 0.45,
+   "S_300": -88.7,
+   "sigma_300": 78300.0,
+   "hall_n_cm3": -8.11e+19,
+   "S_BT2_at_hall_n": -108.9,
+   "L_BT2": 2.42,
+   "kappa_L_300_BT2L": 0.464
+  },
+  "PbSb_plot_check": {
+   "note": "user 2026-12-21: the xlsx kappa is authoritative. The plotted kappa (~1.1 W/mK) would give a negative kappa_L; the ZT panel was computed with it, so the plotted Pb2Sb2Te5 ZT is ~2.5x too high",
+   "kappa_L_if_plot": [
+    -0.495,
+    -0.55,
+    -0.584,
+    -0.582,
+    -0.55,
+    -0.459,
+    -0.317,
+    -0.145
+   ]
+  }
+ },
+ "comparison": [
+  {
+   "sample": "Sn2Sb2Te5",
+   "phase": "closer to septuple SnSb2Te4; not confirmed",
+   "exp_type": "p",
+   "calc_vertices_p": 5,
+   "calc_vertices_n": 0,
+   "calc_n_vertex": "",
+   "calc_max_carrier_cm3": "1.44e+20"
+  },
+  {
+   "sample": "Sn2Bi2Te5",
+   "phase": "nonuple (as calculated)",
+   "exp_type": "p",
+   "calc_vertices_p": 4,
+   "calc_vertices_n": 0,
+   "calc_n_vertex": "",
+   "calc_max_carrier_cm3": "1.21e+20",
+   "hall_n_cm3": "1.04e+21",
+   "S_exp_300": 29.0,
+   "S_BT2_at_hall_n": 41.7,
+   "L_BT2_1e8": 2.24,
+   "kappa_L_300_BT2L": 0.455,
+   "kappa_L_300_SPB": 0.425
+  },
+  {
+   "sample": "Pb2Sb2Te5",
+   "phase": "two-phase: rock-salt a~6.42 A + Sb2Te3-type",
+   "exp_type": "p",
+   "calc_vertices_p": 5,
+   "calc_vertices_n": 0,
+   "calc_n_vertex": "",
+   "calc_max_carrier_cm3": "8.43e+19"
+  },
+  {
+   "sample": "Pb2Bi2Te5",
+   "phase": "nonuple (as calculated)",
+   "exp_type": "n",
+   "calc_vertices_p": 3,
+   "calc_vertices_n": 1,
+   "calc_n_vertex": "3",
+   "calc_max_carrier_cm3": "7.20e+19",
+   "hall_n_cm3": "-8.11e+19",
+   "S_exp_300": -88.7,
+   "S_BT2_at_hall_n": -108.9,
+   "L_BT2_1e8": 2.42,
+   "kappa_L_300_BT2L": 0.464,
+   "kappa_L_300_SPB": 0.571
+  }
+ ],
+ "lorenz": "SPB: Kim et al. APL Mater. 3, 041506 (2015); BT2: CRTA dense grid at the Hall density, 300 K"
+}
