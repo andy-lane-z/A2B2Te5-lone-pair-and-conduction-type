@@ -77,8 +77,8 @@ python 15_论文数据总览_20261221/核对数据完整性.py --write-md   # �
 
 | 作业 | 在哪 | 状态 |
 |---|---|---|
-| L4-0b：Sn₂Sb₂Te₅ 的 HSE+SOC（12×12×2，ISYM = 2） | jzzn | 在跑，10.4 h，DMP 第 63 步，dE 到 −1.5×10⁻⁴，按趋势约第 91 步收敛（NELM = 100；撞上上限怎么办已在任务单写定） |
-| L4-2：R0（AMSET 0.5.1，原 12×12×2 能带） | jzzn | 在跑，6.1 h，还没有 transport.json；出来后本地立即判读 |
+| L4-0b：Sn₂Sb₂Te₅ 的 HSE+SOC（12×12×2，ISYM = 2） | jzzn | 在跑，10.9 h，DMP 第 67 步：dE −5.1×10⁻⁵，d eps −8.0×10⁻⁴，每步约 ×0.8。d eps 更慢，按趋势约第 97 步到 1E-6（NELM = 100；撞上上限怎么办已在任务单写定）。`--time` 24 h，剩 13 h |
+| L4-2：R0（AMSET 0.5.1，原 12×12×2 能带） | jzzn | 在跑，6.5 h，还没有 transport.json；出来后本地立即判读 |
 | L4-0b：6×6×2 的 ISYM = 0 对照；L4-0c 两个 Bi 能带 | jzzn | 排队 |
 | L5-0：项目与参数 | 控制端（WSL） | 完成。项目在 `/mnt/e/tf_data/work_AutoZT/A2B2Te5_kl/<m>`，jzzn 端 `/public/home/wangchao/A2B2Te5_kl_20261221`；`conf_set.sh` 32 个 conf 无报错（约 1.7 h） |
 | L5-1：S1 | jzzn | 完成（四个 `RELAX_OK`）：a、c 与 `manifest.json` 的 `a_A`、`c_A` 差 +0.02 % 到 +0.10 %，末态 \|P\| ≤ 0.06 kB。jzzn 模板的四行 MPI 覆盖经 A/B 单点验证与不加时结果相同，照用 |
@@ -96,7 +96,7 @@ python 15_论文数据总览_20261221/核对数据完整性.py --write-md   # �
 
 - **残余力**：S1 末态最大力停在 0.002–0.010 eV/Å（变胞段用能量判据的正常结果）。S4 有平衡帧 `disp-00000`，S5 默认把它的力从每帧扣掉；S5 时要核对日志里确实扣了。
 
-**下次本地要汇报的**：L4-0b 作业的 `--time` 上限；S2 带隙、S3 的 ε∞ 和 Z*（写成 `17_…/L5_1_S1-S3结果.md`）；试点 Pb₂Bi₂Te₅ 的 S4 只 gen 不投，汇报 `disp_plan.json`。R0 出了 transport.json 就判读。详见任务单第十节“L5-0 的回复”之后的几段。
+**下次本地要汇报的**：R0 的 `--time` 上限和 amset.log 进行到哪一步；S2 带隙、S3 的 ε∞ 和 Z*（写成 `17_…/L5_1_S1-S3结果.md`）；试点 Pb₂Bi₂Te₅ 的 S4 只 gen 不投，汇报 `disp_plan.json`。R0 出了 transport.json 就判读。详见任务单第十节“L5-0 的回复”之后的几段。
 
 ## 五、写论文前还缺什么
 
