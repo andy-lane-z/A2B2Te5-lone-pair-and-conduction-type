@@ -17,6 +17,21 @@ export MKL_NUM_THREADS=1
 AMSET_V=$(python -c "import amset; print(amset.__version__)")
 echo "[amset] env=$CONDA_DEFAULT_ENV which=$(which amset) version=$AMSET_V"
 if [ "$AMSET_V" != "0.5.1" ]; then echo "[amset] need AMSET 0.5.1, got '$AMSET_V'; stop"; exit 3; fi
+# AutoZT AMSET fixes: put the two files from AutoZT skill/ke-dft-cpu/step8.4_amset2d/amset_fermi_fix.py, amset_desym_fix.py at AutoZT commit 8a33159 in PLUGIN_DIR.
+PLUGIN_DIR=/public/home/wangchao/amset_plugins_autozt_8a33159
+cp -f "$PLUGIN_DIR/amset_fermi_fix.py" . && echo "eecc78ee808de5b05ef8febfb1579e918bdacbe828e0a050d8f52933889bb008  amset_fermi_fix.py" | sha256sum -c - || { echo "[amset] amset_fermi_fix.py missing or not the 8a33159 version; stop" >&2; exit 4; }
+cp -f "$PLUGIN_DIR/amset_desym_fix.py" . && echo "5be43ba658d52749253d2dadffc4c179dc9e81d3a2bcedb23186015c54fc9f67  amset_desym_fix.py" | sha256sum -c - || { echo "[amset] amset_desym_fix.py missing or not the 8a33159 version; stop" >&2; exit 4; }
+export AZ_DESYM_FIX=1
+export AZ_FERMI_FIX=1
+export AZ_IR_FIX=0
+sha256sum amset_*_fix.py > plugins_used.txt
 # Run directory: settings.yaml (from this folder), vasprun.xml of the matching DFT run,
 # wavefunction.h5 made from that same run, deformation.h5 (sha256 in manifest.json).
-amset run > amset.log 2>&1 && cp "$(ls -t transport_*.json | head -1)" transport.json
+# Launch as AutoZT ke-dft-cpu S8 does (python -c entry, plugins imported before AMSET reads the h5;
+# AMSET writes amset.log itself, plugin lines go to amset_stdout.log).
+rm -f transport.json
+python -c "import amset_fermi_fix; import amset_desym_fix; from amset.log import initialize_amset_logger as L; L(); from amset.core.run import Runner; Runner.from_directory('.').run()" > amset_stdout.log 2>&1 || { rc=$?; echo "[amset] exit $rc; last 40 lines of amset_stdout.log:" >&2; tail -n 40 amset_stdout.log >&2; exit $rc; }
+grep -qF "[desym_fix] amset 0.5.1" amset_stdout.log || { echo "[amset] desym_fix was not applied; result not usable" >&2; exit 5; }
+grep -q "desym_fix: SOC/non-collinear" amset.log || { echo "[amset] desym_fix SOC branch did not run; result not usable" >&2; exit 5; }
+grep -E "desym_fix: ops|fermi_fix" amset.log amset_stdout.log > fixes_log.txt || true
+cp "$(ls -t transport_*.json | head -1)" transport.json

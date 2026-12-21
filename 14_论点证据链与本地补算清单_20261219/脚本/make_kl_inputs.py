@@ -35,8 +35,7 @@ SETS = {
                       ("params.POTCAR_VARIANT", None)],      # per material
     "step4_disp": [("params.SUPERCELL", "%d %d %d" % SUPERCELL),
                    ("params.OVERSAMPLE", str(OVERSAMPLE))],
-    "step5_fc": [("params.FIT_ENGINE", "phono3py"),
-                 ("params.FC_CALC", "symfc")],
+    "step5_fc": [("params.FIT_ENGINE", "pheasy")],         # 2026-12-21: user chose pheasy on the 3090
     "step6_kappa": [("params.SOLVER", "phono3py"),
                     ("params.BTE_METHOD", "lbte")],
 }
@@ -46,8 +45,8 @@ WHY = {
     "params.POTCAR_VARIANT": "与电子输运链的 TITEL 相同",
     "params.SUPERCELL": "auto 也会给 4×4×1（3 倍只有 11.3 Å < 12 Å），显式写防判错",
     "params.OVERSAMPLE": "方程数/参数数 ≈ 3 时 κ 偏低约 10 %",
-    "params.FIT_ENGINE": "jzzn 只有 CPU，pheasy 只有 GPU 版",
-    "params.FC_CALC": "phono3py 路的默认，写明",
+    "params.FIT_ENGINE": "用户 2026-12-21 定：与 AutoZT 默认流程一致，pheasy（ALASSO）在 3090 的 GPU 上拟合；"
+                         "S5 同时导出 phono3py 格式的 fc2/fc3，S6 照用 phono3py",
     "params.SOLVER": "位点分析读 phono3py 的 kappa-m*.hdf5",
     "params.BTE_METHOD": "完整解；9 原子胞的碰撞矩阵 < 2 GB",
 }
@@ -100,12 +99,13 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     man = {"purpose": "L5: lattice thermal conductivity with kl-dft-cpu, then site- and "
                       "bond-resolved anharmonicity (analyze_kl_site.py)",
-           "skill": "kl-dft-cpu", "cluster": "jzzn (cpu192)",
+           "skill": "kl-dft-cpu", "cluster": "jzzn (cpu192); S5 fit on the 3090 (GPU, pheasy)",
            "supercell": list(SUPERCELL), "oversample": OVERSAMPLE,
            "defaults_kept": {"S4 METHOD": "alm", "S4 CUT3_MAX": "auto (7.0 A)",
                              "S4 KSPACING": "0.03", "S4 FORCE_EDIFF": "1E-7",
                              "S4 FORCE_LREAL": ".FALSE.", "S3 nac": "on",
-                             "S5 IMAG_THR": "0.10 THz", "S6 MESH": "auto (MESH_LENGTH 40, 3 %)",
+                             "S5 IMAG_THR": "0.10 THz", "S5 PHEASY_FIT_METHOD": "ALASSO",
+                             "S5 CUT3_SCAN": "auto (one fit per S4 cutoff candidate)", "S6 MESH": "auto (MESH_LENGTH 40, 3 %)",
                              "S6 NAC": "auto", "S6 ISOTOPE": "true"},
            "sets": {}, "materials": {}}
     sh = ["#!/bin/bash",

@@ -137,6 +137,28 @@ AMSET_V=$(python -c "import amset; print(amset.__version__)")
 echo "[amset] env=$CONDA_DEFAULT_ENV which=$(which amset) version=$AMSET_V"
 if [ "$AMSET_V" != "0.5.1" ]; then echo "[amset] need AMSET 0.5.1, got '$AMSET_V'; stop"; exit 3; fi
 """
+# AutoZT runtime fixes for AMSET (user 2026-12-21: "use the latest fixed code"). Both plugins are taken
+# unchanged from AutoZT (andy-lane-z/AutoZT, commit 8a33159, skill/ke-dft-cpu/step8.4_amset2d/) and checked
+# by sha256 in the job. They patch AMSET at run time, not its source:
+#   amset_desym_fix.py  V115 phase of desymmetrized plane-wave coefficients; V200 SOC branch: quaternion SU(2)
+#                       and spinor time reversal (i*sigma_y*K). Plain AMSET 0.4.19 and 0.5.1 rebuild most
+#                       SOC wavefunctions wrongly from the irreducible wedge (AutoZT GaAs SOC check: 90-95 %
+#                       of k points), which enters every overlap-weighted rate (ADP, IMP, POP).
+#   amset_fermi_fix.py  V132 bisection fallback when AMSET's Fermi-level search fails, no silent 100 % tolerance.
+# AZ_IR_FIX stays off, as in AutoZT's factory setting (V130: with tensor deformation potentials the ADP kernel is
+# not covariant, so the faster irreducible mesh changes ADP by a few per cent).
+AUTOZT_COMMIT = "8a33159"
+AUTOZT_PLUGIN_PATH = "skill/ke-dft-cpu/step8.4_amset2d"
+PLUGINS = {"amset_fermi_fix.py": "eecc78ee808de5b05ef8febfb1579e918bdacbe828e0a050d8f52933889bb008",
+           "amset_desym_fix.py": "5be43ba658d52749253d2dadffc4c179dc9e81d3a2bcedb23186015c54fc9f67"}
+PLUGIN_BLOCK = ("# AutoZT AMSET fixes: put the two files from AutoZT %s/%s at %s commit %s in PLUGIN_DIR.\n"
+                "PLUGIN_DIR=/public/home/wangchao/amset_plugins_autozt_%s\n"
+                % (AUTOZT_PLUGIN_PATH, ", ".join(PLUGINS), "AutoZT", AUTOZT_COMMIT, AUTOZT_COMMIT)
+                + "".join('cp -f "$PLUGIN_DIR/%s" . && echo "%s  %s" | sha256sum -c - || '
+                          '{ echo "[amset] %s missing or not the %s version; stop" >&2; exit 4; }\n'
+                          % (f, h, f, f, AUTOZT_COMMIT) for f, h in PLUGINS.items())
+                + "export AZ_DESYM_FIX=1\nexport AZ_FERMI_FIX=1\nexport AZ_IR_FIX=0\n"
+                + "sha256sum amset_*_fix.py > plugins_used.txt\n")
 TEMPLATES = {
     "submit_vasp.sh": TEMPLATE_HEAD + """# VASP: copy the module/mpirun lines from the dense run's own submit.sh
 # (A2B2Te5_SOC_dense/materials/<m>/ke-dft-cpu/result/step3_uniform/submit.sh);
@@ -148,9 +170,16 @@ amset wave > amset_wave.log 2>&1
 ls -l wavefunction.h5 >> amset_wave.log
 sha256sum wavefunction.h5 >> amset_wave.log
 """,
-    "submit_amset_run.sh": TEMPLATE_HEAD + AMSET_ENV + """# Run directory: settings.yaml (from this folder), vasprun.xml of the matching DFT run,
+    "submit_amset_run.sh": TEMPLATE_HEAD + AMSET_ENV + PLUGIN_BLOCK + """# Run directory: settings.yaml (from this folder), vasprun.xml of the matching DFT run,
 # wavefunction.h5 made from that same run, deformation.h5 (sha256 in manifest.json).
-amset run > amset.log 2>&1 && cp "$(ls -t transport_*.json | head -1)" transport.json
+# Launch as AutoZT ke-dft-cpu S8 does (python -c entry, plugins imported before AMSET reads the h5;
+# AMSET writes amset.log itself, plugin lines go to amset_stdout.log).
+rm -f transport.json
+python -c "import amset_fermi_fix; import amset_desym_fix; from amset.log import initialize_amset_logger as L; L(); from amset.core.run import Runner; Runner.from_directory('.').run()" > amset_stdout.log 2>&1 || { rc=$?; echo "[amset] exit $rc; last 40 lines of amset_stdout.log:" >&2; tail -n 40 amset_stdout.log >&2; exit $rc; }
+grep -qF "[desym_fix] amset 0.5.1" amset_stdout.log || { echo "[amset] desym_fix was not applied; result not usable" >&2; exit 5; }
+grep -q "desym_fix: SOC/non-collinear" amset.log || { echo "[amset] desym_fix SOC branch did not run; result not usable" >&2; exit 5; }
+grep -E "desym_fix: ops|fermi_fix" amset.log amset_stdout.log > fixes_log.txt || true
+cp "$(ls -t transport_*.json | head -1)" transport.json
 """,
 }
 
@@ -159,9 +188,13 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
-    man = {"purpose": "L4-2: AMSET 0.5.1 on the dense PBE+SOC mesh; R0 reruns the 12x12x2 bands with "
-                       "AMSET 0.5.1 for all four compounds (version effect) and is the baseline for the mesh effect",
-           "amset": "0.5.1 (env amset051); the archived 05_ runs used env amset_clean = 0.4.19 (to confirm)",
+    man = {"purpose": "L4-2: AMSET 0.5.1 (+ AutoZT fixes) on the dense PBE+SOC mesh; R0 reruns the 12x12x2 bands "
+                       "the same way for all four compounds (version + fix effect) and is the baseline for the mesh effect",
+           "amset": "0.5.1 (env amset051) with the AutoZT runtime fixes amset_desym_fix (V115 phase, V200 SOC "
+                    "SU(2) + spinor TR) and amset_fermi_fix (V132); AZ_IR_FIX=0. The archived 05_ runs used plain "
+                    "`amset run` in env amset_clean = 0.4.19, without these fixes",
+           "amset_plugins": {f: {"sha256": h, "autozt_commit": AUTOZT_COMMIT,
+                                 "autozt_path": AUTOZT_PLUGIN_PATH + "/" + f} for f, h in PLUGINS.items()},
            "short_conditions": SHORT, "materials": {}}
     for m in MATS:
         amset = ROOT / "05_SOC_AMSET补算" / m / "04_AMSET输运"

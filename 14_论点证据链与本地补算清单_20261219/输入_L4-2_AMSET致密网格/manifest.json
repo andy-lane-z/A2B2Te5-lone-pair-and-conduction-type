@@ -1,6 +1,18 @@
 {
- "purpose": "L4-2: AMSET 0.5.1 on the dense PBE+SOC mesh; R0 reruns the 12x12x2 bands with AMSET 0.5.1 for all four compounds (version effect) and is the baseline for the mesh effect",
- "amset": "0.5.1 (env amset051); the archived 05_ runs used env amset_clean = 0.4.19 (to confirm)",
+ "purpose": "L4-2: AMSET 0.5.1 (+ AutoZT fixes) on the dense PBE+SOC mesh; R0 reruns the 12x12x2 bands the same way for all four compounds (version + fix effect) and is the baseline for the mesh effect",
+ "amset": "0.5.1 (env amset051) with the AutoZT runtime fixes amset_desym_fix (V115 phase, V200 SOC SU(2) + spinor TR) and amset_fermi_fix (V132); AZ_IR_FIX=0. The archived 05_ runs used plain `amset run` in env amset_clean = 0.4.19, without these fixes",
+ "amset_plugins": {
+  "amset_fermi_fix.py": {
+   "sha256": "eecc78ee808de5b05ef8febfb1579e918bdacbe828e0a050d8f52933889bb008",
+   "autozt_commit": "8a33159",
+   "autozt_path": "skill/ke-dft-cpu/step8.4_amset2d/amset_fermi_fix.py"
+  },
+  "amset_desym_fix.py": {
+   "sha256": "5be43ba658d52749253d2dadffc4c179dc9e81d3a2bcedb23186015c54fc9f67",
+   "autozt_commit": "8a33159",
+   "autozt_path": "skill/ke-dft-cpu/step8.4_amset2d/amset_desym_fix.py"
+  }
+ },
  "short_conditions": {
   "doping": [
    1e+20,

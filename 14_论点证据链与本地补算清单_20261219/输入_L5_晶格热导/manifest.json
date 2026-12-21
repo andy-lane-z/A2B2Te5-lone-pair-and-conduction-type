@@ -1,7 +1,7 @@
 {
  "purpose": "L5: lattice thermal conductivity with kl-dft-cpu, then site- and bond-resolved anharmonicity (analyze_kl_site.py)",
  "skill": "kl-dft-cpu",
- "cluster": "jzzn (cpu192)",
+ "cluster": "jzzn (cpu192); S5 fit on the 3090 (GPU, pheasy)",
  "supercell": [
   4,
   4,
@@ -16,6 +16,8 @@
   "S4 FORCE_LREAL": ".FALSE.",
   "S3 nac": "on",
   "S5 IMAG_THR": "0.10 THz",
+  "S5 PHEASY_FIT_METHOD": "ALASSO",
+  "S5 CUT3_SCAN": "auto (one fit per S4 cutoff candidate)",
   "S6 MESH": "auto (MESH_LENGTH 40, 3 %)",
   "S6 NAC": "auto",
   "S6 ISOTOPE": "true"
@@ -47,12 +49,8 @@
   },
   "step5_fc": {
    "params.FIT_ENGINE": {
-    "value": "phono3py",
-    "why": "jzzn 只有 CPU，pheasy 只有 GPU 版"
-   },
-   "params.FC_CALC": {
-    "value": "symfc",
-    "why": "phono3py 路的默认，写明"
+    "value": "pheasy",
+    "why": "用户 2026-12-21 定：与 AutoZT 默认流程一致，pheasy（ALASSO）在 3090 的 GPU 上拟合；S5 同时导出 phono3py 格式的 fc2/fc3，S6 照用 phono3py"
    }
   },
   "step6_kappa": {
