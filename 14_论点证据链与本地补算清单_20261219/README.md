@@ -20,19 +20,23 @@ python 14_论点证据链与本地补算清单_20261219/脚本/verify_thread_evi
 
 **2026-12-20 按 L4-1 改写。** 旧版写的是“只有 B 位表达，因为 Te 环境不对称”，并把 C5、C6 放进主线。L4-1 的位点互换说明表达跟位点走、不跟元素走，所以主线改成“活性跟元素、表达跟位点”两条线。旧版全文见本节末尾。
 
+**2026-12-21 补导电类型与实验对照。** 用户的实验样品中只有两个 Bi 化合物是九层相（`实验对照_20261221/README.md`）。计算中受主在 18 个化学势顶点里的 17 个占优，唯一的 n 型顶点在 Pb₂Bi₂Te₅；实验中 Sn₂Bi₂Te₅ 为 p 型、Pb₂Bi₂Te₅ 为 n 型，与此一致。所以一句话的后半句从“主导受主带一个表达的孤对”扩成导电类型，并接上实验。热导仍不进主线（等 L5）。
+
 一句话：
 
-> 中文：A₂B₂Te₅ 中两种阳离子的 s² 孤对都是电子上活跃的，它们与 Te p 的反键态构成色散较大的价带顶，所以在相同弛豫时间下空穴的功率因子比电子高 1.9–5 倍；孤对是否立体表达则由位点决定：靠近范德华间隙的 B 位让任何 s² 阳离子表达孤对，A 位不让，而主导受主（A 占 B 位）正好落在 B 位上，本身带着一个表达的孤对。
+> 短版：活性跟元素走、表达跟位点走：两种阳离子活跃的 s² 孤对让价带成为更好的空穴通道，而表达孤对的 B 位正是决定导电类型的反位缺陷所在之处。
 >
-> English: In A₂B₂Te₅ the s² lone pairs of both cations are electronically active, and their antibonding states with Te p form a dispersive valence-band top that makes holes the better carriers (1.9–5× higher power factor than electrons at equal relaxation time); whether a lone pair is stereochemically expressed is set by the site, not the element: the B site next to the van der Waals gap switches expression on for any s² cation, and the dominant acceptor, A on the B site, carries an expressed lone pair.
+> 中文：A₂B₂Te₅ 中两种阳离子的 s² 孤对都是电子上活跃的，它们与 Te p 的反键态构成色散较大的价带顶，所以在相同弛豫时间下空穴的功率因子比电子高 1.9–5 倍；孤对是否立体表达则由位点决定：靠近范德华间隙的 B 位让任何 s² 阳离子表达，A 位不让；导电类型由反位受主与施主的竞争决定，占优的受主 A_B 本身带着一个表达的孤对。计算中受主在 18 个化学势顶点里的 17 个占优，唯一的例外是 Pb₂Bi₂Te₅，那里 Bi_Pb 施主与 Pb_Bi 受主几乎打平；实验中九层相的两个样品 Sn₂Bi₂Te₅ 为 p 型、Pb₂Bi₂Te₅ 为 n 型，与此一致。
+>
+> English: In layered A₂B₂Te₅ the s² lone pairs of both cations are electronically active and form a dispersive cation-s–Te-p antibonding valence band, so holes give a 1.9–5× higher power factor than electrons at equal relaxation time. Whether a lone pair is stereochemically expressed is set by the site, not the element: the B site next to the van der Waals gap switches expression on for any s² cation. The conduction type is set by the balance of antisite acceptors and donors, and the dominant acceptor, A on the B site, carries an expressed lone pair. Acceptors win at 17 of 18 chemical-potential limits; the exception is Pb₂Bi₂Te₅, where the Bi_Pb donor and the Pb_Bi acceptor nearly tie. Consistently, of the two compounds obtained in the nonuple phase, Sn₂Bi₂Te₅ is p-type and Pb₂Bi₂Te₅ is n-type.
 
 段落版（引言或摘要用）：
 
-> In layered A₂B₂Te₅ both cations carry electronically active s² lone pairs: cation s–Te p states account for 74–81% of the antibonding COHP within 1 eV of the valence-band top. Whether a lone pair is stereochemically expressed is set by the site rather than by the element. The B site next to the van der Waals gap, bonded to terminal Te1 on one side and bridging Te2 on the other, switches expression on for any s² cation: Sn or Pb placed on the B site express a lone pair as strongly as the native Sb or Bi, Sb or Bi placed on the A site lose theirs, and closed-shell Cd²⁺, In³⁺, Sr²⁺ and La³⁺ show none on either site, even where they off-centre. The native s² cations are held on the B site: moving Sb or Bi to the A site costs 0.41 and 0.22 eV more than moving a closed-shell trivalent cation of similar size (In³⁺ and La³⁺, respectively). The dominant acceptor, A on the B site, therefore carries an expressed lone pair; these antisites are consistent with the p-type conduction. Independently of the site, the cation s–Te p antibonding valence band is more dispersive than the conduction band, so at equal relaxation time holes give a 1.9–5× higher power factor than electrons at 10²⁰ cm⁻³.
+> In layered A₂B₂Te₅ both cations carry electronically active s² lone pairs: cation s–Te p states account for 74–81% of the antibonding COHP within 1 eV of the valence-band top. Whether a lone pair is stereochemically expressed is set by the site rather than by the element. The B site next to the van der Waals gap, bonded to terminal Te1 on one side and bridging Te2 on the other, switches expression on for any s² cation: Sn or Pb placed on the B site express a lone pair as strongly as the native Sb or Bi, Sb or Bi placed on the A site lose theirs, and closed-shell Cd²⁺, In³⁺, Sr²⁺ and La³⁺ show none on either site, even where they off-centre. The native s² cations are held on the B site: moving Sb or Bi to the A site costs 0.41 and 0.22 eV more than moving a closed-shell trivalent cation of similar size (In³⁺ and La³⁺, respectively). The dominant acceptor, A on the B site, therefore carries an expressed lone pair. Antisite acceptors win at 17 of the 18 chemical-potential limits; the exception is the Te-rich, Pb-poor limit of Pb₂Bi₂Te₅, where the Bi_Pb donor and the Pb_Bi acceptor nearly tie. Consistently, of the two compounds obtained in the nonuple phase, Sn₂Bi₂Te₅ is p-type (1.0 × 10²¹ cm⁻³) and Pb₂Bi₂Te₅ is n-type (8.1 × 10¹⁹ cm⁻³), and their Seebeck coefficients at the Hall densities lie within 20–30% of the calculated values. Independently of the site, the cation s–Te p antibonding valence band is more dispersive than the conduction band, so at equal relaxation time holes give a 1.9–5× higher power factor than electrons at 10²⁰ cm⁻³.
 
 写法上的界线：
 
-- **可以写**：表达由位点决定；B 位让任何 s² 阳离子表达；主导受主 A_B 带着一个表达的孤对；s² 的 B 阳离子被钉在 B 位（离开 B 位比尺寸相近的无孤对三价阳离子多 0.41 / 0.22 eV：Sn₂Sb₂Te₅ 对 In³⁺，Pb₂Bi₂Te₅ 对 La³⁺）；相同 τ 下空穴 PF 高 1.9–5 倍，来自价带色散。
+- **可以写**：表达由位点决定；B 位让任何 s² 阳离子表达；主导受主 A_B 带着一个表达的孤对；s² 的 B 阳离子被钉在 B 位（离开 B 位比尺寸相近的无孤对三价阳离子多 0.41 / 0.22 eV：Sn₂Sb₂Te₅ 对 In³⁺，Pb₂Bi₂Te₅ 对 La³⁺）；相同 τ 下空穴 PF 高 1.9–5 倍，来自价带色散；导电类型与计算定性一致（受主在 17/18 个顶点占优，唯一的 n 型顶点在 Pb₂Bi₂Te₅；九层相的两个实验样品 Sn₂Bi₂Te₅ p、Pb₂Bi₂Te₅ n）。
 - **不能写**：孤对造成 B 位偏心（Cd²⁺、In³⁺ 偏心更大却没有孤对瓣）；孤对让 A_B 更容易形成（A 进 B 位的代价与 Cd²⁺ 相同）；孤对造成 p 型（缺陷模型只是 “consistent with”，见 C3）；表达的孤对让输运更好（输运优势来自活性和色散，A、B 位的贡献没有分开）。
 - **与文献的关系（2026-12-21）：不是与文献相反。**
   - 文献中表达的主要作用在热输运：非谐增强，κ_L 降低。电输运上的孤对效应分两种：
@@ -50,6 +54,12 @@ python 14_论点证据链与本地补算清单_20261219/脚本/verify_thread_evi
 - **“因为 Te 环境不对称”降为描述。** L4-1 证明的是“跟位点走”。B 位与 A 位的结构差别就是端位 Te1 与桥位 Te2，可以这样描述这个位点，但没有单独改变 Te 环境的计算，不要写成已证实的机理。
 - **暂不进主线，等 L4-2**：C5（极性晶格屏蔽带电反位）和 C6（A 阳离子决定空穴迁移率）都依赖 AMSET 的散射和 12×12×2 能带（注意 13）。L4-2 维持原结论时，可在段落末尾接一句：“The strongly polar lattice screens the charged antisites, and the A cation (Sn > Pb) sets the hole mobility.” 含散射的 PF_p/PF_n 也等 L4-2，见注意 14 的风险提示。
 - **图要跟上的地方**：主图 f 左画的是 AMSET 的 PF（1.6–3.8 倍），与上面的 1.9–5 倍（BoltzTraP2，相同 τ）不是同一个量。L4-2 出来前，正文引 1.9–5 倍时要写明 “at equal relaxation time”，图注 f 保持 AMSET 的说法；L4-2 后再定 f 画哪一个。
+
+旧版（2026-12-20，已停用）：
+
+> 中文：A₂B₂Te₅ 中两种阳离子的 s² 孤对都是电子上活跃的，它们与 Te p 的反键态构成色散较大的价带顶，所以在相同弛豫时间下空穴的功率因子比电子高 1.9–5 倍；孤对是否立体表达则由位点决定：靠近范德华间隙的 B 位让任何 s² 阳离子表达孤对，A 位不让，而主导受主（A 占 B 位）正好落在 B 位上，本身带着一个表达的孤对。
+>
+> English: In A₂B₂Te₅ the s² lone pairs of both cations are electronically active, and their antibonding states with Te p form a dispersive valence-band top that makes holes the better carriers (1.9–5× higher power factor than electrons at equal relaxation time); whether a lone pair is stereochemically expressed is set by the site, not the element: the B site next to the van der Waals gap switches expression on for any s² cation, and the dominant acceptor, A on the B site, carries an expressed lone pair.
 
 旧版（2026-12-19，已停用）：
 
