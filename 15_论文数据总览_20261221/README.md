@@ -77,11 +77,11 @@ python 15_论文数据总览_20261221/核对数据完整性.py --write-md   # �
 
 | 作业 | 在哪 | 状态 |
 |---|---|---|
-| L4-0b：Sn₂Sb₂Te₅ 的 HSE+SOC（12×12×2，ISYM = 2） | jzzn | 在跑，8.6 h，DMP 第 52 步（约 6 min/步） |
-| L4-2：R0（AMSET 0.5.1，原 12×12×2 能带） | jzzn | 在跑，4.2 h，还没有 transport.json；出来后本地立即判读 |
+| L4-0b：Sn₂Sb₂Te₅ 的 HSE+SOC（12×12×2，ISYM = 2） | jzzn | 在跑，9 h，DMP 第 54 步（约 6 min/步；NELM = 100，已请本地汇报收敛趋势） |
+| L4-2：R0（AMSET 0.5.1，原 12×12×2 能带） | jzzn | 在跑，4.6 h，还没有 transport.json；出来后本地立即判读 |
 | L4-0b：6×6×2 的 ISYM = 0 对照；L4-0c 两个 Bi 能带 | jzzn | 排队 |
 | L5-0：项目与参数 | 控制端（WSL） | 完成。项目在 `/mnt/e/tf_data/work_AutoZT/A2B2Te5_kl/<m>`，jzzn 端 `/public/home/wangchao/A2B2Te5_kl_20261221`；`conf_set.sh` 32 个 conf 无报错（约 1.7 h） |
-| L5-1：S1 | jzzn | 已投，排队：6274710 Sn₂Sb₂Te₅、6274712 Sn₂Bi₂Te₅、6274714 Pb₂Sb₂Te₅、6274715 Pb₂Bi₂Te₅（单节点 32 核）。jzzn 模板的四行 MPI 覆盖经 A/B 单点验证与不加时结果相同，照用 |
+| L5-1：S1 | jzzn | 已投，排队（cpu192 满）：6274710 Sn₂Sb₂Te₅、6274712 Sn₂Bi₂Te₅、6274714 Pb₂Sb₂Te₅、6274715 Pb₂Bi₂Te₅（单节点 32 核）。jzzn 模板的四行 MPI 覆盖经 A/B 单点验证与不加时结果相同，照用 |
 
 - **L5 的环境**：控制端 AutoZT `33c0690f`，有 jzzn 的 profile，`ssh jzzn` 免密；VASP 为 `/public/home/wangchao/software/vasp.6.4.3/bin/vasp_std`；声子环境 `atomate2_p_a`（phono3py 3.24.0 / phonopy 2.47.1，有 ALM，symfc 1.6.0）。D 盘（`/mnt/d`）在控制端没有挂载，原 `A2B2Te5_SOC_dense` 的本地副本在 `/mnt/e/backup/tf_data/`。
 - **phono3py 3.24**：`analyze_kl_site.py` 原来在 3.24 下会崩（格林艾森不接受 compact 力常数）。已修，修后 3.24 与 4.14 的已知答案测试结果相同。
@@ -91,9 +91,9 @@ python 15_论文数据总览_20261221/核对数据完整性.py --write-md   # �
 - **S1 的 EDIFFG = −0.05**：是 S1 三段弛豫的第一段（只动原子，粗调）；后两段变胞用能量判据 1E-4 eV，末态最大力 < 0.01 eV/Å，不用改。
 
 - **MPI 的 A/B 单点**（9 原子，Sn₂Sb₂Te₅ 和 Pb₂Bi₂Te₅）：模板的四行覆盖与不加相比，E0、力、应力逐位相同，没有报错。输入几何在 PBE-D3、无 SOC 下的应力只有 −0.2 到 −0.4 kB，S1 的晶胞应该几乎不动。
-- **自动推进要先关**：kl-dft-cpu 的 S4 只依赖 S1。如果自动推进开着，S1 一完四个化合物的 S4 会一起投出去，打乱“先试点”的顺序。已请本地在 S1 结束前把四个材料都设成 `auto off`，之后逐步手动投。
+- **自动推进要先关**：kl-dft-cpu 的 S4 只依赖 S1。如果自动推进开着，S1 一完四个化合物的 S4 会一起投出去，打乱“先试点”的顺序。四个材料原来各自写着 `auto_advance: true`（`init` 的默认值），现在都已改成 `auto off`（全局 `tf.yaml` 本来就关着），之后逐步手动投。
 
-**下次本地要汇报的**：四个材料的自动推进状态（以及有没有后台 monitor）；S1 跑完后每段末态的最大力、应力、变胞遍数和 a、c；然后 S2、S3。R0 出了 transport.json 就判读。详见任务单第十节“L5-0 的回复”之后的几段。
+**下次本地要汇报的**：L4-0b 的 HSE 收敛趋势（OSZICAR 最后 10 行、`--time` 上限）；S1 跑完后每段末态的最大力、应力、变胞遍数和 a、c；然后 S2、S3。R0 出了 transport.json 就判读。详见任务单第十节“L5-0 的回复”之后的几段。
 
 ## 五、写论文前还缺什么
 
