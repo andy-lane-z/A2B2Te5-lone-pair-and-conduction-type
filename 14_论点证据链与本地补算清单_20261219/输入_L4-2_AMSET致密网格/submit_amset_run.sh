@@ -31,7 +31,15 @@ sha256sum amset_*_fix.py > plugins_used.txt
 # AMSET writes amset.log itself, plugin lines go to amset_stdout.log).
 rm -f transport.json
 python -c "import amset_fermi_fix; import amset_desym_fix; from amset.log import initialize_amset_logger as L; L(); from amset.core.run import Runner; Runner.from_directory('.').run()" > amset_stdout.log 2>&1 || { rc=$?; echo "[amset] exit $rc; last 40 lines of amset_stdout.log:" >&2; tail -n 40 amset_stdout.log >&2; exit $rc; }
-grep -qF "[desym_fix] amset 0.5.1" amset_stdout.log || { echo "[amset] desym_fix was not applied; result not usable" >&2; exit 5; }
-grep -q "desym_fix: SOC/non-collinear" amset.log || { echo "[amset] desym_fix SOC branch did not run; result not usable" >&2; exit 5; }
-grep -E "desym_fix: ops|fermi_fix" amset.log amset_stdout.log > fixes_log.txt || true
+grep -qF "[desym_fix] amset 0.5.1" amset_stdout.log || { echo "[amset] desym_fix was not loaded; result not usable" >&2; exit 5; }
+# AMSET de-symmetrizes only when wavefunction.h5 holds an irreducible k set. With ISYM = -1 the h5 is on the
+# full grid and AMSET skips it, so desym_fix has nothing to do (no "desym_fix: ops" line): that is fine.
+python -c "import h5py; f = h5py.File('wavefunction.h5', 'r'); print('wavefunction.h5 kpoints', f['kpoints'].shape)" > desym_check.txt 2>&1 || true
+if grep -q "Desymmetrizing wavefunction coefficients" amset.log; then
+  grep -q "desym_fix: SOC/non-collinear" amset.log || { echo "[amset] de-symmetrization ran without the desym_fix SOC branch; result not usable" >&2; exit 5; }
+  echo "desym: ran on an irreducible k set, desym_fix SOC branch used" >> desym_check.txt
+else
+  echo "desym: not called (wavefunction.h5 on the full k grid, ISYM = -1); desym_fix is a no-op" >> desym_check.txt
+fi
+grep -E "Desymmetrizing|desym_fix|fermi_fix" amset.log amset_stdout.log > fixes_log.txt || true
 cp "$(ls -t transport_*.json | head -1)" transport.json

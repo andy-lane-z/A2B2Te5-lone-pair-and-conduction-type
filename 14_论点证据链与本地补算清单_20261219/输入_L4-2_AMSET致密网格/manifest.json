@@ -1,6 +1,6 @@
 {
  "purpose": "L4-2: AMSET 0.5.1 (+ AutoZT fixes) on the dense PBE+SOC mesh; R0 reruns the 12x12x2 bands the same way for all four compounds (version + fix effect) and is the baseline for the mesh effect",
- "amset": "0.5.1 (env amset051) with the AutoZT runtime fixes amset_desym_fix (V115 phase, V200 SOC SU(2) + spinor TR) and amset_fermi_fix (V132); AZ_IR_FIX=0. The archived 05_ runs used plain `amset run` in env amset_clean = 0.4.19, without these fixes",
+ "amset": "0.5.1 (env amset051) with the AutoZT runtime fixes amset_desym_fix (V115 phase, V200 SOC SU(2) + spinor TR) and amset_fermi_fix (V132); AZ_IR_FIX=0. The archived 05_ runs used plain `amset run` in env amset_clean = 0.4.19, without these fixes. desym_fix is loaded but never triggered: all DFT bases use ISYM = -1, so wavefunction.h5 is already on the full grid and AMSET skips de-symmetrization (the archived runs did too); only amset_fermi_fix can change the result",
  "amset_plugins": {
   "amset_fermi_fix.py": {
    "sha256": "eecc78ee808de5b05ef8febfb1579e918bdacbe828e0a050d8f52933889bb008",

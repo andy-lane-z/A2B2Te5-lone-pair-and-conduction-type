@@ -53,6 +53,9 @@ EIG_TOL = 0.002                         # eV, regenerated vs archived dense EIGE
 # From 2026-12-21 every run uses AMSET 0.5.1 + AutoZT's runtime fixes (amset_desym_fix incl. the SOC branch,
 # amset_fermi_fix). R0_coarse_plain051 (optional) is the first R0 with plain 0.5.1; with it the R0 change splits
 # into version_only_effect (plain 0.5.1 vs archived 0.4.19) and fix_effect (fixed vs plain 0.5.1).
+# 2026-12-22: amset_desym_fix never triggers in this project (ISYM = -1 bases, wavefunction.h5 already on the full
+# grid, AMSET skips de-symmetrization), so fix_effect measures amset_fermi_fix alone (Fermi-level fallback,
+# NaN guard, zero-rate interpolation guard) and is expected to be small.
 PLAIN = "R0_coarse_plain051"
 RUN_RE = re.compile(r"^(R0_coarse|R0_coarse_plain051|conv_if(\d+)|dense_if(\d+)|epsinf_half_if(\d+))$")
 
@@ -326,7 +329,7 @@ def main():
                      f"{' LARGE' if s['version_effect_large'] else ''}")
         if "fix_effect" in s:
             fe, vo = s["fix_effect"], s["version_only_effect"]
-            line += (f" | split: version only dPF {vo['max_rel_dPF']:.3f}, AutoZT fixes dPF {fe['max_rel_dPF']:.3f}"
+            line += (f" | split: version only dPF {vo['max_rel_dPF']:.3f}, fermi_fix dPF {fe['max_rel_dPF']:.3f}"
                      f" dS {fe['max_rel_dS']:.3f}")
         if "chosen_factor" in s:
             line += f" | conv factor {s['chosen_factor']}"

@@ -144,6 +144,11 @@ if [ "$AMSET_V" != "0.5.1" ]; then echo "[amset] need AMSET 0.5.1, got '$AMSET_V
 #                       and spinor time reversal (i*sigma_y*K). Plain AMSET 0.4.19 and 0.5.1 rebuild most
 #                       SOC wavefunctions wrongly from the irreducible wedge (AutoZT GaAs SOC check: 90-95 %
 #                       of k points), which enters every overlap-weighted rate (ADP, IMP, POP).
+#                       NOT triggered here (found 2026-12-22 on Pb2Bi2Te5 R0): every DFT base of this project,
+#                       the archived 05_ run included, uses ISYM = -1, so wavefunction.h5 already holds the full
+#                       Gamma grid (288 = 12x12x2 k points) and WavefunctionOverlapCalculator.from_coefficients
+#                       returns before desymmetrize_coefficients (same early return in 0.4.19 and 0.5.1). The
+#                       plugin is still loaded; the job records which case it was in desym_check.txt.
 #   amset_fermi_fix.py  V132 bisection fallback when AMSET's Fermi-level search fails, no silent 100 % tolerance.
 # AZ_IR_FIX stays off, as in AutoZT's factory setting (V130: with tensor deformation potentials the ADP kernel is
 # not covariant, so the faster irreducible mesh changes ADP by a few per cent).
@@ -176,9 +181,17 @@ sha256sum wavefunction.h5 >> amset_wave.log
 # AMSET writes amset.log itself, plugin lines go to amset_stdout.log).
 rm -f transport.json
 python -c "import amset_fermi_fix; import amset_desym_fix; from amset.log import initialize_amset_logger as L; L(); from amset.core.run import Runner; Runner.from_directory('.').run()" > amset_stdout.log 2>&1 || { rc=$?; echo "[amset] exit $rc; last 40 lines of amset_stdout.log:" >&2; tail -n 40 amset_stdout.log >&2; exit $rc; }
-grep -qF "[desym_fix] amset 0.5.1" amset_stdout.log || { echo "[amset] desym_fix was not applied; result not usable" >&2; exit 5; }
-grep -q "desym_fix: SOC/non-collinear" amset.log || { echo "[amset] desym_fix SOC branch did not run; result not usable" >&2; exit 5; }
-grep -E "desym_fix: ops|fermi_fix" amset.log amset_stdout.log > fixes_log.txt || true
+grep -qF "[desym_fix] amset 0.5.1" amset_stdout.log || { echo "[amset] desym_fix was not loaded; result not usable" >&2; exit 5; }
+# AMSET de-symmetrizes only when wavefunction.h5 holds an irreducible k set. With ISYM = -1 the h5 is on the
+# full grid and AMSET skips it, so desym_fix has nothing to do (no "desym_fix: ops" line): that is fine.
+python -c "import h5py; f = h5py.File('wavefunction.h5', 'r'); print('wavefunction.h5 kpoints', f['kpoints'].shape)" > desym_check.txt 2>&1 || true
+if grep -q "Desymmetrizing wavefunction coefficients" amset.log; then
+  grep -q "desym_fix: SOC/non-collinear" amset.log || { echo "[amset] de-symmetrization ran without the desym_fix SOC branch; result not usable" >&2; exit 5; }
+  echo "desym: ran on an irreducible k set, desym_fix SOC branch used" >> desym_check.txt
+else
+  echo "desym: not called (wavefunction.h5 on the full k grid, ISYM = -1); desym_fix is a no-op" >> desym_check.txt
+fi
+grep -E "Desymmetrizing|desym_fix|fermi_fix" amset.log amset_stdout.log > fixes_log.txt || true
 cp "$(ls -t transport_*.json | head -1)" transport.json
 """,
 }
@@ -192,7 +205,10 @@ def main():
                        "the same way for all four compounds (version + fix effect) and is the baseline for the mesh effect",
            "amset": "0.5.1 (env amset051) with the AutoZT runtime fixes amset_desym_fix (V115 phase, V200 SOC "
                     "SU(2) + spinor TR) and amset_fermi_fix (V132); AZ_IR_FIX=0. The archived 05_ runs used plain "
-                    "`amset run` in env amset_clean = 0.4.19, without these fixes",
+                    "`amset run` in env amset_clean = 0.4.19, without these fixes. desym_fix is loaded but never "
+                    "triggered: all DFT bases use ISYM = -1, so wavefunction.h5 is already on the full grid and "
+                    "AMSET skips de-symmetrization (the archived runs did too); only amset_fermi_fix can change "
+                    "the result",
            "amset_plugins": {f: {"sha256": h, "autozt_commit": AUTOZT_COMMIT,
                                  "autozt_path": AUTOZT_PLUGIN_PATH + "/" + f} for f, h in PLUGINS.items()},
            "short_conditions": SHORT, "materials": {}}
