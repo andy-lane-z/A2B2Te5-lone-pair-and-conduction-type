@@ -3,6 +3,7 @@
 
 Reads   13_孤对冻结畸变与轨道COHP_20261219/16_AMSET致密网格复核/<m>/<run>/transport.json
         run = R0_coarse | conv_if<N> | dense_if<N> | epsinf_half_if<N>
+              (+ R0_coarse_plain051: the same R0 with plain AMSET 0.5.1, no AutoZT fixes; reference only)
 Compares with
         05_SOC_AMSET补算/<m>/04_AMSET输运/transport.json   (the numbers in the figures now; run with
                                                           the amset_clean env = AMSET 0.4.19, to be
@@ -49,7 +50,11 @@ MESH_S, MESH_PF = 0.10, 0.20            # dense vs baseline
 BT2_FRAC = 0.85                         # electron S of Pb compounds reaches BoltzTraP2 level
 EIG_TOL = 0.002                         # eV, regenerated vs archived dense EIGENVAL
 
-RUN_RE = re.compile(r"^(R0_coarse|conv_if(\d+)|dense_if(\d+)|epsinf_half_if(\d+))$")
+# From 2026-12-21 every run uses AMSET 0.5.1 + AutoZT's runtime fixes (amset_desym_fix incl. the SOC branch,
+# amset_fermi_fix). R0_coarse_plain051 (optional) is the first R0 with plain 0.5.1; with it the R0 change splits
+# into version_only_effect (plain 0.5.1 vs archived 0.4.19) and fix_effect (fixed vs plain 0.5.1).
+PLAIN = "R0_coarse_plain051"
+RUN_RE = re.compile(r"^(R0_coarse|R0_coarse_plain051|conv_if(\d+)|dense_if(\d+)|epsinf_half_if(\d+))$")
 
 
 # ---------------------------------------------------------------------------- reading
@@ -153,6 +158,16 @@ def analyse(root, results, outdir):
                                              or abs(ve.get("rel_dpf_ratio", 0)) > VER_BIG)
             s["holes_win_R0"] = bool((ve["pf_ratio_R0"] or 0) > 1)
             base, base_name = r0, "R0_coarse"
+            if PLAIN in runs[m]:
+                pl = runs[m][PLAIN]
+                p_sp = pf_split(pl)
+                s["version_only_effect"] = dict(
+                    max_rel_dS=maxrel(pl, arch[m], ("S_avg",)), max_rel_dmu=maxrel(pl, arch[m], ("mu",)),
+                    max_rel_dPF=maxrel(pl, arch[m], ("PF",)), pf_ratio_plain051=p_sp.get("pf_ratio"))
+                s["fix_effect"] = dict(
+                    max_rel_dS=maxrel(r0, pl, ("S_avg",)), max_rel_dmu=maxrel(r0, pl, ("mu",)),
+                    max_rel_dPF=maxrel(r0, pl, ("PF",)), pf_ratio_plain051=p_sp.get("pf_ratio"),
+                    pf_ratio_fixed=r_sp.get("pf_ratio"))
         s["baseline"] = base_name
         # ---- convergence in interpolation factor
         conv = sorted((int(RUN_RE.match(k).group(2)), v) for k, v in runs[m].items() if k.startswith("conv_"))
@@ -296,7 +311,7 @@ def main():
         results, out = tmp / "results", tmp / "out"
         for m in MATS:
             src = root / "05_SOC_AMSET补算" / m / "04_AMSET输运/transport.json"
-            names = ["R0_coarse", "dense_if10"] + (["conv_if5", "conv_if10"] if m == "Pb2Bi2Te5" else []) \
+            names = ["R0_coarse", PLAIN, "dense_if10"] + (["conv_if5", "conv_if10"] if m == "Pb2Bi2Te5" else []) \
                 + (["epsinf_half_if10"] if m in ("Sn2Sb2Te5", "Pb2Bi2Te5") else [])
             for n in names:
                 (results / m / n).mkdir(parents=True)
@@ -309,6 +324,10 @@ def main():
             line += (f" | R0 dS {s['R0_max_rel_dS']:.3f} ({s['R0_verdict']}); version effect: dPF "
                      f"{ve['max_rel_dPF']:.3f}, PFp/PFn {ve['pf_ratio_archived']:.2f}->{ve['pf_ratio_R0']:.2f}"
                      f"{' LARGE' if s['version_effect_large'] else ''}")
+        if "fix_effect" in s:
+            fe, vo = s["fix_effect"], s["version_only_effect"]
+            line += (f" | split: version only dPF {vo['max_rel_dPF']:.3f}, AutoZT fixes dPF {fe['max_rel_dPF']:.3f}"
+                     f" dS {fe['max_rel_dS']:.3f}")
         if "chosen_factor" in s:
             line += f" | conv factor {s['chosen_factor']}"
         if "dense_run" in s:
