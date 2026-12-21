@@ -171,6 +171,16 @@ def analyse(root, results, outdir):
                     max_rel_dS=maxrel(r0, pl, ("S_avg",)), max_rel_dmu=maxrel(r0, pl, ("mu",)),
                     max_rel_dPF=maxrel(r0, pl, ("PF",)), pf_ratio_plain051=p_sp.get("pf_ratio"),
                     pf_ratio_fixed=r_sp.get("pf_ratio"))
+        elif PLAIN in runs[m]:
+            # Only the plain 0.5.1 R0 is in: preliminary version effect (fermi_fix is the only other change and
+            # is expected to be small). Not used as baseline; the formal numbers wait for R0_coarse.
+            pl = runs[m][PLAIN]
+            a_sp, p_sp = pf_split(arch[m]), pf_split(pl)
+            s["version_only_effect"] = dict(
+                preliminary=True, max_rel_dS=maxrel(pl, arch[m], ("S_avg",)),
+                max_rel_dsigma=maxrel(pl, arch[m], ("sigma",)), max_rel_dmu=maxrel(pl, arch[m], ("mu",)),
+                max_rel_dPF=maxrel(pl, arch[m], ("PF",)),
+                pf_ratio_archived=a_sp.get("pf_ratio"), pf_ratio_plain051=p_sp.get("pf_ratio"))
         s["baseline"] = base_name
         # ---- convergence in interpolation factor
         conv = sorted((int(RUN_RE.match(k).group(2)), v) for k, v in runs[m].items() if k.startswith("conv_"))
@@ -331,6 +341,10 @@ def main():
             fe, vo = s["fix_effect"], s["version_only_effect"]
             line += (f" | split: version only dPF {vo['max_rel_dPF']:.3f}, fermi_fix dPF {fe['max_rel_dPF']:.3f}"
                      f" dS {fe['max_rel_dS']:.3f}")
+        elif s.get("version_only_effect", {}).get("preliminary"):
+            vo = s["version_only_effect"]
+            line += (f" | PRELIMINARY (plain 0.5.1 only): dS {vo['max_rel_dS']:.3f}, dPF {vo['max_rel_dPF']:.3f}, "
+                     f"PFp/PFn {vo['pf_ratio_archived']:.2f}->{vo['pf_ratio_plain051']:.2f}")
         if "chosen_factor" in s:
             line += f" | conv factor {s['chosen_factor']}"
         if "dense_run" in s:
