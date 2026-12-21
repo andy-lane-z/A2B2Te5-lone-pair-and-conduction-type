@@ -4452,5 +4452,11 @@
     "native": null
    }
   }
+ },
+ "exp_type": {
+  "Sn2Sb2Te5": null,
+  "Sn2Bi2Te5": "p",
+  "Pb2Sb2Te5": null,
+  "Pb2Bi2Te5": "n"
  }
 }

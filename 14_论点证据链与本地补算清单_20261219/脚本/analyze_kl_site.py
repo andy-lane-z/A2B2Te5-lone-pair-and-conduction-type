@@ -31,6 +31,9 @@ What it computes at one temperature (default 300 K):
     Known-answer tests (pair springs on the Sn2Sb2Te5 cell, 3x3x1, symfc,
     phono3py RTA and LBTE): B-Te2 made 4x more anharmonic -> H1; A-Te bonds
     made more anharmonic -> H2; bond constants recovered to 1e-3.
+    Run with phono3py 4.14 and with 3.24.0 / phonopy 2.47.1 (the atomate2_p_a env on
+    jzzn): identical verdicts and ratios. phono3py < 4 needs the compact fc2/fc3
+    expanded to full format for Gruneisen (full_fc below; 144 atoms -> fc3 ~0.65 GB).
 
 Mode Grueneisen parameters come from fc2 + fc3 (phono3py Gruneisen class) at
 the q points of the kappa file; frequencies are cross-checked against the
@@ -213,13 +216,48 @@ def thz_factor():
         return VaspToTHz
 
 
+def full_fc(primitive, fc2, fc3):
+    """Expand compact fc2 / fc3 (first index over primitive atoms) to the full supercell
+    format by the pure translations of the supercell. phono3py >= 4 does this inside
+    Gruneisen; phono3py 3.x (e.g. 3.24 on jzzn) does not and fails with an IndexError.
+    Checked against phono3py 4.14 compact_fc3_to_full_fc3 and phonopy
+    compact_fc_to_full_fc: max difference 1e-15."""
+    p2s, perms = primitive.p2s_map, primitive.atomic_permutations
+    if fc2.shape[0] != fc2.shape[1]:
+        n = fc2.shape[1]
+        f2 = np.zeros((n, n, 3, 3), dtype="double", order="C")
+        for perm in perms:
+            for ip, s0 in enumerate(p2s):
+                f2[perm[s0]][perm] = fc2[ip]
+        fc2 = f2
+    if fc3.shape[0] != fc3.shape[1]:
+        n = fc3.shape[1]
+        f3 = np.zeros((n, n, n, 3, 3, 3), dtype="double", order="C")
+        for perm in perms:
+            ix = np.ix_(perm, perm)
+            for ip, s0 in enumerate(p2s):
+                f3[perm[s0]][ix] = fc3[ip]
+        fc3 = f3
+    return fc2, fc3
+
+
 def make_gruneisen(ph3):
     from phono3py.phonon3.gruneisen import Gruneisen
     kw = dict(nac_params=ph3.nac_params)
+    fc2, fc3 = ph3.fc2, ph3.fc3
     try:
-        return Gruneisen(ph3.fc2, ph3.fc3, ph3.supercell, ph3.primitive, **kw)
+        import phono3py
+        major = int(str(phono3py.__version__).split(".")[0])
+    except Exception:  # noqa: BLE001
+        major = 0
+    if major < 4 and (fc2.shape[0] != fc2.shape[1] or fc3.shape[0] != fc3.shape[1]):
+        print("[..] phono3py %s: expanding compact fc2/fc3 to full format for Gruneisen"
+              % phono3py.__version__)
+        fc2, fc3 = full_fc(ph3.primitive, fc2, fc3)
+    try:
+        return Gruneisen(fc2, fc3, ph3.supercell, ph3.primitive, **kw)
     except TypeError:
-        return Gruneisen(ph3.fc2, ph3.fc3, ph3.supercell, ph3.primitive,
+        return Gruneisen(fc2, fc3, ph3.supercell, ph3.primitive,
                          factor=thz_factor(), **kw)
 
 

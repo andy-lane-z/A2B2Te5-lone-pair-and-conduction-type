@@ -9,6 +9,7 @@ figure (polyhedral renders + compact plots). Text is kept to labels; caveats liv
   d  only B is lopsided: ELF asymmetry along c vs distance from the cation   (line)
      + site swap (L4-1 supercells): the same cation on the B and the A site   (slope)
   e  B-site antisites -> p-type: log10(p/n) at every chemical-potential vertex (dot strip)
+     + measured type of the two samples obtained in the nonuple phase (Expt. column)
   f  holes win: PF holes vs electrons (dumbbell); A = Sn > Pb: hole mobility vs p (line)
 
 Data come from repository files only, through
@@ -210,6 +211,18 @@ SWAP_CSV = "14_论点证据链与本地补算清单_20261219/结果/14_L4-1补�
 SWAP_MATS = ["Sn2Sb2Te5", "Pb2Bi2Te5"]
 
 
+EXP_CSV = "14_论点证据链与本地补算清单_20261219/实验对照_20261221/与计算对照.csv"
+
+
+def exp_types():
+    """Measured conduction type (Hall + Seebeck sign) of the user's samples, from the experimental
+    comparison written by 14_…/脚本/exp_transport.py. Only samples whose XRD matches the nonuple
+    structure get a type; the two Sb samples are another phase and get None."""
+    import csv
+    rows = {r["sample"]: r for r in csv.DictReader(open(ROOT / EXP_CSV, encoding="utf-8-sig"))}
+    return {m: (rows[m]["exp_type"] if rows[m]["phase"].startswith("nonuple") else None) for m in MATS}
+
+
 def swap_data():
     """ELF asymmetry at t = 1 Å relative to the native B cation, for every cation on the B and the A site
     of the relaxed 81-atom supercells (L4-1). Read from the follow-up table written by
@@ -259,6 +272,7 @@ def collect():
         d["mu_vs_p"][m] = mobility_vs_p(m)
         d["cohp"][m] = cohp_curves(m)
     d["swap_rel_ELF_t1"] = swap_data()
+    d["exp_type"] = exp_types()
     return d
 
 
@@ -651,7 +665,7 @@ def panel_d(fig, d):
 def panel_e(fig, d):
     x0, y0, w, h = BOX["e"]
     letter(fig, "e", x0 + 0.03, y0 + h - 0.02)
-    ax = ax_in(fig, x0 + 0.85, y0 + 0.40, 1.98, 1.02)
+    ax = ax_in(fig, x0 + 0.85, y0 + 0.40, 1.80, 1.02)
     style = {"A_B": dict(facecolor=RED, edgecolor=RED), "B_Te": dict(facecolor="white", edgecolor=RED),
              "B_A": dict(facecolor=BLUE, edgecolor=BLUE)}
     ax.axvspan(-6, 0, color="#EEF0F2", lw=0, zorder=0)
@@ -669,6 +683,16 @@ def panel_e(fig, d):
     ax.set_xlim(-4.6, 13.2)
     ax.set_xticks([0, 5, 10])
     ax.set_xlabel("log$_{10}$(holes / electrons)  per growth condition", labelpad=2)
+    # measured type, right of the plot: only the two samples obtained in the nonuple phase
+    # (the Sb samples are another phase, "–"); the caption gives the Hall densities
+    col = ax.get_yaxis_transform()     # x in axes units, y in data units
+    xc = 1.0 + 0.17 / 1.80
+    ax.text(xc, -0.62, "Expt.", transform=col, ha="center", va="bottom", fontsize=6.5, color=MUTED,
+            clip_on=False)
+    for i, m in enumerate(MATS):
+        t = d["exp_type"][m]
+        ax.text(xc, i, t if t else "–", transform=col, ha="center", va="center", clip_on=False,
+                fontsize=7.5 if t else 6.5, fontweight="bold" if t else "normal", color=INK if t else MUTED)
     handles = [Line2D([], [], ls="", marker="o", ms=4.6, mew=1.1, markerfacecolor=st["facecolor"],
                       markeredgecolor=st["edgecolor"]) for st in style.values()]
     ax.legend(handles, ["A on B site (acceptor)", "B on Te site (acceptor)", "B on A site (donor)"], ncol=1,
