@@ -82,7 +82,7 @@ python 15_论文数据总览_20261221/核对数据完整性.py --write-md   # �
 | L4-0b：6×6×2 的 ISYM = 0 对照；L4-0c 两个 Bi 能带；L4-0d 两个 Sb 能带（6275545、6275546） | jzzn | 排队 |
 | L5-0：项目与参数 | 控制端（WSL） | 完成。项目在 `/mnt/e/tf_data/work_AutoZT/A2B2Te5_kl/<m>`，jzzn 端 `/public/home/wangchao/A2B2Te5_kl_20261221`；`conf_set.sh` 32 个 conf 无报错（约 1.7 h） |
 | L5-1：S1 | jzzn | 完成（四个 `RELAX_OK`）：a、c 与 `manifest.json` 的 `a_A`、`c_A` 差 +0.02 % 到 +0.10 %，末态 \|P\| ≤ 0.06 kB。jzzn 模板的四行 MPI 覆盖经 A/B 单点验证与不加时结果相同，照用 |
-| L5-1：S2、S3 | jzzn | S2 四个完成（无 SOC 的 PBE 带隙：Sn₂Sb₂Te₅ 0.028、Sn₂Bi₂Te₅ 0.269、Pb₂Sb₂Te₅ 0.228、Pb₂Bi₂Te₅ 0.487 eV，都在 Γ）；S3（DFPT）：Sn₂Sb₂Te₅（6276450）出了 ε∞ = 1.000、极化变化为 0，响应没算出来，作废；嫌疑是模板里的 `KPAR = 2` 或 `LPEAD` 遇上 0.028 eV 小带隙，正用两个小测试区分。另外三个（6276451、6276460、6276461）排队。AutoZT 的 S5 只拒绝 ε∞ ≤ 0 或 > 1000，拦不住 ε∞ = 1，所以 S3 经我看过之前不进 S5。AutoZT 日志里的 S2 带隙偏了（pymatgen 默认占据阈值 1e-8 在展宽下把带边错一条），这里用 EIGENVAL 的值。Sn₂Sb₂Te₅ 带隙小于 S3 的 SIGMA，S3 的 ε∞ 要看是否可信 |
+| L5-1：S2、S3 | jzzn | S2 四个完成（无 SOC 的 PBE 带隙：Sn₂Sb₂Te₅ 0.028、Sn₂Bi₂Te₅ 0.269、Pb₂Sb₂Te₅ 0.228、Pb₂Bi₂Te₅ 0.487 eV，都在 Γ）；S3（DFPT）：Sn₂Sb₂Te₅（6276450）出了 ε∞ = 1.000、极化变化为 0，作废。A/B 测试查明原因是 AutoZT 注入的 `LPEAD = .TRUE.`（只改 KPAR 仍是 1；KPAR = 1 加 LPEAD = .FALSE. 得 ε∞ = 129 / 129 / 646，Z* 合理）。四个材料都改用这组设置重跑 S3；另外三个（6276451、6276460、6276461）先照原设置跑完作对照。AutoZT 的 S5 只拒绝 ε∞ ≤ 0 或 > 1000，拦不住 ε∞ = 1，所以 S3 经我看过之前不进 S5。AutoZT 日志里的 S2 带隙偏了（pymatgen 默认占据阈值 1e-8 在展宽下把带边错一条），这里用 EIGENVAL 的值。Sn₂Sb₂Te₅ 带隙小于 S3 的 SIGMA，S3 的 ε∞ 要看是否可信 |
 
 - **L5 的环境**：控制端 AutoZT `33c0690f`，有 jzzn 的 profile，`ssh jzzn` 免密；VASP 为 `/public/home/wangchao/software/vasp.6.4.3/bin/vasp_std`；声子环境 `atomate2_p_a`（phono3py 3.24.0 / phonopy 2.47.1，有 ALM，symfc 1.6.0）。D 盘（`/mnt/d`）在控制端没有挂载，原 `A2B2Te5_SOC_dense` 的本地副本在 `/mnt/e/backup/tf_data/`。
 - **phono3py 3.24**：`analyze_kl_site.py` 原来在 3.24 下会崩（格林艾森不接受 compact 力常数）。已修，修后 3.24 与 4.14 的已知答案测试结果相同。
@@ -98,7 +98,7 @@ python 15_论文数据总览_20261221/核对数据完整性.py --write-md   # �
 
 - **S5 走 3090**：控制端本来就有 `setting/3090.yaml`（`wangchao_3090`，`mace-gpu` 环境，PHEASY 0.0.2）；四个材料已设 `FIT_ENGINE = pheasy`，`brief` 显示 `S5_fc@3090`，没有全局改动。`mace-gpu` 的版本：phono3py 3.24.0、phonopy 2.47.1、hiphive 1.5、symfc 1.6.0，与 jzzn 的 `atomate2_p_a` 一致，3090 写的 fc2/fc3 在 jzzn 上直接能读。
 
-**下次本地要汇报的**：修正版 R0 的 `fixes_log.txt` 和 `desym_check.txt`（回传时 `R0_coarse_fix` → `R0_coarse`）；S3 的 A/B 测试（KPAR = 1；再加 LPEAD = .FALSE.）和另外三个 S3 的 ε∞；S3 的 ε∞ 和 Z*（写成 `17_…/L5_1_S1-S3结果.md`）；试点 Pb₂Bi₂Te₅ 的 S4 只 gen 不投，汇报 `disp_plan.json`。R0 出了 transport.json 就判读（连同 `fixes_log.txt`）。详见任务单第十节“L5-0 的回复”之后的几段，以及“S5 改用 pheasy 的回复”“R0 改用 AutoZT 修正版 AMSET”两段。
+**下次本地要汇报的**：修正版 R0 的 `fixes_log.txt` 和 `desym_check.txt`（回传时 `R0_coarse_fix` → `R0_coarse`）；四个材料 S3 重跑（KPAR = 1、LPEAD = .FALSE.）后的 ε∞、Z*，以及另外三个 LPEAD 两种设置的对照；S3 的 ε∞ 和 Z*（写成 `17_…/L5_1_S1-S3结果.md`）；试点 Pb₂Bi₂Te₅ 的 S4 只 gen 不投，汇报 `disp_plan.json`。R0 出了 transport.json 就判读（连同 `fixes_log.txt`）。详见任务单第十节“L5-0 的回复”之后的几段，以及“S5 改用 pheasy 的回复”“R0 改用 AutoZT 修正版 AMSET”两段。
 
 ## 五、写论文前还缺什么
 
@@ -139,7 +139,7 @@ python 15_论文数据总览_20261221/核对数据完整性.py --write-md   # �
 | 2026-12-22 | L4-0b：ΔE_g = +0.029 eV，按事先定的 0.02–0.05 分支做 L4-0c、L4-0d，AMSET 剪刀不动 |
 | 2026-12-22 | 原版 0.5.1 的 R0 超时，不重投：修正版与原版只差 fermi_fix；只要 `fixes_log.txt` 里没有它实际介入的行，修正版 R0 与存档之差就是版本影响 |
 | 2026-12-22 | AMSET 运行作业改用 48 核，`nworkers = 48` 在启动时用 `settings_override` 传入，settings.yaml 仍逐字节照抄（nworkers 不改结果）；修正版 R0 若撞 24 h 上限直接这样重投 |
-| 2026-12-22 | S3 的 ε∞ 必须经我看过才进 S5（AutoZT 的 S5 对 ε∞ = 1 不报错）；Sn₂Sb₂Te₅ 的 S3 作废，按 A/B 测试结果改 KPAR 或 LPEAD 后重跑 |
+| 2026-12-22 | S3 的 ε∞ 必须经我看过才进 S5（AutoZT 的 S5 对 ε∞ = 1 不报错）；Sn₂Sb₂Te₅ 的 S3 作废；原因是 LPEAD，四个材料 S3 一律用 KPAR = 1、LPEAD = .FALSE. 重跑（测过能用的组合，方法统一） |
 | 2026-12-21 | L5 的 S5 改用 pheasy（ALASSO）在 3090 上拟合（用户定，与 AutoZT 默认一致）；S4 随机位移不变，S6 仍是 jzzn 上的 phono3py LBTE |
 | 2026-12-21 | L5 用新建的独立 kl-dft-cpu 项目，无 SOC，判读规则在出结果前写定、出结果后不改 |
 | 2026-12-21 | 实验热导以用户的表格为准；实验对照只用两个 Bi 样品；L5 顺序改为 Pb₂Bi₂Te₅ → Sn₂Bi₂Te₅ → 两个 Sb |
