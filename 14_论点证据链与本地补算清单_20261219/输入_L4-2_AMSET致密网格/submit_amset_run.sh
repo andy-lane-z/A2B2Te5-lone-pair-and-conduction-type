@@ -2,7 +2,7 @@
 #SBATCH --partition=cpu192
 #SBATCH --job-name={job}
 #SBATCH --nodes=1
-#SBATCH --ntasks-per-node=24
+#SBATCH --ntasks-per-node=48
 #SBATCH --output=queue.out
 #SBATCH --error=queue.err
 #SBATCH --qos=regular
@@ -30,7 +30,8 @@ sha256sum amset_*_fix.py > plugins_used.txt
 # Launch as AutoZT ke-dft-cpu S8 does (python -c entry, plugins imported before AMSET reads the h5;
 # AMSET writes amset.log itself, plugin lines go to amset_stdout.log).
 rm -f transport.json
-python -c "import amset_fermi_fix; import amset_desym_fix; from amset.log import initialize_amset_logger as L; L(); from amset.core.run import Runner; Runner.from_directory('.').run()" > amset_stdout.log 2>&1 || { rc=$?; echo "[amset] exit $rc; last 40 lines of amset_stdout.log:" >&2; tail -n 40 amset_stdout.log >&2; exit $rc; }
+python -c "import amset_fermi_fix; import amset_desym_fix; from amset.log import initialize_amset_logger as L; L(); from amset.core.run import Runner; Runner.from_directory('.', settings_override={'nworkers': 48}).run()" > amset_stdout.log 2>&1 || { rc=$?; echo "[amset] exit $rc; last 40 lines of amset_stdout.log:" >&2; tail -n 40 amset_stdout.log >&2; exit $rc; }
+grep -q "Forking 48 processes" amset.log || echo "[amset] warning: nworkers is not 48 (see amset.log)" >&2
 grep -qF "[desym_fix] amset 0.5.1" amset_stdout.log || { echo "[amset] desym_fix was not loaded; result not usable" >&2; exit 5; }
 # AMSET de-symmetrizes only when wavefunction.h5 holds an irreducible k set. With ISYM = -1 the h5 is on the
 # full grid and AMSET skips it, so desym_fix has nothing to do (no "desym_fix: ops" line): that is fine.

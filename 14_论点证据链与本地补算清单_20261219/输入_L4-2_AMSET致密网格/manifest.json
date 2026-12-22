@@ -13,6 +13,7 @@
    "autozt_path": "skill/ke-dft-cpu/step8.4_amset2d/amset_desym_fix.py"
   }
  },
+ "amset_run_nworkers": "48, passed with settings_override in the job; settings.yaml unchanged (the archived runs used 24)",
  "short_conditions": {
   "doping": [
    1e+20,

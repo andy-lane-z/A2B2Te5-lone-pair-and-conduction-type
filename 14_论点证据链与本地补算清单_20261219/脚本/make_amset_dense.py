@@ -164,6 +164,14 @@ PLUGIN_BLOCK = ("# AutoZT AMSET fixes: put the two files from AutoZT %s/%s at %s
                           % (f, h, f, f, AUTOZT_COMMIT) for f, h in PLUGINS.items())
                 + "export AZ_DESYM_FIX=1\nexport AZ_FERMI_FIX=1\nexport AZ_IR_FIX=0\n"
                 + "sha256sum amset_*_fix.py > plugins_used.txt\n")
+# AMSET run speed (2026-12-22): Pb2Bi2Te5 R0 with the archived nworkers = 24 needs ~23 h (the two band-edge
+# bands take ~9 h each), and the plain-0.5.1 R0 hit the 24 h limit. The run job therefore asks for 48 cores and
+# passes nworkers = 48 through Runner.from_directory(settings_override=...), so settings.yaml stays a byte copy.
+# nworkers does not change the numbers: each worker computes whole per-k rates independently, and the only
+# accumulation (inelastic, +/- omega) adds two terms, which is exact in either order.
+AMSET_NWORKERS = 48
+RUN_HEAD = TEMPLATE_HEAD.replace("--ntasks-per-node=24", "--ntasks-per-node=%d" % AMSET_NWORKERS)
+assert RUN_HEAD != TEMPLATE_HEAD
 TEMPLATES = {
     "submit_vasp.sh": TEMPLATE_HEAD + """# VASP: copy the module/mpirun lines from the dense run's own submit.sh
 # (A2B2Te5_SOC_dense/materials/<m>/ke-dft-cpu/result/step3_uniform/submit.sh);
@@ -175,12 +183,13 @@ amset wave > amset_wave.log 2>&1
 ls -l wavefunction.h5 >> amset_wave.log
 sha256sum wavefunction.h5 >> amset_wave.log
 """,
-    "submit_amset_run.sh": TEMPLATE_HEAD + AMSET_ENV + PLUGIN_BLOCK + """# Run directory: settings.yaml (from this folder), vasprun.xml of the matching DFT run,
+    "submit_amset_run.sh": RUN_HEAD + AMSET_ENV + PLUGIN_BLOCK + """# Run directory: settings.yaml (from this folder), vasprun.xml of the matching DFT run,
 # wavefunction.h5 made from that same run, deformation.h5 (sha256 in manifest.json).
 # Launch as AutoZT ke-dft-cpu S8 does (python -c entry, plugins imported before AMSET reads the h5;
 # AMSET writes amset.log itself, plugin lines go to amset_stdout.log).
 rm -f transport.json
-python -c "import amset_fermi_fix; import amset_desym_fix; from amset.log import initialize_amset_logger as L; L(); from amset.core.run import Runner; Runner.from_directory('.').run()" > amset_stdout.log 2>&1 || { rc=$?; echo "[amset] exit $rc; last 40 lines of amset_stdout.log:" >&2; tail -n 40 amset_stdout.log >&2; exit $rc; }
+python -c "import amset_fermi_fix; import amset_desym_fix; from amset.log import initialize_amset_logger as L; L(); from amset.core.run import Runner; Runner.from_directory('.', settings_override={'nworkers': {NW}}).run()" > amset_stdout.log 2>&1 || { rc=$?; echo "[amset] exit $rc; last 40 lines of amset_stdout.log:" >&2; tail -n 40 amset_stdout.log >&2; exit $rc; }
+grep -q "Forking {NW} processes" amset.log || echo "[amset] warning: nworkers is not {NW} (see amset.log)" >&2
 grep -qF "[desym_fix] amset 0.5.1" amset_stdout.log || { echo "[amset] desym_fix was not loaded; result not usable" >&2; exit 5; }
 # AMSET de-symmetrizes only when wavefunction.h5 holds an irreducible k set. With ISYM = -1 the h5 is on the
 # full grid and AMSET skips it, so desym_fix has nothing to do (no "desym_fix: ops" line): that is fine.
@@ -193,7 +202,7 @@ else
 fi
 grep -E "Desymmetrizing|desym_fix|fermi_fix" amset.log amset_stdout.log > fixes_log.txt || true
 cp "$(ls -t transport_*.json | head -1)" transport.json
-""",
+""".replace("{NW}", str(AMSET_NWORKERS)),
 }
 
 
@@ -211,6 +220,8 @@ def main():
                     "the result",
            "amset_plugins": {f: {"sha256": h, "autozt_commit": AUTOZT_COMMIT,
                                  "autozt_path": AUTOZT_PLUGIN_PATH + "/" + f} for f, h in PLUGINS.items()},
+           "amset_run_nworkers": "%d, passed with settings_override in the job; settings.yaml unchanged (the archived "
+                                 "runs used 24)" % AMSET_NWORKERS,
            "short_conditions": SHORT, "materials": {}}
     for m in MATS:
         amset = ROOT / "05_SOC_AMSET补算" / m / "04_AMSET输运"

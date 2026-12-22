@@ -67,7 +67,7 @@ python 15_论文数据总览_20261221/核对数据完整性.py --write-md   # �
 | L4-0c | 两个 Bi 化合物的 HSE+SOC 能带 | 已提交 | 同上 | 等结果 |
 | L4-0d | 两个 Sb 化合物的 HSE+SOC 能带 | 已提交（L4-0b 的 ΔE_g 超过 0.02 eV） | 同上 | 等结果 |
 | L4-1 | 表达跟元素还是跟位点（位点互换） | 完成（30/30） | `13_…/14_缺陷位点因果检验/`；`14_…/结果/11_*`、`14_L4-1补充判读.*` | 表达跟位点走；偏心不是孤对的指纹；孤对没有让 A_B 更容易形成 |
-| L4-2 | AMSET 版本（0.4.19 → 0.5.1）与沿 c 太粗的网格（AutoZT 补丁照加，但去对称化补丁在 ISYM = −1 下不触发，只剩 fermi_fix 起作用） | R0 的 PBE+SOC 和 `amset wave` 已完成；原版 0.5.1 的 R0 跑完作参照（拆出版本影响与 fermi_fix 影响），带补丁的正式 R0 在跑；收敛测试与致密主运行等 R0 判读 | 预留 `13_…/16_AMSET致密网格复核/` | 等结果 |
+| L4-2 | AMSET 版本（0.4.19 → 0.5.1）与沿 c 太粗的网格（AutoZT 补丁照加，但去对称化补丁在 ISYM = −1 下不触发，只剩 fermi_fix 起作用） | R0 的 PBE+SOC 和 `amset wave` 已完成；原版 0.5.1 的 R0 超时没出结果（不重投），带补丁的正式 R0 在跑最后一条带；收敛测试与致密主运行等 R0 判读 | 预留 `13_…/16_AMSET致密网格复核/` | 等结果 |
 | BT2 × DPT | 与散射无关的空穴优势 | 完成（本仓库后处理） | `14_…/结果/13_BT2xDPT_p与n对比.*` | 相同 τ 下 1.9–5 倍；τ_p/τ_n 定不下来，不写 |
 | L5 | 晶格热导；表达是否让 B 位更非谐 | S1 完成：四个化合物的 a、c 与电子输运链差 ≤ 0.11 %（同一套几何）；S2 已投。判读规则已事先写定 | 输入 `14_…/输入_L5_晶格热导/`；结果 `13_…/17_晶格热导与位点非谐/`（目前只有 `L5_0_记录.md`） | 顺序 Pb₂Bi₂Te₅ → Sn₂Bi₂Te₅ → 两个 Sb |
 | 实验对照 | 样品物相、导电类型、Seebeck、κ_L | 完成 | `14_…/实验对照_20261221/` | 只有 Bi 样品是九层相，与计算一致 |
@@ -78,11 +78,11 @@ python 15_论文数据总览_20261221/核对数据完整性.py --write-md   # �
 | 作业 | 在哪 | 状态 |
 |---|---|---|
 | L4-0b：Sn₂Sb₂Te₅ 的 HSE+SOC（12×12×2，ISYM = 2） | jzzn | 完成（6273489，89 步，14.7 h）：Γ 带隙 0.164790 eV，ΔE_g +0.029 eV。已归档 |
-| L4-2：R0（AMSET 0.5.1，原 12×12×2 能带） | jzzn | 原版 0.5.1 的那次（6274396）在算最后一条带的散射率（06:30 非弹性 74 %，约 07:30 结束；跑完先回传，分析脚本给初读），跑完存为 `R0_coarse_plain051` 作参照；带 AutoZT 补丁的 Pb₂Bi₂Te₅ R0（6275235，集群目录 `R0_coarse_fix`，回传存为 `R0_coarse`）在跑第 18/19 条带（06:30，已 2.6 h）。它的 `wavefunction.h5` 是 288 点全网格，去对称化不会被调用，作业脚本旧版的 SOC 分支检查会误报 exit 5，按误判处理（见任务单“desym_fix 不触发的回复”）；另外三个化合物的 12×12×2 PBE+SOC 已投（6275254、6275255、6275256），之后 `amset wave` 和修正版 R0（三个 `R0_coarse_fix/` 已用新版脚本建好）。单个 R0 约 12–18 h。集群目录与仓库目录的对应见 `16_…/说明_目录与作业对应.md` |
+| L4-2：R0（AMSET 0.5.1，原 12×12×2 能带） | jzzn | 原版 0.5.1 的那次（6274396）撞上 24 h 上限（最后一条带非弹性 97 %），没出 transport.json，按规则放弃、不重投，所以没有 `R0_coarse_plain051`。带 AutoZT 补丁的 Pb₂Bi₂Te₅ R0（6275235，集群目录 `R0_coarse_fix`，回传存为 `R0_coarse`）17:40 在算最后一条带（第 19 条用了 8.9 h），离上限约 10.3 h，估计能收尾，余量约 1–2 h；撞上限就用 48 核的新版脚本重投，不用问。它的 `wavefunction.h5` 是 288 点全网格，作业脚本旧版的 SOC 分支检查会误报 exit 5，按误判处理（见任务单“desym_fix 不触发的回复”）。另外三个化合物的 PBE+SOC 完成，`amset wave` 在跑（6276446、6276447、6276448），之后用 48 核的新版脚本投修正版 R0。24 核时单个 R0 约 23 h。集群目录与仓库目录的对应见 `16_…/说明_目录与作业对应.md` |
 | L4-0b：6×6×2 的 ISYM = 0 对照；L4-0c 两个 Bi 能带；L4-0d 两个 Sb 能带（6275545、6275546） | jzzn | 排队 |
 | L5-0：项目与参数 | 控制端（WSL） | 完成。项目在 `/mnt/e/tf_data/work_AutoZT/A2B2Te5_kl/<m>`，jzzn 端 `/public/home/wangchao/A2B2Te5_kl_20261221`；`conf_set.sh` 32 个 conf 无报错（约 1.7 h） |
 | L5-1：S1 | jzzn | 完成（四个 `RELAX_OK`）：a、c 与 `manifest.json` 的 `a_A`、`c_A` 差 +0.02 % 到 +0.10 %，末态 \|P\| ≤ 0.06 kB。jzzn 模板的四行 MPI 覆盖经 A/B 单点验证与不加时结果相同，照用 |
-| L5-1：S2 | jzzn | 三个完成（无 SOC 的 PBE 带隙：Sn₂Sb₂Te₅ 0.028、Sn₂Bi₂Te₅ 0.269、Pb₂Sb₂Te₅ 0.228 eV，都在 Γ）；Pb₂Bi₂Te₅（6274966）排队。Sn₂Sb₂Te₅ 带隙小于 S3 的 SIGMA，S3 的 ε∞ 要看是否可信 |
+| L5-1：S2、S3 | jzzn | S2 四个完成（无 SOC 的 PBE 带隙：Sn₂Sb₂Te₅ 0.028、Sn₂Bi₂Te₅ 0.269、Pb₂Sb₂Te₅ 0.228、Pb₂Bi₂Te₅ 0.487 eV，都在 Γ）；S3（DFPT）四个在投。Sn₂Sb₂Te₅ 带隙小于 S3 的 SIGMA，S3 的 ε∞ 要看是否可信 |
 
 - **L5 的环境**：控制端 AutoZT `33c0690f`，有 jzzn 的 profile，`ssh jzzn` 免密；VASP 为 `/public/home/wangchao/software/vasp.6.4.3/bin/vasp_std`；声子环境 `atomate2_p_a`（phono3py 3.24.0 / phonopy 2.47.1，有 ALM，symfc 1.6.0）。D 盘（`/mnt/d`）在控制端没有挂载，原 `A2B2Te5_SOC_dense` 的本地副本在 `/mnt/e/backup/tf_data/`。
 - **phono3py 3.24**：`analyze_kl_site.py` 原来在 3.24 下会崩（格林艾森不接受 compact 力常数）。已修，修后 3.24 与 4.14 的已知答案测试结果相同。
@@ -98,7 +98,7 @@ python 15_论文数据总览_20261221/核对数据完整性.py --write-md   # �
 
 - **S5 走 3090**：控制端本来就有 `setting/3090.yaml`（`wangchao_3090`，`mace-gpu` 环境，PHEASY 0.0.2）；四个材料已设 `FIT_ENGINE = pheasy`，`brief` 显示 `S5_fc@3090`，没有全局改动。`mace-gpu` 的版本：phono3py 3.24.0、phonopy 2.47.1、hiphive 1.5、symfc 1.6.0，与 jzzn 的 `atomate2_p_a` 一致，3090 写的 fc2/fc3 在 jzzn 上直接能读。
 
-**下次本地要汇报的**：修正版 R0 的 `fixes_log.txt` 和 `desym_check.txt`（回传时 `R0_coarse_fix` → `R0_coarse`，6274396 → `R0_coarse_plain051`）；S2 带隙、S3 的 ε∞ 和 Z*（写成 `17_…/L5_1_S1-S3结果.md`）；试点 Pb₂Bi₂Te₅ 的 S4 只 gen 不投，汇报 `disp_plan.json`。R0 出了 transport.json 就判读（连同 `fixes_log.txt`）。详见任务单第十节“L5-0 的回复”之后的几段，以及“S5 改用 pheasy 的回复”“R0 改用 AutoZT 修正版 AMSET”两段。
+**下次本地要汇报的**：修正版 R0 的 `fixes_log.txt` 和 `desym_check.txt`（回传时 `R0_coarse_fix` → `R0_coarse`）；6274396 超时的诊断（`amset.log` 最后写入时间、MaxRSS）；cpu192 的 MaxTime；S3 的 ε∞ 和 Z*（写成 `17_…/L5_1_S1-S3结果.md`）；试点 Pb₂Bi₂Te₅ 的 S4 只 gen 不投，汇报 `disp_plan.json`。R0 出了 transport.json 就判读（连同 `fixes_log.txt`）。详见任务单第十节“L5-0 的回复”之后的几段，以及“S5 改用 pheasy 的回复”“R0 改用 AutoZT 修正版 AMSET”两段。
 
 ## 五、写论文前还缺什么
 
@@ -137,6 +137,8 @@ python 15_论文数据总览_20261221/核对数据完整性.py --write-md   # �
 | 2026-12-21 | L4-2 的 AMSET 一律加 AutoZT 的运行时补丁（`amset_desym_fix` 含 SOC 分支、`amset_fermi_fix`；`IR_FIX` 关，同 AutoZT 出厂设置），settings.yaml 不改，AutoZT 后来的方法升级不用；原版 0.5.1 的 R0 跑完只作参照 |
 | 2026-12-22 | 去对称化补丁在本项目不触发（ISYM = −1，`wavefunction.h5` 在全网格上，存档 05 也一样），所以存档 AMSET 数字不受那个 SOC bug 影响；补丁仍照加，不重投。作业脚本的 SOC 分支检查改为“调用了去对称化才要求 SOC 分支”，Pb₂Bi₂Te₅ 那次的 exit 5 按误判处理 |
 | 2026-12-22 | L4-0b：ΔE_g = +0.029 eV，按事先定的 0.02–0.05 分支做 L4-0c、L4-0d，AMSET 剪刀不动 |
+| 2026-12-22 | 原版 0.5.1 的 R0 超时，不重投：修正版与原版只差 fermi_fix；只要 `fixes_log.txt` 里没有它实际介入的行，修正版 R0 与存档之差就是版本影响 |
+| 2026-12-22 | AMSET 运行作业改用 48 核，`nworkers = 48` 在启动时用 `settings_override` 传入，settings.yaml 仍逐字节照抄（nworkers 不改结果）；修正版 R0 若撞 24 h 上限直接这样重投 |
 | 2026-12-21 | L5 的 S5 改用 pheasy（ALASSO）在 3090 上拟合（用户定，与 AutoZT 默认一致）；S4 随机位移不变，S6 仍是 jzzn 上的 phono3py LBTE |
 | 2026-12-21 | L5 用新建的独立 kl-dft-cpu 项目，无 SOC，判读规则在出结果前写定、出结果后不改 |
 | 2026-12-21 | 实验热导以用户的表格为准；实验对照只用两个 Bi 样品；L5 顺序改为 Pb₂Bi₂Te₅ → Sn₂Bi₂Te₅ → 两个 Sb |
