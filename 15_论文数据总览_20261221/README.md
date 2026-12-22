@@ -78,11 +78,11 @@ python 15_论文数据总览_20261221/核对数据完整性.py --write-md   # �
 | 作业 | 在哪 | 状态 |
 |---|---|---|
 | L4-0b：Sn₂Sb₂Te₅ 的 HSE+SOC（12×12×2，ISYM = 2） | jzzn | 完成（6273489，89 步，14.7 h）：Γ 带隙 0.164790 eV，ΔE_g +0.029 eV。已归档 |
-| L4-2：R0（AMSET 0.5.1，原 12×12×2 能带） | jzzn | 原版 0.5.1 的那次（6274396）撞上 24 h 上限（最后一条带非弹性 97 %），没出 transport.json，按规则放弃、不重投，所以没有 `R0_coarse_plain051`。带 AutoZT 补丁的 Pb₂Bi₂Te₅ R0（6275235，集群目录 `R0_coarse_fix`，回传存为 `R0_coarse`）17:40 在算最后一条带（第 19 条用了 8.9 h），离上限约 10.3 h，估计能收尾，余量约 1–2 h；撞上限就用 48 核的新版脚本重投，不用问。它的 `wavefunction.h5` 是 288 点全网格，作业脚本旧版的 SOC 分支检查会误报 exit 5，按误判处理（见任务单“desym_fix 不触发的回复”）。另外三个化合物的 PBE+SOC 完成，`amset wave` 在跑（6276446、6276447、6276448），之后用 48 核的新版脚本投修正版 R0。24 核时单个 R0 约 23 h。集群目录与仓库目录的对应见 `16_…/说明_目录与作业对应.md` |
+| L4-2：R0（AMSET 0.5.1，原 12×12×2 能带） | jzzn | 原版 0.5.1 的那次（6274396）撞上 24 h 上限（最后一条带非弹性 97 %），没出 transport.json，按规则放弃、不重投，所以没有 `R0_coarse_plain051`。带 AutoZT 补丁的 Pb₂Bi₂Te₅ R0（6275235，集群目录 `R0_coarse_fix`，回传存为 `R0_coarse`）17:40 在算最后一条带（第 19 条用了 8.9 h），离上限约 10.3 h，估计能收尾，余量约 1–2 h；撞上限就用 48 核的新版脚本重投，不用问。它的 `wavefunction.h5` 是 288 点全网格，作业脚本旧版的 SOC 分支检查会误报 exit 5，按误判处理（见任务单“desym_fix 不触发的回复”）。另外三个化合物的 `amset wave` 完成，修正版 R0 已用 48 核脚本投（6276507、6276508、6276509，`--time` 1 天，QOS 上限就是 1 天）；24 进程时内存 74 GiB，48 进程按 150 GiB 准备，开跑前核对分到的内存。24 核时单个 R0 约 23 h，48 核预计约 12 h。集群目录与仓库目录的对应见 `16_…/说明_目录与作业对应.md` |
 | L4-0b：6×6×2 的 ISYM = 0 对照；L4-0c 两个 Bi 能带；L4-0d 两个 Sb 能带（6275545、6275546） | jzzn | 排队 |
 | L5-0：项目与参数 | 控制端（WSL） | 完成。项目在 `/mnt/e/tf_data/work_AutoZT/A2B2Te5_kl/<m>`，jzzn 端 `/public/home/wangchao/A2B2Te5_kl_20261221`；`conf_set.sh` 32 个 conf 无报错（约 1.7 h） |
 | L5-1：S1 | jzzn | 完成（四个 `RELAX_OK`）：a、c 与 `manifest.json` 的 `a_A`、`c_A` 差 +0.02 % 到 +0.10 %，末态 \|P\| ≤ 0.06 kB。jzzn 模板的四行 MPI 覆盖经 A/B 单点验证与不加时结果相同，照用 |
-| L5-1：S2、S3 | jzzn | S2 四个完成（无 SOC 的 PBE 带隙：Sn₂Sb₂Te₅ 0.028、Sn₂Bi₂Te₅ 0.269、Pb₂Sb₂Te₅ 0.228、Pb₂Bi₂Te₅ 0.487 eV，都在 Γ）；S3（DFPT）四个在投。Sn₂Sb₂Te₅ 带隙小于 S3 的 SIGMA，S3 的 ε∞ 要看是否可信 |
+| L5-1：S2、S3 | jzzn | S2 四个完成（无 SOC 的 PBE 带隙：Sn₂Sb₂Te₅ 0.028、Sn₂Bi₂Te₅ 0.269、Pb₂Sb₂Te₅ 0.228、Pb₂Bi₂Te₅ 0.487 eV，都在 Γ）；S3（DFPT）四个已投（6276450、6276451、6276460、6276461）。AutoZT 日志里的 S2 带隙偏了（pymatgen 默认占据阈值 1e-8 在展宽下把带边错一条），这里用 EIGENVAL 的值。Sn₂Sb₂Te₅ 带隙小于 S3 的 SIGMA，S3 的 ε∞ 要看是否可信 |
 
 - **L5 的环境**：控制端 AutoZT `33c0690f`，有 jzzn 的 profile，`ssh jzzn` 免密；VASP 为 `/public/home/wangchao/software/vasp.6.4.3/bin/vasp_std`；声子环境 `atomate2_p_a`（phono3py 3.24.0 / phonopy 2.47.1，有 ALM，symfc 1.6.0）。D 盘（`/mnt/d`）在控制端没有挂载，原 `A2B2Te5_SOC_dense` 的本地副本在 `/mnt/e/backup/tf_data/`。
 - **phono3py 3.24**：`analyze_kl_site.py` 原来在 3.24 下会崩（格林艾森不接受 compact 力常数）。已修，修后 3.24 与 4.14 的已知答案测试结果相同。
@@ -98,7 +98,7 @@ python 15_论文数据总览_20261221/核对数据完整性.py --write-md   # �
 
 - **S5 走 3090**：控制端本来就有 `setting/3090.yaml`（`wangchao_3090`，`mace-gpu` 环境，PHEASY 0.0.2）；四个材料已设 `FIT_ENGINE = pheasy`，`brief` 显示 `S5_fc@3090`，没有全局改动。`mace-gpu` 的版本：phono3py 3.24.0、phonopy 2.47.1、hiphive 1.5、symfc 1.6.0，与 jzzn 的 `atomate2_p_a` 一致，3090 写的 fc2/fc3 在 jzzn 上直接能读。
 
-**下次本地要汇报的**：修正版 R0 的 `fixes_log.txt` 和 `desym_check.txt`（回传时 `R0_coarse_fix` → `R0_coarse`）；6274396 超时的诊断（`amset.log` 最后写入时间、MaxRSS）；cpu192 的 MaxTime；S3 的 ε∞ 和 Z*（写成 `17_…/L5_1_S1-S3结果.md`）；试点 Pb₂Bi₂Te₅ 的 S4 只 gen 不投，汇报 `disp_plan.json`。R0 出了 transport.json 就判读（连同 `fixes_log.txt`）。详见任务单第十节“L5-0 的回复”之后的几段，以及“S5 改用 pheasy 的回复”“R0 改用 AutoZT 修正版 AMSET”两段。
+**下次本地要汇报的**：修正版 R0 的 `fixes_log.txt` 和 `desym_check.txt`（回传时 `R0_coarse_fix` → `R0_coarse`）；三个 48 核 R0 分到的内存与节点内存；S3 的 ε∞ 和 Z*（写成 `17_…/L5_1_S1-S3结果.md`）；试点 Pb₂Bi₂Te₅ 的 S4 只 gen 不投，汇报 `disp_plan.json`。R0 出了 transport.json 就判读（连同 `fixes_log.txt`）。详见任务单第十节“L5-0 的回复”之后的几段，以及“S5 改用 pheasy 的回复”“R0 改用 AutoZT 修正版 AMSET”两段。
 
 ## 五、写论文前还缺什么
 
