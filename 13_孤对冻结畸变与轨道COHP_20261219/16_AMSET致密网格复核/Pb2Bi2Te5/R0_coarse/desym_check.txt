@@ -1,0 +1,2 @@
+wavefunction.h5 kpoints (288, 3)
+desym: not called (wavefunction.h5 on the full k grid, ISYM = -1); desym_fix is a no-op
