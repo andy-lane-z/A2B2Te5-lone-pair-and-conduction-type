@@ -1,0 +1,3 @@
+amset_stdout.log:[fermi_fix] 已挂上：AMSET 求不到费米能级时改用二分法、宽松解偏差 > 1% 报错、NaN 报错
+amset_stdout.log:[desym_fix] amset 0.5.1：去对称化相位已修正（factor = np.exp(1j * 2 * np.pi * np.dot(gpoints + kpoint, tau))）；SOC 分支另修 SU(2) 与 iσ_y·K（旋量模型 12/12 + GaAs SOC 实数据检验通过）
+amset_stdout.log:[fermi_fix] [0178b] 散射率插值：8 个低前因子片（本片中位数 < 1e+10，如低掺杂 IMP）会改变联合标记、把高掺杂片的合法率换成大率近邻 —— 改为逐片判定，不参与联合标记；涉及 (机制/能带)：1/b14, 1/b15, 1/b16, 1/b17
