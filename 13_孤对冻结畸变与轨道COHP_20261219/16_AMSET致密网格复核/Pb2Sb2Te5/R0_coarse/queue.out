@@ -1,0 +1,3 @@
+[amset] env=amset051 which=/public/home/wangchao/miniconda3/envs/amset051/bin/amset version=0.5.1
+amset_fermi_fix.py: OK
+amset_desym_fix.py: OK
