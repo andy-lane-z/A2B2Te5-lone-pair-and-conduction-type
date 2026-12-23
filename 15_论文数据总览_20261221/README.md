@@ -142,6 +142,7 @@ python 15_论文数据总览_20261221/核对数据完整性.py --write-md   # �
 | 2026-12-22 | AMSET 运行作业改用 48 核，`nworkers = 48` 在启动时用 `settings_override` 传入，settings.yaml 仍逐字节照抄（nworkers 不改结果）；修正版 R0 若撞 24 h 上限直接这样重投 |
 | 2026-12-23 | L4-2 的 AMSET 一律只算 300 K（`settings_override` 传 `temperatures: [300]`，settings.yaml 不改）：存档的 100–900 K 温度表让窗口太宽，R0 在 24 h 上限内跑不完；L4-2 用到的数全在 300 K |
 | 2026-12-23 | L5 的 S3 四个材料都用 LPEAD = .FALSE.（与存档 SOC DFPT 同一设置）；Sn₂Bi₂Te₅ 两种 LPEAD 的 ε∞ 差 12–17 %、Z* ≤ 3 %，经 NAC 对 κ_L 的影响可忽略，不重算 |
+| 2026-12-23 | AMSET 的 R0（4 个）和 L4-0c/d 的 HSE 能带（4 个）继续在 jzzn 的 cpu192 上排队（预计 12-25 前后起跑），不搬回 HanHai |
 | 2026-12-22 | S3 的 ε∞ 必须经我看过才进 S5（AutoZT 的 S5 对 ε∞ = 1 不报错）；Sn₂Sb₂Te₅ 的 S3 作废；原因是 LPEAD = .TRUE.（两个 Sb 化合物都给出零响应，与带隙无关），四个材料 S3 一律用 KPAR = 1、LPEAD = .FALSE. 重跑（测过能用的组合，方法统一） |
 | 2026-12-21 | L5 的 S5 改用 pheasy（ALASSO）在 3090 上拟合（用户定，与 AutoZT 默认一致）；S4 随机位移不变，S6 仍是 jzzn 上的 phono3py LBTE |
 | 2026-12-21 | L5 用新建的独立 kl-dft-cpu 项目，无 SOC，判读规则在出结果前写定、出结果后不改 |
