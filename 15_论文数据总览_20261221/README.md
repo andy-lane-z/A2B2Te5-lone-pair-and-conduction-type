@@ -69,7 +69,7 @@ python 15_论文数据总览_20261221/核对数据完整性.py --write-md   # �
 | L4-1 | 表达跟元素还是跟位点（位点互换） | 完成（30/30） | `13_…/14_缺陷位点因果检验/`；`14_…/结果/11_*`、`14_L4-1补充判读.*` | 表达跟位点走；偏心不是孤对的指纹；孤对没有让 A_B 更容易形成 |
 | L4-2 | AMSET 版本（0.4.19 → 0.5.1）与沿 c 太粗的网格（AutoZT 补丁照加，但去对称化补丁在 ISYM = −1 下不触发，只剩 fermi_fix 起作用） | R0 的 PBE+SOC 和 `amset wave` 已完成；原版 0.5.1 的 R0 超时没出结果（不重投），带补丁的正式 R0 在跑最后一条带；收敛测试与致密主运行等 R0 判读 | 预留 `13_…/16_AMSET致密网格复核/` | 等结果 |
 | BT2 × DPT | 与散射无关的空穴优势 | 完成（本仓库后处理） | `14_…/结果/13_BT2xDPT_p与n对比.*` | 相同 τ 下 1.9–5 倍；τ_p/τ_n 定不下来，不写 |
-| L5 | 晶格热导；表达是否让 B 位更非谐 | S1–S3 完成（结果见 `L5_1_S1-S3结果.md`，Pb₂Bi₂Te₅ 的 S3 在重算）；S4 试点 Pb₂Bi₂Te₅ 已 gen、在投。判读规则已事先写定 | 输入 `14_…/输入_L5_晶格热导/`；结果 `13_…/17_晶格热导与位点非谐/` | 顺序 Pb₂Bi₂Te₅ → Sn₂Bi₂Te₅ → 两个 Sb |
+| L5 | 晶格热导；表达是否让 B 位更非谐 | S1–S3 完成（结果见 `L5_1_S1-S3结果.md`）；S4 试点 Pb₂Bi₂Te₅ 的平衡帧在跑。判读规则已事先写定 | 输入 `14_…/输入_L5_晶格热导/`；结果 `13_…/17_晶格热导与位点非谐/` | 顺序 Pb₂Bi₂Te₅ → Sn₂Bi₂Te₅ → 两个 Sb |
 | 实验对照 | 样品物相、导电类型、Seebeck、κ_L | 完成 | `14_…/实验对照_20261221/` | 只有 Bi 样品是九层相，与计算一致 |
 | 功函数 | IP、EA、功函数 | 完成（2026-12-08） | `13_功函数_slab输入/结果_20261208/` | 不在主线 |
 
@@ -82,8 +82,8 @@ python 15_论文数据总览_20261221/核对数据完整性.py --write-md   # �
 | L4-0c 两个 Bi 能带；L4-0d 两个 Sb 能带（6275545、6275546） | jzzn | 排队（6×6×2 对照已完成并通过） |
 | L5-0：项目与参数 | 控制端（WSL） | 完成。项目在 `/mnt/e/tf_data/work_AutoZT/A2B2Te5_kl/<m>`，jzzn 端 `/public/home/wangchao/A2B2Te5_kl_20261221`；`conf_set.sh` 32 个 conf 无报错（约 1.7 h） |
 | L5-1：S1 | jzzn | 完成（四个 `RELAX_OK`）：a、c 与 `manifest.json` 的 `a_A`、`c_A` 差 +0.02 % 到 +0.10 %，末态 \|P\| ≤ 0.06 kB。jzzn 模板的四行 MPI 覆盖经 A/B 单点验证与不加时结果相同，照用 |
-| L5-1：S2、S3 | jzzn | S2 四个完成（无 SOC 的 PBE 带隙：Sn₂Sb₂Te₅ 0.028、Sn₂Bi₂Te₅ 0.269、Pb₂Sb₂Te₅ 0.228、Pb₂Bi₂Te₅ 0.487 eV，都在 Γ）；S3（DFPT，LPEAD = .FALSE.、KPAR = 1）：ε∞（xx/zz）Sn₂Sb₂Te₅ 129/646、Sn₂Bi₂Te₅ 56/48、Pb₂Sb₂Te₅ 49/47，Pb₂Bi₂Te₅ 在算（6278490）；Z* 合理、ASR = 0。AutoZT 默认的 LPEAD = .TRUE. 在两个 Sb 化合物上给出 ε∞ = 1（零响应，原因未查明）；在 Sn₂Bi₂Te₅ 上与 .FALSE. 的 ε∞ 差 12–17 %、Z* 差 ≤ 3 %，对 κ_L 影响可忽略。AutoZT 的 S5 拦不住 ε∞ = 1，所以 S3 都经我看过才进 S5；前三个已放行 |
-| L5-2：S4 试点 Pb₂Bi₂Te₅ | jzzn | 已 gen 并核对：24 个位移帧 + 平衡帧，144 原子 4×4×1 超胞，位移 RMS 0.030 Å，KPOINTS 3×3×2；投 cpu192，前两帧报单帧墙钟和内存 |
+| L5-1：S2、S3 | jzzn | S2 四个完成（无 SOC 的 PBE 带隙：Sn₂Sb₂Te₅ 0.028、Sn₂Bi₂Te₅ 0.269、Pb₂Sb₂Te₅ 0.228、Pb₂Bi₂Te₅ 0.487 eV，都在 Γ）；S3（DFPT，LPEAD = .FALSE.、KPAR = 1）：ε∞（xx/zz）Sn₂Sb₂Te₅ 129/646、Sn₂Bi₂Te₅ 56/48、Pb₂Sb₂Te₅ 49/47、Pb₂Bi₂Te₅ 37/33；Z* 合理、ASR = 0。AutoZT 默认的 LPEAD = .TRUE. 在两个 Sb 化合物上给出 ε∞ = 1（零响应，原因未查明）；与 .FALSE. 相比，ε∞ 在 Sn₂Bi₂Te₅ 上差 12–17 %、Pb₂Bi₂Te₅ 上差 4–6 %，Z* 差 ≤ 3 %，对 κ_L 影响可忽略。AutoZT 的 S5 拦不住 ε∞ = 1，所以 S3 都经我看过才进 S5；四个都已放行 |
+| L5-2：S4 试点 Pb₂Bi₂Te₅ | jzzn | 24 个位移帧 + 平衡帧，144 原子 4×4×1。cpu192 只剩 16 核空档、按现在的优先级要等到 12-25，改投几乎空闲的 cpu192-mem-64G（16 核）：平衡帧 6278757 在跑，按它的内存决定其余 24 帧怎么分批投（防止把 64 GB 节点挤爆） |
 
 - **L5 的环境**：控制端 AutoZT `33c0690f`，有 jzzn 的 profile，`ssh jzzn` 免密；VASP 为 `/public/home/wangchao/software/vasp.6.4.3/bin/vasp_std`；声子环境 `atomate2_p_a`（phono3py 3.24.0 / phonopy 2.47.1，有 ALM，symfc 1.6.0）。D 盘（`/mnt/d`）在控制端没有挂载，原 `A2B2Te5_SOC_dense` 的本地副本在 `/mnt/e/backup/tf_data/`。
 - **phono3py 3.24**：`analyze_kl_site.py` 原来在 3.24 下会崩（格林艾森不接受 compact 力常数）。已修，修后 3.24 与 4.14 的已知答案测试结果相同。
