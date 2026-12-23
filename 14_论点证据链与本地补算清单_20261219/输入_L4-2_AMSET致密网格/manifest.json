@@ -58,32 +58,23 @@
      "required": true,
      "note": "byte copy of the original settings.yaml; run with AMSET 0.5.1. R0 vs archived = AMSET version effect; dense runs are compared with R0"
     },
-    "dense_if10": {
+    "dense_if1": {
      "dft": "dft_dense",
      "changed": [
       "interpolation_factor"
      ],
-     "required": "the factor chosen by the convergence test"
+     "required": true,
+     "note": "main dense run"
     },
-    "dense_if20": {
+    "dense_if2": {
      "dft": "dft_dense",
      "changed": [
       "interpolation_factor"
-     ],
-     "required": "the factor chosen by the convergence test"
-    },
-    "epsinf_half_if10": {
-     "dft": "dft_dense",
-     "changed": [
-      "doping",
-      "high_frequency_dielectric",
-      "interpolation_factor",
-      "temperatures"
      ],
      "required": false,
-     "note": "optional sensitivity bound; use the chosen factor"
+     "note": "only if conv_if2 shows if1 is not converged; may not fit 24 h"
     },
-    "epsinf_half_if20": {
+    "epsinf_half_if1": {
      "dft": "dft_dense",
      "changed": [
       "doping",
@@ -129,19 +120,21 @@
      "required": true,
      "note": "byte copy of the original settings.yaml; run with AMSET 0.5.1. R0 vs archived = AMSET version effect; dense runs are compared with R0"
     },
-    "dense_if10": {
+    "dense_if1": {
      "dft": "dft_dense",
      "changed": [
       "interpolation_factor"
      ],
-     "required": "the factor chosen by the convergence test"
+     "required": true,
+     "note": "main dense run"
     },
-    "dense_if20": {
+    "dense_if2": {
      "dft": "dft_dense",
      "changed": [
       "interpolation_factor"
      ],
-     "required": "the factor chosen by the convergence test"
+     "required": false,
+     "note": "only if conv_if2 shows if1 is not converged; may not fit 24 h"
     }
    }
   },
@@ -178,19 +171,21 @@
      "required": true,
      "note": "byte copy of the original settings.yaml; run with AMSET 0.5.1. R0 vs archived = AMSET version effect; dense runs are compared with R0"
     },
-    "dense_if10": {
+    "dense_if1": {
      "dft": "dft_dense",
      "changed": [
       "interpolation_factor"
      ],
-     "required": "the factor chosen by the convergence test"
+     "required": true,
+     "note": "main dense run"
     },
-    "dense_if20": {
+    "dense_if2": {
      "dft": "dft_dense",
      "changed": [
       "interpolation_factor"
      ],
-     "required": "the factor chosen by the convergence test"
+     "required": false,
+     "note": "only if conv_if2 shows if1 is not converged; may not fit 24 h"
     }
    }
   },
@@ -227,21 +222,23 @@
      "required": true,
      "note": "byte copy of the original settings.yaml; run with AMSET 0.5.1. R0 vs archived = AMSET version effect; dense runs are compared with R0"
     },
-    "dense_if10": {
+    "dense_if1": {
      "dft": "dft_dense",
      "changed": [
       "interpolation_factor"
      ],
-     "required": "the factor chosen by the convergence test"
+     "required": true,
+     "note": "main dense run"
     },
-    "dense_if20": {
+    "dense_if2": {
      "dft": "dft_dense",
      "changed": [
       "interpolation_factor"
      ],
-     "required": "the factor chosen by the convergence test"
+     "required": false,
+     "note": "only if conv_if2 shows if1 is not converged; may not fit 24 h"
     },
-    "conv_if5": {
+    "conv_if2": {
      "dft": "dft_dense",
      "changed": [
       "doping",
@@ -249,40 +246,9 @@
       "temperatures"
      ],
      "required": true,
-     "note": "if20 only if if5 -> if10 is not converged"
+     "note": "convergence partner of dense_if1 (compared at +-1e20, 300 K)"
     },
-    "conv_if10": {
-     "dft": "dft_dense",
-     "changed": [
-      "doping",
-      "interpolation_factor",
-      "temperatures"
-     ],
-     "required": true,
-     "note": "if20 only if if5 -> if10 is not converged"
-    },
-    "conv_if20": {
-     "dft": "dft_dense",
-     "changed": [
-      "doping",
-      "interpolation_factor",
-      "temperatures"
-     ],
-     "required": false,
-     "note": "if20 only if if5 -> if10 is not converged"
-    },
-    "epsinf_half_if10": {
-     "dft": "dft_dense",
-     "changed": [
-      "doping",
-      "high_frequency_dielectric",
-      "interpolation_factor",
-      "temperatures"
-     ],
-     "required": false,
-     "note": "optional sensitivity bound; use the chosen factor"
-    },
-    "epsinf_half_if20": {
+    "epsinf_half_if1": {
      "dft": "dft_dense",
      "changed": [
       "doping",

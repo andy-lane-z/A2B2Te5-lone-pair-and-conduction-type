@@ -7,7 +7,7 @@
 #SBATCH --error=queue.err
 #SBATCH --qos=regular
 # L4-2 template. Same cluster settings as 05_SOC_AMSET补算/<m>/04_AMSET输运/submit.sh.
-# Submit from an ASCII-only path. Replace {job} with e.g. Pb2Bi2Te5-L42-conv_if10.
+# Submit from an ASCII-only path. Replace {job} with e.g. Pb2Bi2Te5-L42-dense_if1.
 cd $SLURM_SUBMIT_DIR
 # VASP: copy the module/mpirun lines from the dense run's own submit.sh
 # (A2B2Te5_SOC_dense/materials/<m>/ke-dft-cpu/result/step3_uniform/submit.sh);

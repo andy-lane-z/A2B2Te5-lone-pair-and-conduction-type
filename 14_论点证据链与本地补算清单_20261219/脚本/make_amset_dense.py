@@ -14,10 +14,10 @@ checks that, then writes:
     <m>/dft_coarse/{INCAR,KPOINTS,POSCAR}   the original 12x12x2 base (for R0)
     <m>/dft_dense/{INCAR,KPOINTS,POSCAR}    the dense base (only if its WAVECAR is gone)
     <m>/R0_coarse/settings.yaml          original settings.yaml, byte copy
-    <m>/dense_if10/settings.yaml         original settings, interpolation_factor 10
-    <m>/dense_if20/settings.yaml         same, interpolation_factor 20
-    Pb2Bi2Te5/conv_if{5,10,20}/settings.yaml   convergence test, +-1e20 cm-3, 300 K
-    {Sn2Sb2Te5,Pb2Bi2Te5}/epsinf_half_if{10,20}/settings.yaml   optional: eps_inf x 0.5
+    <m>/dense_if1/settings.yaml          original settings, interpolation_factor 1 (main dense run)
+    <m>/dense_if2/settings.yaml          same, interpolation_factor 2 (only if if1 is not converged)
+    Pb2Bi2Te5/conv_if2/settings.yaml     convergence partner of dense_if1, +-1e20 cm-3, 300 K
+    {Sn2Sb2Te5,Pb2Bi2Te5}/epsinf_half_if1/settings.yaml   optional: eps_inf x 0.5
 
 Every settings.yaml is the original with only the listed keys changed; the script
 re-reads each file it writes and asserts that.  POTCAR is not copied: use the one in
@@ -122,7 +122,7 @@ TEMPLATE_HEAD = """#!/bin/bash
 #SBATCH --error=queue.err
 #SBATCH --qos=regular
 # L4-2 template. Same cluster settings as 05_SOC_AMSET补算/<m>/04_AMSET输运/submit.sh.
-# Submit from an ASCII-only path. Replace {job} with e.g. Pb2Bi2Te5-L42-conv_if10.
+# Submit from an ASCII-only path. Replace {job} with e.g. Pb2Bi2Te5-L42-dense_if1.
 cd $SLURM_SUBMIT_DIR
 """
 # AMSET 0.5.1 only. The env name amset_clean was AMSET 0.4.19 (deleted on jzzn 2026-09-30); 0.4.19 lacks the
@@ -271,18 +271,27 @@ def main():
         runs["R0_coarse"] = dict(dft="dft_coarse", changed=[], required=True,
                                  note="byte copy of the original settings.yaml; run with AMSET 0.5.1. "
                                       "R0 vs archived = AMSET version effect; dense runs are compared with R0")
-        for f in (10, 20):
+        # Interpolation factor on the dense mesh (2026-12-24). AMSET's k mesh comes from BoltzTraP2's star
+        # functions, n_star = (DFT k points) x interpolation_factor, and the mesh edge grows as n_star^(1/3).
+        # R0: 288 x 10 = 2880 stars -> 71x71x15. Dense: 4704 (Bi) / 5488 (Sb) x 1 -> about 84x84x18 / 88x88x19,
+        # close to R0, so dense_if1 - R0 isolates the band input (2 kz layers vs 6-7), which is what L4-2 tests.
+        # Factor 10 would give ~180x180x38 and, with rate cost ~ N^(5/3), ~100x the 1.6-3.3 h of R0: far past the
+        # 24 h QOS limit. conv_if2 checks the integration mesh at fixed band input. n_star = n_k is ~12-24 x the
+        # irreducible k points of the dense grid, within BoltzTraP2's usual range.
+        for f in (1, 2):
             ch = write_settings(OUT / m / f"dense_if{f}/settings.yaml", base_text, {"interpolation_factor": f})
-            runs[f"dense_if{f}"] = dict(dft="dft_dense", changed=ch, required="the factor chosen by the convergence test")
+            runs[f"dense_if{f}"] = dict(dft="dft_dense", changed=ch, required=(f == 1),
+                                        note="main dense run" if f == 1 else
+                                        "only if conv_if2 shows if1 is not converged; may not fit 24 h")
         if m == CONV_MAT:
-            for f in (5, 10, 20):
+            for f in (2,):
                 ch = write_settings(OUT / m / f"conv_if{f}/settings.yaml", base_text,
                                     {"interpolation_factor": f, **SHORT})
-                runs[f"conv_if{f}"] = dict(dft="dft_dense", changed=ch, required=(f != 20),
-                                           note="if20 only if if5 -> if10 is not converged")
+                runs[f"conv_if{f}"] = dict(dft="dft_dense", changed=ch, required=True,
+                                           note="convergence partner of dense_if1 (compared at +-1e20, 300 K)")
         if m in EPS_MATS:
             eps = [[0.5 * num(x) for x in row] for row in base["high_frequency_dielectric"]]
-            for f in (10, 20):
+            for f in (1,):
                 ch = write_settings(OUT / m / f"epsinf_half_if{f}/settings.yaml", base_text,
                                     {"interpolation_factor": f, "high_frequency_dielectric": eps, **SHORT})
                 runs[f"epsinf_half_if{f}"] = dict(dft="dft_dense", changed=ch, required=False,

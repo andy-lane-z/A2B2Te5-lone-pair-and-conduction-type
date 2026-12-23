@@ -1,0 +1,112 @@
+{
+ "thresholds": {
+  "R0_S_OK": 0.05,
+  "R0_STOP": 0.1,
+  "VER_BIG": 0.2,
+  "CONV_S": 0.05,
+  "CONV_MU": 0.1,
+  "MESH_S": 0.1,
+  "MESH_PF": 0.2,
+  "BT2_FRAC": 0.85
+ },
+ "per_material": {
+  "Sn2Sb2Te5": {
+   "material": "Sn2Sb2Te5",
+   "runs": [
+    "R0_coarse"
+   ],
+   "R0_max_rel_dS": 0.031856744640585424,
+   "R0_verdict": "bands reproduced",
+   "version_effect": {
+    "max_rel_dsigma": 0.15595694247569275,
+    "max_rel_dmu": 0.15596728343455632,
+    "max_rel_dPF": 0.0857846443932372,
+    "pf_ratio_archived": 3.784236905262504,
+    "pf_ratio_R0": 3.4615653335594327,
+    "mu_p_archived": 455.3912399473301,
+    "mu_p_R0": 474.18449072762996,
+    "mu_n_archived": 185.01795519295334,
+    "mu_n_R0": 213.87470305101473,
+    "rel_dpf_ratio": -0.08526727574966353
+   },
+   "version_effect_large": false,
+   "holes_win_R0": true,
+   "baseline": "R0_coarse"
+  },
+  "Sn2Bi2Te5": {
+   "material": "Sn2Bi2Te5",
+   "runs": [
+    "R0_coarse"
+   ],
+   "R0_max_rel_dS": 0.036058877396571924,
+   "R0_verdict": "bands reproduced",
+   "version_effect": {
+    "max_rel_dsigma": 0.16897635291410523,
+    "max_rel_dmu": 0.16898510589963878,
+    "max_rel_dPF": 0.23812547237941942,
+    "pf_ratio_archived": 2.3149419578189456,
+    "pf_ratio_R0": 2.832408903146824,
+    "mu_p_archived": 352.8983084856459,
+    "mu_p_R0": 412.53286651689615,
+    "mu_n_archived": 138.82569457107292,
+    "mu_n_R0": 130.73137343192306,
+    "rel_dpf_ratio": 0.223533442633446
+   },
+   "version_effect_large": true,
+   "holes_win_R0": true,
+   "baseline": "R0_coarse"
+  },
+  "Pb2Sb2Te5": {
+   "material": "Pb2Sb2Te5",
+   "runs": [
+    "R0_coarse"
+   ],
+   "R0_max_rel_dS": 0.019386257171506417,
+   "R0_verdict": "bands reproduced",
+   "version_effect": {
+    "max_rel_dsigma": 0.1419170378053126,
+    "max_rel_dmu": 0.14196273629019204,
+    "max_rel_dPF": 0.18368067899094642,
+    "pf_ratio_archived": 1.6389932619781264,
+    "pf_ratio_R0": 1.7216320110850942,
+    "mu_p_archived": 238.6030408307196,
+    "mu_p_R0": 272.475781394209,
+    "mu_n_archived": 279.1190071763867,
+    "mu_n_R0": 306.3399720803173,
+    "rel_dpf_ratio": 0.050420432483797885
+   },
+   "version_effect_large": false,
+   "holes_win_R0": true,
+   "baseline": "R0_coarse"
+  },
+  "Pb2Bi2Te5": {
+   "material": "Pb2Bi2Te5",
+   "runs": [
+    "R0_coarse"
+   ],
+   "R0_max_rel_dS": 0.050058187875638975,
+   "R0_verdict": "S differs 5-10 %: report, continue",
+   "version_effect": {
+    "max_rel_dsigma": 0.10325511281021156,
+    "max_rel_dmu": 0.10326479787211584,
+    "max_rel_dPF": 0.16988002174590255,
+    "pf_ratio_archived": 2.9698450110111314,
+    "pf_ratio_R0": 2.7053009726857313,
+    "mu_p_archived": 214.6549837738918,
+    "mu_p_R0": 236.82128728554503,
+    "mu_n_archived": 307.783704615361,
+    "mu_n_R0": 331.0636891924835,
+    "rel_dpf_ratio": -0.08907671523078298
+   },
+   "version_effect_large": false,
+   "holes_win_R0": true,
+   "baseline": "R0_coarse"
+  }
+ },
+ "across": {
+  "hole_mu_Sn_gt_Pb_R0": true,
+  "report_immediately": [
+   "Sn2Bi2Te5"
+  ]
+ }
+}

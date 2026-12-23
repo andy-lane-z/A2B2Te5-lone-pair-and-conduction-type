@@ -8,7 +8,7 @@ scattering_type:
 - IMP
 - POP
 deformation_potential: deformation.h5
-interpolation_factor: 10
+interpolation_factor: 1
 pop_frequency: 2.05
 high_frequency_dielectric:
 - - 50.383778

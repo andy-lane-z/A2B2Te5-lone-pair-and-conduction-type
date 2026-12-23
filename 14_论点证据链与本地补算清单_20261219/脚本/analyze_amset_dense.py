@@ -183,7 +183,11 @@ def analyse(root, results, outdir):
                 pf_ratio_archived=a_sp.get("pf_ratio"), pf_ratio_plain051=p_sp.get("pf_ratio"))
         s["baseline"] = base_name
         # ---- convergence in interpolation factor
-        conv = sorted((int(RUN_RE.match(k).group(2)), v) for k, v in runs[m].items() if k.startswith("conv_"))
+        # conv_if<f> (300 K, +-1e20) and dense_if<f> (all dopings, 300 K) both hold the +-1e20 cases, so a full
+        # dense run also serves as a convergence point (2026-12-24: dense_if1 + conv_if2 on Pb2Bi2Te5).
+        conv = {int(RUN_RE.match(k).group(2)): v for k, v in runs[m].items() if k.startswith("conv_")}
+        conv.update({int(RUN_RE.match(k).group(3)): v for k, v in runs[m].items() if k.startswith("dense_")})
+        conv = sorted(conv.items())
         if len(conv) >= 2:
             steps = []
             for (f1, a), (f2, b) in zip(conv, conv[1:]):
@@ -192,7 +196,9 @@ def analyse(root, results, outdir):
                                   converged=bool(dS <= CONV_S and dmu <= CONV_MU)))
             s["convergence"] = steps
             ok = [st for st in steps if st["converged"]]
-            s["chosen_factor"] = int(ok[0]["step"].split("->")[1]) if ok else None
+            # The lower factor of the first converged step: the 24 h QOS limit allows factor 1 on the dense mesh for
+            # all four compounds, factor 2 only for some (2026-12-24).
+            s["chosen_factor"] = int(ok[0]["step"].split("->")[0]) if ok else None
         # ---- dense versus baseline
         dense = sorted((int(RUN_RE.match(k).group(3)), k) for k in runs[m] if k.startswith("dense_"))
         if dense:
@@ -324,8 +330,8 @@ def main():
         results, out = tmp / "results", tmp / "out"
         for m in MATS:
             src = root / "05_SOC_AMSET补算" / m / "04_AMSET输运/transport.json"
-            names = ["R0_coarse", PLAIN, "dense_if10"] + (["conv_if5", "conv_if10"] if m == "Pb2Bi2Te5" else []) \
-                + (["epsinf_half_if10"] if m in ("Sn2Sb2Te5", "Pb2Bi2Te5") else [])
+            names = ["R0_coarse", PLAIN, "dense_if1"] + (["conv_if2"] if m == "Pb2Bi2Te5" else []) \
+                + (["epsinf_half_if1"] if m in ("Sn2Sb2Te5", "Pb2Bi2Te5") else [])
             for n in names:
                 (results / m / n).mkdir(parents=True)
                 shutil.copy2(src, results / m / n / "transport.json")
