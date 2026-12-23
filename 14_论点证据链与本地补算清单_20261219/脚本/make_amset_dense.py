@@ -170,6 +170,14 @@ PLUGIN_BLOCK = ("# AutoZT AMSET fixes: put the two files from AutoZT %s/%s at %s
 # nworkers does not change the numbers: each worker computes whole per-k rates independently, and the only
 # accumulation (inelastic, +/- omega) adds two terms, which is exact in either order.
 AMSET_NWORKERS = 48
+# 300 K only (2026-12-23). The archived settings list 17 temperatures up to 900 K. AMSET computes rates for every
+# k point inside the union of the Fermi-Dirac windows of all (doping, T) (AmsetData.calculate_fd_cutoffs), and
+# the 900 K window pulls in many more bands and k points: at 24 workers the Pb2Bi2Te5 R0 needed 22 h for bands
+# 1-20 and band 21 alone has 74739 k points, so a full-T R0 does not fit the 24 h QOS limit even at 48 cores.
+# Every number L4-2 feeds (analyze_amset_dense.py T = 300; V18-V20; panel f) is at 300 K. With temperatures =
+# [300] the 300 K conditions keep the window they need; only k points outside it (beyond AMSET's own fd_tol
+# truncation at 300 K) lose their explicit rates. Passed by settings_override, settings.yaml stays a byte copy.
+AMSET_TEMPERATURES = [300]
 RUN_HEAD = TEMPLATE_HEAD.replace("--ntasks-per-node=24", "--ntasks-per-node=%d" % AMSET_NWORKERS)
 assert RUN_HEAD != TEMPLATE_HEAD
 TEMPLATES = {
@@ -188,7 +196,7 @@ sha256sum wavefunction.h5 >> amset_wave.log
 # Launch as AutoZT ke-dft-cpu S8 does (python -c entry, plugins imported before AMSET reads the h5;
 # AMSET writes amset.log itself, plugin lines go to amset_stdout.log).
 rm -f transport.json
-python -c "import amset_fermi_fix; import amset_desym_fix; from amset.log import initialize_amset_logger as L; L(); from amset.core.run import Runner; Runner.from_directory('.', settings_override={'nworkers': {NW}}).run()" > amset_stdout.log 2>&1 || { rc=$?; echo "[amset] exit $rc; last 40 lines of amset_stdout.log:" >&2; tail -n 40 amset_stdout.log >&2; exit $rc; }
+python -c "import amset_fermi_fix; import amset_desym_fix; from amset.log import initialize_amset_logger as L; L(); from amset.core.run import Runner; Runner.from_directory('.', settings_override={'nworkers': {NW}, 'temperatures': {TL}}).run()" > amset_stdout.log 2>&1 || { rc=$?; echo "[amset] exit $rc; last 40 lines of amset_stdout.log:" >&2; tail -n 40 amset_stdout.log >&2; exit $rc; }
 grep -q "Forking {NW} processes" amset.log || echo "[amset] warning: nworkers is not {NW} (see amset.log)" >&2
 grep -qF "[desym_fix] amset 0.5.1" amset_stdout.log || { echo "[amset] desym_fix was not loaded; result not usable" >&2; exit 5; }
 # AMSET de-symmetrizes only when wavefunction.h5 holds an irreducible k set. With ISYM = -1 the h5 is on the
@@ -202,7 +210,7 @@ else
 fi
 grep -E "Desymmetrizing|desym_fix|fermi_fix" amset.log amset_stdout.log > fixes_log.txt || true
 cp "$(ls -t transport_*.json | head -1)" transport.json
-""".replace("{NW}", str(AMSET_NWORKERS)),
+""".replace("{NW}", str(AMSET_NWORKERS)).replace("{TL}", str(AMSET_TEMPERATURES)),
 }
 
 
@@ -222,6 +230,9 @@ def main():
                                  "autozt_path": AUTOZT_PLUGIN_PATH + "/" + f} for f, h in PLUGINS.items()},
            "amset_run_nworkers": "%d, passed with settings_override in the job; settings.yaml unchanged (the archived "
                                  "runs used 24)" % AMSET_NWORKERS,
+           "amset_run_temperatures": "%s, passed with settings_override (2026-12-23); settings.yaml keeps the archived "
+                                     "17 temperatures. All L4-2 comparisons are at 300 K; the full list does not fit "
+                                     "the 24 h QOS limit" % AMSET_TEMPERATURES,
            "short_conditions": SHORT, "materials": {}}
     for m in MATS:
         amset = ROOT / "05_SOC_AMSET补算" / m / "04_AMSET输运"

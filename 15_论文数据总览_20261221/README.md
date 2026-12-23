@@ -63,7 +63,7 @@ python 15_论文数据总览_20261221/核对数据完整性.py --write-md   # �
 | L3-2 | B 居中后孤对还剩多少（统一 POTCAR） | 完成 | `13_…/11_ELF统一POTCAR_lambda0/` | 保留 78–82 % |
 | L3-3 | Pb₂Bi₂Te₅ 的 LOBSTER 统一设置 | 完成 | `13_…/13_Pb2Bi2Te5_LOBSTER统一设置/` | 主图 c 用它 |
 | L4-0a | 存档 HSE 带隙的核对 | 完成 | `13_…/15_HSE带隙复核/L4-0a_核对.md` | Sn₂Bi₂Te₅ 存档 0.137 eV 由一个网格点决定，去掉后 0.195 eV |
-| L4-0b | ISYM = 2 的 HSE+SOC 复核 | 完成（89 步收敛）：Sn₂Sb₂Te₅ 的 Γ 带隙 0.1648 eV，存档 0.1355 eV，ΔE_g = +0.029 eV，落在 0.02–0.05 分支 → 做 L4-0c、L4-0d，AMSET 不动。6×6×2 的 ISYM = 0 对照排队 | `13_…/15_HSE带隙复核/L4-0b_Sn2Sb2Te5_ISYM2/` | 带隙数值等 L4-0c/d 一起定 |
+| L4-0b | ISYM = 2 的 HSE+SOC 复核 | 完成（89 步收敛）：Sn₂Sb₂Te₅ 的 Γ 带隙 0.1648 eV，存档 0.1355 eV，ΔE_g = +0.029 eV，落在 0.02–0.05 分支 → 做 L4-0c、L4-0d，AMSET 不动。6×6×2 对照：ISYM = 0 与 ISYM = 2 的 Γ 带隙差 < 0.001 meV，通过 | `13_…/15_HSE带隙复核/L4-0b_Sn2Sb2Te5_ISYM2/` | 带隙数值等 L4-0c/d 一起定 |
 | L4-0c | 两个 Bi 化合物的 HSE+SOC 能带 | 已提交 | 同上 | 等结果 |
 | L4-0d | 两个 Sb 化合物的 HSE+SOC 能带 | 已提交（L4-0b 的 ΔE_g 超过 0.02 eV） | 同上 | 等结果 |
 | L4-1 | 表达跟元素还是跟位点（位点互换） | 完成（30/30） | `13_…/14_缺陷位点因果检验/`；`14_…/结果/11_*`、`14_L4-1补充判读.*` | 表达跟位点走；偏心不是孤对的指纹；孤对没有让 A_B 更容易形成 |
@@ -78,8 +78,8 @@ python 15_论文数据总览_20261221/核对数据完整性.py --write-md   # �
 | 作业 | 在哪 | 状态 |
 |---|---|---|
 | L4-0b：Sn₂Sb₂Te₅ 的 HSE+SOC（12×12×2，ISYM = 2） | jzzn | 完成（6273489，89 步，14.7 h）：Γ 带隙 0.164790 eV，ΔE_g +0.029 eV。已归档 |
-| L4-2：R0（AMSET 0.5.1，原 12×12×2 能带） | jzzn | 原版 0.5.1 的那次（6274396）撞上 24 h 上限（最后一条带非弹性 97 %），没出 transport.json，按规则放弃、不重投，所以没有 `R0_coarse_plain051`。带 AutoZT 补丁的 Pb₂Bi₂Te₅ R0（6275235，集群目录 `R0_coarse_fix`，回传存为 `R0_coarse`）17:40 在算最后一条带（第 19 条用了 8.9 h），离上限约 10.3 h，估计能收尾，余量约 1–2 h；撞上限就用 48 核的新版脚本重投，不用问。它的 `wavefunction.h5` 是 288 点全网格，作业脚本旧版的 SOC 分支检查会误报 exit 5，按误判处理（见任务单“desym_fix 不触发的回复”）。另外三个化合物的 `amset wave` 完成，修正版 R0 已用 48 核脚本投（6276507、6276508、6276509，`--time` 1 天，QOS 上限就是 1 天）；24 进程时内存 74 GiB，48 进程按 150 GiB 准备，集群不按内存调度（节点空闲 500+ GiB），不加 `--mem`。24 核时单个 R0 约 23 h，48 核预计约 12 h。集群目录与仓库目录的对应见 `16_…/说明_目录与作业对应.md` |
-| L4-0b：6×6×2 的 ISYM = 0 对照；L4-0c 两个 Bi 能带；L4-0d 两个 Sb 能带（6275545、6275546） | jzzn | 排队 |
+| L4-2：R0（AMSET 0.5.1，原 12×12×2 能带） | jzzn | 原版 0.5.1（6274396）和带补丁的 Pb₂Bi₂Te₅ R0（6275235，24 核）都撞上 24 h 上限：后者第 1–20 条带用了 22 h，第 21 条带有 74739 个 k 点。原因是存档温度表到 900 K，窗口太宽。2026-12-23 起 L4-2 一律只算 300 K（启动时覆盖，settings.yaml 不改）、48 核；四个化合物的 R0 用新脚本重投（排队中的旧作业 6277319、6276507–09 取消）。集群目录与仓库目录的对应见 `16_…/说明_目录与作业对应.md` |
+| L4-0c 两个 Bi 能带；L4-0d 两个 Sb 能带（6275545、6275546） | jzzn | 排队（6×6×2 对照已完成并通过） |
 | L5-0：项目与参数 | 控制端（WSL） | 完成。项目在 `/mnt/e/tf_data/work_AutoZT/A2B2Te5_kl/<m>`，jzzn 端 `/public/home/wangchao/A2B2Te5_kl_20261221`；`conf_set.sh` 32 个 conf 无报错（约 1.7 h） |
 | L5-1：S1 | jzzn | 完成（四个 `RELAX_OK`）：a、c 与 `manifest.json` 的 `a_A`、`c_A` 差 +0.02 % 到 +0.10 %，末态 \|P\| ≤ 0.06 kB。jzzn 模板的四行 MPI 覆盖经 A/B 单点验证与不加时结果相同，照用 |
 | L5-1：S2、S3 | jzzn | S2 四个完成（无 SOC 的 PBE 带隙：Sn₂Sb₂Te₅ 0.028、Sn₂Bi₂Te₅ 0.269、Pb₂Sb₂Te₅ 0.228、Pb₂Bi₂Te₅ 0.487 eV，都在 Γ）；S3（DFPT）：Sn₂Sb₂Te₅（6276450）出了 ε∞ = 1.000、极化变化为 0，作废。A/B 测试查明原因是 AutoZT 注入的 `LPEAD = .TRUE.`（只改 KPAR 仍是 1；KPAR = 1 加 LPEAD = .FALSE. 得 ε∞ = 129 / 129 / 646，Z* 合理）。原设置的三个对照里 Pb₂Sb₂Te₅（带隙 0.228 eV）也是 ε∞ = 1，两个 Bi 化合物正常（ε∞ 面内 Sn₂Bi₂Te₅ 50、Pb₂Bi₂Te₅ 35）：两个 Sb 化合物都失败，与带隙大小无关，原因未查明。四个材料统一用 KPAR = 1、LPEAD = .FALSE. 重跑（Sn₂Sb₂Te₅ 6276586，另外三个在 rerun）。AutoZT 的 S5 只拒绝 ε∞ ≤ 0 或 > 1000，拦不住 ε∞ = 1，所以 S3 经我看过之前不进 S5。AutoZT 日志里的 S2 带隙偏了（pymatgen 默认占据阈值 1e-8 在展宽下把带边错一条），这里用 EIGENVAL 的值。Sn₂Sb₂Te₅ 带隙小于 S3 的 SIGMA，S3 的 ε∞ 要看是否可信 |
@@ -139,6 +139,7 @@ python 15_论文数据总览_20261221/核对数据完整性.py --write-md   # �
 | 2026-12-22 | L4-0b：ΔE_g = +0.029 eV，按事先定的 0.02–0.05 分支做 L4-0c、L4-0d，AMSET 剪刀不动 |
 | 2026-12-22 | 原版 0.5.1 的 R0 超时，不重投：修正版与原版只差 fermi_fix；只要 `fixes_log.txt` 里没有它实际介入的行，修正版 R0 与存档之差就是版本影响 |
 | 2026-12-22 | AMSET 运行作业改用 48 核，`nworkers = 48` 在启动时用 `settings_override` 传入，settings.yaml 仍逐字节照抄（nworkers 不改结果）；修正版 R0 若撞 24 h 上限直接这样重投 |
+| 2026-12-23 | L4-2 的 AMSET 一律只算 300 K（`settings_override` 传 `temperatures: [300]`，settings.yaml 不改）：存档的 100–900 K 温度表让窗口太宽，R0 在 24 h 上限内跑不完；L4-2 用到的数全在 300 K |
 | 2026-12-22 | S3 的 ε∞ 必须经我看过才进 S5（AutoZT 的 S5 对 ε∞ = 1 不报错）；Sn₂Sb₂Te₅ 的 S3 作废；原因是 LPEAD = .TRUE.（两个 Sb 化合物都给出零响应，与带隙无关），四个材料 S3 一律用 KPAR = 1、LPEAD = .FALSE. 重跑（测过能用的组合，方法统一） |
 | 2026-12-21 | L5 的 S5 改用 pheasy（ALASSO）在 3090 上拟合（用户定，与 AutoZT 默认一致）；S4 随机位移不变，S6 仍是 jzzn 上的 phono3py LBTE |
 | 2026-12-21 | L5 用新建的独立 kl-dft-cpu 项目，无 SOC，判读规则在出结果前写定、出结果后不改 |
@@ -160,7 +161,7 @@ python 15_论文数据总览_20261221/核对数据完整性.py --write-md   # �
 | 位点互换（L4-1） | 3×3×1 超胞（81 原子），中性替代，弛豫后单点 | `14_…/输入_L4-1缺陷位点/`；任务单 L4-1 |
 | HSE+SOC 能带 | HSE06+SOC；存档计算 ISYM = 0、38 个不可约 k 点；复核用 ISYM = 2 | `12_能带绘图_20261021/源数据/<m>/INCAR_band`；`14_…/输入_L4-0_HSE复核/` |
 | BoltzTraP2 | PBE+SOC，28×28×6/7 致密网格，常弛豫时间 | `A2B2Te5_SOC_dense/materials/<m>/ke-dft-cpu/result/step3_uniform/`、`step8.1_boltztrap/` |
-| AMSET | PBE+SOC 12×12×2 能带、SOC 形变势、SOC DFPT 介电；原结果是原版 `amset run`（0.4.19，无补丁），复核用 0.5.1 + AutoZT 补丁（DESYM_FIX、FERMI_FIX）。DFT 都是 ISYM = −1 全网格，AMSET 不做去对称化，DESYM_FIX 实际不起作用 | `05_SOC_AMSET补算/<m>/04_AMSET输运/settings.yaml`；`14_…/输入_L4-2_AMSET致密网格/` |
+| AMSET | PBE+SOC 12×12×2 能带、SOC 形变势、SOC DFPT 介电；原结果是原版 `amset run`（0.4.19，无补丁），复核用 0.5.1 + AutoZT 补丁（DESYM_FIX、FERMI_FIX），只算 300 K、48 进程（启动时覆盖）。DFT 都是 ISYM = −1 全网格，AMSET 不做去对称化，DESYM_FIX 实际不起作用 | `05_SOC_AMSET补算/<m>/04_AMSET输运/settings.yaml`；`14_…/输入_L4-2_AMSET致密网格/` |
 | 介电、玻恩电荷 | SOC DFPT，9×9×2 | `08_介电复核/源数据/<m>/INCAR` |
 | 缺陷 | 72 / 81 原子超胞，18 个化学势顶点，HSE 带隙 | `03_缺陷形成能与PN型数据/<m>.zip` |
 | 晶格热导（L5） | PBE-D3，无 SOC，4×4×1 超胞（144 原子），AutoZT 随机位移，pheasy（ALASSO，3090）拟合，phono3py LBTE | `14_…/输入_L5_晶格热导/conf_set.sh`、`manifest.json` |

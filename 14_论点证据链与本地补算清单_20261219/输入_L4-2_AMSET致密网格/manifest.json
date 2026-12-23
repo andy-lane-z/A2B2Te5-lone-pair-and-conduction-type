@@ -14,6 +14,7 @@
   }
  },
  "amset_run_nworkers": "48, passed with settings_override in the job; settings.yaml unchanged (the archived runs used 24)",
+ "amset_run_temperatures": "[300], passed with settings_override (2026-12-23); settings.yaml keeps the archived 17 temperatures. All L4-2 comparisons are at 300 K; the full list does not fit the 24 h QOS limit",
  "short_conditions": {
   "doping": [
    1e+20,
