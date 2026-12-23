@@ -1,0 +1,8 @@
+amset 0.5.1 + AutoZT 插件（amset_fermi_fix + amset_desym_fix）；desym_fix 已加载但不触发（wavefunction.h5 是 ISYM=-1 的 288 点全网格），实际起作用的只有 fermi_fix
+温度：运行时覆盖 temperatures=[300]（settings_override）；settings.yaml 未改（逐字节同存档；12 个掺杂不变）
+进程：48（nworkers=48，settings_override）
+settings.yaml sha256: 0ec35d43738062b27a4894bd855be11bbeedd6279a2383d09244ded2492e4e28
+deformation.h5 sha256: 72a189e2e40c9586bd11b56ae70f6b2af0f220283e5ac0e76cac38f31e49f47f
+job: submit_48_t300.sh（Sn2Sb2Te5-L42-R0fix48t300）
+集群目录: /public/home/wangchao/work/A2B2Te5_lone_pair/16_AMSET致密网格复核/Sn2Sb2Te5/R0_coarse_fix
+回传仓库: 16_AMSET致密网格复核/Sn2Sb2Te5/R0_coarse（Pb2Bi2Te5 为 fix2；原 fix 6275235 超时）
