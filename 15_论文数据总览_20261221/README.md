@@ -83,7 +83,7 @@ python 15_论文数据总览_20261221/核对数据完整性.py --write-md   # �
 | L5-0：项目与参数 | 控制端（WSL） | 完成。项目在 `/mnt/e/tf_data/work_AutoZT/A2B2Te5_kl/<m>`，jzzn 端 `/public/home/wangchao/A2B2Te5_kl_20261221`；`conf_set.sh` 32 个 conf 无报错（约 1.7 h） |
 | L5-1：S1 | jzzn | 完成（四个 `RELAX_OK`）：a、c 与 `manifest.json` 的 `a_A`、`c_A` 差 +0.02 % 到 +0.10 %，末态 \|P\| ≤ 0.06 kB。jzzn 模板的四行 MPI 覆盖经 A/B 单点验证与不加时结果相同，照用 |
 | L5-1：S2、S3 | jzzn | S2 四个完成（无 SOC 的 PBE 带隙：Sn₂Sb₂Te₅ 0.028、Sn₂Bi₂Te₅ 0.269、Pb₂Sb₂Te₅ 0.228、Pb₂Bi₂Te₅ 0.487 eV，都在 Γ）；S3（DFPT，LPEAD = .FALSE.、KPAR = 1）：ε∞（xx/zz）Sn₂Sb₂Te₅ 129/646、Sn₂Bi₂Te₅ 56/48、Pb₂Sb₂Te₅ 49/47、Pb₂Bi₂Te₅ 37/33；Z* 合理、ASR = 0。AutoZT 默认的 LPEAD = .TRUE. 在两个 Sb 化合物上给出 ε∞ = 1（零响应，原因未查明）；与 .FALSE. 相比，ε∞ 在 Sn₂Bi₂Te₅ 上差 12–17 %、Pb₂Bi₂Te₅ 上差 4–6 %，Z* 差 ≤ 3 %，对 κ_L 影响可忽略。AutoZT 的 S5 拦不住 ε∞ = 1，所以 S3 都经我看过才进 S5；四个都已放行 |
-| L5-2：S4 试点 Pb₂Bi₂Te₅ | jzzn | 24 个位移帧 + 平衡帧，144 原子 4×4×1。cpu192 只剩 16 核空档、按现在的优先级要等到 12-25，改投几乎空闲的 cpu192-mem-64G（16 核）：平衡帧 6278757 在跑，按它的内存决定其余 24 帧怎么分批投（防止把 64 GB 节点挤爆） |
+| L5-2：S4 试点 Pb₂Bi₂Te₅ | jzzn | 24 个位移帧 + 平衡帧，144 原子 4×4×1。平衡帧 6278757 在 cpu192-mem-64G 上跑（16 核，内存约 30 GB）。其余 24 帧等它跑完，按 1.5 倍实测墙钟回 cpu192 投（每节点约 500 GB 空闲；短墙钟能塞进 16 核空档），不在 64G 分区批量跑，免得挤爆别人的节点 |
 
 - **L5 的环境**：控制端 AutoZT `33c0690f`，有 jzzn 的 profile，`ssh jzzn` 免密；VASP 为 `/public/home/wangchao/software/vasp.6.4.3/bin/vasp_std`；声子环境 `atomate2_p_a`（phono3py 3.24.0 / phonopy 2.47.1，有 ALM，symfc 1.6.0）。D 盘（`/mnt/d`）在控制端没有挂载，原 `A2B2Te5_SOC_dense` 的本地副本在 `/mnt/e/backup/tf_data/`。
 - **phono3py 3.24**：`analyze_kl_site.py` 原来在 3.24 下会崩（格林艾森不接受 compact 力常数）。已修，修后 3.24 与 4.14 的已知答案测试结果相同。
