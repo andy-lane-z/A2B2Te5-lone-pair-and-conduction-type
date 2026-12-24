@@ -39,8 +39,12 @@ MESH = (24, 24, 6)
 
 
 def read_fc2(path):
+    """phonopy writes the dataset as force_constants; AutoZT's S5 export calls it fc2."""
     with h5py.File(path, "r") as f:
-        return np.array(f["force_constants"])
+        for key in ("force_constants", "fc2"):
+            if key in f:
+                return np.array(f[key])
+        sys.exit("[ERROR] %s has neither force_constants nor fc2 (keys: %s)" % (path, list(f.keys())))
 
 
 def born_from_vasprun(path, unitcell):
