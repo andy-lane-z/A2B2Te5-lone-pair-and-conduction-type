@@ -1,0 +1,121 @@
+nqpoint: 2      
+natom:   9      
+reciprocal_lattice:
+- [   0.22401007,   0.12933227,   0.00000000 ] # a*
+- [   0.00000000,   0.25866454,   0.00000000 ] # b*
+- [   0.00000000,   0.00000000,   0.05690486 ] # c*
+phonon:
+- q-position: [    0.0000000,    0.0000000,    0.0000000 ]
+  band:
+  - # 1
+    frequency:   -0.0022419966
+  - # 2
+    frequency:   -0.0022419966
+  - # 3
+    frequency:   -0.0013705769
+  - # 4
+    frequency:    0.8147127278
+  - # 5
+    frequency:    0.8147127278
+  - # 6
+    frequency:    1.1551967027
+  - # 7
+    frequency:    1.1551967027
+  - # 8
+    frequency:    1.1943981968
+  - # 9
+    frequency:    1.6090638504
+  - # 10
+    frequency:    1.6090638504
+  - # 11
+    frequency:    1.6574398376
+  - # 12
+    frequency:    1.8220843702
+  - # 13
+    frequency:    1.8220843702
+  - # 14
+    frequency:    2.4988639768
+  - # 15
+    frequency:    2.5556419596
+  - # 16
+    frequency:    2.6667748359
+  - # 17
+    frequency:    2.6667748359
+  - # 18
+    frequency:    2.8237074480
+  - # 19
+    frequency:    2.8237074480
+  - # 20
+    frequency:    3.1133781535
+  - # 21
+    frequency:    3.1133781535
+  - # 22
+    frequency:    3.3327232258
+  - # 23
+    frequency:    3.3327232258
+  - # 24
+    frequency:    3.3585594677
+  - # 25
+    frequency:    3.5865960430
+  - # 26
+    frequency:    4.0640555042
+  - # 27
+    frequency:    4.1047531185
+
+- q-position: [    0.0000000,    0.0000000,    0.5000000 ]
+  band:
+  - # 1
+    frequency:    0.4772047272
+  - # 2
+    frequency:    0.4772047272
+  - # 3
+    frequency:    0.6132975861
+  - # 4
+    frequency:    0.6190185632
+  - # 5
+    frequency:    0.6190185632
+  - # 6
+    frequency:    0.8369088648
+  - # 7
+    frequency:    1.2237282232
+  - # 8
+    frequency:    1.2237282232
+  - # 9
+    frequency:    1.5914065242
+  - # 10
+    frequency:    1.5914065242
+  - # 11
+    frequency:    1.8275537446
+  - # 12
+    frequency:    2.1505913911
+  - # 13
+    frequency:    2.1505913911
+  - # 14
+    frequency:    2.4295641192
+  - # 15
+    frequency:    2.4376296574
+  - # 16
+    frequency:    2.4376296574
+  - # 17
+    frequency:    2.8541360036
+  - # 18
+    frequency:    2.8541360036
+  - # 19
+    frequency:    3.1207278738
+  - # 20
+    frequency:    3.1207278738
+  - # 21
+    frequency:    3.3376160278
+  - # 22
+    frequency:    3.3376160278
+  - # 23
+    frequency:    3.3594938073
+  - # 24
+    frequency:    3.5610941741
+  - # 25
+    frequency:    3.6624707528
+  - # 26
+    frequency:    4.0950336253
+  - # 27
+    frequency:    4.1178659609
+
