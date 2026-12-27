@@ -6,6 +6,7 @@
 00-5,文档与入口,13 号目录总说明与汇总表（本地补算记录、计算环境、踩坑记录）,13_孤对冻结畸变与轨道COHP_20261219/README.md ; 13_孤对冻结畸变与轨道COHP_20261219/summary.csv ; 13_孤对冻结畸变与轨道COHP_20261219/build_summary.py,原始,方法部分（VASP 版本、POTCAR md5）,,它的“进度与未完成项”是 2026-12-19 的状态：λ=0 的 LOBSTER 后来由 L1-3 补上；四（λ=0/1 的 PBE+SOC 能带、SOC DFPT）和五（AMSET）按任务单第六节不做，需要的部分由 L0-2、L4-0、L4-2 覆盖。现状以本目录 README 为准
 00-6,文档与入口,2026-10-13 综合研究记录（md、docx）,A2B2Te5_SOC_dense/reports/,背景,,,早于现主线
 00-7,文档与入口,C1–C6 的汇总数值（复现脚本的总输出）,14_论点证据链与本地补算清单_20261219/结果/证据汇总.json,正文,,14_论点证据链与本地补算清单_20261219/脚本/verify_thread_evidence.py,
+00-8,文档与入口,移交说明（2026-12-27）：课题与主线、工作框架、结果一览、正在跑的、接下来要做的（按顺序）、待用户决定的事、规则和教训、机时、目录地图,移交说明_20261227.md,主线,接手时先读,,12-27 的状态；之后的变化见任务单新小节
 S-1,结构与计算设置,九层 P-3m1 结构（PBE-D3 弛豫）。电子输运链、介电、ELF/COHP、L5、XRD 模拟用的是同一几何（逐原子核对过）,A2B2Te5_SOC_dense/materials/<m>/ke-dft-cpu/result/step3_uniform/POSCAR ; 08_介电复核/源数据/<m>/POSCAR,主线,方法；图 a、b；XRD 模拟；L5,,
 S-2,结构与计算设置,B 位冻结畸变结构 λ = 0…1.25（λ = 1 与原结构相同）,13_孤对冻结畸变与轨道COHP_20261219/01_冻结畸变结构/,主线,图 a、b（λ = 1）；C2,13_孤对冻结畸变与轨道COHP_20261219/01_冻结畸变结构/脚本/gen_frozen_structures.py,
 S-3,结构与计算设置,PBE+SOC 致密网格流程的设置、POTCAR 与模板（AutoZT ke-dft-cpu）,A2B2Te5_SOC_dense/project_setting/ ; A2B2Te5_SOC_dense/materials/<m>/POSCAR ; A2B2Te5_SOC_dense/materials/<m>/POTCAR ; A2B2Te5_SOC_dense/materials/<m>/project_setting/ ; A2B2Te5_SOC_dense/materials/<m>/ke-dft-cpu/templates/ ; A2B2Te5_SOC_dense/materials/<m>/ke-dft-cpu/log/ ; A2B2Te5_SOC_dense/materials/<m>/ke-dft-cpu/result/provenance/ ; A2B2Te5_SOC_dense/materials/<m>/ke-dft-cpu/result/step0_seed/,原始,方法,,
