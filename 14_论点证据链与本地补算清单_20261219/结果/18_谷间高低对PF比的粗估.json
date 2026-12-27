@@ -1,0 +1,254 @@
+{
+ "mesh": {
+  "test_and_Pb": [
+   56,
+   56,
+   20
+  ],
+  "Sn_estimates": [
+   72,
+   72,
+   30
+  ]
+ },
+ "test": {
+  "star, const": {
+   "n": 12,
+   "typical_factor_error": 1.46,
+   "without_correction": 1.81,
+   "worst": [
+    0.53,
+    1.91
+   ],
+   "direction_right": 9
+  },
+  "star, 1/DOS": {
+   "n": 12,
+   "typical_factor_error": 2.27,
+   "without_correction": 2.91,
+   "worst": [
+    0.27,
+    3.65
+   ],
+   "direction_right": 8
+  },
+  "linear, const": {
+   "n": 12,
+   "typical_factor_error": 1.4,
+   "without_correction": 1.81,
+   "worst": [
+    0.56,
+    1.71
+   ],
+   "direction_right": 9
+  },
+  "linear, 1/DOS": {
+   "n": 12,
+   "typical_factor_error": 2.23,
+   "without_correction": 2.91,
+   "worst": [
+    0.38,
+    3.2
+   ],
+   "direction_right": 9
+  },
+  "bump_wide, const": {
+   "n": 12,
+   "typical_factor_error": 1.53,
+   "without_correction": 1.81,
+   "worst": [
+    0.51,
+    2.04
+   ],
+   "direction_right": 9
+  },
+  "bump_wide, 1/DOS": {
+   "n": 12,
+   "typical_factor_error": 2.26,
+   "without_correction": 2.91,
+   "worst": [
+    0.38,
+    3.97
+   ],
+   "direction_right": 8
+  },
+  "bump_medium, const": {
+   "n": 12,
+   "typical_factor_error": 1.74,
+   "without_correction": 1.81,
+   "worst": [
+    0.46,
+    2.8
+   ],
+   "direction_right": 9
+  },
+  "bump_medium, 1/DOS": {
+   "n": 12,
+   "typical_factor_error": 3.3,
+   "without_correction": 2.91,
+   "worst": [
+    0.56,
+    10.78
+   ],
+   "direction_right": 8
+  },
+  "bump_narrow, const": {
+   "n": 12,
+   "typical_factor_error": 1.84,
+   "without_correction": 1.81,
+   "worst": [
+    0.46,
+    3.15
+   ],
+   "direction_right": 9
+  },
+  "bump_narrow, 1/DOS": {
+   "n": 12,
+   "typical_factor_error": 6.09,
+   "without_correction": 2.91,
+   "worst": [
+    0.18,
+    38.37
+   ],
+   "direction_right": 7
+  }
+ },
+ "estimate": {
+  "Sn2Sb2Te5": {
+   "D_from": "Sn2Sb2Te5",
+   "borrowed": false,
+   "const": {
+    "PBE_SOC": 3.66,
+    "range": [
+     6.44,
+     9.17
+    ],
+    "by_scheme": {
+     "star": 9.17,
+     "linear": 8.34,
+     "bump_wide": 8.54,
+     "bump_medium": 6.94,
+     "bump_narrow": 6.44,
+     "bump_medium, half of D": 5.21
+    }
+   },
+   "1/DOS": {
+    "PBE_SOC": 4.36,
+    "range": [
+     2.08,
+     6.01
+    ],
+    "by_scheme": {
+     "star": 5.43,
+     "linear": 6.01,
+     "bump_wide": 5.61,
+     "bump_medium": 4.05,
+     "bump_narrow": 2.08,
+     "bump_medium, half of D": 5.26
+    }
+   }
+  },
+  "Sn2Bi2Te5": {
+   "D_from": "Sn2Bi2Te5",
+   "borrowed": false,
+   "const": {
+    "PBE_SOC": 4.86,
+    "range": [
+     6.37,
+     8.07
+    ],
+    "by_scheme": {
+     "star": 8.07,
+     "linear": 7.3,
+     "bump_wide": 7.58,
+     "bump_medium": 6.86,
+     "bump_narrow": 6.37,
+     "bump_medium, half of D": 5.91
+    }
+   },
+   "1/DOS": {
+    "PBE_SOC": 0.84,
+    "range": [
+     1.4,
+     1.96
+    ],
+    "by_scheme": {
+     "star": 1.56,
+     "linear": 1.4,
+     "bump_wide": 1.71,
+     "bump_medium": 1.96,
+     "bump_narrow": 1.93,
+     "bump_medium, half of D": 1.24
+    }
+   }
+  },
+  "Pb2Sb2Te5": {
+   "D_from": "Sn2Sb2Te5",
+   "borrowed": true,
+   "const": {
+    "PBE_SOC": 1.75,
+    "range": [
+     3.38,
+     3.97
+    ],
+    "by_scheme": {
+     "star": 3.97,
+     "linear": 3.94,
+     "bump_wide": 3.87,
+     "bump_medium": 3.46,
+     "bump_narrow": 3.38,
+     "bump_medium, half of D": 2.41
+    }
+   },
+   "1/DOS": {
+    "PBE_SOC": 4.85,
+    "range": [
+     2.19,
+     5.97
+    ],
+    "by_scheme": {
+     "star": 4.93,
+     "linear": 5.97,
+     "bump_wide": 4.41,
+     "bump_medium": 2.61,
+     "bump_narrow": 2.19,
+     "bump_medium, half of D": 4.63
+    }
+   }
+  },
+  "Pb2Bi2Te5": {
+   "D_from": "Sn2Bi2Te5",
+   "borrowed": true,
+   "const": {
+    "PBE_SOC": 3.4,
+    "range": [
+     6.01,
+     7.23
+    ],
+    "by_scheme": {
+     "star": 7.23,
+     "linear": 6.7,
+     "bump_wide": 6.82,
+     "bump_medium": 6.34,
+     "bump_narrow": 6.01,
+     "bump_medium, half of D": 5.03
+    }
+   },
+   "1/DOS": {
+    "PBE_SOC": 3.21,
+    "range": [
+     4.15,
+     4.99
+    ],
+    "by_scheme": {
+     "star": 4.99,
+     "linear": 4.15,
+     "bump_wide": 4.97,
+     "bump_medium": 4.37,
+     "bump_narrow": 4.22,
+     "bump_medium, half of D": 3.69
+    }
+   }
+  }
+ }
+}

@@ -43,7 +43,7 @@ HA, KT, NV = 27.211386, 0.025852, 6
 DOPINGS = (1e20, -1e20, 1e19, -1e19)
 
 
-def outcar(path):
+def outcar_bands(path):
     """Last eigenvalue block; also requires that the SCF reached EDIFF."""
     L = gzip.open(path, "rt", errors="replace").read().splitlines()
     assert any("aborting loop because EDIFF is reached" in x for x in L), path
@@ -62,6 +62,11 @@ def outcar(path):
         elif cur and cur[1] and x.startswith(" ---"):
             break
     k, e = np.array([q[0] for q in ks]), np.array([q[1] for q in ks])
+    return k, e, ne
+
+
+def outcar(path):
+    k, e, ne = outcar_bands(path)
     return k, e[:, ne - 1], e[:, ne], ne
 
 
