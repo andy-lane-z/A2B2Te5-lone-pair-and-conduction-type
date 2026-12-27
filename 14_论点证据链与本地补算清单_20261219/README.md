@@ -45,6 +45,11 @@ python 14_论点证据链与本地补算清单_20261219/脚本/verify_thread_evi
   - 必须带上“三个方向平均”和“极性光学声子为主”。Pb₂Sb₂Te₅ 沿 c 两种载流子持平（PF 比 0.93）。
   - 不能写“空穴优势与散射机制无关”。单看声学声子，迁移率比只有 1.5 / 1.2 / 0.6 / 0.6；假设 τ ∝ 1/DOS 时，Sn₂Bi₂Te₅ 的 PF 比约 0.8–1.0（注意 13）。
   - 1.9–5 倍（BoltzTraP2）和 1.8–3.9 倍（AMSET）是两种计算，不要合并成一个范围。
+- **带隙只写范围（2026-12-27 用户定）**：
+  - 正文：“All four compounds are narrow-gap semiconductors, with HSE06+SOC gaps below about 0.2 eV.”
+  - 方法：“The transport calculations and the defect model use HSE06+SOC gaps of 0.135, 0.137, 0.065 and 0.114 eV (Sn₂Sb₂Te₅, Sn₂Bi₂Te₅, Pb₂Sb₂Te₅, Pb₂Bi₂Te₅), obtained without symmetry expansion of the irreducible k-points; the Pb₂Bi₂Te₅ value was computed for a cell with a 0.55% larger in-plane lattice constant. With full symmetry on a 12×12×2 mesh the gaps of Sn₂Sb₂Te₅ and Sn₂Bi₂Te₅ are 0.165 and 0.185 eV; using these values changes the power factors at 10²⁰ cm⁻³ and 300 K by at most 0.4% (constant relaxation time).”
+  - 不能写四个化合物带隙的大小顺序，也不能把 0.135 等数写成算出来的带隙：两个复核点分别高 0.029、0.049 eV，两个 Pb 化合物没有复核。
+  - Pb₂Bi₂Te₅ 的 0.114 eV 是在另一套晶胞上算的（a = 4.484 Å，其他计算用 4.460 Å，大 0.55 %）。PBE+SOC、同一 12×12×4 网格上，两套晶胞的带隙为 0.124 和 0.150 eV，差约 0.03 eV（后者由致密网格能带插值；同法对 Sn₂Sb₂Te₅ 得 0.170 eV，与直接计算的 0.170 eV 一致）。HSE 下的差别没有算。
 - **不能写**：孤对造成 B 位偏心（Cd²⁺、In³⁺ 偏心更大却没有孤对瓣）；孤对让 A_B 更容易形成（A 进 B 位的代价与 Cd²⁺ 相同）；孤对造成 p 型（缺陷模型只是 “consistent with”，见 C3）；表达的孤对让输运更好（输运优势来自活性和色散，A、B 位的贡献没有分开）。
 - **与文献的关系（2026-12-21）：不是与文献相反。**
   - 文献中表达的主要作用在热输运：非谐增强，κ_L 降低。电输运上的孤对效应分两种：
@@ -102,7 +107,7 @@ python 14_论点证据链与本地补算清单_20261219/脚本/verify_thread_evi
     - λ = 1（弛豫结构）：Sn 系为 +0.034 / +0.045，同号，占 B 的 29–57 %（t = 1.2 Å 时为 41–57 %）；Pb 系为 −0.012 / 0.000。
     - 所以，“B 居中后仍保留”不是 Te 环境造成的；但 Sn 系弛豫结构中 B 位的不对称有一部分来自偏心几何。扣除同号 In 值后，B 仍有 0.048–0.110，是 A 位最大值的 3 倍以上。
     - 任务单第八节的判读规则只看了绝对值，第三轮汇报中“扣背景后保留 60–64 %”因此不成立，已在第九节开头更正。
-11. **HSE 带隙待复核（第四轮 L4-0）。** 四个 HSE+SOC 计算都是 ISYM = 0 加 38 个不可约 k 点。Bi 化合物路径上与网格重合的点（权重 > 1）出现 0.1–0.5 eV 的价带跳变。Sn₂Bi₂Te₅ 存档的 0.137 eV 带隙正是由这样一个点决定的；去掉这些点后为 0.195 eV。AMSET 剪刀和缺陷模型的 E_gap 用的都是存档值。在 10²⁰ cm⁻³ 下带隙只影响少子，带隙变大 p 型只会更强，但具体数值在复核前不要写进正文。
+11. **HSE 带隙待复核（第四轮 L4-0）。** 四个 HSE+SOC 计算都是 ISYM = 0 加 38 个不可约 k 点。Bi 化合物路径上与网格重合的点（权重 > 1）出现 0.1–0.5 eV 的价带跳变。Sn₂Bi₂Te₅ 存档的 0.137 eV 带隙正是由这样一个点决定的；去掉这些点后为 0.195 eV。AMSET 剪刀和缺陷模型的 E_gap 用的都是存档值。在 10²⁰ cm⁻³ 下带隙只影响少子，带隙变大 p 型只会更强，正文只写范围（2026-12-27 用户定，见“写法上的界线”）。
     - **结论（2026-12-27，L4-0b + L4-0c，`脚本/check_hse_isym.py` → `结果/16_HSE带形复核.*`）：不只带隙，存档 HSE 的价带形状也是错的。** 用 ISYM = 2 的自洽计算逐点对照，Sn₂Sb₂Te₅、Sn₂Bi₂Te₅ 的存档价带最多偏低 0.37 eV；原先当成跳变去掉的网格点反而接近正确值。修正带隙 0.165、0.185 eV（存档 0.135、0.137）。两个 Pb 化合物设置相同，没有修正计算，按同样有问题处理。**能带图 a 已换成输运用的 PBE+SOC 能带加剪刀（2026-12-27，用户定；`脚本/pbe_soc_path_bands.py`）。**
     - **存档 HSE 的形状错误没有进入输运**：AMSET 和 BoltzTraP2 用的是 PBE+SOC，只取了带隙；带隙改为修正值后 10²⁰ cm⁻³ 的 PF 变化 ≤ 0.4 %。但 PBE+SOC 自身的谷间高低与修正后的 HSE 不同，见注意 13 的更正。
 12. **d 与 e 的因果检验（第四轮 L4-1）。** 用户 2026-12-19 同意做定点检验：中性 A_B、B_A，以及无孤对的 Cd²⁺、In³⁺（可选 Sr²⁺、La³⁺）对照，在 81 原子超胞中弛豫。比较替代原子的偏心 δ_c，以及与化学势无关的 ΔΔE₂₊、ΔΔE₃₊。
