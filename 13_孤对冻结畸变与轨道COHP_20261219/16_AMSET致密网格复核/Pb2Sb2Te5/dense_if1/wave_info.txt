@@ -1,0 +1,8 @@
+# wave_info —— Pb2Sb2Te5 的 amset wave（dense_if1 的 wavefunction.h5 来源）
+
+- WAVECAR 来源（软链接）：/public/home/wangchao/ke_soc_dense_20261008/Pb2Sb2Te5/ke-dft-cpu/step3_uniform/WAVECAR
+- 运行目录：/public/home/wangchao/work/A2B2Te5_lone_pair/16_AMSET致密网格复核/Pb2Sb2Te5/R_dense_if1_wave/
+- 命令（submit.sh，24 核、env amset051、cpu192）：conda activate amset051; amset wave > amset_wave.log
+  （WAVECAR、vasprun.xml、POTCAR、POSCAR 软链接到上面 step3_uniform；写法同 05_SOC_AMSET补算 的 submit.sh）
+- wavefunction.h5 大小： 9505581257 bytes
+- wavefunction.h5 sha256：622b8840444a7cb652b403e1139fdbe7b0c8fb4eb8b97216ae011715d2cad568
