@@ -2,13 +2,18 @@
 """
 Why holes win (companion to 图_孤对主线 panel f).
 
-  a  HSE06+SOC bands of the four compounds near the gap: valence band (holes) orange, conduction band
-     (electrons) gray, band edges marked, kT (25.9 meV) below the VBM / above the CBM shaded.
+  a  PBE+SOC bands of the four compounds near the gap, the bands the transport in b is computed from, with the
+     conduction band shifted rigidly to the gap AMSET was given: valence band (holes) orange, conduction band
+     (electrons) gray. Zero is the VBM of the whole zone; kT (25.9 meV) from each band edge is shaded. Filled dot:
+     band edge; open dot: highest point on the path where the VBM lies off the path (the two Sn compounds).
   b  Seebeck coefficient and mobility of holes and electrons at 10^20 cm^-3, 300 K (AMSET): the two
      factors of the power factor, with the hole/electron ratio of each.
 
 Data, all already in the repository (no DFT is run):
-  12_能带绘图_20261021/源数据/<m>/{投影_解析.npz, band_klabels.txt, band_summary.json}   HSE06+SOC path bands
+  14_论点证据链与本地补算清单_20261219/结果/17_PBE_SOC路径能带.{csv,json}   PBE+SOC bands on the path, interpolated from
+      the 28x28x7 / 28x28x6 mesh by 14_…/脚本/pbe_soc_path_bands.py; the JSON holds the band edges and the scissor.
+      Used since 2026-12-27; before that the archived HSE06+SOC path bands of 12_能带绘图_20261021, whose valence
+      band is wrong by up to 0.37 eV (ISYM = 0 with a hand-written k-list; 14_…/脚本/check_hse_isym.py).
   13_孤对冻结畸变与轨道COHP_20261219/16_AMSET致密网格复核/<m>/dense_if1/transport.json   AMSET 0.5.1 on the dense
       PBE+SOC bands (28x28x7 for Sb, 28x28x6 for Bi, interpolation factor 1), gap set to the HSE+SOC value.
       Used since 2026-12-27 (L4-2); before that the 12x12x2 run in 05_SOC_AMSET补算/<m>/04_AMSET输运.
@@ -22,6 +27,7 @@ PF_p / PF_n = (S_eff,p / S_eff,n)^2 * (mu_p / mu_n) (equal |doping|). Until 2026
 Writes 02_图表/图_能带与空穴优势.{png,pdf,svg}, one file per panel in 02_图表/图_能带与空穴优势_分图/,
 and 02_图表/图_能带与空穴优势_源数据.json.
 """
+import csv
 import json
 import sys
 from pathlib import Path
@@ -37,13 +43,14 @@ ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
 OUTDIR = ROOT / "02_图表"
 STEM = "图_能带与空穴优势"
 PANELDIR = OUTDIR / f"{STEM}_分图"
-BANDS = ROOT / "12_能带绘图_20261021/源数据"
+BANDS = ROOT / "14_论点证据链与本地补算清单_20261219/结果/17_PBE_SOC路径能带"      # .csv, .json
 AMSET = ROOT / "13_孤对冻结畸变与轨道COHP_20261219/16_AMSET致密网格复核"
 AMSET_RUN = "dense_if1"
 
 MATS = ["Sn2Sb2Te5", "Sn2Bi2Te5", "Pb2Sb2Te5", "Pb2Bi2Te5"]
 KT = 0.0259                     # eV at 300 K
 EWIN = (-0.5, 0.55)             # energy window of panel a, eV relative to the VBM
+ON_PATH = 0.005                 # eV: a path extremum this close to the band edge is drawn as the edge
 DOPING, T = 1e20, 300
 
 # holes / electrons as in 图_孤对主线 f (orange darkened to pass 3:1 on white); b: Seebeck vs conductivity
@@ -65,76 +72,32 @@ def fml(m):
 
 # =========================================================================== data
 def bands(m):
-    z = np.load(BANDS / m / "投影_解析.npz")
-    k, E, nv = z["kdist"], z["E"], int(z["nv"][0])
-    labels = []
-    for line in (BANDS / m / "band_klabels.txt").read_text(encoding="utf-8").splitlines():
-        if line.strip() and not line.startswith("#"):
-            name, pos = line.split()
-            labels.append((name, float(pos)))
-    summ = json.loads((BANDS / m / "band_summary.json").read_text(encoding="utf-8"))
-    dropped = []
-    segid = np.concatenate([[0], np.cumsum(np.diff(k) == 0)])   # path segment of every point
-    if "zero-weight" in summ["band_source"]:
-        k, E, dropped, keep = drop_grid_points(m, k, E)
-        segid = segid[keep]
-    shift = E[:, nv - 1].max()             # re-reference to the VBM of the points kept
-    E = E - shift
-    # Kramers pairs (SOC + inversion): keep one band of each pair; checked degenerate within 1 meV here
-    keep = [b for b in range(0, E.shape[1], 2)]
-    win = [b for b in keep if E[:, b].max() > EWIN[0] - 0.2 and E[:, b].min() < EWIN[1] + 0.2]
-    pair_err = max(float(np.abs(E[:, b] - E[:, b + 1]).max()) for b in win)
-    assert pair_err < 2e-3, f"{m}: Kramers pairs differ by {pair_err} eV"
-    breaks = np.where(np.diff(segid) != 0)[0] + 1      # path jumps (A|L, M|H ...): do not join across
+    info = json.loads(BANDS.with_suffix(".json").read_text(encoding="utf-8"))[m]
+    with open(BANDS.with_suffix(".csv"), newline="", encoding="utf-8-sig") as f:
+        rows = [r for r in csv.DictReader(f) if r["material"] == m]
+    vcol = sorted((c for c in rows[0] if c[0] == "v" and c[1:].isdigit()), key=lambda c: -int(c[1:]))
+    ccol = sorted((c for c in rows[0] if c[0] == "c" and c[1:].isdigit()), key=lambda c: int(c[1:]))
+    k = np.array([float(r["k_path_1_per_A"]) for r in rows])
+    frac = np.array([[float(r[c]) for c in ("k1", "k2", "k3")] for r in rows])
+    E = np.array([[float(r[c]) for c in vcol + ccol] for r in rows])      # one band of each Kramers pair
+    nv = len(vcol)
+    E[:, nv:] += info["scissor_eV"]
+    gap = info["gap_set_in_AMSET_eV"]
+    assert E[:, 0].max() < EWIN[0] and E[:, -1].min() > EWIN[1], f"{m}: bands missing in the window"
+    breaks = np.where(np.diff([int(r["segment"]) for r in rows]) != 0)[0] + 1   # path jumps: do not join across
     vb, cb = E[:, nv - 1], E[:, nv]
-    vv, vc = valleys(k, vb, breaks, +1), valleys(k, cb, breaks, -1)
-    gap = float(cb.min() - vb.max())
-    kv, kc = float(k[np.argmax(vb)]), float(k[np.argmin(cb)])
-    return dict(k=k, E=E, nv=nv, win=win, breaks=breaks, labels=labels, gap=gap,
-                gap_stored=summ["gap_eV"], gap_type_stored=summ["gap_type"], k_vbm=kv, k_cbm=kc,
-                dropped=dropped, shift=float(shift), valleys_vb=vv, valleys_cb=vc,
-                n_vb=distinct(vv, labels), n_cb=distinct(vc, labels))
+    assert vb.max() < 1e-3 and cb.min() > gap - 1e-3, m
+    return dict(k=k, E=E, nv=nv, breaks=breaks, labels=info["labels"], gap=gap, info=info,
+                k_vbm=float(k[np.argmax(vb)]), k_cbm=float(k[np.argmin(cb)]),
+                frac_vbm=frac[np.argmax(vb)].tolist(), frac_cbm=frac[np.argmin(cb)].tolist(),
+                vb_top=float(vb.max()), cb_bottom=float(cb.min()),
+                valleys_vb=valleys(k, vb, breaks, +1, 0.0), valleys_cb=valleys(k, cb, breaks, -1, gap))
 
 
-def drop_grid_points(m, k, E):
-    """The Bi compounds' HSE path was run with zero-weight k-points after the 38 weighted SCF points
-    (KPOINTS). Where a path point coincides with an SCF point the occupied bands jump up against both
-    neighbours while the conduction band stays smooth: not at Γ and A (weight 1), 0.02-0.07 eV at K and H
-    (weight 2), 0.1-0.5 eV at points of weight 3 and 6. PBE on the same grid shows no such jumps. A likely
-    cause is ISYM = 0 with an irreducible k-point list (see the caption and task L4-0). Those points are
-    dropped; Γ and A are kept. The Sb compounds were run with KPOINTS_OPT and meet the grid only at Γ."""
-    pts = []
-    for line in (BANDS / m / "KPOINTS").read_text().splitlines()[3:]:
-        q = line.split()
-        if len(q) >= 4:
-            pts.append([float(x) for x in q[:4]])
-    pts = np.array(pts)
-    grid, path = pts[pts[:, 3] > 0, :3], pts[pts[:, 3] == 0, :3]
-    assert len(path) == len(k), (m, len(path), len(k))
-    keep_always = (np.array([0.0, 0.0, 0.0]), np.array([0.0, 0.0, 0.5]))
-    drop = [i for i, q in enumerate(path)
-            if np.any(np.all(np.isclose(grid, q, atol=1e-5), axis=1))
-            and not any(np.allclose(q, g, atol=1e-5) for g in keep_always)]
-    keep = np.setdiff1d(np.arange(len(k)), drop)
-    return k[keep], E[keep], [{"index": int(i), "k_frac": [round(float(x), 4) for x in path[i]],
-                               "k_path_1_per_A": round(float(k[i]), 4)} for i in drop], keep
-
-
-def distinct(found, labels):
-    """Number of distinct k-points among path valleys: Γ is visited twice on this path, so a valley that
-    sits on a labelled point counts once per label name."""
-    keys = set()
-    for kk, ee in found:
-        name = next((n for n, x in labels if abs(x - kk) < 1e-3), None)
-        keys.add(name if name is not None else round(kk, 4))
-    return len(keys)
-
-
-def valleys(k, e, breaks, sign):
+def valleys(k, e, breaks, sign, ext):
     """Local maxima (sign=+1, valence band) or minima (sign=-1) of one band along the path within kT of
-    its extremum. Points repeated at segment joints are merged."""
+    the band edge ext. Points repeated at segment joints are merged."""
     seg = np.split(np.arange(len(k)), breaks)
-    ext = (e.max() if sign > 0 else e.min())
     found = []
     for s in seg:
         x = sign * e[s]
@@ -215,17 +178,17 @@ def panel_a(fig, d):
         ax = ax_in(fig, ax_x, ax_y, aw, ah)
         k, E, nv = b["k"], b["E"], b["nv"]
         seg = np.split(np.arange(len(k)), b["breaks"])
-        for band in b["win"]:
+        for band in range(E.shape[1]):
             col, lw = (HOLE, 1.0) if band < nv else (ELEC, 1.0)
             for s in seg:
                 ax.plot(k[s], E[s, band], color=col, lw=lw, solid_capstyle="round")
         ax.axhspan(-KT, 0, color=HOLE, alpha=0.14, lw=0)
         ax.axhspan(b["gap"], b["gap"] + KT, color=ELEC, alpha=0.18, lw=0)
         vb, cb = E[:, nv - 1], E[:, nv]
-        for xx in k[np.isclose(vb, 0.0, atol=1e-6)]:
-            ax.plot(xx, 0.0, "o", ms=4.0, mew=0, mfc=INK, zorder=5)
-        for xx in k[np.isclose(cb, b["gap"], atol=1e-6)]:
-            ax.plot(xx, b["gap"], "o", ms=4.0, mew=0, mfc=INK, zorder=5)
+        for e, top, edge in ((vb, b["vb_top"], 0.0), (cb, b["cb_bottom"], b["gap"])):
+            face = INK if abs(top - edge) <= ON_PATH else "white"
+            for xx in k[np.isclose(e, top, atol=1e-6)]:
+                ax.plot(xx, top, "o", ms=4.0, mew=0.9, mec=INK, mfc=face, zorder=5)
         for name, xx in b["labels"]:
             ax.axvline(xx, color=GRID, lw=0.6, zorder=0)
         ax.set_xticks([xx for _, xx in b["labels"]])
@@ -240,16 +203,20 @@ def panel_a(fig, d):
         ax.set_ylim(*EWIN)
         ax.set_yticks([-0.4, -0.2, 0, 0.2, 0.4])
         ax.axhline(0, color=MUTED, lw=0.5, ls=(0, (3, 2)), zorder=0)
-        ax.set_ylabel("E − E$_{VBM}$ (eV)")
+        if ax_x < x0 + 2:
+            ax.set_ylabel("E − E$_{VBM}$ (eV)")
         clean(ax)
-        star = "*" if b["dropped"] and abs(b["gap"] - b["gap_stored"]) > 1e-3 else ""
-        ax.set_title(f"{fml(m)}    E$_g$ = {b['gap']:.3f} eV{star}", fontsize=7, loc="left", pad=3)
+        ax.set_title(f"{fml(m)}    E$_g$ set to {b['gap']:.3f} eV", fontsize=7, loc="left", pad=3)
+        if abs(b["vb_top"]) > ON_PATH:
+            kk = ", ".join(f"{x:.2f}".replace("-", "−") if abs(x) > 5e-3 else "0" for x in b["info"]["VBM_k"])
+            ax.set_title(f"VBM off path, at ({kk})", fontsize=6.2, loc="right", pad=3, color=MUTED)
     handles = [Line2D([], [], color=HOLE, lw=1.4), Line2D([], [], color=ELEC, lw=1.4),
-               Line2D([], [], ls="", marker="o", ms=4.0, mew=0, mfc=INK),
+               Line2D([], [], ls="", marker="o", ms=4.0, mew=0.9, mec=INK, mfc=INK),
+               Line2D([], [], ls="", marker="o", ms=4.0, mew=0.9, mec=INK, mfc="white"),
                plt.Rectangle((0, 0), 1, 1, color=HOLE, alpha=0.25, lw=0)]
     fig.legend(handles, ["valence band (holes)", "conduction band (electrons)", "band edge",
-                         "within kT (26 meV) of the edge"],
-               ncol=4, frameon=False, fontsize=6.4, loc="upper center",
+                         "highest point on path", "within kT (26 meV) of the edge"],
+               ncol=5, frameon=False, fontsize=6.4, loc="upper center",
                bbox_to_anchor=((x0 + 3.95 - FRAME[0]) / fig.get_size_inches()[0],
                                (y0 + h + 0.03 - FRAME[1]) / fig.get_size_inches()[1]),
                handlelength=1.6, columnspacing=1.2, handletextpad=0.4)
@@ -311,7 +278,7 @@ def main():
     PANELDIR.mkdir(exist_ok=True)
     for f in PANELDIR.glob("*"):
         f.unlink()
-    names = {"a": "a_HSE能带", "b": "b_Seebeck与迁移率"}
+    names = {"a": "a_PBE_SOC能带", "b": "b_Seebeck与迁移率"}
     for p, (x, y, w, h) in BOX.items():
         FRAME[0], FRAME[1] = x, y
         fig = plt.figure(figsize=(w, h))
@@ -325,9 +292,10 @@ def main():
     for m in MATS:
         b, p = d[m]["bands"], d[m]["pf"]
         src[m] = {
-            "HSE_SOC_gap_on_path_eV": round(b["gap"], 4), "gap_stored_in_band_summary_eV": b["gap_stored"],
-            "gap_type_stored": b["gap_type_stored"], "k_VBM_path": round(b["k_vbm"], 4), "k_CBM_path": round(b["k_cbm"], 4),
-            "energy_rereferenced_by_eV": round(b["shift"], 4), "dropped_grid_coincident_points": b["dropped"],
+            "gap_set_eV": b["gap"], "gap_PBE_SOC_eV": b["info"]["gap_PBE_SOC_eV"], "scissor_eV": b["info"]["scissor_eV"],
+            "VBM_k": b["info"]["VBM_k"], "CBM_k": b["info"]["CBM_k"],
+            "path_VB_max": {"k_path_1_per_A": round(b["k_vbm"], 4), "k_frac": b["frac_vbm"], "E_eV": round(b["vb_top"], 4)},
+            "path_CB_min": {"k_path_1_per_A": round(b["k_cbm"], 4), "k_frac": b["frac_cbm"], "E_eV": round(b["cb_bottom"], 4)},
             "VB_path_local_maxima_within_kT": [{"k_path_1_per_A": round(kk, 4), "E_eV": round(ee, 4)} for kk, ee in b["valleys_vb"]],
             "CB_path_local_minima_within_kT": [{"k_path_1_per_A": round(kk, 4), "E_eV": round(ee, 4)} for kk, ee in b["valleys_cb"]],
             "transport_1e20_300K": {
@@ -336,14 +304,14 @@ def main():
             "pf_ratio": round(p["pf_ratio"], 4)}
     (OUTDIR / f"{STEM}_源数据.json").write_text(json.dumps(
         {"kT_eV": KT, "energy_window_eV": EWIN,
+         "bands_source": str(BANDS.with_suffix(".csv").relative_to(ROOT)),
          "transport_source": f"{AMSET.relative_to(ROOT)}/<m>/{AMSET_RUN}/transport.json", "materials": src}, ensure_ascii=False, indent=1), encoding="utf-8")
     print("wrote", OUTDIR / f"{STEM}.png")
     for m in MATS:
         p = d[m]["pf"]
         print(f"{m}: S-term {p['seebeck_term']:.2f}  sigma-term {p['sigma_term']:.2f}  PF {p['pf_ratio']:.2f}  "
-              f"gap {d[m]['bands']['gap']:.4f} "
-              f"(stored {d[m]['bands']['gap_stored']})  kVBM {d[m]['bands']['k_vbm']:.3f} kCBM {d[m]['bands']['k_cbm']:.3f} "
-              f"dropped {len(d[m]['bands']['dropped'])}")
+              f"path VB max {1e3 * d[m]['bands']['vb_top']:+.1f} meV, "
+              f"path CB min {1e3 * (d[m]['bands']['cb_bottom'] - d[m]['bands']['gap']):+.1f} meV from the band edge")
 
 
 if __name__ == "__main__":

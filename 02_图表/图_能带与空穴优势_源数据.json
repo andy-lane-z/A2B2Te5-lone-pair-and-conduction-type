@@ -4,34 +4,55 @@
   -0.5,
   0.55
  ],
+ "bands_source": "14_论点证据链与本地补算清单_20261219/结果/17_PBE_SOC路径能带.csv",
  "transport_source": "13_孤对冻结畸变与轨道COHP_20261219/16_AMSET致密网格复核/<m>/dense_if1/transport.json",
  "materials": {
   "Sn2Sb2Te5": {
-   "HSE_SOC_gap_on_path_eV": 0.1352,
-   "gap_stored_in_band_summary_eV": 0.1352,
-   "gap_type_stored": "direct",
-   "k_VBM_path": 0.0,
-   "k_CBM_path": 0.0,
-   "energy_rereferenced_by_eV": 0.0,
-   "dropped_grid_coincident_points": [],
+   "gap_set_eV": 0.1352,
+   "gap_PBE_SOC_eV": 0.1457,
+   "scissor_eV": -0.0105,
+   "VBM_k": [
+    -0.351,
+    0.0,
+    0.429
+   ],
+   "CBM_k": [
+    -0.036,
+    0.0,
+    0.286
+   ],
+   "path_VB_max": {
+    "k_path_1_per_A": 0.2651,
+    "k_frac": [
+     -0.159091,
+     0.0,
+     0.0
+    ],
+    "E_eV": -0.0177
+   },
+   "path_CB_min": {
+    "k_path_1_per_A": 2.3672,
+    "k_frac": [
+     0.0,
+     0.0,
+     -0.25
+    ],
+    "E_eV": 0.1373
+   },
    "VB_path_local_maxima_within_kT": [
     {
-     "k_path_1_per_A": 0.0,
-     "E_eV": 0.0
-    },
-    {
-     "k_path_1_per_A": 2.276,
-     "E_eV": 0.0
+     "k_path_1_per_A": 0.2651,
+     "E_eV": -0.0177
     }
    ],
    "CB_path_local_minima_within_kT": [
     {
-     "k_path_1_per_A": 0.0,
-     "E_eV": 0.1352
+     "k_path_1_per_A": 2.3672,
+     "E_eV": 0.1373
     },
     {
-     "k_path_1_per_A": 2.276,
-     "E_eV": 0.1352
+     "k_path_1_per_A": 2.572,
+     "E_eV": 0.1533
     }
    ],
    "transport_1e20_300K": {
@@ -59,162 +80,50 @@
    "pf_ratio": 3.9308
   },
   "Sn2Bi2Te5": {
-   "HSE_SOC_gap_on_path_eV": 0.1953,
-   "gap_stored_in_band_summary_eV": 0.1366,
-   "gap_type_stored": "indirect",
-   "k_VBM_path": 2.5009,
-   "k_CBM_path": 0.0,
-   "energy_rereferenced_by_eV": -0.0587,
-   "dropped_grid_coincident_points": [
-    {
-     "index": 11,
-     "k_frac": [
-      0.1667,
-      0.0,
-      0.0
-     ],
-     "k_path_1_per_A": 0.2739
-    },
-    {
-     "index": 22,
-     "k_frac": [
-      0.3333,
-      0.0,
-      0.0
-     ],
-     "k_path_1_per_A": 0.5479
-    },
-    {
-     "index": 33,
-     "k_frac": [
-      0.5,
-      0.0,
-      0.0
-     ],
-     "k_path_1_per_A": 0.8218
-    },
-    {
-     "index": 52,
-     "k_frac": [
-      0.3333,
-      0.3333,
-      0.0
-     ],
-     "k_path_1_per_A": 1.2962
-    },
-    {
-     "index": 71,
-     "k_frac": [
-      0.1667,
-      0.1667,
-      0.0
-     ],
-     "k_path_1_per_A": 1.7707
-    },
-    {
-     "index": 108,
-     "k_frac": [
-      0.1667,
-      0.0,
-      0.5
-     ],
-     "k_path_1_per_A": 2.7001
-    },
-    {
-     "index": 119,
-     "k_frac": [
-      0.3333,
-      0.0,
-      0.5
-     ],
-     "k_path_1_per_A": 2.9741
-    },
-    {
-     "index": 130,
-     "k_frac": [
-      0.5,
-      0.0,
-      0.5
-     ],
-     "k_path_1_per_A": 3.248
-    },
-    {
-     "index": 149,
-     "k_frac": [
-      0.3333,
-      0.3333,
-      0.5
-     ],
-     "k_path_1_per_A": 3.7225
-    },
-    {
-     "index": 168,
-     "k_frac": [
-      0.1667,
-      0.1667,
-      0.5
-     ],
-     "k_path_1_per_A": 4.1969
-    },
-    {
-     "index": 188,
-     "k_frac": [
-      0.5,
-      0.0,
-      0.5
-     ],
-     "k_path_1_per_A": 4.6714
-    },
-    {
-     "index": 195,
-     "k_frac": [
-      0.5,
-      0.0,
-      0.0
-     ],
-     "k_path_1_per_A": 4.8524
-    },
-    {
-     "index": 196,
-     "k_frac": [
-      0.3333,
-      0.3333,
-      0.0
-     ],
-     "k_path_1_per_A": 4.8524
-    },
-    {
-     "index": 203,
-     "k_frac": [
-      0.3333,
-      0.3333,
-      0.5
-     ],
-     "k_path_1_per_A": 5.0335
-    }
+   "gap_set_eV": 0.1366,
+   "gap_PBE_SOC_eV": 0.0834,
+   "scissor_eV": 0.0532,
+   "VBM_k": [
+    -0.19,
+    0.0,
+    0.125
    ],
-   "VB_path_local_maxima_within_kT": [
-    {
-     "k_path_1_per_A": 0.0,
-     "E_eV": -0.0212
-    },
-    {
-     "k_path_1_per_A": 2.271,
-     "E_eV": -0.0194
-    },
-    {
-     "k_path_1_per_A": 2.5009,
-     "E_eV": 0.0
-    }
+   "CBM_k": [
+    -0.03,
+    0.0,
+    0.292
    ],
+   "path_VB_max": {
+    "k_path_1_per_A": 0.2553,
+    "k_frac": [
+     0.155303,
+     0.0,
+     0.0
+    ],
+    "E_eV": -0.0282
+   },
+   "path_CB_min": {
+    "k_path_1_per_A": 2.3422,
+    "k_frac": [
+     0.0,
+     0.0,
+     0.267857
+    ],
+    "E_eV": 0.1391
+   },
+   "VB_path_local_maxima_within_kT": [],
    "CB_path_local_minima_within_kT": [
     {
      "k_path_1_per_A": 0.0,
-     "E_eV": 0.1953
+     "E_eV": 0.1528
     },
     {
-     "k_path_1_per_A": 2.2452,
-     "E_eV": 0.1953
+     "k_path_1_per_A": 2.3422,
+     "E_eV": 0.1391
+    },
+    {
+     "k_path_1_per_A": 2.5196,
+     "E_eV": 0.1581
     }
    ],
    "transport_1e20_300K": {
@@ -242,30 +151,66 @@
    "pf_ratio": 3.0898
   },
   "Pb2Sb2Te5": {
-   "HSE_SOC_gap_on_path_eV": 0.0654,
-   "gap_stored_in_band_summary_eV": 0.0654,
-   "gap_type_stored": "direct",
-   "k_VBM_path": 0.0,
-   "k_CBM_path": 0.0,
-   "energy_rereferenced_by_eV": 0.0,
-   "dropped_grid_coincident_points": [],
+   "gap_set_eV": 0.0654,
+   "gap_PBE_SOC_eV": 0.217,
+   "scissor_eV": -0.1516,
+   "VBM_k": [
+    0.0,
+    0.0,
+    0.179
+   ],
+   "CBM_k": [
+    0.0,
+    0.0,
+    0.179
+   ],
+   "path_VB_max": {
+    "k_path_1_per_A": 2.3194,
+    "k_frac": [
+     0.0,
+     0.0,
+     -0.178571
+    ],
+    "E_eV": 0.0
+   },
+   "path_CB_min": {
+    "k_path_1_per_A": 2.3258,
+    "k_frac": [
+     0.0,
+     0.0,
+     -0.196429
+    ],
+    "E_eV": 0.0654
+   },
    "VB_path_local_maxima_within_kT": [
     {
      "k_path_1_per_A": 0.0,
+     "E_eV": -0.0063
+    },
+    {
+     "k_path_1_per_A": 0.2814,
+     "E_eV": -0.0015
+    },
+    {
+     "k_path_1_per_A": 2.3194,
      "E_eV": 0.0
     },
     {
-     "k_path_1_per_A": 2.255,
-     "E_eV": 0.0
+     "k_path_1_per_A": 2.4477,
+     "E_eV": -0.0217
+    },
+    {
+     "k_path_1_per_A": 4.6777,
+     "E_eV": -0.0217
     }
    ],
    "CB_path_local_minima_within_kT": [
     {
      "k_path_1_per_A": 0.0,
-     "E_eV": 0.0654
+     "E_eV": 0.0743
     },
     {
-     "k_path_1_per_A": 2.255,
+     "k_path_1_per_A": 2.3258,
      "E_eV": 0.0654
     }
    ],
@@ -294,122 +239,63 @@
    "pf_ratio": 1.7816
   },
   "Pb2Bi2Te5": {
-   "HSE_SOC_gap_on_path_eV": 0.1141,
-   "gap_stored_in_band_summary_eV": 0.1141,
-   "gap_type_stored": "indirect",
-   "k_VBM_path": 2.2612,
-   "k_CBM_path": 0.0,
-   "energy_rereferenced_by_eV": 0.0,
-   "dropped_grid_coincident_points": [
-    {
-     "index": 16,
-     "k_frac": [
-      0.25,
-      0.0,
-      0.0
-     ],
-     "k_path_1_per_A": 0.4045
-    },
-    {
-     "index": 32,
-     "k_frac": [
-      0.5,
-      0.0,
-      0.0
-     ],
-     "k_path_1_per_A": 0.809
-    },
-    {
-     "index": 51,
-     "k_frac": [
-      0.3333,
-      0.3333,
-      0.0
-     ],
-     "k_path_1_per_A": 1.276
-    },
-    {
-     "index": 111,
-     "k_frac": [
-      0.25,
-      0.0,
-      0.5
-     ],
-     "k_path_1_per_A": 2.7934
-    },
-    {
-     "index": 127,
-     "k_frac": [
-      0.5,
-      0.0,
-      0.5
-     ],
-     "k_path_1_per_A": 3.1978
-    },
-    {
-     "index": 146,
-     "k_frac": [
-      0.3333,
-      0.3333,
-      0.5
-     ],
-     "k_path_1_per_A": 3.6649
-    },
-    {
-     "index": 184,
-     "k_frac": [
-      0.5,
-      0.0,
-      0.5
-     ],
-     "k_path_1_per_A": 4.599
-    },
-    {
-     "index": 191,
-     "k_frac": [
-      0.5,
-      0.0,
-      0.0
-     ],
-     "k_path_1_per_A": 4.7778
-    },
-    {
-     "index": 192,
-     "k_frac": [
-      0.3333,
-      0.3333,
-      0.0
-     ],
-     "k_path_1_per_A": 4.7778
-    },
-    {
-     "index": 199,
-     "k_frac": [
-      0.3333,
-      0.3333,
-      0.5
-     ],
-     "k_path_1_per_A": 4.9566
-    }
+   "gap_set_eV": 0.1141,
+   "gap_PBE_SOC_eV": 0.1434,
+   "scissor_eV": -0.0293,
+   "VBM_k": [
+    0.0,
+    0.0,
+    0.5
    ],
+   "CBM_k": [
+    0.0,
+    0.0,
+    0.333
+   ],
+   "path_VB_max": {
+    "k_path_1_per_A": 2.4011,
+    "k_frac": [
+     0.0,
+     0.0,
+     0.5
+    ],
+    "E_eV": 0.0
+   },
+   "path_CB_min": {
+    "k_path_1_per_A": 2.3436,
+    "k_frac": [
+     0.0,
+     0.0,
+     0.339286
+    ],
+    "E_eV": 0.114
+   },
    "VB_path_local_maxima_within_kT": [
     {
-     "k_path_1_per_A": 0.0,
-     "E_eV": -0.0066
+     "k_path_1_per_A": 0.2542,
+     "E_eV": -0.0177
     },
     {
-     "k_path_1_per_A": 2.2612,
+     "k_path_1_per_A": 2.4011,
+     "E_eV": 0.0
+    },
+    {
+     "k_path_1_per_A": 4.6233,
      "E_eV": 0.0
     }
    ],
    "CB_path_local_minima_within_kT": [
     {
      "k_path_1_per_A": 0.0,
-     "E_eV": 0.1141
+     "E_eV": 0.1362
     },
     {
-     "k_path_1_per_A": 2.2101,
-     "E_eV": 0.1141
+     "k_path_1_per_A": 2.3436,
+     "E_eV": 0.114
+    },
+    {
+     "k_path_1_per_A": 4.6233,
+     "E_eV": 0.122
     }
    ],
    "transport_1e20_300K": {

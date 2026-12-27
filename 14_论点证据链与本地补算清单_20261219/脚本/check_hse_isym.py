@@ -4,8 +4,8 @@
 
 For every irreducible k-point of the 12x12x2 mesh that lies on the band path (symmetry equivalents included):
   corrected     HSE+SOC, ISYM = 2 SCF eigenvalues              13_…/15_HSE带隙复核/L4-0{b,c}_*/OUTCAR.gz
-  archived      the path used in 图_能带与空穴优势 a, linear interpolation between path points; for Sn2Bi2Te5
-                the path points that coincide with the SCF mesh are skipped, as in the figure
+  archived      the path shown in 图_能带与空穴优势 a until 2026-12-27, linear interpolation between path
+                points; for Sn2Bi2Te5 the path points on the SCF mesh are skipped, as in that figure
   arch_grid     Sn2Bi2Te5 only: those skipped points themselves
   pbe           PBE+SOC dense mesh, the bands AMSET and BoltzTraP2 use (BoltzTraP2 interpolation)
 Energies are relative to the conduction band at Gamma of the same calculation.
@@ -73,7 +73,7 @@ def archived_path(m, ne, grid):
     e = np.load(d / "投影_解析.npz")["E"]
     assert len(q) == len(e)
     skip = np.zeros(len(q), bool)
-    if not opt:                                     # Sn2Bi2Te5: as drop_grid_points() in fig_bands_holes.py
+    if not opt:                                     # Sn2Bi2Te5: as in the old panel a
         for i, x in enumerate(q):
             skip[i] = (np.any(np.all(np.isclose(grid, x, atol=1e-4), axis=1))
                        and not np.allclose(x, 0) and not np.allclose(x, [0, 0, 0.5]))

@@ -1,0 +1,490 @@
+{
+ "Sn2Sb2Te5": {
+  "mesh": [
+   28,
+   28,
+   7
+  ],
+  "n_irreducible": 515,
+  "a_c_A": [
+   4.3545,
+   17.22
+  ],
+  "gap_PBE_SOC_eV": 0.1457,
+  "gap_PBE_SOC_mesh_points_eV": 0.1478,
+  "gap_set_in_AMSET_eV": 0.1352,
+  "scissor_eV": -0.0105,
+  "AMSET_mesh": [
+   87,
+   87,
+   19
+  ],
+  "scissor_on_AMSET_mesh_eV": -0.0112,
+  "scissor_in_amset_log_eV": -0.011,
+  "VBM_k": [
+   -0.351,
+   0.0,
+   0.429
+  ],
+  "CBM_k": [
+   -0.036,
+   0.0,
+   0.286
+  ],
+  "best_mesh_point": {
+   "VB_k": [
+    -0.3571,
+    0.0,
+    0.4286
+   ],
+   "VB_above_VBM_meV": -2.1,
+   "CB_k": [
+    -0.0357,
+    0.0,
+    0.2857
+   ],
+   "CB_above_CBM_meV": 0.0
+  },
+  "path_VB_max": {
+   "k": [
+    -0.159,
+    0.0,
+    0.0
+   ],
+   "above_VBM_meV": -17.7
+  },
+  "path_CB_min": {
+   "k": [
+    0.0,
+    0.0,
+    -0.25
+   ],
+   "above_CBM_meV": 2.1
+  },
+  "Gamma": {
+   "VB_above_VBM_meV": -57.5,
+   "CB_above_CBM_meV": 49.0
+  },
+  "labels": [
+   [
+    "Γ",
+    0.0
+   ],
+   [
+    "M",
+    0.83307
+   ],
+   [
+    "K",
+    1.314044
+   ],
+   [
+    "Γ",
+    2.27599
+   ],
+   [
+    "A",
+    2.458429
+   ],
+   [
+    "L",
+    3.2915
+   ],
+   [
+    "H",
+    3.772473
+   ],
+   [
+    "A|L",
+    4.73442
+   ],
+   [
+    "M|H",
+    4.916859
+   ],
+   [
+    "K",
+    5.099298
+   ]
+  ],
+  "check": {
+   "twice_the_stars_max_diff_on_path_meV": {
+    "VB": 2.2,
+    "CB": 1.4
+   },
+   "fit_minus_DFT_off_mesh_near_edges_meV": {
+    "n": 248,
+    "VB_rms": 1.7,
+    "VB_max": 5.5,
+    "CB_rms": 1.7,
+    "CB_max": 8.4
+   }
+  }
+ },
+ "Sn2Bi2Te5": {
+  "mesh": [
+   28,
+   28,
+   6
+  ],
+  "n_irreducible": 450,
+  "a_c_A": [
+   4.4143,
+   17.353
+  ],
+  "gap_PBE_SOC_eV": 0.0834,
+  "gap_PBE_SOC_mesh_points_eV": 0.0885,
+  "gap_set_in_AMSET_eV": 0.1366,
+  "scissor_eV": 0.0532,
+  "AMSET_mesh": [
+   83,
+   83,
+   19
+  ],
+  "scissor_on_AMSET_mesh_eV": 0.0527,
+  "scissor_in_amset_log_eV": 0.052,
+  "VBM_k": [
+   -0.19,
+   0.0,
+   0.125
+  ],
+  "CBM_k": [
+   -0.03,
+   0.0,
+   0.292
+  ],
+  "best_mesh_point": {
+   "VB_k": [
+    -0.2143,
+    0.0,
+    0.1667
+   ],
+   "VB_above_VBM_meV": -4.1,
+   "CB_k": [
+    -0.0357,
+    0.0,
+    0.3333
+   ],
+   "CB_above_CBM_meV": 0.9
+  },
+  "path_VB_max": {
+   "k": [
+    0.155,
+    0.0,
+    0.0
+   ],
+   "above_VBM_meV": -28.2
+  },
+  "path_CB_min": {
+   "k": [
+    0.0,
+    0.0,
+    0.268
+   ],
+   "above_CBM_meV": 2.4
+  },
+  "Gamma": {
+   "VB_above_VBM_meV": -259.7,
+   "CB_above_CBM_meV": 16.2
+  },
+  "labels": [
+   [
+    "Γ",
+    0.0
+   ],
+   [
+    "M",
+    0.821788
+   ],
+   [
+    "K",
+    1.296248
+   ],
+   [
+    "Γ",
+    2.245167
+   ],
+   [
+    "A",
+    2.426206
+   ],
+   [
+    "L",
+    3.247994
+   ],
+   [
+    "H",
+    3.722454
+   ],
+   [
+    "A|L",
+    4.671373
+   ],
+   [
+    "M|K",
+    4.852413
+   ],
+   [
+    "H",
+    5.033453
+   ]
+  ],
+  "check": {
+   "twice_the_stars_max_diff_on_path_meV": {
+    "VB": 1.4,
+    "CB": 1.1
+   },
+   "fit_minus_DFT_off_mesh_near_edges_meV": {
+    "n": 248,
+    "VB_rms": 2.7,
+    "VB_max": 8.9,
+    "CB_rms": 2.8,
+    "CB_max": 9.7
+   }
+  }
+ },
+ "Pb2Sb2Te5": {
+  "mesh": [
+   28,
+   28,
+   7
+  ],
+  "n_irreducible": 515,
+  "a_c_A": [
+   4.3949,
+   17.4367
+  ],
+  "gap_PBE_SOC_eV": 0.217,
+  "gap_PBE_SOC_mesh_points_eV": 0.2191,
+  "gap_set_in_AMSET_eV": 0.0654,
+  "scissor_eV": -0.1516,
+  "AMSET_mesh": [
+   87,
+   87,
+   19
+  ],
+  "scissor_on_AMSET_mesh_eV": -0.1521,
+  "scissor_in_amset_log_eV": -0.152,
+  "VBM_k": [
+   0.0,
+   0.0,
+   0.179
+  ],
+  "CBM_k": [
+   0.0,
+   0.0,
+   0.179
+  ],
+  "best_mesh_point": {
+   "VB_k": [
+    0.0,
+    0.0,
+    0.1429
+   ],
+   "VB_above_VBM_meV": -0.9,
+   "CB_k": [
+    0.0,
+    0.0,
+    0.1429
+   ],
+   "CB_above_CBM_meV": 1.3
+  },
+  "path_VB_max": {
+   "k": [
+    0.0,
+    0.0,
+    -0.179
+   ],
+   "above_VBM_meV": -0.0
+  },
+  "path_CB_min": {
+   "k": [
+    0.0,
+    0.0,
+    -0.196
+   ],
+   "above_CBM_meV": -0.0
+  },
+  "Gamma": {
+   "VB_above_VBM_meV": -6.3,
+   "CB_above_CBM_meV": 9.0
+  },
+  "labels": [
+   [
+    "Γ",
+    0.0
+   ],
+   [
+    "M",
+    0.825402
+   ],
+   [
+    "K",
+    1.301948
+   ],
+   [
+    "Γ",
+    2.25504
+   ],
+   [
+    "A",
+    2.435211
+   ],
+   [
+    "L",
+    3.260613
+   ],
+   [
+    "H",
+    3.737159
+   ],
+   [
+    "A|L",
+    4.690251
+   ],
+   [
+    "M|H",
+    4.870422
+   ],
+   [
+    "K",
+    5.050593
+   ]
+  ],
+  "check": {
+   "twice_the_stars_max_diff_on_path_meV": {
+    "VB": 1.6,
+    "CB": 1.4
+   },
+   "fit_minus_DFT_off_mesh_near_edges_meV": {
+    "n": 248,
+    "VB_rms": 1.0,
+    "VB_max": 1.9,
+    "CB_rms": 0.9,
+    "CB_max": 1.8
+   }
+  }
+ },
+ "Pb2Bi2Te5": {
+  "mesh": [
+   28,
+   28,
+   6
+  ],
+  "n_irreducible": 450,
+  "a_c_A": [
+   4.4599,
+   17.5654
+  ],
+  "gap_PBE_SOC_eV": 0.1434,
+  "gap_PBE_SOC_mesh_points_eV": 0.1434,
+  "gap_set_in_AMSET_eV": 0.1141,
+  "scissor_eV": -0.0293,
+  "AMSET_mesh": [
+   83,
+   83,
+   19
+  ],
+  "scissor_on_AMSET_mesh_eV": -0.0317,
+  "scissor_in_amset_log_eV": -0.032,
+  "VBM_k": [
+   0.0,
+   0.0,
+   0.5
+  ],
+  "CBM_k": [
+   0.0,
+   0.0,
+   0.333
+  ],
+  "best_mesh_point": {
+   "VB_k": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "VB_above_VBM_meV": -0.0,
+   "CB_k": [
+    0.0,
+    0.0,
+    0.3333
+   ],
+   "CB_above_CBM_meV": -0.0
+  },
+  "path_VB_max": {
+   "k": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "above_VBM_meV": 0.0
+  },
+  "path_CB_min": {
+   "k": [
+    0.0,
+    0.0,
+    0.339
+   ],
+   "above_CBM_meV": -0.1
+  },
+  "Gamma": {
+   "VB_above_VBM_meV": -198.8,
+   "CB_above_CBM_meV": 22.0
+  },
+  "labels": [
+   [
+    "Γ",
+    0.0
+   ],
+   [
+    "M",
+    0.813384
+   ],
+   [
+    "K",
+    1.282992
+   ],
+   [
+    "Γ",
+    2.222207
+   ],
+   [
+    "A",
+    2.401058
+   ],
+   [
+    "L",
+    3.214442
+   ],
+   [
+    "H",
+    3.684049
+   ],
+   [
+    "A|L",
+    4.623265
+   ],
+   [
+    "M|K",
+    4.802115
+   ],
+   [
+    "H",
+    4.980966
+   ]
+  ],
+  "check": {
+   "twice_the_stars_max_diff_on_path_meV": {
+    "VB": 1.4,
+    "CB": 1.1
+   },
+   "fit_minus_DFT_off_mesh_near_edges_meV": {
+    "n": 248,
+    "VB_rms": 0.2,
+    "VB_max": 0.5,
+    "CB_rms": 1.8,
+    "CB_max": 4.9
+   }
+  }
+ }
+}
