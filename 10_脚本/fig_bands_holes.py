@@ -9,8 +9,9 @@ Why holes win (companion to 图_孤对主线 panel f).
 
 Data, all already in the repository (no DFT is run):
   12_能带绘图_20261021/源数据/<m>/{投影_解析.npz, band_klabels.txt, band_summary.json}   HSE06+SOC path bands
-  05_SOC_AMSET补算/<m>/04_AMSET输运/transport.json                                   AMSET, PBE+SOC bands,
-                                                                                    gap set to the HSE+SOC value
+  13_孤对冻结畸变与轨道COHP_20261219/16_AMSET致密网格复核/<m>/dense_if1/transport.json   AMSET 0.5.1 on the dense
+      PBE+SOC bands (28x28x7 for Sb, 28x28x6 for Bi, interpolation factor 1), gap set to the HSE+SOC value.
+      Used since 2026-12-27 (L4-2); before that the 12x12x2 run in 05_SOC_AMSET补算/<m>/04_AMSET输运.
 b plots the means of the diagonal components (as in 14_…/结果/07). The source data also keep an exact split
 of the PF ratio: PF = mean_i(sigma_ii S_ii^2), S_eff = sqrt(PF / mean_i sigma_ii),
 PF_p / PF_n = (S_eff,p / S_eff,n)^2 * (sigma_p / sigma_n).
@@ -36,7 +37,8 @@ OUTDIR = ROOT / "02_图表"
 STEM = "图_能带与空穴优势"
 PANELDIR = OUTDIR / f"{STEM}_分图"
 BANDS = ROOT / "12_能带绘图_20261021/源数据"
-AMSET = ROOT / "05_SOC_AMSET补算"
+AMSET = ROOT / "13_孤对冻结畸变与轨道COHP_20261219/16_AMSET致密网格复核"
+AMSET_RUN = "dense_if1"
 
 MATS = ["Sn2Sb2Te5", "Sn2Bi2Te5", "Pb2Sb2Te5", "Pb2Bi2Te5"]
 KT = 0.0259                     # eV at 300 K
@@ -148,7 +150,7 @@ def valleys(k, e, breaks, sign):
 
 
 def pf_split(m):
-    t = json.loads((AMSET / m / "04_AMSET输运/transport.json").read_text())
+    t = json.loads((AMSET / m / AMSET_RUN / "transport.json").read_text())
     dop = np.array(t["doping"])
     it = t["temperatures"].index(T)
     res = {}
@@ -255,7 +257,7 @@ def panel_b(fig, d):
     x0, y0, w, h = BOX["b"]
     letter(fig, "b", x0 + 0.02, y0 + h - 0.02)
     specs = (("S_avg", "Seebeck coefficient (μV K$^{-1}$)", (0, 150), [0, 50, 100, 150], 1.05),
-             ("mu", "mobility (cm$^2$ V$^{-1}$ s$^{-1}$)", (0, 520), [0, 200, 400], 4.05))
+             ("mu", "mobility (cm$^2$ V$^{-1}$ s$^{-1}$)", (0, 1400), [0, 400, 800, 1200], 4.05))
     for key, xlabel, xlim, ticks, ax_x in specs:
         ax = ax_in(fig, x0 + ax_x, y0 + 0.40, 2.35, 1.12)
         for i, m in enumerate(MATS):
@@ -330,7 +332,8 @@ def main():
             "seebeck_term": round(p["seebeck_term"], 4), "sigma_term": round(p["sigma_term"], 4),
             "pf_ratio": round(p["pf_ratio"], 4)}
     (OUTDIR / f"{STEM}_源数据.json").write_text(json.dumps(
-        {"kT_eV": KT, "energy_window_eV": EWIN, "materials": src}, ensure_ascii=False, indent=1), encoding="utf-8")
+        {"kT_eV": KT, "energy_window_eV": EWIN,
+         "transport_source": f"{AMSET.relative_to(ROOT)}/<m>/{AMSET_RUN}/transport.json", "materials": src}, ensure_ascii=False, indent=1), encoding="utf-8")
     print("wrote", OUTDIR / f"{STEM}.png")
     for m in MATS:
         p = d[m]["pf"]

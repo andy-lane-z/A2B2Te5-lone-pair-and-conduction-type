@@ -17,6 +17,8 @@ Data come from repository files only, through
 13_孤对冻结畸变与轨道COHP_20261219/02_能量与ELF/脚本/analyze_energy_elf.py (both imported).
 c: Pb2Bi2Te5 is read from 13_…/13_Pb2Bi2Te5_LOBSTER统一设置/lobster_03设置 (same INCAR as the other three:
 ISMEAR 0, IVDW 12); its 03 run used ISMEAR -5 without vdW and gave a spiky curve.
+f: AMSET 0.5.1 on the dense PBE+SOC bands, 13_…/16_AMSET致密网格复核/<m>/dense_if1 (since 2026-12-27, L4-2;
+before that the 12x12x2 run in 05_SOC_AMSET补算, which verify_thread_evidence.py still tabulates).
 No DFT is run.
 
     python 10_脚本/fig_lone_pair_thread.py .
@@ -243,8 +245,29 @@ def swap_data():
     return out
 
 
+AMSET = vte.L13 / "16_AMSET致密网格复核"
+AMSET_RUN = "dense_if1"
+
+
+def amset(m):
+    return json.loads((AMSET / m / AMSET_RUN / "transport.json").read_text())
+
+
+def pf_at(m, doping, T=300):
+    """PF = mean of sigma_ii S_ii^2 over the three diagonal components (mW m^-1 K^-2), as in
+    vte.transport and fig_bands_holes.py, and mu_IMP / mu_POP along xx."""
+    t = amset(m)
+    it, dop = t["temperatures"].index(T), np.array(t["doping"])
+    i = int(np.argmin(abs(dop - doping)))
+    assert abs(dop[i] / doping - 1) < 1e-6, (m, dop[i])
+    S = np.diag(np.array(t["seebeck"])[i, it])            # uV/K
+    sg = np.diag(np.array(t["conductivity"])[i, it])      # S/m
+    imp, pop = (np.array(t["mobility"][k])[i, it][0, 0] for k in ("IMP", "POP"))
+    return round(float(np.mean(sg * S ** 2)) * 1e-9, 3), round(float(imp / pop), 1)
+
+
 def mobility_vs_p(m, T=300):
-    t = json.loads((ROOT / f"05_SOC_AMSET补算/{m}/04_AMSET输运/transport.json").read_text())
+    t = amset(m)
     it = t["temperatures"].index(T)
     dop = np.array(t["doping"])
     rows = []
@@ -266,13 +289,13 @@ def collect():
         d["anti_pct"][m] = anti_pct(m, 1.0)
         d["defects"][m] = [{"vertex": r["vertex"], "lowest": r["lowest"], "class": r["class"],
                             "type": r["type"], "log10_p_over_n": r["log10_p_over_n"]} for r in vte.defects(m)]
-        tr = {r["doping_cm3"]: r for r in vte.transport(m)}
-        d["pf"][m] = {"p": tr["+1e+20"]["PF_avg_mW_mK2"], "n": tr["-1e+20"]["PF_avg_mW_mK2"]}
-        d["imp_over_pop"][m] = tr["+1e+20"]["IMP_over_POP_xx"]
+        pf_p, d["imp_over_pop"][m] = pf_at(m, 1e20)
+        d["pf"][m] = {"p": pf_p, "n": pf_at(m, -1e20)[0]}
         d["mu_vs_p"][m] = mobility_vs_p(m)
         d["cohp"][m] = cohp_curves(m)
     d["swap_rel_ELF_t1"] = swap_data()
     d["exp_type"] = exp_types()
+    d["transport_source"] = f"{AMSET.relative_to(ROOT)}/<m>/{AMSET_RUN}/transport.json"
     return d
 
 
@@ -711,10 +734,10 @@ def panel_f(fig, d):
         ax1.plot([n, p], [i, i], color="#C9CDD2", lw=1.6, zorder=1)
         ax1.scatter(n, i, s=24, color=GRAY, zorder=3)
         ax1.scatter(p, i, s=28, color=ORANGE, zorder=3)
-        ax1.text(p + 0.6, i, f"×{p / n:.1f}", va="center", fontsize=6.6, fontweight="bold")
+        ax1.text(p + 1.2, i, f"×{p / n:.1f}", va="center", fontsize=6.6, fontweight="bold")
     rows_axis(ax1)
-    ax1.set_xlim(0, 16)
-    ax1.set_xticks([0, 5, 10, 15])
+    ax1.set_xlim(0, 31)
+    ax1.set_xticks([0, 10, 20, 30])
     ax1.set_xlabel("PF (mW m$^{-1}$ K$^{-2}$)")
     ax1.legend([Line2D([], [], ls="", marker="o", ms=4.6, color=ORANGE),
                 Line2D([], [], ls="", marker="o", ms=4.6, color=GRAY)], ["holes", "electrons"], ncol=1,
@@ -728,10 +751,10 @@ def panel_f(fig, d):
     ax2.set_xlim(1e17, 1.3e20)
     ax2.set_xticks([1e17, 1e18, 1e19, 1e20])
     ax2.set_xticklabels(["10$^{17}$", "10$^{18}$", "10$^{19}$", "10$^{20}$"])
-    ax2.set_ylim(0, 850)
-    ax2.set_yticks([0, 400, 800])
+    ax2.set_ylim(0, 1900)
+    ax2.set_yticks([0, 500, 1000, 1500])
     ax2.set_xlabel("hole concentration (cm$^{-3}$)")
-    ax2.set_ylabel("hole μ (cm$^2$/V s)", labelpad=1)
+    ax2.set_ylabel("hole μ (cm$^2$/V s)", labelpad=3)
     ax2.legend(*mat_handles(), ncol=2, frameon=False, fontsize=6.0, loc="lower left", bbox_to_anchor=(-0.04, 1.0),
                handlelength=1.8, columnspacing=0.6, labelspacing=0.2, handletextpad=0.3, borderaxespad=0.1)
     clean(ax2)
