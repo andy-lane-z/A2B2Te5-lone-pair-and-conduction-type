@@ -1,0 +1,14 @@
+1x1x2 reference: Gamma optical 0.815..4.105 THz, A lowest 0.477 0.477 0.613 0.619 0.619 0.837 THz
+step5_fc/fc2.hdf5                                            PASS | G acoustic max 0.000 THz | G optical max 1.3 % (mode 8) | A low-6 max 1.5 % (mode 3)   [symmetrized: 1.3 % / 1.5 %]
+    A fit lowest 6: 0.474 0.474 0.604 0.614 0.614 0.836 THz
+step5_fc/cutoff_scan/cut3_4p55/fc2.hdf5                      PASS | G acoustic max 0.000 THz | G optical max 2.2 % (mode 8) | A low-6 max 1.0 % (mode 3)   [symmetrized: 2.2 % / 1.0 %]
+    A fit lowest 6: 0.477 0.477 0.607 0.614 0.614 0.836 THz
+step5_fc/cutoff_scan/cut3_5p07/fc2.hdf5                      PASS | G acoustic max 0.000 THz | G optical max 1.3 % (mode 8) | A low-6 max 1.7 % (mode 3)   [symmetrized: 1.3 % / 1.7 %]
+    A fit lowest 6: 0.474 0.474 0.603 0.614 0.614 0.838 THz
+step5_fc/cutoff_scan/cut3_5p67/fc2.hdf5                      PASS | G acoustic max 0.000 THz | G optical max 1.2 % (mode 8) | A low-6 max 1.4 % (mode 3)   [symmetrized: 1.2 % / 1.4 %]
+    A fit lowest 6: 0.473 0.473 0.605 0.614 0.614 0.837 THz
+step5_fc/cutoff_scan/cut3_6p14/fc2.hdf5                      PASS | G acoustic max 0.000 THz | G optical max 1.3 % (mode 8) | A low-6 max 1.5 % (mode 3)   [symmetrized: 1.3 % / 1.5 %]
+    A fit lowest 6: 0.474 0.474 0.604 0.614 0.614 0.836 THz
+step5_fc/cutoff_scan/cut3_6p76/fc2.hdf5                      PASS | G acoustic max 0.000 THz | G optical max 1.6 % (mode 8) | A low-6 max 0.8 % (mode 3)   [symmetrized: 1.6 % / 0.8 %]
+    A fit lowest 6: 0.473 0.473 0.608 0.615 0.615 0.839 THz
+written step5_fc/compare_fd112_4x4x2.json
