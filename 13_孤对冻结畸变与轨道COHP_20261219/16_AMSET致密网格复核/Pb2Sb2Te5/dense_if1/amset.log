@@ -1,0 +1,417 @@
+
+  
+         /$$$$$$  /$$      /$$  /$$$$$$  /$$$$$$$$ /$$$$$$$$
+        /$$__  $$| $$$    /$$$ /$$__  $$| $$_____/|__  $$__/
+       | $$  \ $$| $$$$  /$$$$| $$  \__/| $$         | $$
+       | $$$$$$$$| $$ $$/$$ $$|  $$$$$$ | $$$$$      | $$
+       | $$__  $$| $$  $$$| $$ \____  $$| $$__/      | $$
+       | $$  | $$| $$\  $ | $$ /$$  \ $$| $$         | $$
+       | $$  | $$| $$ \/  | $$|  $$$$$$/| $$$$$$$$   | $$
+       |__/  |__/|__/     |__/ \______/ |________/   |__/
+  
+                                                    v0.5.1
+  
+      Ganose, A. M., Park, J., Faghaninia, A., Woods-Robinson,
+      R., Persson, K. A., Jain, A. Efficient calculation of
+      carrier scattering rates from first principles.
+      Nat. Commun. 12, 2222 (2021)
+  
+  
+  amset starting on 25 Dec 2026 at 22:17
+
+  
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ SETTINGS ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Run parameters:
+    - scattering_type: ['ADP', 'IMP', 'POP']
+    - doping: [-1.000000e+20 -1.000000e+19 -1.000000e+18 -1.000000e+17  1.000000e+17
+  1.000000e+18  1.000000e+19  1.000000e+20  1.466752e+18  1.273197e+19
+  8.427988e+19  6.950987e+19  2.169322e+19]
+    - temperatures: [300]
+    - bandgap: 0.0654
+    - soc: True
+    - zero_weighted_kpoints: prefer
+    - interpolation_factor: 1
+    - wavefunction_coefficients: wavefunction.h5
+    - use_projections: False
+    - unity_overlap: False
+    - free_carrier_screening: False
+    - high_frequency_dielectric: 
+        [[ 91.80   0.00  -0.00]
+         [  0.00  91.80  -0.00]
+         [ -0.00   0.00  55.41]]
+    - static_dielectric: 
+        [[298.39   0.00   0.00]
+         [  0.00 298.18   0.00]
+         [  0.00   0.00 112.47]]
+    - elastic_constant: 
+        [[  81.7   18.5   31.6  -22.1    0.0    0.0]
+         [  18.5   81.7   31.6   22.1    0.0    0.0]
+         [  31.6   31.6   58.8    0.0    0.0    0.0]
+         [ -22.1   22.1    0.0   43.5    0.0    0.0]
+         [   0.0    0.0    0.0    0.0   43.5  -22.1]
+         [   0.0    0.0    0.0    0.0  -22.1   31.6]]
+    - deformation_potential: deformation.h5
+    - defect_charge: 1
+    - compensation_factor: 2
+    - pop_frequency: 2.15
+    - energy_cutoff: 1.5
+    - fd_tol: 0.05
+    - dos_estep: 0.01
+    - symprec: 0.01
+    - nworkers: 48
+    - cache_wavefunction: False
+    - calculate_mobility: True
+    - separate_mobility: True
+    - mobility_rates_only: False
+    - file_format: json
+    - write_input: False
+    - write_mesh: False
+    - print_log: True
+    - write_log: True
+
+  
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~ STRUCTURE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Structure information:
+    - formula: Pb2Sb2Te5
+    - # sites: 9
+    - space group: P3-m1
+
+  Lattice:
+    - a, b, c [angstrom]: 4.39, 4.39, 17.44
+    - a, b, y [deg]: 90, 90, 120
+
+  
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~ BAND STRUCTURE ~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Input band structure information:
+    - # bands: 120
+    - # k-points: 5488
+    - Fermi level: 6.312 eV
+    - spin polarized: False
+    - metallic: False
+
+  Band gap:
+    - direct band gap: 0.219 eV
+    - direct k-point: [0.00, 0.00, 0.14]
+
+  Valence band maximum:
+    - energy: 6.271 eV
+    - k-point: [0.00, 0.00, 0.14]
+    - band indices: 67, 68
+
+  Conduction band minimum:
+    - energy: 6.490 eV
+    - k-point: [0.00, 0.00, 0.14]
+    - band indices: 69, 70
+
+  
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~ INTERPOLATION ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Getting band interpolation coefficients
+    - time: 132.3916 s
+
+  Interpolation parameters:
+    - k-point mesh: 87x87x19
+    - energy cutoff: 1.5 eV
+
+  Interpolating spin-up bands 53-82
+    - time: 0.8028 s
+
+  bandgap set to 0.065 eV, applying scissor of -0.152 eV
+
+  Generating tetrahedron mesh vertices
+    - time: 0.8213 s
+
+  Initializing tetrahedron band structure
+    - time: 35.8863 s
+
+  Initializing momentum relaxation time factor calculator
+
+  Initializing wavefunction overlap calculator
+
+  
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ DOS ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  DOS parameters:
+    - emin: 2.90 eV
+    - emax: 10.08 eV
+    - dos weight: 1
+    - n points: 717
+
+  Generating tetrahedral DOS:
+    - time: 147.2063 s
+
+  Intrinsic DOS Fermi level: 6.3808 eV
+
+  DOS contains 15.999 electrons
+
+  Calculated Fermi levels:
+
+    conc [cm-3]    temp [K]    E_fermi [eV]
+  -------------  ----------  --------------
+      -1.00e+20       300.0          6.5562
+      -1.00e+19       300.0          6.4405
+      -1.00e+18       300.0          6.4075
+      -1.00e+17       300.0          6.4037
+       1.00e+17       300.0          6.4029
+       1.00e+18       300.0          6.3993
+       1.00e+19       300.0          6.3710
+       1.00e+20       300.0          6.2926
+       1.47e+18       300.0          6.3974
+       1.27e+19       300.0          6.3650
+       8.43e+19       300.0          6.3007
+       6.95e+19       300.0          6.3091
+       2.17e+19       300.0          6.3502
+
+  Calculated Fermi-Dirac cut-offs:
+    - min: 6.051 eV
+    - max: 6.800 eV
+
+  
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~ SCATTERING ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Scattering mechanisms to be calculated: ADP, IMP, POP
+
+  Initializing deformation potential interpolator
+
+  Inverse screening length (b) and impurity concentration (N_i):
+
+    conc [cm-3]    temp [K]    b2 [a^-2]    N_i [cm-3]
+  -------------  ----------  -----------  ------------
+      -1.00e+20       300.0     3.02e-04      2.00e+20
+      -1.00e+19       300.0     7.14e-05      2.00e+19
+      -1.00e+18       300.0     5.17e-05      2.00e+18
+      -1.00e+17       300.0     5.22e-05      2.00e+17
+       1.00e+17       300.0     5.24e-05      2.00e+17
+       1.00e+18       300.0     5.37e-05      2.00e+18
+       1.00e+19       300.0     9.15e-05      2.00e+19
+       1.00e+20       300.0     4.40e-04      2.00e+20
+       1.47e+18       300.0     5.46e-05      2.93e+18
+       1.27e+19       300.0     1.07e-04      2.55e+19
+       8.43e+19       300.0     3.97e-04      1.69e+20
+       6.95e+19       300.0     3.53e-04      1.39e+20
+       2.17e+19       300.0     1.56e-04      4.34e+19
+
+  Initializing POP scattering
+    - average N_po: 2.4360
+    - w_po: 13.51 2pi THz
+    - hbar.omega: 0.0089 eV
+
+  Forking 48 processes to calculate scattering
+    - time: 17.7795 s
+
+  Scattering information:
+    - # ir k-points: 71906
+
+  Calculating rates for spin-up band 1
+    - # k-points within Fermi-Dirac cut-offs: 0
+    - time: 0.0712 s
+
+  Calculating rates for spin-up band 2
+    - # k-points within Fermi-Dirac cut-offs: 0
+    - time: 0.0749 s
+
+  Calculating rates for spin-up band 3
+    - # k-points within Fermi-Dirac cut-offs: 0
+    - time: 0.0717 s
+
+  Calculating rates for spin-up band 4
+    - # k-points within Fermi-Dirac cut-offs: 0
+    - time: 0.0709 s
+
+  Calculating rates for spin-up band 5
+    - # k-points within Fermi-Dirac cut-offs: 0
+    - time: 0.0520 s
+
+  Calculating rates for spin-up band 6
+    - # k-points within Fermi-Dirac cut-offs: 0
+    - time: 0.0613 s
+
+  Calculating rates for spin-up band 7
+    - # k-points within Fermi-Dirac cut-offs: 0
+    - time: 0.0800 s
+
+  Calculating rates for spin-up band 8
+    - # k-points within Fermi-Dirac cut-offs: 0
+    - time: 0.0729 s
+
+  Calculating rates for spin-up band 9
+    - # k-points within Fermi-Dirac cut-offs: 0
+    - time: 0.0769 s
+
+  Calculating rates for spin-up band 10
+    - # k-points within Fermi-Dirac cut-offs: 0
+    - time: 0.0727 s
+
+  Calculating rates for spin-up band 11
+    - # k-points within Fermi-Dirac cut-offs: 0
+    - time: 0.0728 s
+
+  Calculating rates for spin-up band 12
+    - # k-points within Fermi-Dirac cut-offs: 0
+    - time: 0.0711 s
+
+  Calculating rates for spin-up band 13
+    - # k-points within Fermi-Dirac cut-offs: 708
+    - time: 279.8624 s
+
+  Calculating rates for spin-up band 14
+    - # k-points within Fermi-Dirac cut-offs: 708
+    - time: 254.7366 s
+
+  Calculating rates for spin-up band 15
+    - # k-points within Fermi-Dirac cut-offs: 43983
+    - time: 11321.4413 s
+
+  Calculating rates for spin-up band 16
+    - # k-points within Fermi-Dirac cut-offs: 43983
+    - time: 11274.7874 s
+
+  Calculating rates for spin-up band 17
+    - # k-points within Fermi-Dirac cut-offs: 33265
+    - time: 7937.4557 s
+
+  Calculating rates for spin-up band 18
+    - # k-points within Fermi-Dirac cut-offs: 33265
+    - time: 7807.0160 s
+
+  Calculating rates for spin-up band 19
+    - # k-points within Fermi-Dirac cut-offs: 2620
+    - time: 733.3166 s
+
+  Calculating rates for spin-up band 20
+    - # k-points within Fermi-Dirac cut-offs: 2620
+    - time: 744.9538 s
+
+  Calculating rates for spin-up band 21
+    - # k-points within Fermi-Dirac cut-offs: 0
+    - time: 0.0582 s
+
+  Calculating rates for spin-up band 22
+    - # k-points within Fermi-Dirac cut-offs: 0
+    - time: 0.0562 s
+
+  Calculating rates for spin-up band 23
+    - # k-points within Fermi-Dirac cut-offs: 0
+    - time: 0.0618 s
+
+  Calculating rates for spin-up band 24
+    - # k-points within Fermi-Dirac cut-offs: 0
+    - time: 0.0588 s
+
+  Calculating rates for spin-up band 25
+    - # k-points within Fermi-Dirac cut-offs: 0
+    - time: 0.0608 s
+
+  Calculating rates for spin-up band 26
+    - # k-points within Fermi-Dirac cut-offs: 0
+    - time: 0.0599 s
+
+  Calculating rates for spin-up band 27
+    - # k-points within Fermi-Dirac cut-offs: 0
+    - time: 0.0610 s
+
+  Calculating rates for spin-up band 28
+    - # k-points within Fermi-Dirac cut-offs: 0
+    - time: 0.0590 s
+
+  Calculating rates for spin-up band 29
+    - # k-points within Fermi-Dirac cut-offs: 0
+    - time: 0.0612 s
+
+  Calculating rates for spin-up band 30
+    - # k-points within Fermi-Dirac cut-offs: 0
+    - time: 0.0634 s
+
+  Interpolating missing scattering rates
+    - time: 1.3915 s
+
+  Filling scattering rates [s⁻¹] outside FD cutoffs with:
+
+    conc [cm-3]    temp [K]       ADP       IMP       POP
+  -------------  ----------  --------  --------  --------
+      -1.00e+20       300.0  5.43e+12  1.87e+12  1.36e+13
+      -1.00e+19       300.0  5.43e+12  4.27e+11  1.36e+13
+      -1.00e+18       300.0  5.43e+12  5.02e+10  1.36e+13
+      -1.00e+17       300.0  5.43e+12  4.99e+09  1.36e+13
+       1.00e+17       300.0  5.43e+12  4.98e+09  1.36e+13
+       1.00e+18       300.0  5.43e+12  4.93e+10  1.36e+13
+       1.00e+19       300.0  5.43e+12  3.75e+11  1.36e+13
+       1.00e+20       300.0  5.43e+12  1.45e+12  1.36e+13
+       1.47e+18       300.0  5.43e+12  7.17e+10  1.36e+13
+       1.27e+19       300.0  5.43e+12  4.40e+11  1.36e+13
+       8.43e+19       300.0  5.43e+12  1.32e+12  1.36e+13
+       6.95e+19       300.0  5.43e+12  1.18e+12  1.36e+13
+       2.17e+19       300.0  5.43e+12  6.07e+11  1.36e+13
+
+  
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~ TRANSPORT ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Calculating conductivity, Seebeck, and electronic thermal 
+  conductivity
+    - time: 80.2753 s
+
+  Calculating overall mobility
+    - time: 52.8515 s
+
+  Calculating individual scattering rate mobilities
+    - time: 157.1378 s
+
+  
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ RESULTS ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Average conductivity (σ), Seebeck (S) and mobility (μ) results:
+
+    conc [cm-3]    temp [K]    σ [S/m]    S [µV/K]    μ [cm2/Vs]
+  -------------  ----------  ---------  ----------  ------------
+      -1.00e+20       300.0   8.76e+05   -1.05e+02         546.8
+      -1.00e+19       300.0   1.41e+05   -1.42e+02         746.6
+      -1.00e+18       300.0   9.44e+04    5.23e+01         837.7
+      -1.00e+17       300.0   9.54e+04    8.39e+01         848.8
+       1.00e+17       300.0   9.56e+04    9.09e+01         895.6
+       1.00e+18       300.0   9.69e+04    1.21e+02         888.7
+       1.00e+19       300.0   1.63e+05    2.39e+02         839.5
+       1.00e+20       300.0   1.07e+06    1.21e+02         665.2
+       1.47e+18       300.0   9.81e+04    1.35e+02         885.2
+       1.27e+19       300.0   1.92e+05    2.39e+02         829.6
+       8.43e+19       300.0   9.30e+05    1.32e+02         687.5
+       6.95e+19       300.0   7.93e+05    1.46e+02         710.0
+       2.17e+19       300.0   2.92e+05    2.22e+02         803.3
+
+  Mobility breakdown by scattering mechanism, in cm2/Vs:
+
+    conc [cm-3]    temp [K]       ADP       IMP       POP
+  -------------  ----------  --------  --------  --------
+      -1.00e+20       300.0  7.35e+03  6.15e+03  7.40e+02
+      -1.00e+19       300.0  2.16e+04  2.10e+04  8.44e+02
+      -1.00e+18       300.0  2.68e+04  1.84e+05  8.92e+02
+      -1.00e+17       300.0  2.73e+04  1.79e+06  8.96e+02
+       1.00e+17       300.0  7.62e+03  2.57e+06  1.13e+03
+       1.00e+18       300.0  7.59e+03  2.54e+05  1.13e+03
+       1.00e+19       300.0  7.21e+03  3.31e+04  1.12e+03
+       1.00e+20       300.0  4.58e+03  8.98e+03  9.85e+02
+       1.47e+18       300.0  7.57e+03  1.75e+05  1.13e+03
+       1.27e+19       300.0  7.08e+03  2.83e+04  1.11e+03
+       8.43e+19       300.0  4.89e+03  9.89e+03  1.01e+03
+       6.95e+19       300.0  5.22e+03  1.10e+04  1.03e+03
+       2.17e+19       300.0  6.70e+03  2.07e+04  1.10e+03
+
+  Results written to:
+  /public/home/wangchao/work/A2B2Te5_lone_pair/16_AMSET致密网格复核/Pb2Sb2T
+  e5/R_dense_if1/transport_87x87x19.json
+
+  
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ END ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Timing and memory usage:
+    - interpolation time: 235.7859 s
+    - dos time: 153.5755 s
+    - scattering time: 40376.8820 s
+    - transport time: 290.2657 s
+    - writing time: 0.0051 s
+    - total time: 41063.2139 s
+    - max memory: 49955.7 MB
+
+  amset exiting on 26 Dec 2026 at 09:42

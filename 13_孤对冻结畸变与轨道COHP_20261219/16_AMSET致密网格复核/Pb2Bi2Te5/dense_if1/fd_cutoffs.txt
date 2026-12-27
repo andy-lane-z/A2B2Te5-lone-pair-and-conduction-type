@@ -1,0 +1,4 @@
+  Calculated Fermi-Dirac cut-offs:
+    - min: 5.660 eV
+    - max: 6.467 eV
+
