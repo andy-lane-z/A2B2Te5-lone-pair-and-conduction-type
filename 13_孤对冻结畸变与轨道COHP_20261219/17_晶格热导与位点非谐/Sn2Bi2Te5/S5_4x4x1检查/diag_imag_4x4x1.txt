@@ -1,0 +1,55 @@
+   cut3_4p55 raw      mesh min -0.543 THz at q=[0.0, 0.0, 0.5] br 1 | modes<-0.1: 117 (0.13 %), reach 0.39 of G-M | commensurate min -0.000 at [0.0, 0.0, 0.0] | path min -0.543 on A-L | Gamma [-0.0, -0.0, 0.0]
+                      lowest mode weights: Bi2(z=0.6714) 0.138, Bi1(z=0.3286) 0.138, Te6(z=0.7883) 0.126, Te5(z=0.2117) 0.126
+   cut3_4p55 raw+nac  mesh min -0.352 THz at q=[0.0, 0.0, 0.5] br 1 | modes<-0.1: 40 (0.04 %), reach 0.276 of G-M | commensurate min -0.000 at [0.0, 0.0, 0.0] | path min -0.352 on A-L | Gamma [-0.0, -0.0, 0.0]
+                      lowest mode weights: Bi1(z=0.3286) 0.17, Bi2(z=0.6714) 0.17, Sn8(z=0.1067) 0.135, Sn9(z=0.8933) 0.135
+   cut3_4p55 sym      mesh min -0.543 THz at q=[0.0, 0.0, 0.5] br 1 | modes<-0.1: 117 (0.13 %), reach 0.39 of G-M | commensurate min -0.000 at [0.0, 0.0, 0.0] | path min -0.543 on A-L | Gamma [-0.0, -0.0, 0.0]
+                      lowest mode weights: Bi1(z=0.3286) 0.138, Bi2(z=0.6714) 0.138, Te6(z=0.7883) 0.126, Te5(z=0.2117) 0.126
+   cut3_4p55 sym+nac  mesh min -0.352 THz at q=[0.0, 0.0, 0.5] br 1 | modes<-0.1: 40 (0.04 %), reach 0.276 of G-M | commensurate min -0.000 at [0.0, 0.0, 0.0] | path min -0.352 on A-L | Gamma [-0.0, 0.0, 0.0]
+                      lowest mode weights: Bi2(z=0.6714) 0.17, Bi1(z=0.3286) 0.17, Sn9(z=0.8933) 0.135, Sn8(z=0.1067) 0.135
+   cut3_4p55 ASR drift 4.41e-15 eV/A^2
+   cut3_5p07 raw      mesh min -0.543 THz at q=[0.0, 0.0, 0.5] br 1 | modes<-0.1: 117 (0.13 %), reach 0.39 of G-M | commensurate min -0.000 at [0.0, 0.0, 0.0] | path min -0.543 on A-L | Gamma [-0.0, 0.0, 0.0]
+                      lowest mode weights: Bi2(z=0.6714) 0.138, Bi1(z=0.3286) 0.138, Te6(z=0.7883) 0.126, Te5(z=0.2117) 0.126
+   cut3_5p07 raw+nac  mesh min -0.357 THz at q=[0.0, 0.0, 0.5] br 1 | modes<-0.1: 40 (0.04 %), reach 0.276 of G-M | commensurate min -0.000 at [0.0, 0.0, 0.0] | path min -0.357 on A-L | Gamma [-0.0, -0.0, 0.0]
+                      lowest mode weights: Bi1(z=0.3286) 0.17, Bi2(z=0.6714) 0.17, Sn8(z=0.1067) 0.135, Sn9(z=0.8933) 0.135
+   cut3_5p07 sym      mesh min -0.543 THz at q=[0.0, 0.0, 0.5] br 1 | modes<-0.1: 117 (0.13 %), reach 0.39 of G-M | commensurate min -0.000 at [0.0, 0.0, 0.0] | path min -0.543 on A-L | Gamma [-0.0, -0.0, 0.0]
+                      lowest mode weights: Bi1(z=0.3286) 0.138, Bi2(z=0.6714) 0.138, Te5(z=0.2117) 0.126, Te6(z=0.7883) 0.126
+   cut3_5p07 sym+nac  mesh min -0.357 THz at q=[0.0, 0.0, 0.5] br 1 | modes<-0.1: 40 (0.04 %), reach 0.276 of G-M | commensurate min -0.000 at [0.0, 0.0, 0.0] | path min -0.357 on A-L | Gamma [-0.0, -0.0, -0.0]
+                      lowest mode weights: Bi1(z=0.3286) 0.17, Bi2(z=0.6714) 0.17, Sn8(z=0.1067) 0.135, Sn9(z=0.8933) 0.135
+   cut3_5p07 ASR drift 4.98e-15 eV/A^2, max |fc - first fc| 1.89e-03
+   cut3_5p67 raw      mesh min -0.548 THz at q=[0.0, 0.0, 0.5] br 1 | modes<-0.1: 117 (0.13 %), reach 0.39 of G-M | commensurate min +0.000 at [0.0, 0.0, 0.0] | path min -0.548 on A-L | Gamma [0.0, 0.0, 0.0]
+                      lowest mode weights: Bi1(z=0.3286) 0.138, Bi2(z=0.6714) 0.138, Te5(z=0.2117) 0.126, Te6(z=0.7883) 0.126
+   cut3_5p67 raw+nac  mesh min -0.355 THz at q=[0.0, 0.0, 0.5] br 1 | modes<-0.1: 40 (0.04 %), reach 0.276 of G-M | commensurate min -0.000 at [0.0, 0.0, 0.0] | path min -0.355 on A-L | Gamma [-0.0, -0.0, -0.0]
+                      lowest mode weights: Bi1(z=0.3286) 0.17, Bi2(z=0.6714) 0.17, Sn8(z=0.1067) 0.135, Sn9(z=0.8933) 0.135
+   cut3_5p67 sym      mesh min -0.548 THz at q=[0.0, 0.0, 0.5] br 1 | modes<-0.1: 117 (0.13 %), reach 0.39 of G-M | commensurate min -0.000 at [0.0, 0.0, 0.0] | path min -0.548 on A-L | Gamma [-0.0, -0.0, 0.0]
+                      lowest mode weights: Bi1(z=0.3286) 0.138, Bi2(z=0.6714) 0.138, Te5(z=0.2117) 0.126, Te6(z=0.7883) 0.126
+   cut3_5p67 sym+nac  mesh min -0.355 THz at q=[0.0, 0.0, 0.5] br 1 | modes<-0.1: 40 (0.04 %), reach 0.276 of G-M | commensurate min +0.000 at [0.0, 0.0, 0.0] | path min -0.355 on A-L | Gamma [0.0, 0.0, 0.0]
+                      lowest mode weights: Bi2(z=0.6714) 0.17, Bi1(z=0.3286) 0.17, Sn8(z=0.1067) 0.135, Sn9(z=0.8933) 0.135
+   cut3_5p67 ASR drift 9.69e-15 eV/A^2, max |fc - first fc| 1.91e-03
+   cut3_6p14 raw      mesh min -0.549 THz at q=[0.0, 0.0, 0.5] br 1 | modes<-0.1: 117 (0.13 %), reach 0.39 of G-M | commensurate min -0.000 at [0.0, 0.0, 0.0] | path min -0.549 on A-L | Gamma [-0.0, -0.0, 0.0]
+                      lowest mode weights: Bi1(z=0.3286) 0.138, Bi2(z=0.6714) 0.138, Te6(z=0.7883) 0.126, Te5(z=0.2117) 0.126
+   cut3_6p14 raw+nac  mesh min -0.355 THz at q=[0.0, 0.0, 0.5] br 1 | modes<-0.1: 40 (0.04 %), reach 0.276 of G-M | commensurate min -0.000 at [0.0, 0.0, 0.0] | path min -0.355 on A-L | Gamma [-0.0, -0.0, 0.0]
+                      lowest mode weights: Bi2(z=0.6714) 0.17, Bi1(z=0.3286) 0.17, Sn8(z=0.1067) 0.135, Sn9(z=0.8933) 0.135
+   cut3_6p14 sym      mesh min -0.549 THz at q=[0.0, 0.0, 0.5] br 1 | modes<-0.1: 117 (0.13 %), reach 0.39 of G-M | commensurate min +0.000 at [0.0, 0.0, 0.0] | path min -0.549 on A-L | Gamma [0.0, 0.0, 0.0]
+                      lowest mode weights: Bi2(z=0.6714) 0.138, Bi1(z=0.3286) 0.138, Te6(z=0.7883) 0.126, Te5(z=0.2117) 0.126
+   cut3_6p14 sym+nac  mesh min -0.355 THz at q=[0.0, 0.0, 0.5] br 1 | modes<-0.1: 40 (0.04 %), reach 0.276 of G-M | commensurate min -0.000 at [0.0, 0.0, 0.0] | path min -0.355 on A-L | Gamma [-0.0, -0.0, 0.0]
+                      lowest mode weights: Bi1(z=0.3286) 0.17, Bi2(z=0.6714) 0.17, Sn9(z=0.8933) 0.135, Sn8(z=0.1067) 0.135
+   cut3_6p14 ASR drift 6.11e-15 eV/A^2, max |fc - first fc| 1.95e-03
+   cut3_6p76 raw      mesh min -0.546 THz at q=[0.0, 0.0, 0.5] br 1 | modes<-0.1: 117 (0.13 %), reach 0.39 of G-M | commensurate min -0.000 at [0.0, 0.0, 0.0] | path min -0.546 on A-L | Gamma [-0.0, -0.0, -0.0]
+                      lowest mode weights: Bi1(z=0.3286) 0.138, Bi2(z=0.6714) 0.138, Te5(z=0.2117) 0.127, Te6(z=0.7883) 0.127
+   cut3_6p76 raw+nac  mesh min -0.349 THz at q=[0.0, 0.0, 0.5] br 1 | modes<-0.1: 34 (0.04 %), reach 0.276 of G-M | commensurate min +0.000 at [0.0, 0.0, 0.0] | path min -0.349 on A-L | Gamma [0.0, 0.0, 0.0]
+                      lowest mode weights: Bi1(z=0.3286) 0.17, Bi2(z=0.6714) 0.17, Sn8(z=0.1067) 0.134, Sn9(z=0.8933) 0.134
+   cut3_6p76 sym      mesh min -0.546 THz at q=[0.0, 0.0, 0.5] br 1 | modes<-0.1: 117 (0.13 %), reach 0.39 of G-M | commensurate min -0.000 at [0.0, 0.0, 0.0] | path min -0.546 on A-L | Gamma [-0.0, -0.0, -0.0]
+                      lowest mode weights: Bi2(z=0.6714) 0.138, Bi1(z=0.3286) 0.138, Te6(z=0.7883) 0.127, Te5(z=0.2117) 0.127
+   cut3_6p76 sym+nac  mesh min -0.349 THz at q=[0.0, 0.0, 0.5] br 1 | modes<-0.1: 34 (0.04 %), reach 0.276 of G-M | commensurate min -0.000 at [0.0, 0.0, 0.0] | path min -0.349 on A-L | Gamma [-0.0, 0.0, 0.0]
+                      lowest mode weights: Bi2(z=0.6714) 0.17, Bi1(z=0.3286) 0.17, Sn8(z=0.1067) 0.134, Sn9(z=0.8933) 0.134
+   cut3_6p76 ASR drift 5.12e-15 eV/A^2, max |fc - first fc| 4.88e-03
+    step5_fc raw      mesh min -0.549 THz at q=[0.0, 0.0, 0.5] br 1 | modes<-0.1: 117 (0.13 %), reach 0.39 of G-M | commensurate min -0.000 at [0.0, 0.0, 0.0] | path min -0.549 on A-L | Gamma [-0.0, -0.0, 0.0]
+                      lowest mode weights: Bi1(z=0.3286) 0.138, Bi2(z=0.6714) 0.138, Te6(z=0.7883) 0.126, Te5(z=0.2117) 0.126
+    step5_fc raw+nac  mesh min -0.355 THz at q=[0.0, 0.0, 0.5] br 1 | modes<-0.1: 40 (0.04 %), reach 0.276 of G-M | commensurate min -0.000 at [0.0, 0.0, 0.0] | path min -0.355 on A-L | Gamma [-0.0, -0.0, 0.0]
+                      lowest mode weights: Bi2(z=0.6714) 0.17, Bi1(z=0.3286) 0.17, Sn8(z=0.1067) 0.135, Sn9(z=0.8933) 0.135
+    step5_fc sym      mesh min -0.549 THz at q=[0.0, 0.0, 0.5] br 1 | modes<-0.1: 117 (0.13 %), reach 0.39 of G-M | commensurate min +0.000 at [0.0, 0.0, 0.0] | path min -0.549 on A-L | Gamma [0.0, 0.0, 0.0]
+                      lowest mode weights: Bi2(z=0.6714) 0.138, Bi1(z=0.3286) 0.138, Te6(z=0.7883) 0.126, Te5(z=0.2117) 0.126
+    step5_fc sym+nac  mesh min -0.355 THz at q=[0.0, 0.0, 0.5] br 1 | modes<-0.1: 40 (0.04 %), reach 0.276 of G-M | commensurate min -0.000 at [0.0, 0.0, 0.0] | path min -0.355 on A-L | Gamma [-0.0, -0.0, 0.0]
+                      lowest mode weights: Bi1(z=0.3286) 0.17, Bi2(z=0.6714) 0.17, Sn9(z=0.8933) 0.135, Sn8(z=0.1067) 0.135
+    step5_fc ASR drift 6.11e-15 eV/A^2, max |fc - first fc| 1.95e-03
+wrote step5_fc/diag_imag_4x4x1.json
