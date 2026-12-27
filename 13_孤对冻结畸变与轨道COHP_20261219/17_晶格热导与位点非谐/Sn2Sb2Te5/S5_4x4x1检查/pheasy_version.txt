@@ -1,0 +1,4 @@
+0.0.2 /home/wangchaoyue852/miniconda3/envs/mace-gpu/lib/python3.11/site-packages
+{"dir_info": {"editable": true}, "url": "file:///home/wangchaoyue852/software/pheasy-gpu-gh"}
+git=50a39a38dc3f5c711a699ba39258598ee298cf96
+status=
