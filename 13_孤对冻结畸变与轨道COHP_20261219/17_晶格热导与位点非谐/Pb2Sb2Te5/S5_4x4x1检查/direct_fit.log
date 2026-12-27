@@ -1,0 +1,1097 @@
+[..] dataset source: ../step4_disp (vasprun)
+[OK] NAC: BORN written from NAC_vasprun.xml (eps_inf diag [49.295, 49.295, 46.58], |sum Z*| 0.000 e)
+[OK] equilibrium residual subtracted from disp-00000/vasprun.xml (max|F_eq| = 0.0071 eV/A)
+[OK] dataset normalised: 24 frames x 144 atoms, RMS displacement 0.0171 A
+[DONE] prep
+[..] FIT_ENGINE=pheasy
+[OK] 数据集超胞 4 4 1 保有 P-3m1 (164) 的全部 12 个点群操作
+[..] fc3.hdf5 stays full: auto: ShengBTE export requested
+[..] PHEASY_RASR=auto -> none (DIM=3d)
+[2026-12-28 05:43:59,462] Start Pheasy.
+ _______           _______  _______  _______          
+(  ____ )|\     /|(  ____ \(  ___  )(  ____ \|\     /|
+| (    )|| )   ( || (    \/| (   ) || (    \/( \   / )
+| (____)|| (___) || (__    | (___) || (_____  \ (_) / 
+|  _____)|  ___  ||  __)   |  ___  |(_____  )  \   /  
+| (      | (   ) || (      | (   ) |      ) |   ) (   
+| )      | )   ( || (____/\| )   ( |/\____) |   | |   
+|/       |/     \|(_______/|/     \|\_______)   \_/  0.0.2
+[2026-12-28 05:43:59,471] System: Pb2Sb2Te5
+[2026-12-28 05:43:59,471] Space group: P-3m1 (164), 12 symmetry operations found.
+[2026-12-28 05:43:59,474] Symmetry probe at symprec 0.001: P-3m1 (164), 12 symmetry operations.
+[2026-12-28 05:43:59,474] Creating 4 x 4 x 1 supercell (144 atoms).
+[2026-12-28 05:43:59,773] Starting to generate cluster space up to 3-order.
+[2026-12-28 05:43:59,773] Cutoff distance (A) for 2-order IFCs: inf
+[2026-12-28 05:44:00,282] Cutoff distance (A) for 3-order IFCs: 6.00
+[2026-12-28 05:44:00,727] Summary of cluster space:
+[2026-12-28 05:44:00,727] - HARM    | cluster number: 120 | IFC number: 1080
+[2026-12-28 05:44:00,727] - ANHARM3 | cluster number: 101 | IFC number: 2727
+[2026-12-28 05:44:01,451] Cluster space generation finished, time cost: 0:00:01.678566.
+[2026-12-28 05:44:01,455] Finalize Pheasy, total time cost: 0:00:01.997663.
+[OK] SPOSCAR.dataset matches the dataset source SPOSCAR (order + mod-lattice coordinates)
+[..] 三阶截断扫描：候选 [4.55, 5.07, 5.67, 6.14, 6.76]，bootstrap=0
+[2026-12-28 05:44:03,835] Start Pheasy.
+/^^^^^^^  /^^     /^^/^^^^^^^^      /^         /^^ ^^  /^^      /^^
+/^^    /^^/^^     /^^/^^           /^ ^^     /^^    /^^ /^^    /^^ 
+/^^    /^^/^^     /^^/^^          /^  /^^     /^^        /^^ /^^   
+/^^^^^^^  /^^^^^^ /^^/^^^^^^     /^^   /^^      /^^        /^^     
+/^^       /^^     /^^/^^        /^^^^^^ /^^        /^^     /^^     
+/^^       /^^     /^^/^^       /^^       /^^ /^^    /^^    /^^     
+/^^       /^^     /^^/^^^^^^^^/^^         /^^  /^^ ^^      /^^  0.0.2
+[2026-12-28 05:44:03,843] System: Pb2Sb2Te5
+[2026-12-28 05:44:03,843] Space group: P-3m1 (164), 12 symmetry operations found.
+[2026-12-28 05:44:03,846] Symmetry probe at symprec 0.001: P-3m1 (164), 12 symmetry operations.
+[2026-12-28 05:44:03,846] Creating 4 x 4 x 1 supercell (144 atoms).
+[2026-12-28 05:44:03,861] Starting to generate cluster space up to 3-order.
+[2026-12-28 05:44:03,862] Cutoff distance (A) for 2-order IFCs: inf
+[2026-12-28 05:44:04,391] Cutoff distance (A) for 3-order IFCs: 4.55
+[2026-12-28 05:44:04,557] Summary of cluster space:
+[2026-12-28 05:44:04,558] - HARM    | cluster number: 120 | IFC number: 1080
+[2026-12-28 05:44:04,558] - ANHARM3 | cluster number: 42  | IFC number: 1134
+[2026-12-28 05:44:05,117] Cluster space generation finished, time cost: 0:00:01.256025.
+[2026-12-28 05:44:05,122] Finalize Pheasy, total time cost: 0:00:01.289413.
+[2026-12-28 05:44:07,205] Start Pheasy.
+ _____  _    _ ______           _______     __
+|  __ \| |  | |  ____|   /\    / ____\ \   / /
+| |__) | |__| | |__     /  \  | (___  \ \_/ / 
+|  ___/|  __  |  __|   / /\ \  \___ \  \   /  
+| |    | |  | | |____ / ____ \ ____) |  | |   
+|_|    |_|  |_|______/_/    \_\_____/   |_|   
+                                            0.0.2
+[2026-12-28 05:44:07,212] System: Pb2Sb2Te5
+[2026-12-28 05:44:07,212] Space group: P-3m1 (164), 12 symmetry operations found.
+[2026-12-28 05:44:07,215] Symmetry probe at symprec 0.001: P-3m1 (164), 12 symmetry operations.
+[2026-12-28 05:44:07,215] Creating 4 x 4 x 1 supercell (144 atoms).
+[2026-12-28 05:44:07,229] Reading and generating cluster space from file, up to 3-order.
+[2026-12-28 05:44:07,612] Cutoff distance (A) for 2-order IFCs: inf
+[2026-12-28 05:44:07,612] Cutoff distance (A) for 3-order IFCs: 4.55
+[2026-12-28 05:44:07,612] Summary of cluster space:
+[2026-12-28 05:44:07,613] - HARM    | cluster number: 120 | IFC number: 1080
+[2026-12-28 05:44:07,613] - ANHARM3 | cluster number: 42  | IFC number: 1134
+[2026-12-28 05:44:07,613] Starting to construct symmetry constraints and null space.
+[2026-12-28 05:44:07,613] Symmmetry constraints are imposed in Cartesian coordinate.
+[2026-12-28 05:44:07,613] Symmetry constraints on 2-order IFCs:
+[2026-12-28 05:44:07,613] - Imposing space group and permuation symmetry.
+[2026-12-28 05:44:08,029] - Imposing translational invariance.
+[2026-12-28 05:44:08,786] - Calculating null space.
+[ASR] sparse mode ON, ns_mat: csc_matrix shape=(1080, 578), nnz=902, mem~0.0MB (thr=1e-10, col_blk=5000)
+[ASR] elimination mode (n_free=578, 45 constraint rows)
+[ASR]   cons 1/5: n_free=576, nnz=977, t=0.0s
+[ASR]   cons 5/5: n_free=568, nnz=1436, t=0.0s
+[ASR] done: n_free=568, eliminated=10, skipped=35, max|C@ns|=1.11e-15
+[2026-12-28 05:44:08,812] - [ns-rank] order 2: full column rank (568), sigma_min/sigma_max > 1e-5
+[2026-12-28 05:44:08,812] - Time cost: 0:00:01.199578.
+[2026-12-28 05:44:08,812] Symmetry constraints on 3-order IFCs:
+[2026-12-28 05:44:08,812] - Imposing space group and permuation symmetry.
+[2026-12-28 05:44:09,008] - Imposing translational invariance.
+[2026-12-28 05:44:09,040] - Calculating null space.
+[ASR] sparse mode ON, ns_mat: csc_matrix shape=(1134, 457), nnz=1328, mem~0.0MB (thr=1e-10, col_blk=5000)
+[ASR] elimination mode (n_free=457, 3240 constraint rows)
+[ASR]   cons 1/120: n_free=453, nnz=1233, t=0.0s
+[ASR]   cons 11/120: n_free=438, nnz=1451, t=0.0s
+[ASR]   cons 21/120: n_free=411, nnz=2059, t=0.0s
+[ASR]   cons 31/120: n_free=411, nnz=2059, t=0.0s
+[ASR]   cons 41/120: n_free=411, nnz=2059, t=0.0s
+[ASR]   cons 51/120: n_free=388, nnz=2617, t=0.1s
+[ASR]   cons 61/120: n_free=375, nnz=3466, t=0.1s
+[ASR]   cons 71/120: n_free=375, nnz=3466, t=0.1s
+[ASR]   cons 81/120: n_free=356, nnz=4397, t=0.1s
+[ASR]   cons 91/120: n_free=356, nnz=4397, t=0.1s
+[ASR]   cons 101/120: n_free=343, nnz=4906, t=0.1s
+[ASR]   cons 111/120: n_free=324, nnz=5123, t=0.1s
+[ASR]   cons 120/120: n_free=306, nnz=7607, t=0.1s
+[ASR] done: n_free=306, eliminated=151, skipped=3089, max|C@ns|=7.08e-16
+[2026-12-28 05:44:09,168] - [ns-rank] order 3: full column rank (306), sigma_min/sigma_max > 1e-5
+[2026-12-28 05:44:09,168] - Time cost: 0:00:00.355300.
+[2026-12-28 05:44:09,168] Summary of IFCs:
+[2026-12-28 05:44:09,168] - HARM    | IFC number: 1080  | Free IFC number: 568
+[2026-12-28 05:44:09,171] - ANHARM3 | IFC number: 1134  | Free IFC number: 306
+[2026-12-28 05:44:09,174] Total number of free IFCs: 874
+[2026-12-28 05:44:09,176] Construction of symmetry constraints finished, time cost: 0:00:01.562921.
+[2026-12-28 05:44:09,182] Finalize Pheasy, total time cost: 0:00:01.980089.
+[2026-12-28 05:44:11,422] Start Pheasy.
+      ___           ___           ___           ___           ___           ___     
+     /\  \         /\__\         /\  \         /\  \         /\  \         |\__\    
+    /::\  \       /:/  /        /::\  \       /::\  \       /::\  \        |:|  |   
+   /:/\:\  \     /:/__/        /:/\:\  \     /:/\:\  \     /:/\ \  \       |:|  |   
+  /::\~\:\  \   /::\  \ ___   /::\~\:\  \   /::\~\:\  \   _\:\~\ \  \      |:|__|__ 
+ /:/\:\ \:\__\ /:/\:\  /\__\ /:/\:\ \:\__\ /:/\:\ \:\__\ /\ \:\ \ \__\     /::::\__\\
+ \/__\:\/:/  / \/__\:\/:/  / \:\~\:\ \/__/ \/__\:\/:/  / \:\ \:\ \/__/    /:/~~/~~~~   
+      \::/  /       \::/  /   \:\ \:\__\        \::/  /   \:\ \:\__\     /:/  /     
+       \/__/        /:/  /     \:\ \/__/        /:/  /     \:\/:/  /     \/__/      
+                   /:/  /       \:\__\         /:/  /       \::/  /                 
+                   \/__/         \/__/         \/__/         \/__/      
+                                                                                    0.0.2
+[2026-12-28 05:44:11,431] System: Pb2Sb2Te5
+[2026-12-28 05:44:11,431] Space group: P-3m1 (164), 12 symmetry operations found.
+[2026-12-28 05:44:11,434] Symmetry probe at symprec 0.001: P-3m1 (164), 12 symmetry operations.
+[2026-12-28 05:44:11,434] Creating 4 x 4 x 1 supercell (144 atoms).
+[2026-12-28 05:44:11,447] Reading and generating cluster space from file, up to 3-order.
+[2026-12-28 05:44:11,915] Cutoff distance (A) for 2-order IFCs: inf
+[2026-12-28 05:44:11,915] Cutoff distance (A) for 3-order IFCs: 4.55
+[2026-12-28 05:44:11,915] Summary of cluster space:
+[2026-12-28 05:44:11,915] - HARM    | cluster number: 120 | IFC number: 1080
+[2026-12-28 05:44:11,915] - ANHARM3 | cluster number: 42  | IFC number: 1134
+[2026-12-28 05:44:11,920] Starting to construct sensing (displacement) matrix.
+[2026-12-28 05:44:11,920] Reading displaced configurations from file.
+[2026-12-28 05:44:11,920] - disp_matrix.pkl: 24 configurations.
+[2026-12-28 05:44:11,924] Summary of IFCs:
+[2026-12-28 05:44:11,924] - HARM    | IFC number: 1080  | Free IFC number: 568
+[2026-12-28 05:44:11,924] - ANHARM3 | IFC number: 1134  | Free IFC number: 306
+[2026-12-28 05:44:11,924] Total number of free IFCs: 874
+[2026-12-28 05:44:12,415] - Sensing matrix: 24 configurations at once, 16 thread(s), at most 4821744 nonzeros (0.04 GB).
+[2026-12-28 05:44:13,173] - Sensing matrix: shape (10368, 2214), 4821744 nonzeros, 0.04 GB (float32 CSR), 1.3 s.
+[2026-12-28 05:44:13,296] Construction of sensing (displacement) matrix finished, time cost: 0:00:01.376767.
+[2026-12-28 05:44:13,297] Finalize Pheasy, total time cost: 0:00:01.877287.
+[2026-12-28 05:44:15,570] Start Pheasy.
+                    ___           ___           ___           ___                   
+      ___          /  /\         /  /\         /  /\         /  /\          __      
+     /  /\        /  /:/        /  /::\       /  /::\       /  /::\        |  |\    
+    /  /::\      /  /:/        /  /:/\:\     /  /:/\:\     /__/:/\:\       |  |:|   
+   /  /:/\:\    /  /::\ ___   /  /::\ \:\   /  /::\ \:\   _\_ \:\ \:\      |  |:|   
+  /  /::\ \:\  /__/:/\:\  /\ /__/:/\:\ \:\ /__/:/\:\_\:\ /__/\ \:\ \:\     |__|:|__ 
+ /__/:/\:\_\:\ \__\/  \:\/:/ \  \:\ \:\_\/ \__\/  \:\/:/ \  \:\ \:\_\/     /  /::::\\
+ \__\/  \:\/:/      \__\::/   \  \:\ \:\        \__\::/   \  \:\_\:\      /  /:/~~~~
+      \  \::/       /  /:/     \  \:\_\/        /  /:/     \  \:\/:/     /__/:/     
+       \__\/       /__/:/       \  \:\         /__/:/       \  \::/      \__\/      
+                   \__\/         \__\/         \__\/         \__\/            
+                                                                                    0.0.2
+[2026-12-28 05:44:15,579] System: Pb2Sb2Te5
+[2026-12-28 05:44:15,579] Space group: P-3m1 (164), 12 symmetry operations found.
+[2026-12-28 05:44:15,582] Symmetry probe at symprec 0.001: P-3m1 (164), 12 symmetry operations.
+[2026-12-28 05:44:15,582] Creating 4 x 4 x 1 supercell (144 atoms).
+[2026-12-28 05:44:15,594] Reading and generating cluster space from file, up to 3-order.
+[2026-12-28 05:44:16,083] Cutoff distance (A) for 2-order IFCs: inf
+[2026-12-28 05:44:16,083] Cutoff distance (A) for 3-order IFCs: 4.55
+[2026-12-28 05:44:16,083] Summary of cluster space:
+[2026-12-28 05:44:16,083] - HARM    | cluster number: 120 | IFC number: 1080
+[2026-12-28 05:44:16,083] - ANHARM3 | cluster number: 42  | IFC number: 1134
+[2026-12-28 05:44:16,084] Reconstructing null space of symmetry constraints from file.
+[2026-12-28 05:44:16,088] Summary of IFCs:
+[2026-12-28 05:44:16,088] - HARM    | IFC number: 1080  | Free IFC number: 568
+[2026-12-28 05:44:16,088] - ANHARM3 | IFC number: 1134  | Free IFC number: 306
+[2026-12-28 05:44:16,088] Total number of free IFCs: 874
+[2026-12-28 05:44:16,092] Reconstructing sensing (displacement) matrix from file.
+[SM] sm_prime.npz load (narrow): shape=(10368, 2214) nnz=4821744 data=0.02 GB indices=int32 (0.02 GB) indptr=int64 total=0.04 GB
+[2026-12-28 05:44:16,221] Starting to fit interatomic force constants.
+[2026-12-28 05:44:16,222] SM_prime kept sparse float32 CSR: shape=(10368, 2214), nnz=4821744, mem=0.04 GB
+[2026-12-28 05:44:16,222] Reading interatomic forces, 24 configurations.
+[2026-12-28 05:44:16,222] - force_matrix.pkl: 24 configurations.
+[SM] (10368, 2214) x (2214, 874) as a dense matrix, 0:00:00.199592
+[SM-cache] saving sm_dense.npy (0.0 GB)...
+[SM-cache] saved in 0.0s
+[2026-12-28 05:44:16,464] [HARM_DENSE] ALASSO (PHEASY_HARM_DENSE=1): 568 harmonic columns are never penalized or pruned; 306 anharmonic columns are sparsified.
+[2026-12-28 05:44:16,464] Fitting force constants via Adaptive LASSO (ALASSO).
+[HARM_DENSE] ALASSO: 568 unpenalized (never pruned) columns, 306 penalized
+[HARM_DENSE] sklearn LassoCV has no per-column penalty; using the CPU FISTA backend (Gram path when it fits PHEASY_GRAM_MAX_GB)
+[ALASSO] weighted-space alpha grid: [1.945e-13 .. 1.329e-06] (68 alphas, 6.83 decades, step 1.26x)
+[optimizer] Gram path: G=874x874 built (PHEASY_GRAM_MAX_GB=4); per-iter cost is a dense matvec, no full-SM multiply.
+[HARM_DENSE] Gram FISTA on the penalized block only: 568 free columns eliminated exactly (Schur complement), 306 penalized columns Jacobi-scaled
+[CV] alpha-resolved CV: 68 of 68 grid alphas resolved in all 5 folds (resolved range 1.945e-13 .. 1.329e-06)
+[CV] OLS limit (alpha -> 0, exact least squares per fold): CV MSE 1.144801e-06 | best resolved alpha 8.734e-11: CV MSE 1.130079e-06
+[CV] alpha* = 8.734266e-11 (interior of the resolved range)
+[HARM_DENSE] nonzero: unpenalized 568/568, penalized 238/306 (22.2% of the penalized block pruned)
+[2026-12-28 05:44:51,053] Summary of force constants fitting:
+[2026-12-28 05:44:51,053] - Reaching the specified tolerance for the optimal alpha after 1 iterations.
+[2026-12-28 05:44:51,053] - alpha_min: 1.945e-13
+[2026-12-28 05:44:51,053] - alpha_max: 1.329e-06
+[2026-12-28 05:44:51,054] - alpha_opt: 8.734265963013405e-11
+[2026-12-28 05:44:51,054] - CV alphas resolved by the solver: 68 of 68
+[2026-12-28 05:44:51,054] - RMSE_CV: 0.0010621007801420233 eV/A
+[2026-12-28 05:44:51,054] - RMSE: 0.0009583038867656536 eV/A
+[2026-12-28 05:44:51,054] - Relative error: 0.012443999384261967
+[2026-12-28 05:44:51,054] - Number of coefficient columns: 874 (numerical rank not estimated)
+[2026-12-28 05:44:51,054] - Free IFC terms: 874
+[2026-12-28 05:44:51,054] - Non-zero IFC terms: 806
+[2026-12-28 05:44:51,054] - Non-zero HARM (unpenalized): 568 / 568
+[2026-12-28 05:44:51,054] - Non-zero ANHARM (penalized): 238 / 306
+[2026-12-28 05:44:51,055] [fit] alignment check OK (worst corr=0.9999)
+[2026-12-28 05:44:52,734] Wrote FORCE_CONSTANTS_2ND (ShengBTE, 144 x 144)
+[2026-12-28 05:44:52,735] Writing second-order force constants into file.
+[2026-12-28 05:44:53,017] Writing third-order force constants into file.
+[2026-12-28 05:44:53,019] Force constant fitting finished, time cost: 0:00:36.797066.
+[2026-12-28 05:44:53,019] Finalize Pheasy, total time cost: 0:00:37.452086.
+[..] c3=4.55 A: shells=23, stable_upper_cut=None
+[OK] cutoff_scan.json（1 档，mode=scan）
+[2026-12-28 05:44:56,172] Start Pheasy.
+_///////  _//     _//_////////      _/         _// //  _//      _//
+_//    _//_//     _//_//           _/ //     _//    _// _//    _// 
+_//    _//_//     _//_//          _/  _//     _//        _// _//   
+_///////  _////// _//_//////     _//   _//      _//        _//     
+_//       _//     _//_//        _////// _//        _//     _//     
+_//       _//     _//_//       _//       _// _//    _//    _//     
+_//       _//     _//_////////_//         _//  _// //      _// 0.0.2
+[2026-12-28 05:44:56,181] System: Pb2Sb2Te5
+[2026-12-28 05:44:56,181] Space group: P-3m1 (164), 12 symmetry operations found.
+[2026-12-28 05:44:56,184] Symmetry probe at symprec 0.001: P-3m1 (164), 12 symmetry operations.
+[2026-12-28 05:44:56,184] Creating 4 x 4 x 1 supercell (144 atoms).
+[2026-12-28 05:44:56,197] Starting to generate cluster space up to 3-order.
+[2026-12-28 05:44:56,198] Cutoff distance (A) for 2-order IFCs: inf
+[2026-12-28 05:44:56,709] Cutoff distance (A) for 3-order IFCs: 5.07
+[2026-12-28 05:44:56,959] Summary of cluster space:
+[2026-12-28 05:44:56,959] - HARM    | cluster number: 120 | IFC number: 1080
+[2026-12-28 05:44:56,959] - ANHARM3 | cluster number: 60  | IFC number: 1620
+[2026-12-28 05:44:57,590] Cluster space generation finished, time cost: 0:00:01.392713.
+[2026-12-28 05:44:57,596] Finalize Pheasy, total time cost: 0:00:01.426688.
+[2026-12-28 05:44:59,743] Start Pheasy.
+      ___           ___           ___           ___           ___           ___     
+     /\  \         /\__\         /\  \         /\  \         /\  \         |\__\    
+    /::\  \       /:/  /        /::\  \       /::\  \       /::\  \        |:|  |   
+   /:/\:\  \     /:/__/        /:/\:\  \     /:/\:\  \     /:/\ \  \       |:|  |   
+  /::\~\:\  \   /::\  \ ___   /::\~\:\  \   /::\~\:\  \   _\:\~\ \  \      |:|__|__ 
+ /:/\:\ \:\__\ /:/\:\  /\__\ /:/\:\ \:\__\ /:/\:\ \:\__\ /\ \:\ \ \__\     /::::\__\\
+ \/__\:\/:/  / \/__\:\/:/  / \:\~\:\ \/__/ \/__\:\/:/  / \:\ \:\ \/__/    /:/~~/~~~~   
+      \::/  /       \::/  /   \:\ \:\__\        \::/  /   \:\ \:\__\     /:/  /     
+       \/__/        /:/  /     \:\ \/__/        /:/  /     \:\/:/  /     \/__/      
+                   /:/  /       \:\__\         /:/  /       \::/  /                 
+                   \/__/         \/__/         \/__/         \/__/      
+                                                                                    0.0.2
+[2026-12-28 05:44:59,750] System: Pb2Sb2Te5
+[2026-12-28 05:44:59,751] Space group: P-3m1 (164), 12 symmetry operations found.
+[2026-12-28 05:44:59,753] Symmetry probe at symprec 0.001: P-3m1 (164), 12 symmetry operations.
+[2026-12-28 05:44:59,754] Creating 4 x 4 x 1 supercell (144 atoms).
+[2026-12-28 05:44:59,767] Reading and generating cluster space from file, up to 3-order.
+[2026-12-28 05:45:00,244] Cutoff distance (A) for 2-order IFCs: inf
+[2026-12-28 05:45:00,244] Cutoff distance (A) for 3-order IFCs: 5.07
+[2026-12-28 05:45:00,244] Summary of cluster space:
+[2026-12-28 05:45:00,244] - HARM    | cluster number: 120 | IFC number: 1080
+[2026-12-28 05:45:00,244] - ANHARM3 | cluster number: 60  | IFC number: 1620
+[2026-12-28 05:45:00,244] Starting to construct symmetry constraints and null space.
+[2026-12-28 05:45:00,244] Symmmetry constraints are imposed in Cartesian coordinate.
+[2026-12-28 05:45:00,244] Symmetry constraints on 2-order IFCs:
+[2026-12-28 05:45:00,244] - Imposing space group and permuation symmetry.
+[2026-12-28 05:45:00,650] - Imposing translational invariance.
+[2026-12-28 05:45:01,392] - Calculating null space.
+[ASR] sparse mode ON, ns_mat: csc_matrix shape=(1080, 578), nnz=902, mem~0.0MB (thr=1e-10, col_blk=5000)
+[ASR] elimination mode (n_free=578, 45 constraint rows)
+[ASR]   cons 1/5: n_free=576, nnz=977, t=0.0s
+[ASR]   cons 5/5: n_free=568, nnz=1436, t=0.0s
+[ASR] done: n_free=568, eliminated=10, skipped=35, max|C@ns|=1.11e-15
+[2026-12-28 05:45:01,419] - [ns-rank] order 2: full column rank (568), sigma_min/sigma_max > 1e-5
+[2026-12-28 05:45:01,419] - Time cost: 0:00:01.174648.
+[2026-12-28 05:45:01,419] Symmetry constraints on 3-order IFCs:
+[2026-12-28 05:45:01,419] - Imposing space group and permuation symmetry.
+[2026-12-28 05:45:01,669] - Imposing translational invariance.
+[2026-12-28 05:45:01,711] - Calculating null space.
+[ASR] sparse mode ON, ns_mat: csc_matrix shape=(1620, 725), nnz=1895, mem~0.0MB (thr=1e-10, col_blk=5000)
+[ASR] elimination mode (n_free=725, 3240 constraint rows)
+[ASR]   cons 1/120: n_free=721, nnz=1815, t=0.0s
+[ASR]   cons 11/120: n_free=692, nnz=2518, t=0.0s
+[ASR]   cons 21/120: n_free=664, nnz=3136, t=0.0s
+[ASR]   cons 31/120: n_free=664, nnz=3136, t=0.0s
+[ASR]   cons 41/120: n_free=651, nnz=3998, t=0.0s
+[ASR]   cons 51/120: n_free=628, nnz=5194, t=0.1s
+[ASR]   cons 61/120: n_free=615, nnz=6095, t=0.1s
+[ASR]   cons 71/120: n_free=615, nnz=6095, t=0.1s
+[ASR]   cons 81/120: n_free=596, nnz=7352, t=0.1s
+[ASR]   cons 91/120: n_free=582, nnz=7956, t=0.1s
+[ASR]   cons 101/120: n_free=569, nnz=9322, t=0.1s
+[ASR]   cons 111/120: n_free=550, nnz=12895, t=0.1s
+[ASR]   cons 120/120: n_free=528, nnz=16181, t=0.1s
+[ASR] done: n_free=528, eliminated=197, skipped=3043, max|C@ns|=8.88e-16
+[2026-12-28 05:45:01,861] - [ns-rank] order 3: full column rank (528), sigma_min/sigma_max > 1e-5
+[2026-12-28 05:45:01,861] - Time cost: 0:00:00.441878.
+[2026-12-28 05:45:01,861] Summary of IFCs:
+[2026-12-28 05:45:01,861] - HARM    | IFC number: 1080  | Free IFC number: 568
+[2026-12-28 05:45:01,863] - ANHARM3 | IFC number: 1620  | Free IFC number: 528
+[2026-12-28 05:45:01,871] Total number of free IFCs: 1096
+[2026-12-28 05:45:01,872] Construction of symmetry constraints finished, time cost: 0:00:01.627592.
+[2026-12-28 05:45:01,875] Finalize Pheasy, total time cost: 0:00:02.135224.
+[2026-12-28 05:45:03,923] Start Pheasy.
+    ____  __  ___________   _______  __
+   / __ \/ / / / ____/   | / ___/\ \/ /
+  / /_/ / /_/ / __/ / /| | \__ \  \  / 
+ / ____/ __  / /___/ ___ |___/ /  / /  
+/_/   /_/ /_/_____/_/  |_/____/  /_/  0.0.2
+[2026-12-28 05:45:03,930] System: Pb2Sb2Te5
+[2026-12-28 05:45:03,930] Space group: P-3m1 (164), 12 symmetry operations found.
+[2026-12-28 05:45:03,932] Symmetry probe at symprec 0.001: P-3m1 (164), 12 symmetry operations.
+[2026-12-28 05:45:03,933] Creating 4 x 4 x 1 supercell (144 atoms).
+[2026-12-28 05:45:03,946] Reading and generating cluster space from file, up to 3-order.
+[2026-12-28 05:45:04,478] Cutoff distance (A) for 2-order IFCs: inf
+[2026-12-28 05:45:04,478] Cutoff distance (A) for 3-order IFCs: 5.07
+[2026-12-28 05:45:04,478] Summary of cluster space:
+[2026-12-28 05:45:04,478] - HARM    | cluster number: 120 | IFC number: 1080
+[2026-12-28 05:45:04,478] - ANHARM3 | cluster number: 60  | IFC number: 1620
+[2026-12-28 05:45:04,484] Starting to construct sensing (displacement) matrix.
+[2026-12-28 05:45:04,484] Reading displaced configurations from file.
+[2026-12-28 05:45:04,484] - disp_matrix.pkl: 24 configurations.
+[2026-12-28 05:45:04,490] Summary of IFCs:
+[2026-12-28 05:45:04,490] - HARM    | IFC number: 1080  | Free IFC number: 568
+[2026-12-28 05:45:04,490] - ANHARM3 | IFC number: 1620  | Free IFC number: 528
+[2026-12-28 05:45:04,490] Total number of free IFCs: 1096
+[2026-12-28 05:45:05,270] - Sensing matrix: 24 configurations at once, 16 thread(s), at most 6175056 nonzeros (0.05 GB).
+[2026-12-28 05:45:06,284] - Sensing matrix: shape (10368, 2700), 6175056 nonzeros, 0.05 GB (float32 CSR), 1.8 s.
+[2026-12-28 05:45:06,432] Construction of sensing (displacement) matrix finished, time cost: 0:00:01.947986.
+[2026-12-28 05:45:06,432] Finalize Pheasy, total time cost: 0:00:02.512184.
+[2026-12-28 05:45:08,717] Start Pheasy.
+ ____  _   _  ____    __    ___  _  _ 
+(  _ \( )_( )( ___)  /__\  / __)( \/ )
+ )___/ ) _ (  )__)  /(__)\ \__ \ \  / 
+(__)  (_) (_)(____)(__)(__)(___/ (__) 0.0.2
+[2026-12-28 05:45:08,724] System: Pb2Sb2Te5
+[2026-12-28 05:45:08,724] Space group: P-3m1 (164), 12 symmetry operations found.
+[2026-12-28 05:45:08,727] Symmetry probe at symprec 0.001: P-3m1 (164), 12 symmetry operations.
+[2026-12-28 05:45:08,728] Creating 4 x 4 x 1 supercell (144 atoms).
+[2026-12-28 05:45:08,742] Reading and generating cluster space from file, up to 3-order.
+[2026-12-28 05:45:09,217] Cutoff distance (A) for 2-order IFCs: inf
+[2026-12-28 05:45:09,217] Cutoff distance (A) for 3-order IFCs: 5.07
+[2026-12-28 05:45:09,217] Summary of cluster space:
+[2026-12-28 05:45:09,217] - HARM    | cluster number: 120 | IFC number: 1080
+[2026-12-28 05:45:09,218] - ANHARM3 | cluster number: 60  | IFC number: 1620
+[2026-12-28 05:45:09,218] Reconstructing null space of symmetry constraints from file.
+[2026-12-28 05:45:09,223] Summary of IFCs:
+[2026-12-28 05:45:09,223] - HARM    | IFC number: 1080  | Free IFC number: 568
+[2026-12-28 05:45:09,223] - ANHARM3 | IFC number: 1620  | Free IFC number: 528
+[2026-12-28 05:45:09,223] Total number of free IFCs: 1096
+[2026-12-28 05:45:09,227] Reconstructing sensing (displacement) matrix from file.
+[SM] sm_prime.npz load (narrow): shape=(10368, 2700) nnz=6175056 data=0.02 GB indices=int32 (0.02 GB) indptr=int64 total=0.05 GB
+[2026-12-28 05:45:09,389] Starting to fit interatomic force constants.
+[2026-12-28 05:45:09,389] SM_prime kept sparse float32 CSR: shape=(10368, 2700), nnz=6175056, mem=0.05 GB
+[2026-12-28 05:45:09,389] Reading interatomic forces, 24 configurations.
+[2026-12-28 05:45:09,389] - force_matrix.pkl: 24 configurations.
+[SM] (10368, 2700) x (2700, 1096) as a dense matrix, 0:00:00.234023
+[SM-cache] saving sm_dense.npy (0.0 GB)...
+[SM-cache] saved in 0.1s
+[2026-12-28 05:45:09,699] [HARM_DENSE] ALASSO (PHEASY_HARM_DENSE=1): 568 harmonic columns are never penalized or pruned; 528 anharmonic columns are sparsified.
+[2026-12-28 05:45:09,700] Fitting force constants via Adaptive LASSO (ALASSO).
+[HARM_DENSE] ALASSO: 568 unpenalized (never pruned) columns, 528 penalized
+[HARM_DENSE] sklearn LassoCV has no per-column penalty; using the CPU FISTA backend (Gram path when it fits PHEASY_GRAM_MAX_GB)
+[ALASSO] weighted-space alpha grid: [1.689e-13 .. 1.624e-06] (70 alphas, 6.98 decades, step 1.26x)
+[optimizer] Gram path: G=1096x1096 built (PHEASY_GRAM_MAX_GB=4); per-iter cost is a dense matvec, no full-SM multiply.
+[HARM_DENSE] Gram FISTA on the penalized block only: 568 free columns eliminated exactly (Schur complement), 528 penalized columns Jacobi-scaled
+[CV] alpha-resolved CV: 70 of 70 grid alphas resolved in all 5 folds (resolved range 1.689e-13 .. 1.624e-06)
+[CV] OLS limit (alpha -> 0, exact least squares per fold): CV MSE 1.012263e-06 | best resolved alpha 9.121e-11: CV MSE 9.831320e-07
+[CV] alpha* = 9.120541e-11 (interior of the resolved range)
+[HARM_DENSE] nonzero: unpenalized 568/568, penalized 373/528 (29.4% of the penalized block pruned)
+[2026-12-28 05:45:48,587] Summary of force constants fitting:
+[2026-12-28 05:45:48,588] - Reaching the specified tolerance for the optimal alpha after 1 iterations.
+[2026-12-28 05:45:48,588] - alpha_min: 1.689e-13
+[2026-12-28 05:45:48,588] - alpha_max: 1.624e-06
+[2026-12-28 05:45:48,588] - alpha_opt: 9.120541420110749e-11
+[2026-12-28 05:45:48,588] - CV alphas resolved by the solver: 70 of 70
+[2026-12-28 05:45:48,588] - RMSE_CV: 0.0009907381739601895 eV/A
+[2026-12-28 05:45:48,588] - RMSE: 0.000880255729187953 eV/A
+[2026-12-28 05:45:48,589] - Relative error: 0.011430509573511364
+[2026-12-28 05:45:48,589] - Number of coefficient columns: 1096 (numerical rank not estimated)
+[2026-12-28 05:45:48,589] - Free IFC terms: 1096
+[2026-12-28 05:45:48,589] - Non-zero IFC terms: 941
+[2026-12-28 05:45:48,589] - Non-zero HARM (unpenalized): 568 / 568
+[2026-12-28 05:45:48,589] - Non-zero ANHARM (penalized): 373 / 528
+[2026-12-28 05:45:48,591] [fit] alignment check OK (worst corr=0.9999)
+[2026-12-28 05:45:50,320] Wrote FORCE_CONSTANTS_2ND (ShengBTE, 144 x 144)
+[2026-12-28 05:45:50,321] Writing second-order force constants into file.
+[2026-12-28 05:45:50,813] Writing third-order force constants into file.
+[2026-12-28 05:45:50,815] Force constant fitting finished, time cost: 0:00:41.426231.
+[2026-12-28 05:45:50,816] Finalize Pheasy, total time cost: 0:00:42.102895.
+[..] c3=5.07 A: shells=23, stable_upper_cut=None
+[OK] cutoff_scan.json（2 档，mode=scan）
+[2026-12-28 05:45:53,515] Start Pheasy.
+ *******  **      ** ********     **      ******** **    **
+/**////**/**     /**/**/////     ****    **////// //**  ** 
+/**   /**/**     /**/**         **//**  /**        //****  
+/******* /**********/*******   **  //** /*********  //**   
+/**////  /**//////**/**////   **********////////**   /**   
+/**      /**     /**/**      /**//////**       /**   /**   
+/**      /**     /**/********/**     /** ********    /**   
+//       //      // //////// //      // ////////     //   0.0.2
+[2026-12-28 05:45:53,523] System: Pb2Sb2Te5
+[2026-12-28 05:45:53,523] Space group: P-3m1 (164), 12 symmetry operations found.
+[2026-12-28 05:45:53,526] Symmetry probe at symprec 0.001: P-3m1 (164), 12 symmetry operations.
+[2026-12-28 05:45:53,526] Creating 4 x 4 x 1 supercell (144 atoms).
+[2026-12-28 05:45:53,538] Starting to generate cluster space up to 3-order.
+[2026-12-28 05:45:53,539] Cutoff distance (A) for 2-order IFCs: inf
+[2026-12-28 05:45:54,033] Cutoff distance (A) for 3-order IFCs: 5.67
+[2026-12-28 05:45:54,449] Summary of cluster space:
+[2026-12-28 05:45:54,450] - HARM    | cluster number: 120 | IFC number: 1080
+[2026-12-28 05:45:54,450] - ANHARM3 | cluster number: 91  | IFC number: 2457
+[2026-12-28 05:45:55,151] Cluster space generation finished, time cost: 0:00:01.612124.
+[2026-12-28 05:45:55,155] Finalize Pheasy, total time cost: 0:00:01.642803.
+[2026-12-28 05:45:57,309] Start Pheasy.
+                    ___           ___           ___           ___                   
+      ___          /  /\         /  /\         /  /\         /  /\          __      
+     /  /\        /  /:/        /  /::\       /  /::\       /  /::\        |  |\    
+    /  /::\      /  /:/        /  /:/\:\     /  /:/\:\     /__/:/\:\       |  |:|   
+   /  /:/\:\    /  /::\ ___   /  /::\ \:\   /  /::\ \:\   _\_ \:\ \:\      |  |:|   
+  /  /::\ \:\  /__/:/\:\  /\ /__/:/\:\ \:\ /__/:/\:\_\:\ /__/\ \:\ \:\     |__|:|__ 
+ /__/:/\:\_\:\ \__\/  \:\/:/ \  \:\ \:\_\/ \__\/  \:\/:/ \  \:\ \:\_\/     /  /::::\\
+ \__\/  \:\/:/      \__\::/   \  \:\ \:\        \__\::/   \  \:\_\:\      /  /:/~~~~
+      \  \::/       /  /:/     \  \:\_\/        /  /:/     \  \:\/:/     /__/:/     
+       \__\/       /__/:/       \  \:\         /__/:/       \  \::/      \__\/      
+                   \__\/         \__\/         \__\/         \__\/            
+                                                                                    0.0.2
+[2026-12-28 05:45:57,316] System: Pb2Sb2Te5
+[2026-12-28 05:45:57,316] Space group: P-3m1 (164), 12 symmetry operations found.
+[2026-12-28 05:45:57,319] Symmetry probe at symprec 0.001: P-3m1 (164), 12 symmetry operations.
+[2026-12-28 05:45:57,319] Creating 4 x 4 x 1 supercell (144 atoms).
+[2026-12-28 05:45:57,332] Reading and generating cluster space from file, up to 3-order.
+[2026-12-28 05:45:57,903] Cutoff distance (A) for 2-order IFCs: inf
+[2026-12-28 05:45:57,903] Cutoff distance (A) for 3-order IFCs: 5.67
+[2026-12-28 05:45:57,903] Summary of cluster space:
+[2026-12-28 05:45:57,903] - HARM    | cluster number: 120 | IFC number: 1080
+[2026-12-28 05:45:57,903] - ANHARM3 | cluster number: 91  | IFC number: 2457
+[2026-12-28 05:45:57,903] Starting to construct symmetry constraints and null space.
+[2026-12-28 05:45:57,903] Symmmetry constraints are imposed in Cartesian coordinate.
+[2026-12-28 05:45:57,903] Symmetry constraints on 2-order IFCs:
+[2026-12-28 05:45:57,903] - Imposing space group and permuation symmetry.
+[2026-12-28 05:45:58,315] - Imposing translational invariance.
+[2026-12-28 05:45:59,063] - Calculating null space.
+[ASR] sparse mode ON, ns_mat: csc_matrix shape=(1080, 578), nnz=902, mem~0.0MB (thr=1e-10, col_blk=5000)
+[ASR] elimination mode (n_free=578, 45 constraint rows)
+[ASR]   cons 1/5: n_free=576, nnz=977, t=0.0s
+[ASR]   cons 5/5: n_free=568, nnz=1436, t=0.0s
+[ASR] done: n_free=568, eliminated=10, skipped=35, max|C@ns|=1.11e-15
+[2026-12-28 05:45:59,092] - [ns-rank] order 2: full column rank (568), sigma_min/sigma_max > 1e-5
+[2026-12-28 05:45:59,092] - Time cost: 0:00:01.188643.
+[2026-12-28 05:45:59,092] Symmetry constraints on 3-order IFCs:
+[2026-12-28 05:45:59,092] - Imposing space group and permuation symmetry.
+[2026-12-28 05:45:59,451] - Imposing translational invariance.
+[2026-12-28 05:45:59,515] - Calculating null space.
+[ASR] sparse mode ON, ns_mat: csc_matrix shape=(2457, 1220), nnz=2787, mem~0.0MB (thr=1e-10, col_blk=5000)
+[ASR] elimination mode (n_free=1220, 3240 constraint rows)
+[ASR]   cons 1/120: n_free=1216, nnz=2696, t=0.0s
+[ASR]   cons 11/120: n_free=1187, nnz=3141, t=0.0s
+[ASR]   cons 21/120: n_free=1145, nnz=6420, t=0.0s
+[ASR]   cons 31/120: n_free=1131, nnz=6635, t=0.0s
+[ASR]   cons 41/120: n_free=1118, nnz=8084, t=0.1s
+[ASR]   cons 51/120: n_free=1091, nnz=10163, t=0.1s
+[ASR]   cons 61/120: n_free=1077, nnz=12007, t=0.1s
+[ASR]   cons 71/120: n_free=1077, nnz=12007, t=0.1s
+[ASR]   cons 81/120: n_free=1054, nnz=12537, t=0.1s
+[ASR]   cons 91/120: n_free=1040, nnz=12751, t=0.1s
+[ASR]   cons 101/120: n_free=1013, nnz=17543, t=0.1s
+[ASR]   cons 111/120: n_free=980, nnz=19543, t=0.1s
+[ASR]   cons 120/120: n_free=958, nnz=25090, t=0.2s
+[ASR] done: n_free=958, eliminated=262, skipped=2978, max|C@ns|=8.33e-16
+[2026-12-28 05:45:59,723] - [ns-rank] order 3: full column rank (958), sigma_min/sigma_max > 1e-5
+[2026-12-28 05:45:59,724] - Time cost: 0:00:00.631254.
+[2026-12-28 05:45:59,724] Summary of IFCs:
+[2026-12-28 05:45:59,724] - HARM    | IFC number: 1080  | Free IFC number: 568
+[2026-12-28 05:45:59,727] - ANHARM3 | IFC number: 2457  | Free IFC number: 958
+[2026-12-28 05:45:59,739] Total number of free IFCs: 1526
+[2026-12-28 05:45:59,740] Construction of symmetry constraints finished, time cost: 0:00:01.836536.
+[2026-12-28 05:45:59,745] Finalize Pheasy, total time cost: 0:00:02.439668.
+[2026-12-28 05:46:02,071] Start Pheasy.
+_|_|_|    _|    _|  _|_|_|_|    _|_|      _|_|_|  _|      _|  
+_|    _|  _|    _|  _|        _|    _|  _|          _|  _|    
+_|_|_|    _|_|_|_|  _|_|_|    _|_|_|_|    _|_|        _|      
+_|        _|    _|  _|        _|    _|        _|      _|      
+_|        _|    _|  _|_|_|_|  _|    _|  _|_|_|        _|  0.0.2
+[2026-12-28 05:46:02,078] System: Pb2Sb2Te5
+[2026-12-28 05:46:02,079] Space group: P-3m1 (164), 12 symmetry operations found.
+[2026-12-28 05:46:02,081] Symmetry probe at symprec 0.001: P-3m1 (164), 12 symmetry operations.
+[2026-12-28 05:46:02,081] Creating 4 x 4 x 1 supercell (144 atoms).
+[2026-12-28 05:46:02,096] Reading and generating cluster space from file, up to 3-order.
+[2026-12-28 05:46:02,603] Cutoff distance (A) for 2-order IFCs: inf
+[2026-12-28 05:46:02,603] Cutoff distance (A) for 3-order IFCs: 5.67
+[2026-12-28 05:46:02,604] Summary of cluster space:
+[2026-12-28 05:46:02,604] - HARM    | cluster number: 120 | IFC number: 1080
+[2026-12-28 05:46:02,604] - ANHARM3 | cluster number: 91  | IFC number: 2457
+[2026-12-28 05:46:02,608] Starting to construct sensing (displacement) matrix.
+[2026-12-28 05:46:02,609] Reading displaced configurations from file.
+[2026-12-28 05:46:02,609] - disp_matrix.pkl: 24 configurations.
+[2026-12-28 05:46:02,615] Summary of IFCs:
+[2026-12-28 05:46:02,615] - HARM    | IFC number: 1080  | Free IFC number: 568
+[2026-12-28 05:46:02,615] - ANHARM3 | IFC number: 2457  | Free IFC number: 958
+[2026-12-28 05:46:02,615] Total number of free IFCs: 1526
+[2026-12-28 05:46:03,285] - Sensing matrix: 24 configurations at once, 16 thread(s), at most 8710224 nonzeros (0.07 GB).
+[2026-12-28 05:46:04,134] - Sensing matrix: shape (10368, 3537), 8710224 nonzeros, 0.07 GB (float32 CSR), 1.5 s.
+[2026-12-28 05:46:04,345] Construction of sensing (displacement) matrix finished, time cost: 0:00:01.735987.
+[2026-12-28 05:46:04,345] Finalize Pheasy, total time cost: 0:00:02.276838.
+[2026-12-28 05:46:06,969] Start Pheasy.
+ *******  **      ** ********     **      ******** **    **
+/**////**/**     /**/**/////     ****    **////// //**  ** 
+/**   /**/**     /**/**         **//**  /**        //****  
+/******* /**********/*******   **  //** /*********  //**   
+/**////  /**//////**/**////   **********////////**   /**   
+/**      /**     /**/**      /**//////**       /**   /**   
+/**      /**     /**/********/**     /** ********    /**   
+//       //      // //////// //      // ////////     //   0.0.2
+[2026-12-28 05:46:06,985] System: Pb2Sb2Te5
+[2026-12-28 05:46:06,985] Space group: P-3m1 (164), 12 symmetry operations found.
+[2026-12-28 05:46:06,990] Symmetry probe at symprec 0.001: P-3m1 (164), 12 symmetry operations.
+[2026-12-28 05:46:06,990] Creating 4 x 4 x 1 supercell (144 atoms).
+[2026-12-28 05:46:07,012] Reading and generating cluster space from file, up to 3-order.
+[2026-12-28 05:46:07,761] Cutoff distance (A) for 2-order IFCs: inf
+[2026-12-28 05:46:07,761] Cutoff distance (A) for 3-order IFCs: 5.67
+[2026-12-28 05:46:07,761] Summary of cluster space:
+[2026-12-28 05:46:07,761] - HARM    | cluster number: 120 | IFC number: 1080
+[2026-12-28 05:46:07,761] - ANHARM3 | cluster number: 91  | IFC number: 2457
+[2026-12-28 05:46:07,761] Reconstructing null space of symmetry constraints from file.
+[2026-12-28 05:46:07,770] Summary of IFCs:
+[2026-12-28 05:46:07,770] - HARM    | IFC number: 1080  | Free IFC number: 568
+[2026-12-28 05:46:07,770] - ANHARM3 | IFC number: 2457  | Free IFC number: 958
+[2026-12-28 05:46:07,770] Total number of free IFCs: 1526
+[2026-12-28 05:46:07,776] Reconstructing sensing (displacement) matrix from file.
+[SM] sm_prime.npz load (narrow): shape=(10368, 3537) nnz=8710224 data=0.03 GB indices=int32 (0.03 GB) indptr=int64 total=0.07 GB
+[2026-12-28 05:46:08,078] Starting to fit interatomic force constants.
+[2026-12-28 05:46:08,079] SM_prime kept sparse float32 CSR: shape=(10368, 3537), nnz=8710224, mem=0.07 GB
+[2026-12-28 05:46:08,079] Reading interatomic forces, 24 configurations.
+[2026-12-28 05:46:08,079] - force_matrix.pkl: 24 configurations.
+[SM] (10368, 3537) x (3537, 1526) as a dense matrix, 0:00:00.214492
+[SM-cache] saving sm_dense.npy (0.1 GB)...
+[SM-cache] saved in 0.1s
+[2026-12-28 05:46:08,359] [HARM_DENSE] ALASSO (PHEASY_HARM_DENSE=1): 568 harmonic columns are never penalized or pruned; 958 anharmonic columns are sparsified.
+[2026-12-28 05:46:08,360] Fitting force constants via Adaptive LASSO (ALASSO).
+[HARM_DENSE] ALASSO: 568 unpenalized (never pruned) columns, 958 penalized
+[HARM_DENSE] sklearn LassoCV has no per-column penalty; using the CPU FISTA backend (Gram path when it fits PHEASY_GRAM_MAX_GB)
+[ALASSO] weighted-space alpha grid: [1.893e-13 .. 1.071e-06] (67 alphas, 6.75 decades, step 1.27x)
+[optimizer] Gram path: G=1526x1526 built (PHEASY_GRAM_MAX_GB=4); per-iter cost is a dense matvec, no full-SM multiply.
+[HARM_DENSE] Gram FISTA on the penalized block only: 568 free columns eliminated exactly (Schur complement), 958 penalized columns Jacobi-scaled
+[CV] alpha-resolved CV: 67 of 67 grid alphas resolved in all 5 folds (resolved range 1.893e-13 .. 1.071e-06)
+[CV] OLS limit (alpha -> 0, exact least squares per fold): CV MSE 1.063100e-06 | best resolved alpha 8.655e-11: CV MSE 9.811955e-07
+[CV] alpha* = 8.655025e-11 (interior of the resolved range)
+[HARM_DENSE] nonzero: unpenalized 568/568, penalized 581/958 (39.4% of the penalized block pruned)
+[2026-12-28 05:47:24,072] Summary of force constants fitting:
+[2026-12-28 05:47:24,072] - Reaching the specified tolerance for the optimal alpha after 1 iterations.
+[2026-12-28 05:47:24,072] - alpha_min: 1.893e-13
+[2026-12-28 05:47:24,072] - alpha_max: 1.071e-06
+[2026-12-28 05:47:24,072] - alpha_opt: 8.655024661974291e-11
+[2026-12-28 05:47:24,072] - CV alphas resolved by the solver: 67 of 67
+[2026-12-28 05:47:24,072] - RMSE_CV: 0.000989800697680948 eV/A
+[2026-12-28 05:47:24,073] - RMSE: 0.0008530296371035107 eV/A
+[2026-12-28 05:47:24,073] - Relative error: 0.011076966738285957
+[2026-12-28 05:47:24,073] - Number of coefficient columns: 1526 (numerical rank not estimated)
+[2026-12-28 05:47:24,073] - Free IFC terms: 1526
+[2026-12-28 05:47:24,073] - Non-zero IFC terms: 1149
+[2026-12-28 05:47:24,073] - Non-zero HARM (unpenalized): 568 / 568
+[2026-12-28 05:47:24,073] - Non-zero ANHARM (penalized): 581 / 958
+[2026-12-28 05:47:24,074] [fit] alignment check OK (worst corr=0.9999)
+[2026-12-28 05:47:25,917] Wrote FORCE_CONSTANTS_2ND (ShengBTE, 144 x 144)
+[2026-12-28 05:47:25,918] Writing second-order force constants into file.
+[2026-12-28 05:47:26,668] Writing third-order force constants into file.
+[2026-12-28 05:47:26,670] Force constant fitting finished, time cost: 0:01:18.591321.
+[2026-12-28 05:47:26,671] Finalize Pheasy, total time cost: 0:01:19.708556.
+[..] c3=5.67 A: shells=23, stable_upper_cut=None
+[OK] cutoff_scan.json（3 档，mode=scan）
+[2026-12-28 05:47:29,547] Start Pheasy.
+__________  ___ ______________   _____    ______________.___.
+\______   \/   |   \_   _____/  /  _  \  /   _____/\__  |   |
+ |     ___/    ~    \    __)_  /  /_\  \ \_____  \  /   |   |
+ |    |   \    Y    /        \/    |    \/        \ \____   |
+ |____|    \___|_  /_______  /\____|__  /_______  / / ______|
+                 \/        \/         \/        \/  \/  0.0.2
+[2026-12-28 05:47:29,555] System: Pb2Sb2Te5
+[2026-12-28 05:47:29,556] Space group: P-3m1 (164), 12 symmetry operations found.
+[2026-12-28 05:47:29,558] Symmetry probe at symprec 0.001: P-3m1 (164), 12 symmetry operations.
+[2026-12-28 05:47:29,558] Creating 4 x 4 x 1 supercell (144 atoms).
+[2026-12-28 05:47:29,571] Starting to generate cluster space up to 3-order.
+[2026-12-28 05:47:29,571] Cutoff distance (A) for 2-order IFCs: inf
+[2026-12-28 05:47:30,088] Cutoff distance (A) for 3-order IFCs: 6.14
+[2026-12-28 05:47:30,676] Summary of cluster space:
+[2026-12-28 05:47:30,676] - HARM    | cluster number: 120 | IFC number: 1080
+[2026-12-28 05:47:30,676] - ANHARM3 | cluster number: 105 | IFC number: 2835
+[2026-12-28 05:47:31,501] Cluster space generation finished, time cost: 0:00:01.929893.
+[2026-12-28 05:47:31,505] Finalize Pheasy, total time cost: 0:00:01.960463.
+[2026-12-28 05:47:33,637] Start Pheasy.
+    ___       ___       ___       ___       ___       ___   
+   /\  \     /\__\     /\  \     /\  \     /\  \     /\__\  
+  /::\  \   /:/__/_   /::\  \   /::\  \   /::\  \   |::L__L 
+ /::\:\__\ /::\/\__\ /::\:\__\ /::\:\__\ /\:\:\__\  |:::\__\\
+ \/\::/  / \/\::/  / \:\:\/  / \/\::/  / \:\:\/__/  /:;;/__/
+    \/__/    /:/  /   \:\/  /    /:/  /   \::/  /   \/__/   
+             \/__/     \/__/     \/__/     \/__/    0.0.2
+[2026-12-28 05:47:33,647] System: Pb2Sb2Te5
+[2026-12-28 05:47:33,647] Space group: P-3m1 (164), 12 symmetry operations found.
+[2026-12-28 05:47:33,651] Symmetry probe at symprec 0.001: P-3m1 (164), 12 symmetry operations.
+[2026-12-28 05:47:33,651] Creating 4 x 4 x 1 supercell (144 atoms).
+[2026-12-28 05:47:33,673] Reading and generating cluster space from file, up to 3-order.
+[2026-12-28 05:47:34,251] Cutoff distance (A) for 2-order IFCs: inf
+[2026-12-28 05:47:34,252] Cutoff distance (A) for 3-order IFCs: 6.14
+[2026-12-28 05:47:34,252] Summary of cluster space:
+[2026-12-28 05:47:34,252] - HARM    | cluster number: 120 | IFC number: 1080
+[2026-12-28 05:47:34,252] - ANHARM3 | cluster number: 105 | IFC number: 2835
+[2026-12-28 05:47:34,252] Starting to construct symmetry constraints and null space.
+[2026-12-28 05:47:34,252] Symmmetry constraints are imposed in Cartesian coordinate.
+[2026-12-28 05:47:34,252] Symmetry constraints on 2-order IFCs:
+[2026-12-28 05:47:34,252] - Imposing space group and permuation symmetry.
+[2026-12-28 05:47:34,661] - Imposing translational invariance.
+[2026-12-28 05:47:35,434] - Calculating null space.
+[ASR] sparse mode ON, ns_mat: csc_matrix shape=(1080, 578), nnz=902, mem~0.0MB (thr=1e-10, col_blk=5000)
+[ASR] elimination mode (n_free=578, 45 constraint rows)
+[ASR]   cons 1/5: n_free=576, nnz=977, t=0.0s
+[ASR]   cons 5/5: n_free=568, nnz=1436, t=0.0s
+[ASR] done: n_free=568, eliminated=10, skipped=35, max|C@ns|=1.11e-15
+[2026-12-28 05:47:35,459] - [ns-rank] order 2: full column rank (568), sigma_min/sigma_max > 1e-5
+[2026-12-28 05:47:35,459] - Time cost: 0:00:01.207162.
+[2026-12-28 05:47:35,459] Symmetry constraints on 3-order IFCs:
+[2026-12-28 05:47:35,459] - Imposing space group and permuation symmetry.
+[2026-12-28 05:47:35,874] - Imposing translational invariance.
+[2026-12-28 05:47:35,944] - Calculating null space.
+[ASR] sparse mode ON, ns_mat: csc_matrix shape=(2835, 1346), nnz=3218, mem~0.0MB (thr=1e-10, col_blk=5000)
+[ASR] elimination mode (n_free=1346, 3240 constraint rows)
+[ASR]   cons 1/120: n_free=1342, nnz=3059, t=0.0s
+[ASR]   cons 11/120: n_free=1312, nnz=3596, t=0.0s
+[ASR]   cons 21/120: n_free=1270, nnz=7270, t=0.0s
+[ASR]   cons 31/120: n_free=1251, nnz=7536, t=0.0s
+[ASR]   cons 41/120: n_free=1238, nnz=9203, t=0.1s
+[ASR]   cons 51/120: n_free=1211, nnz=11552, t=0.1s
+[ASR]   cons 61/120: n_free=1192, nnz=13768, t=0.1s
+[ASR]   cons 71/120: n_free=1192, nnz=13768, t=0.1s
+[ASR]   cons 81/120: n_free=1169, nnz=14337, t=0.1s
+[ASR]   cons 91/120: n_free=1155, nnz=14639, t=0.1s
+[ASR]   cons 101/120: n_free=1123, nnz=20180, t=0.1s
+[ASR]   cons 111/120: n_free=1090, nnz=22578, t=0.2s
+[ASR]   cons 120/120: n_free=1068, nnz=29300, t=0.2s
+[ASR] done: n_free=1068, eliminated=278, skipped=2962, max|C@ns|=6.97e-16
+[2026-12-28 05:47:36,167] - [ns-rank] order 3: full column rank (1068), sigma_min/sigma_max > 1e-5
+[2026-12-28 05:47:36,167] - Time cost: 0:00:00.708249.
+[2026-12-28 05:47:36,168] Summary of IFCs:
+[2026-12-28 05:47:36,168] - HARM    | IFC number: 1080  | Free IFC number: 568
+[2026-12-28 05:47:36,171] - ANHARM3 | IFC number: 2835  | Free IFC number: 1068
+[2026-12-28 05:47:36,188] Total number of free IFCs: 1636
+[2026-12-28 05:47:36,190] Construction of symmetry constraints finished, time cost: 0:00:01.937803.
+[2026-12-28 05:47:36,195] Finalize Pheasy, total time cost: 0:00:02.561886.
+[2026-12-28 05:47:38,404] Start Pheasy.
+ _____  _    _ ______           _______     __
+|  __ \| |  | |  ____|   /\    / ____\ \   / /
+| |__) | |__| | |__     /  \  | (___  \ \_/ / 
+|  ___/|  __  |  __|   / /\ \  \___ \  \   /  
+| |    | |  | | |____ / ____ \ ____) |  | |   
+|_|    |_|  |_|______/_/    \_\_____/   |_|   
+                                            0.0.2
+[2026-12-28 05:47:38,411] System: Pb2Sb2Te5
+[2026-12-28 05:47:38,411] Space group: P-3m1 (164), 12 symmetry operations found.
+[2026-12-28 05:47:38,413] Symmetry probe at symprec 0.001: P-3m1 (164), 12 symmetry operations.
+[2026-12-28 05:47:38,413] Creating 4 x 4 x 1 supercell (144 atoms).
+[2026-12-28 05:47:38,427] Reading and generating cluster space from file, up to 3-order.
+[2026-12-28 05:47:38,942] Cutoff distance (A) for 2-order IFCs: inf
+[2026-12-28 05:47:38,942] Cutoff distance (A) for 3-order IFCs: 6.14
+[2026-12-28 05:47:38,942] Summary of cluster space:
+[2026-12-28 05:47:38,942] - HARM    | cluster number: 120 | IFC number: 1080
+[2026-12-28 05:47:38,943] - ANHARM3 | cluster number: 105 | IFC number: 2835
+[2026-12-28 05:47:38,946] Starting to construct sensing (displacement) matrix.
+[2026-12-28 05:47:38,946] Reading displaced configurations from file.
+[2026-12-28 05:47:38,947] - disp_matrix.pkl: 24 configurations.
+[2026-12-28 05:47:38,953] Summary of IFCs:
+[2026-12-28 05:47:38,953] - HARM    | IFC number: 1080  | Free IFC number: 568
+[2026-12-28 05:47:38,953] - ANHARM3 | IFC number: 2835  | Free IFC number: 1068
+[2026-12-28 05:47:38,953] Total number of free IFCs: 1636
+[2026-12-28 05:47:39,730] - Sensing matrix: 24 configurations at once, 16 thread(s), at most 9759696 nonzeros (0.08 GB).
+[2026-12-28 05:47:40,765] - Sensing matrix: shape (10368, 3915), 9759696 nonzeros, 0.08 GB (float32 CSR), 1.8 s.
+[2026-12-28 05:47:40,964] Construction of sensing (displacement) matrix finished, time cost: 0:00:02.017658.
+[2026-12-28 05:47:40,964] Finalize Pheasy, total time cost: 0:00:02.563367.
+[2026-12-28 05:47:43,027] Start Pheasy.
+ ___   _  _  ____   __   ___  _   _ 
+(   ) ( )( )(  __) (  ) /  _)( \_/ )
+| O  || L| || |_   /o \ \_"-. \   / 
+( __/ ( __ )(  _) ( __ ) __) ) ( )  
+/_\   /_\/_\/____\/_\/_\/___/  |_| 0.0.2
+[2026-12-28 05:47:43,034] System: Pb2Sb2Te5
+[2026-12-28 05:47:43,034] Space group: P-3m1 (164), 12 symmetry operations found.
+[2026-12-28 05:47:43,036] Symmetry probe at symprec 0.001: P-3m1 (164), 12 symmetry operations.
+[2026-12-28 05:47:43,036] Creating 4 x 4 x 1 supercell (144 atoms).
+[2026-12-28 05:47:43,050] Reading and generating cluster space from file, up to 3-order.
+[2026-12-28 05:47:43,619] Cutoff distance (A) for 2-order IFCs: inf
+[2026-12-28 05:47:43,620] Cutoff distance (A) for 3-order IFCs: 6.14
+[2026-12-28 05:47:43,620] Summary of cluster space:
+[2026-12-28 05:47:43,620] - HARM    | cluster number: 120 | IFC number: 1080
+[2026-12-28 05:47:43,620] - ANHARM3 | cluster number: 105 | IFC number: 2835
+[2026-12-28 05:47:43,620] Reconstructing null space of symmetry constraints from file.
+[2026-12-28 05:47:43,626] Summary of IFCs:
+[2026-12-28 05:47:43,626] - HARM    | IFC number: 1080  | Free IFC number: 568
+[2026-12-28 05:47:43,626] - ANHARM3 | IFC number: 2835  | Free IFC number: 1068
+[2026-12-28 05:47:43,626] Total number of free IFCs: 1636
+[2026-12-28 05:47:43,630] Reconstructing sensing (displacement) matrix from file.
+[SM] sm_prime.npz load (narrow): shape=(10368, 3915) nnz=9759696 data=0.04 GB indices=int32 (0.04 GB) indptr=int64 total=0.08 GB
+[2026-12-28 05:47:43,866] Starting to fit interatomic force constants.
+[2026-12-28 05:47:43,866] SM_prime kept sparse float32 CSR: shape=(10368, 3915), nnz=9759696, mem=0.08 GB
+[2026-12-28 05:47:43,866] Reading interatomic forces, 24 configurations.
+[2026-12-28 05:47:43,867] - force_matrix.pkl: 24 configurations.
+[SM] (10368, 3915) x (3915, 1636) as a dense matrix, 0:00:00.192433
+[SM-cache] saving sm_dense.npy (0.1 GB)...
+[SM-cache] saved in 0.1s
+[2026-12-28 05:47:44,124] [HARM_DENSE] ALASSO (PHEASY_HARM_DENSE=1): 568 harmonic columns are never penalized or pruned; 1068 anharmonic columns are sparsified.
+[2026-12-28 05:47:44,125] Fitting force constants via Adaptive LASSO (ALASSO).
+[HARM_DENSE] ALASSO: 568 unpenalized (never pruned) columns, 1068 penalized
+[HARM_DENSE] sklearn LassoCV has no per-column penalty; using the CPU FISTA backend (Gram path when it fits PHEASY_GRAM_MAX_GB)
+[ALASSO] weighted-space alpha grid: [1.893e-13 .. 1.069e-06] (67 alphas, 6.75 decades, step 1.27x)
+[optimizer] Gram path: G=1636x1636 built (PHEASY_GRAM_MAX_GB=4); per-iter cost is a dense matvec, no full-SM multiply.
+[HARM_DENSE] Gram FISTA on the penalized block only: 568 free columns eliminated exactly (Schur complement), 1068 penalized columns Jacobi-scaled
+[CV] alpha-resolved CV: 67 of 67 grid alphas resolved in all 5 folds (resolved range 1.893e-13 .. 1.069e-06)
+[CV] OLS limit (alpha -> 0, exact least squares per fold): CV MSE 1.081052e-06 | best resolved alpha 8.649e-11: CV MSE 9.810178e-07
+[CV] alpha* = 8.649173e-11 (interior of the resolved range)
+[HARM_DENSE] nonzero: unpenalized 568/568, penalized 640/1068 (40.1% of the penalized block pruned)
+[2026-12-28 05:49:26,479] Summary of force constants fitting:
+[2026-12-28 05:49:26,479] - Reaching the specified tolerance for the optimal alpha after 1 iterations.
+[2026-12-28 05:49:26,479] - alpha_min: 1.893e-13
+[2026-12-28 05:49:26,479] - alpha_max: 1.069e-06
+[2026-12-28 05:49:26,479] - alpha_opt: 8.649172874109585e-11
+[2026-12-28 05:49:26,479] - CV alphas resolved by the solver: 67 of 67
+[2026-12-28 05:49:26,479] - RMSE_CV: 0.0009896741660368115 eV/A
+[2026-12-28 05:49:26,479] - RMSE: 0.0008478995292329483 eV/A
+[2026-12-28 05:49:26,479] - Relative error: 0.01101035002091258
+[2026-12-28 05:49:26,479] - Number of coefficient columns: 1636 (numerical rank not estimated)
+[2026-12-28 05:49:26,479] - Free IFC terms: 1636
+[2026-12-28 05:49:26,480] - Non-zero IFC terms: 1208
+[2026-12-28 05:49:26,480] - Non-zero HARM (unpenalized): 568 / 568
+[2026-12-28 05:49:26,480] - Non-zero ANHARM (penalized): 640 / 1068
+[2026-12-28 05:49:26,481] [fit] alignment check OK (worst corr=0.9999)
+[2026-12-28 05:49:28,116] Wrote FORCE_CONSTANTS_2ND (ShengBTE, 144 x 144)
+[2026-12-28 05:49:28,117] Writing second-order force constants into file.
+[2026-12-28 05:49:28,864] Writing third-order force constants into file.
+[2026-12-28 05:49:28,865] Force constant fitting finished, time cost: 0:01:44.999307.
+[2026-12-28 05:49:28,866] Finalize Pheasy, total time cost: 0:01:45.842365.
+[..] c3=6.14 A: shells=23, stable_upper_cut=None
+[OK] cutoff_scan.json（4 档，mode=scan）
+[2026-12-28 05:49:32,064] Start Pheasy.
+__________  ___ ______________   _____    ______________.___.
+\______   \/   |   \_   _____/  /  _  \  /   _____/\__  |   |
+ |     ___/    ~    \    __)_  /  /_\  \ \_____  \  /   |   |
+ |    |   \    Y    /        \/    |    \/        \ \____   |
+ |____|    \___|_  /_______  /\____|__  /_______  / / ______|
+                 \/        \/         \/        \/  \/  0.0.2
+[2026-12-28 05:49:32,073] System: Pb2Sb2Te5
+[2026-12-28 05:49:32,073] Space group: P-3m1 (164), 12 symmetry operations found.
+[2026-12-28 05:49:32,076] Symmetry probe at symprec 0.001: P-3m1 (164), 12 symmetry operations.
+[2026-12-28 05:49:32,076] Creating 4 x 4 x 1 supercell (144 atoms).
+[2026-12-28 05:49:32,088] Starting to generate cluster space up to 3-order.
+[2026-12-28 05:49:32,088] Cutoff distance (A) for 2-order IFCs: inf
+[2026-12-28 05:49:32,610] Cutoff distance (A) for 3-order IFCs: 6.76
+[2026-12-28 05:49:33,370] Summary of cluster space:
+[2026-12-28 05:49:33,371] - HARM    | cluster number: 120 | IFC number: 1080
+[2026-12-28 05:49:33,371] - ANHARM3 | cluster number: 142 | IFC number: 3834
+[2026-12-28 05:49:34,226] Cluster space generation finished, time cost: 0:00:02.138533.
+[2026-12-28 05:49:34,230] Finalize Pheasy, total time cost: 0:00:02.168936.
+[2026-12-28 05:49:36,555] Start Pheasy.
+                                                                   
+    _/_/_/    _/    _/  _/_/_/_/    _/_/      _/_/_/  _/      _/   
+   _/    _/  _/    _/  _/        _/    _/  _/          _/  _/      
+  _/_/_/    _/_/_/_/  _/_/_/    _/_/_/_/    _/_/        _/         
+ _/        _/    _/  _/        _/    _/        _/      _/          
+_/        _/    _/  _/_/_/_/  _/    _/  _/_/_/        _/           
+                                                        0.0.2
+[2026-12-28 05:49:36,562] System: Pb2Sb2Te5
+[2026-12-28 05:49:36,562] Space group: P-3m1 (164), 12 symmetry operations found.
+[2026-12-28 05:49:36,564] Symmetry probe at symprec 0.001: P-3m1 (164), 12 symmetry operations.
+[2026-12-28 05:49:36,564] Creating 4 x 4 x 1 supercell (144 atoms).
+[2026-12-28 05:49:36,577] Reading and generating cluster space from file, up to 3-order.
+[2026-12-28 05:49:37,354] Cutoff distance (A) for 2-order IFCs: inf
+[2026-12-28 05:49:37,354] Cutoff distance (A) for 3-order IFCs: 6.76
+[2026-12-28 05:49:37,354] Summary of cluster space:
+[2026-12-28 05:49:37,354] - HARM    | cluster number: 120 | IFC number: 1080
+[2026-12-28 05:49:37,354] - ANHARM3 | cluster number: 142 | IFC number: 3834
+[2026-12-28 05:49:37,354] Starting to construct symmetry constraints and null space.
+[2026-12-28 05:49:37,354] Symmmetry constraints are imposed in Cartesian coordinate.
+[2026-12-28 05:49:37,354] Symmetry constraints on 2-order IFCs:
+[2026-12-28 05:49:37,355] - Imposing space group and permuation symmetry.
+[2026-12-28 05:49:37,769] - Imposing translational invariance.
+[2026-12-28 05:49:38,548] - Calculating null space.
+[ASR] sparse mode ON, ns_mat: csc_matrix shape=(1080, 578), nnz=902, mem~0.0MB (thr=1e-10, col_blk=5000)
+[ASR] elimination mode (n_free=578, 45 constraint rows)
+[ASR]   cons 1/5: n_free=576, nnz=977, t=0.0s
+[ASR]   cons 5/5: n_free=568, nnz=1436, t=0.0s
+[ASR] done: n_free=568, eliminated=10, skipped=35, max|C@ns|=1.11e-15
+[2026-12-28 05:49:38,578] - [ns-rank] order 2: full column rank (568), sigma_min/sigma_max > 1e-5
+[2026-12-28 05:49:38,578] - Time cost: 0:00:01.223792.
+[2026-12-28 05:49:38,578] Symmetry constraints on 3-order IFCs:
+[2026-12-28 05:49:38,578] - Imposing space group and permuation symmetry.
+[2026-12-28 05:49:39,122] - Imposing translational invariance.
+[2026-12-28 05:49:39,220] - Calculating null space.
+[ASR] sparse mode ON, ns_mat: csc_matrix shape=(3834, 1985), nnz=4231, mem~0.0MB (thr=1e-10, col_blk=5000)
+[ASR] elimination mode (n_free=1985, 3240 constraint rows)
+[ASR]   cons 1/120: n_free=1981, nnz=4077, t=0.0s
+[ASR]   cons 11/120: n_free=1951, nnz=6278, t=0.0s
+[ASR]   cons 21/120: n_free=1895, nnz=9765, t=0.0s
+[ASR]   cons 31/120: n_free=1876, nnz=11257, t=0.0s
+[ASR]   cons 41/120: n_free=1849, nnz=17182, t=0.1s
+[ASR]   cons 51/120: n_free=1822, nnz=20253, t=0.1s
+[ASR]   cons 61/120: n_free=1789, nnz=26921, t=0.1s
+[ASR]   cons 71/120: n_free=1789, nnz=26921, t=0.1s
+[ASR]   cons 81/120: n_free=1766, nnz=30705, t=0.1s
+[ASR]   cons 91/120: n_free=1738, nnz=39794, t=0.1s
+[ASR]   cons 101/120: n_free=1706, nnz=54851, t=0.2s
+[ASR]   cons 111/120: n_free=1673, nnz=74987, t=0.2s
+[ASR]   cons 120/120: n_free=1647, nnz=84337, t=0.2s
+[ASR] done: n_free=1647, eliminated=338, skipped=2902, max|C@ns|=9.30e-16
+[2026-12-28 05:49:39,670] - [ns-rank] order 3: full column rank (1647), sigma_min/sigma_max > 1e-5
+[2026-12-28 05:49:39,671] - Time cost: 0:00:01.092110.
+[2026-12-28 05:49:39,672] Summary of IFCs:
+[2026-12-28 05:49:39,672] - HARM    | IFC number: 1080  | Free IFC number: 568
+[2026-12-28 05:49:39,675] - ANHARM3 | IFC number: 3834  | Free IFC number: 1647
+[2026-12-28 05:49:39,754] Total number of free IFCs: 2215
+[2026-12-28 05:49:39,755] Construction of symmetry constraints finished, time cost: 0:00:02.400951.
+[2026-12-28 05:49:39,760] Finalize Pheasy, total time cost: 0:00:03.207534.
+[2026-12-28 05:49:41,942] Start Pheasy.
+ _______           _______  _______  _______          
+(  ____ )|\     /|(  ____ \(  ___  )(  ____ \|\     /|
+| (    )|| )   ( || (    \/| (   ) || (    \/( \   / )
+| (____)|| (___) || (__    | (___) || (_____  \ (_) / 
+|  _____)|  ___  ||  __)   |  ___  |(_____  )  \   /  
+| (      | (   ) || (      | (   ) |      ) |   ) (   
+| )      | )   ( || (____/\| )   ( |/\____) |   | |   
+|/       |/     \|(_______/|/     \|\_______)   \_/  0.0.2
+[2026-12-28 05:49:41,948] System: Pb2Sb2Te5
+[2026-12-28 05:49:41,949] Space group: P-3m1 (164), 12 symmetry operations found.
+[2026-12-28 05:49:41,951] Symmetry probe at symprec 0.001: P-3m1 (164), 12 symmetry operations.
+[2026-12-28 05:49:41,951] Creating 4 x 4 x 1 supercell (144 atoms).
+[2026-12-28 05:49:41,964] Reading and generating cluster space from file, up to 3-order.
+[2026-12-28 05:49:42,716] Cutoff distance (A) for 2-order IFCs: inf
+[2026-12-28 05:49:42,717] Cutoff distance (A) for 3-order IFCs: 6.76
+[2026-12-28 05:49:42,717] Summary of cluster space:
+[2026-12-28 05:49:42,717] - HARM    | cluster number: 120 | IFC number: 1080
+[2026-12-28 05:49:42,717] - ANHARM3 | cluster number: 142 | IFC number: 3834
+[2026-12-28 05:49:42,722] Starting to construct sensing (displacement) matrix.
+[2026-12-28 05:49:42,722] Reading displaced configurations from file.
+[2026-12-28 05:49:42,722] - disp_matrix.pkl: 24 configurations.
+[2026-12-28 05:49:42,734] Summary of IFCs:
+[2026-12-28 05:49:42,734] - HARM    | IFC number: 1080  | Free IFC number: 568
+[2026-12-28 05:49:42,734] - ANHARM3 | IFC number: 3834  | Free IFC number: 1647
+[2026-12-28 05:49:42,734] Total number of free IFCs: 2215
+[2026-12-28 05:49:43,555] - Sensing matrix: 24 configurations at once, 16 thread(s), at most 12802896 nonzeros (0.10 GB).
+[2026-12-28 05:49:44,573] - Sensing matrix: shape (10368, 4914), 12802896 nonzeros, 0.10 GB (float32 CSR), 1.9 s.
+[2026-12-28 05:49:44,791] Construction of sensing (displacement) matrix finished, time cost: 0:00:02.069195.
+[2026-12-28 05:49:44,791] Finalize Pheasy, total time cost: 0:00:02.852538.
+[2026-12-28 05:49:47,049] Start Pheasy.
+.______    __    __   _______     ___           _______.____    ____ 
+|   _  \  |  |  |  | |   ____|   /   \         /       |\   \  /   / 
+|  |_)  | |  |__|  | |  |__     /  ^  \       |   (----` \   \/   /  
+|   ___/  |   __   | |   __|   /  /_\  \       \   \      \_    _/   
+|  |      |  |  |  | |  |____ /  _____  \  .----)   |       |  |     
+| _|      |__|  |__| |_______/__/     \__\ |_______/        |__|     
+                                                                  0.0.2
+[2026-12-28 05:49:47,057] System: Pb2Sb2Te5
+[2026-12-28 05:49:47,057] Space group: P-3m1 (164), 12 symmetry operations found.
+[2026-12-28 05:49:47,060] Symmetry probe at symprec 0.001: P-3m1 (164), 12 symmetry operations.
+[2026-12-28 05:49:47,060] Creating 4 x 4 x 1 supercell (144 atoms).
+[2026-12-28 05:49:47,072] Reading and generating cluster space from file, up to 3-order.
+[2026-12-28 05:49:47,831] Cutoff distance (A) for 2-order IFCs: inf
+[2026-12-28 05:49:47,832] Cutoff distance (A) for 3-order IFCs: 6.76
+[2026-12-28 05:49:47,832] Summary of cluster space:
+[2026-12-28 05:49:47,832] - HARM    | cluster number: 120 | IFC number: 1080
+[2026-12-28 05:49:47,832] - ANHARM3 | cluster number: 142 | IFC number: 3834
+[2026-12-28 05:49:47,832] Reconstructing null space of symmetry constraints from file.
+[2026-12-28 05:49:47,843] Summary of IFCs:
+[2026-12-28 05:49:47,844] - HARM    | IFC number: 1080  | Free IFC number: 568
+[2026-12-28 05:49:47,844] - ANHARM3 | IFC number: 3834  | Free IFC number: 1647
+[2026-12-28 05:49:47,844] Total number of free IFCs: 2215
+[2026-12-28 05:49:47,847] Reconstructing sensing (displacement) matrix from file.
+[SM] sm_prime.npz load (narrow): shape=(10368, 4914) nnz=12802896 data=0.05 GB indices=int32 (0.05 GB) indptr=int64 total=0.10 GB
+[2026-12-28 05:49:48,193] Starting to fit interatomic force constants.
+[2026-12-28 05:49:48,194] SM_prime kept sparse float32 CSR: shape=(10368, 4914), nnz=12802896, mem=0.10 GB
+[2026-12-28 05:49:48,194] Reading interatomic forces, 24 configurations.
+[2026-12-28 05:49:48,194] - force_matrix.pkl: 24 configurations.
+[SM] (10368, 4914) x (4914, 2215) as a dense matrix, 0:00:00.240849
+[SM-cache] saving sm_dense.npy (0.1 GB)...
+[SM-cache] saved in 0.1s
+[2026-12-28 05:49:48,535] [HARM_DENSE] ALASSO (PHEASY_HARM_DENSE=1): 568 harmonic columns are never penalized or pruned; 1647 anharmonic columns are sparsified.
+[2026-12-28 05:49:48,535] Fitting force constants via Adaptive LASSO (ALASSO).
+[HARM_DENSE] ALASSO: 568 unpenalized (never pruned) columns, 1647 penalized
+[HARM_DENSE] sklearn LassoCV has no per-column penalty; using the CPU FISTA backend (Gram path when it fits PHEASY_GRAM_MAX_GB)
+[ALASSO] weighted-space alpha grid: [1.893e-13 .. 1.056e-06] (67 alphas, 6.75 decades, step 1.27x)
+[optimizer] Gram path: G=2215x2215 built (PHEASY_GRAM_MAX_GB=4); per-iter cost is a dense matvec, no full-SM multiply.
+[HARM_DENSE] Gram FISTA on the penalized block only: 568 free columns eliminated exactly (Schur complement), 1647 penalized columns Jacobi-scaled
+[CV] alpha-resolved CV: 67 of 67 grid alphas resolved in all 5 folds (resolved range 1.893e-13 .. 1.056e-06)
+[CV] OLS limit (alpha -> 0, exact least squares per fold): CV MSE 6.438549e-07 | best resolved alpha 5.375e-11: CV MSE 5.505860e-07
+[CV] alpha* = 5.375484e-11 (interior of the resolved range)
+[HARM_DENSE] nonzero: unpenalized 568/568, penalized 921/1647 (44.1% of the penalized block pruned)
+[2026-12-28 05:53:08,076] Summary of force constants fitting:
+[2026-12-28 05:53:08,076] - Reaching the specified tolerance for the optimal alpha after 1 iterations.
+[2026-12-28 05:53:08,076] - alpha_min: 1.893e-13
+[2026-12-28 05:53:08,076] - alpha_max: 1.056e-06
+[2026-12-28 05:53:08,077] - alpha_opt: 5.3754837584479516e-11
+[2026-12-28 05:53:08,077] - CV alphas resolved by the solver: 67 of 67
+[2026-12-28 05:53:08,077] - RMSE_CV: 0.0007411883837544145 eV/A
+[2026-12-28 05:53:08,077] - RMSE: 0.0006085686247081043 eV/A
+[2026-12-28 05:53:08,077] - Relative error: 0.007902532480284857
+[2026-12-28 05:53:08,077] - Number of coefficient columns: 2215 (numerical rank not estimated)
+[2026-12-28 05:53:08,077] - Free IFC terms: 2215
+[2026-12-28 05:53:08,078] - Non-zero IFC terms: 1489
+[2026-12-28 05:53:08,078] - Non-zero HARM (unpenalized): 568 / 568
+[2026-12-28 05:53:08,078] - Non-zero ANHARM (penalized): 921 / 1647
+[2026-12-28 05:53:08,079] [fit] alignment check OK (worst corr=1.0000)
+[2026-12-28 05:53:09,888] Wrote FORCE_CONSTANTS_2ND (ShengBTE, 144 x 144)
+[2026-12-28 05:53:09,889] Writing second-order force constants into file.
+[2026-12-28 05:53:11,313] Writing third-order force constants into file.
+[2026-12-28 05:53:11,315] Force constant fitting finished, time cost: 0:03:23.121407.
+[2026-12-28 05:53:11,318] Finalize Pheasy, total time cost: 0:03:24.271168.
+[..] c3=6.76 A: shells=23, stable_upper_cut=None
+[OK] cutoff_scan.json（5 档，mode=scan）
+[pheasy] cluster space: pheasy-gpu --dim 4 4 1 -w 3 --c3 6.0 --eps 0.001 -s
+[2026-12-28 05:53:14,171] Start Pheasy.
+                                                                   
+    _/_/_/    _/    _/  _/_/_/_/    _/_/      _/_/_/  _/      _/   
+   _/    _/  _/    _/  _/        _/    _/  _/          _/  _/      
+  _/_/_/    _/_/_/_/  _/_/_/    _/_/_/_/    _/_/        _/         
+ _/        _/    _/  _/        _/    _/        _/      _/          
+_/        _/    _/  _/_/_/_/  _/    _/  _/_/_/        _/           
+                                                        0.0.2
+[2026-12-28 05:53:14,177] System: Pb2Sb2Te5
+[2026-12-28 05:53:14,178] Space group: P-3m1 (164), 12 symmetry operations found.
+[2026-12-28 05:53:14,180] Symmetry probe at symprec 0.001: P-3m1 (164), 12 symmetry operations.
+[2026-12-28 05:53:14,180] Creating 4 x 4 x 1 supercell (144 atoms).
+[2026-12-28 05:53:14,193] Starting to generate cluster space up to 3-order.
+[2026-12-28 05:53:14,194] Cutoff distance (A) for 2-order IFCs: inf
+[2026-12-28 05:53:14,654] Cutoff distance (A) for 3-order IFCs: 6.00
+[2026-12-28 05:53:15,055] Summary of cluster space:
+[2026-12-28 05:53:15,055] - HARM    | cluster number: 120 | IFC number: 1080
+[2026-12-28 05:53:15,055] - ANHARM3 | cluster number: 101 | IFC number: 2727
+[2026-12-28 05:53:15,738] Cluster space generation finished, time cost: 0:00:01.545233.
+[2026-12-28 05:53:15,743] Finalize Pheasy, total time cost: 0:00:01.574823.
+[pheasy] symmetry constraints: pheasy-gpu --dim 4 4 1 -w 3 --c3 6.0 --eps 0.001 -c
+[2026-12-28 05:53:17,783] Start Pheasy.
+ ____  _   _  ____    __    ___  _  _ 
+(  _ \( )_( )( ___)  /__\  / __)( \/ )
+ )___/ ) _ (  )__)  /(__)\ \__ \ \  / 
+(__)  (_) (_)(____)(__)(__)(___/ (__) 0.0.2
+[2026-12-28 05:53:17,790] System: Pb2Sb2Te5
+[2026-12-28 05:53:17,790] Space group: P-3m1 (164), 12 symmetry operations found.
+[2026-12-28 05:53:17,792] Symmetry probe at symprec 0.001: P-3m1 (164), 12 symmetry operations.
+[2026-12-28 05:53:17,793] Creating 4 x 4 x 1 supercell (144 atoms).
+[2026-12-28 05:53:17,805] Reading and generating cluster space from file, up to 3-order.
+[2026-12-28 05:53:18,339] Cutoff distance (A) for 2-order IFCs: inf
+[2026-12-28 05:53:18,339] Cutoff distance (A) for 3-order IFCs: 6.00
+[2026-12-28 05:53:18,339] Summary of cluster space:
+[2026-12-28 05:53:18,339] - HARM    | cluster number: 120 | IFC number: 1080
+[2026-12-28 05:53:18,339] - ANHARM3 | cluster number: 101 | IFC number: 2727
+[2026-12-28 05:53:18,339] Starting to construct symmetry constraints and null space.
+[2026-12-28 05:53:18,339] Symmmetry constraints are imposed in Cartesian coordinate.
+[2026-12-28 05:53:18,339] Symmetry constraints on 2-order IFCs:
+[2026-12-28 05:53:18,339] - Imposing space group and permuation symmetry.
+[2026-12-28 05:53:18,724] - Imposing translational invariance.
+[2026-12-28 05:53:19,459] - Calculating null space.
+[ASR] sparse mode ON, ns_mat: csc_matrix shape=(1080, 578), nnz=902, mem~0.0MB (thr=1e-10, col_blk=5000)
+[ASR] elimination mode (n_free=578, 45 constraint rows)
+[ASR]   cons 1/5: n_free=576, nnz=977, t=0.0s
+[ASR]   cons 5/5: n_free=568, nnz=1436, t=0.0s
+[ASR] done: n_free=568, eliminated=10, skipped=35, max|C@ns|=1.11e-15
+[2026-12-28 05:53:19,481] - [ns-rank] order 2: full column rank (568), sigma_min/sigma_max > 1e-5
+[2026-12-28 05:53:19,482] - Time cost: 0:00:01.142457.
+[2026-12-28 05:53:19,482] Symmetry constraints on 3-order IFCs:
+[2026-12-28 05:53:19,482] - Imposing space group and permuation symmetry.
+[2026-12-28 05:53:19,843] - Imposing translational invariance.
+[2026-12-28 05:53:19,910] - Calculating null space.
+[ASR] sparse mode ON, ns_mat: csc_matrix shape=(2727, 1310), nnz=3086, mem~0.0MB (thr=1e-10, col_blk=5000)
+[ASR] elimination mode (n_free=1310, 3240 constraint rows)
+[ASR]   cons 1/120: n_free=1306, nnz=2951, t=0.0s
+[ASR]   cons 11/120: n_free=1276, nnz=3456, t=0.0s
+[ASR]   cons 21/120: n_free=1234, nnz=7010, t=0.0s
+[ASR]   cons 31/120: n_free=1215, nnz=7274, t=0.0s
+[ASR]   cons 41/120: n_free=1202, nnz=8905, t=0.1s
+[ASR]   cons 51/120: n_free=1175, nnz=11108, t=0.1s
+[ASR]   cons 61/120: n_free=1161, nnz=13106, t=0.1s
+[ASR]   cons 71/120: n_free=1161, nnz=13106, t=0.1s
+[ASR]   cons 81/120: n_free=1138, nnz=13653, t=0.1s
+[ASR]   cons 91/120: n_free=1124, nnz=13955, t=0.1s
+[ASR]   cons 101/120: n_free=1092, nnz=19300, t=0.1s
+[ASR]   cons 111/120: n_free=1059, nnz=21671, t=0.1s
+[ASR]   cons 120/120: n_free=1037, nnz=28217, t=0.2s
+[ASR] done: n_free=1037, eliminated=273, skipped=2967, max|C@ns|=7.22e-16
+[2026-12-28 05:53:20,117] - [ns-rank] order 3: full column rank (1037), sigma_min/sigma_max > 1e-5
+[2026-12-28 05:53:20,117] - Time cost: 0:00:00.635249.
+[2026-12-28 05:53:20,118] Summary of IFCs:
+[2026-12-28 05:53:20,118] - HARM    | IFC number: 1080  | Free IFC number: 568
+[2026-12-28 05:53:20,120] - ANHARM3 | IFC number: 2727  | Free IFC number: 1037
+[2026-12-28 05:53:20,133] Total number of free IFCs: 1605
+[2026-12-28 05:53:20,134] Construction of symmetry constraints finished, time cost: 0:00:01.794592.
+[2026-12-28 05:53:20,138] Finalize Pheasy, total time cost: 0:00:02.357846.
+[pheasy] displacement matrix: pheasy-gpu --dim 4 4 1 -w 3 --c3 6.0 --eps 0.001 -d --ndata 24 --disp_file
+[2026-12-28 05:53:21,968] Start Pheasy.
+__________  ___ ______________   _____    ______________.___.
+\______   \/   |   \_   _____/  /  _  \  /   _____/\__  |   |
+ |     ___/    ~    \    __)_  /  /_\  \ \_____  \  /   |   |
+ |    |   \    Y    /        \/    |    \/        \ \____   |
+ |____|    \___|_  /_______  /\____|__  /_______  / / ______|
+                 \/        \/         \/        \/  \/  0.0.2
+[2026-12-28 05:53:21,975] System: Pb2Sb2Te5
+[2026-12-28 05:53:21,975] Space group: P-3m1 (164), 12 symmetry operations found.
+[2026-12-28 05:53:21,977] Symmetry probe at symprec 0.001: P-3m1 (164), 12 symmetry operations.
+[2026-12-28 05:53:21,978] Creating 4 x 4 x 1 supercell (144 atoms).
+[2026-12-28 05:53:21,991] Reading and generating cluster space from file, up to 3-order.
+[2026-12-28 05:53:22,515] Cutoff distance (A) for 2-order IFCs: inf
+[2026-12-28 05:53:22,515] Cutoff distance (A) for 3-order IFCs: 6.00
+[2026-12-28 05:53:22,515] Summary of cluster space:
+[2026-12-28 05:53:22,515] - HARM    | cluster number: 120 | IFC number: 1080
+[2026-12-28 05:53:22,515] - ANHARM3 | cluster number: 101 | IFC number: 2727
+[2026-12-28 05:53:22,521] Starting to construct sensing (displacement) matrix.
+[2026-12-28 05:53:22,521] Reading displaced configurations from file.
+[2026-12-28 05:53:22,522] - disp_matrix.pkl: 24 configurations.
+[2026-12-28 05:53:22,530] Summary of IFCs:
+[2026-12-28 05:53:22,530] - HARM    | IFC number: 1080  | Free IFC number: 568
+[2026-12-28 05:53:22,530] - ANHARM3 | IFC number: 2727  | Free IFC number: 1037
+[2026-12-28 05:53:22,530] Total number of free IFCs: 1605
+[2026-12-28 05:53:23,402] - Sensing matrix: 24 configurations at once, 16 thread(s), at most 9417552 nonzeros (0.08 GB).
+[2026-12-28 05:53:24,416] - Sensing matrix: shape (10368, 3807), 9417552 nonzeros, 0.08 GB (float32 CSR), 1.9 s.
+[2026-12-28 05:53:24,600] Construction of sensing (displacement) matrix finished, time cost: 0:00:02.078443.
+[2026-12-28 05:53:24,600] Finalize Pheasy, total time cost: 0:00:02.634131.
+[pheasy] fit: pheasy-gpu --dim 4 4 1 -w 3 --c3 6.0 --eps 0.001 -f --ndata 24 --full_ifc -l ALASSO --hdf5 --seed 666666 --cv 5 --nmu 40 --mu_min -8 --mu_max -5 --max_iter 100000 --tol 1e-05
+[2026-12-28 05:53:26,552] Start Pheasy.
+______ _   _  _____  ___   _______   __
+| ___ \ | | ||  ___|/ _ \ /  ___\ \ / /
+| |_/ / |_| || |__ / /_\ \\ `--. \ V / 
+|  __/|  _  ||  __||  _  | `--. \ \ /  
+| |   | | | || |___| | | |/\__/ / | |  
+\_|   \_| |_/\____/\_| |_/\____/  \_/ 0.0.2
+[2026-12-28 05:53:26,559] System: Pb2Sb2Te5
+[2026-12-28 05:53:26,559] Space group: P-3m1 (164), 12 symmetry operations found.
+[2026-12-28 05:53:26,561] Symmetry probe at symprec 0.001: P-3m1 (164), 12 symmetry operations.
+[2026-12-28 05:53:26,562] Creating 4 x 4 x 1 supercell (144 atoms).
+[2026-12-28 05:53:26,572] Reading and generating cluster space from file, up to 3-order.
+[2026-12-28 05:53:27,170] Cutoff distance (A) for 2-order IFCs: inf
+[2026-12-28 05:53:27,171] Cutoff distance (A) for 3-order IFCs: 6.00
+[2026-12-28 05:53:27,171] Summary of cluster space:
+[2026-12-28 05:53:27,171] - HARM    | cluster number: 120 | IFC number: 1080
+[2026-12-28 05:53:27,171] - ANHARM3 | cluster number: 101 | IFC number: 2727
+[2026-12-28 05:53:27,171] Reconstructing null space of symmetry constraints from file.
+[2026-12-28 05:53:27,180] Summary of IFCs:
+[2026-12-28 05:53:27,180] - HARM    | IFC number: 1080  | Free IFC number: 568
+[2026-12-28 05:53:27,180] - ANHARM3 | IFC number: 2727  | Free IFC number: 1037
+[2026-12-28 05:53:27,180] Total number of free IFCs: 1605
+[2026-12-28 05:53:27,186] Reconstructing sensing (displacement) matrix from file.
+[SM] sm_prime.npz load (narrow): shape=(10368, 3807) nnz=9417552 data=0.04 GB indices=int32 (0.04 GB) indptr=int64 total=0.08 GB
+[2026-12-28 05:53:27,429] Starting to fit interatomic force constants.
+[2026-12-28 05:53:27,430] SM_prime kept sparse float32 CSR: shape=(10368, 3807), nnz=9417552, mem=0.08 GB
+[2026-12-28 05:53:27,430] Reading interatomic forces, 24 configurations.
+[2026-12-28 05:53:27,430] - force_matrix.pkl: 24 configurations.
+[SM] (10368, 3807) x (3807, 1605) as a dense matrix, 0:00:00.198773
+[SM-cache] saving sm_dense.npy (0.1 GB)...
+[SM-cache] saved in 0.1s
+[2026-12-28 05:53:27,699] [HARM_DENSE] ALASSO (PHEASY_HARM_DENSE=1): 568 harmonic columns are never penalized or pruned; 1037 anharmonic columns are sparsified.
+[2026-12-28 05:53:27,699] Fitting force constants via Adaptive LASSO (ALASSO).
+[HARM_DENSE] ALASSO: 568 unpenalized (never pruned) columns, 1037 penalized
+[HARM_DENSE] sklearn LassoCV has no per-column penalty; using the CPU FISTA backend (Gram path when it fits PHEASY_GRAM_MAX_GB)
+[ALASSO] weighted-space alpha grid: [1.893e-13 .. 1.073e-06] (67 alphas, 6.75 decades, step 1.27x)
+[optimizer] Gram path: G=1605x1605 built (PHEASY_GRAM_MAX_GB=4); per-iter cost is a dense matvec, no full-SM multiply.
+[HARM_DENSE] Gram FISTA on the penalized block only: 568 free columns eliminated exactly (Schur complement), 1037 penalized columns Jacobi-scaled
+[CV] alpha-resolved CV: 67 of 67 grid alphas resolved in all 5 folds (resolved range 1.893e-13 .. 1.073e-06)
+[CV] OLS limit (alpha -> 0, exact least squares per fold): CV MSE 1.074386e-06 | best resolved alpha 8.663e-11: CV MSE 9.814276e-07
+[CV] alpha* = 8.663138e-11 (interior of the resolved range)
+[HARM_DENSE] nonzero: unpenalized 568/568, penalized 618/1037 (40.4% of the penalized block pruned)
+[2026-12-28 05:54:30,055] Summary of force constants fitting:
+[2026-12-28 05:54:30,055] - Reaching the specified tolerance for the optimal alpha after 1 iterations.
+[2026-12-28 05:54:30,056] - alpha_min: 1.893e-13
+[2026-12-28 05:54:30,056] - alpha_max: 1.073e-06
+[2026-12-28 05:54:30,056] - alpha_opt: 8.663137894042683e-11
+[2026-12-28 05:54:30,056] - CV alphas resolved by the solver: 67 of 67
+[2026-12-28 05:54:30,056] - RMSE_CV: 0.0009898909737934172 eV/A
+[2026-12-28 05:54:30,056] - RMSE: 0.0008504974913337643 eV/A
+[2026-12-28 05:54:30,056] - Relative error: 0.011044085706668797
+[2026-12-28 05:54:30,057] - Number of coefficient columns: 1605 (numerical rank not estimated)
+[2026-12-28 05:54:30,057] - Free IFC terms: 1605
+[2026-12-28 05:54:30,057] - Non-zero IFC terms: 1186
+[2026-12-28 05:54:30,057] - Non-zero HARM (unpenalized): 568 / 568
+[2026-12-28 05:54:30,057] - Non-zero ANHARM (penalized): 618 / 1037
+[2026-12-28 05:54:30,058] [fit] alignment check OK (worst corr=0.9999)
+[2026-12-28 05:54:31,701] Wrote FORCE_CONSTANTS_2ND (ShengBTE, 144 x 144)
+[2026-12-28 05:54:31,702] Writing second-order force constants into file.
+[2026-12-28 05:54:32,438] Writing third-order force constants into file.
+[2026-12-28 05:54:32,439] Force constant fitting finished, time cost: 0:01:05.009676.
+[2026-12-28 05:54:32,440] Finalize Pheasy, total time cost: 0:01:05.890963.
+[WARN] PHEASY_USE_GPU/PHEASY_GPU_SM were requested but pheasy's log shows no GPU code path: this fit ran on the CPU.  The GPU backend only accelerates the two-level sparse matvec, so for LASSO it needs PHEASY_LASSO_TWOLEVEL=true (see the skill README).
+[OK] HARM_DENSE gate: 568 / 568 second-order columns kept
+[DONE] fit_pheasy: method=ALASSO ndata=24 dim=4 4 1
+[OK] ShengBTE export reused native FORCE_CONSTANTS_2ND/_3RD (written from compact IFCs)
+[OK] shengbte/CONTROL written (natoms=9 scell=[4, 4, 1] ngrid=[11, 11, 2] nonanalytic=True convergence=False); FC_2ND 144 atoms = 9 x 16
+[OK] sparse fit residual over 24 frame(s) (sm_prime@Phi): RMSE 0.000850 eV/A (relative 0.011044)
+[self-check] pheasy re=0.01104 hiphive(24 frame(s)) re=0.01104 (rel dev 0.00%, excess 0.0000)
+[..] c3=4.55 A: force RMSE 0.85 meV/A (relative 1.10%)
+[..] c3=5.07 A: force RMSE 0.85 meV/A (relative 1.10%)
+[..] c3=5.67 A: force RMSE 0.85 meV/A (relative 1.10%)
+[..] c3=6.14 A: force RMSE 0.85 meV/A (relative 1.10%)
+[..] c3=6.76 A: force RMSE 0.85 meV/A (relative 1.10%)
+[..] 虚频判据用 NAC 频率（与 S6 κ 同一套哈密顿量）：no-NAC min=-0.462 THz，NAC min=-0.300 THz
+/home/wangchaoyue852/miniconda3/envs/mace-gpu/lib/python3.11/site-packages/seekpath/hpkot/__init__.py:172: DeprecationWarning: dict interface is deprecated. Use attribute interface instead
+  conv_lattice = dataset["std_lattice"]
+[FAIL] min_freq(no-NAC)=-0.462 THz; min_freq(NAC)=-0.300 THz; imag_policy=fail/off_gamma; imag_policy min=-0.2996 THz (-10.00 cm-1); fc2 symmetry spread=3.89e-11 THz over 12 ops (symprec 1e-05, tol 1e-03) -> imaginary frequency present
+[DONE] post: phonon_summary.json + fc_fit_summary.json ready (stable=false, status=imaginary)
+[OK] kl_bundle/（23 文件）—— kl-dft-cpu 跨集群复用 fc2/fc3 用

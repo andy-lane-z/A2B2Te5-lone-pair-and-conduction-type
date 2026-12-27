@@ -1,0 +1,2140 @@
+{
+ "poscar": "step4_disp/POSCAR",
+ "dim": [
+  4,
+  4,
+  1
+ ],
+ "mesh": [
+  24,
+  24,
+  6
+ ],
+ "thr_THz": -0.1,
+ "born_charge_drift_removed": 3.333333411761588e-09,
+ "fc2": {
+  "step5_fc/cutoff_scan/cut3_4p55/fc2.hdf5": {
+   "shape": [
+    144,
+    144,
+    3,
+    3
+   ],
+   "asr_drift_eV_A2": 4.884981308350689e-15,
+   "variants": [
+    {
+     "variant": "raw",
+     "mesh_min_THz": -0.45965751294504564,
+     "mesh_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "mesh_min_branch": 1,
+     "n_modes_below_thr": 93,
+     "frac_modes_below_thr": 0.000996656378600823,
+     "branches_below_thr": [
+      1,
+      2,
+      3
+     ],
+     "reach_of_imag_from_Gamma_over_GM": 0.331,
+     "path_min_THz": -0.45965751294504564,
+     "path_min_segment": "A-L",
+     "path_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "path_min_branch": 1,
+     "commensurate_min_THz": -5.535624180122054e-08,
+     "commensurate_min_q": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "commensurate_min_branch": 1,
+     "gamma_lowest_THz": [
+      -0.0,
+      0.0,
+      0.0,
+      0.9097
+     ],
+     "lowest_mode_atom_weights": [
+      {
+       "atom": "Pb9",
+       "z_frac": 0.8872,
+       "weight": 0.18
+      },
+      {
+       "atom": "Pb8",
+       "z_frac": 0.1128,
+       "weight": 0.18
+      },
+      {
+       "atom": "Te5",
+       "z_frac": 0.2248,
+       "weight": 0.12
+      },
+      {
+       "atom": "Te6",
+       "z_frac": 0.7752,
+       "weight": 0.12
+      },
+      {
+       "atom": "Te7",
+       "z_frac": 0.0,
+       "weight": 0.112
+      },
+      {
+       "atom": "Sb1",
+       "z_frac": 0.3342,
+       "weight": 0.082
+      },
+      {
+       "atom": "Sb2",
+       "z_frac": 0.6658,
+       "weight": 0.082
+      },
+      {
+       "atom": "Te4",
+       "z_frac": 0.4278,
+       "weight": 0.062
+      },
+      {
+       "atom": "Te3",
+       "z_frac": 0.5722,
+       "weight": 0.062
+      }
+     ]
+    },
+    {
+     "variant": "raw+nac",
+     "mesh_min_THz": -0.2983480064252456,
+     "mesh_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "mesh_min_branch": 1,
+     "n_modes_below_thr": 34,
+     "frac_modes_below_thr": 0.0003643689986282579,
+     "branches_below_thr": [
+      1,
+      2
+     ],
+     "reach_of_imag_from_Gamma_over_GM": 0.274,
+     "path_min_THz": -0.2983480064252456,
+     "path_min_segment": "A-L",
+     "path_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "path_min_branch": 1,
+     "commensurate_min_THz": -3.551755306605594e-08,
+     "commensurate_min_q": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "commensurate_min_branch": 1,
+     "gamma_lowest_THz": [
+      -0.0,
+      0.0,
+      0.0,
+      0.9097
+     ],
+     "lowest_mode_atom_weights": [
+      {
+       "atom": "Pb8",
+       "z_frac": 0.1128,
+       "weight": 0.204
+      },
+      {
+       "atom": "Pb9",
+       "z_frac": 0.8872,
+       "weight": 0.204
+      },
+      {
+       "atom": "Sb1",
+       "z_frac": 0.3342,
+       "weight": 0.103
+      },
+      {
+       "atom": "Sb2",
+       "z_frac": 0.6658,
+       "weight": 0.103
+      },
+      {
+       "atom": "Te7",
+       "z_frac": 0.0,
+       "weight": 0.091
+      },
+      {
+       "atom": "Te5",
+       "z_frac": 0.2248,
+       "weight": 0.089
+      },
+      {
+       "atom": "Te6",
+       "z_frac": 0.7752,
+       "weight": 0.089
+      },
+      {
+       "atom": "Te4",
+       "z_frac": 0.4278,
+       "weight": 0.059
+      },
+      {
+       "atom": "Te3",
+       "z_frac": 0.5722,
+       "weight": 0.059
+      }
+     ]
+    },
+    {
+     "variant": "sym",
+     "mesh_min_THz": -0.45965751294505097,
+     "mesh_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "mesh_min_branch": 1,
+     "n_modes_below_thr": 93,
+     "frac_modes_below_thr": 0.000996656378600823,
+     "branches_below_thr": [
+      1,
+      2,
+      3
+     ],
+     "reach_of_imag_from_Gamma_over_GM": 0.331,
+     "path_min_THz": -0.45965751294505097,
+     "path_min_segment": "A-L",
+     "path_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "path_min_branch": 1,
+     "commensurate_min_THz": -4.099754693098982e-08,
+     "commensurate_min_q": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "commensurate_min_branch": 1,
+     "gamma_lowest_THz": [
+      -0.0,
+      0.0,
+      0.0,
+      0.9097
+     ],
+     "lowest_mode_atom_weights": [
+      {
+       "atom": "Pb9",
+       "z_frac": 0.8872,
+       "weight": 0.18
+      },
+      {
+       "atom": "Pb8",
+       "z_frac": 0.1128,
+       "weight": 0.18
+      },
+      {
+       "atom": "Te6",
+       "z_frac": 0.7752,
+       "weight": 0.12
+      },
+      {
+       "atom": "Te5",
+       "z_frac": 0.2248,
+       "weight": 0.12
+      },
+      {
+       "atom": "Te7",
+       "z_frac": 0.0,
+       "weight": 0.112
+      },
+      {
+       "atom": "Sb2",
+       "z_frac": 0.6658,
+       "weight": 0.082
+      },
+      {
+       "atom": "Sb1",
+       "z_frac": 0.3342,
+       "weight": 0.082
+      },
+      {
+       "atom": "Te3",
+       "z_frac": 0.5722,
+       "weight": 0.062
+      },
+      {
+       "atom": "Te4",
+       "z_frac": 0.4278,
+       "weight": 0.062
+      }
+     ]
+    },
+    {
+     "variant": "sym+nac",
+     "mesh_min_THz": -0.298348006425242,
+     "mesh_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "mesh_min_branch": 1,
+     "n_modes_below_thr": 34,
+     "frac_modes_below_thr": 0.0003643689986282579,
+     "branches_below_thr": [
+      1,
+      2
+     ],
+     "reach_of_imag_from_Gamma_over_GM": 0.274,
+     "path_min_THz": -0.298348006425242,
+     "path_min_segment": "A-L",
+     "path_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "path_min_branch": 1,
+     "commensurate_min_THz": -4.9726592420217255e-08,
+     "commensurate_min_q": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "commensurate_min_branch": 1,
+     "gamma_lowest_THz": [
+      -0.0,
+      0.0,
+      0.0,
+      0.9097
+     ],
+     "lowest_mode_atom_weights": [
+      {
+       "atom": "Pb9",
+       "z_frac": 0.8872,
+       "weight": 0.204
+      },
+      {
+       "atom": "Pb8",
+       "z_frac": 0.1128,
+       "weight": 0.204
+      },
+      {
+       "atom": "Sb2",
+       "z_frac": 0.6658,
+       "weight": 0.103
+      },
+      {
+       "atom": "Sb1",
+       "z_frac": 0.3342,
+       "weight": 0.103
+      },
+      {
+       "atom": "Te7",
+       "z_frac": 0.0,
+       "weight": 0.091
+      },
+      {
+       "atom": "Te6",
+       "z_frac": 0.7752,
+       "weight": 0.089
+      },
+      {
+       "atom": "Te5",
+       "z_frac": 0.2248,
+       "weight": 0.089
+      },
+      {
+       "atom": "Te3",
+       "z_frac": 0.5722,
+       "weight": 0.059
+      },
+      {
+       "atom": "Te4",
+       "z_frac": 0.4278,
+       "weight": 0.059
+      }
+     ]
+    }
+   ]
+  },
+  "step5_fc/cutoff_scan/cut3_5p07/fc2.hdf5": {
+   "shape": [
+    144,
+    144,
+    3,
+    3
+   ],
+   "asr_drift_eV_A2": 6.611031166947612e-15,
+   "max_abs_diff_vs_first": 0.0017964707176970698,
+   "variants": [
+    {
+     "variant": "raw",
+     "mesh_min_THz": -0.45884457283946195,
+     "mesh_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "mesh_min_branch": 1,
+     "n_modes_below_thr": 93,
+     "frac_modes_below_thr": 0.000996656378600823,
+     "branches_below_thr": [
+      1,
+      2,
+      3
+     ],
+     "reach_of_imag_from_Gamma_over_GM": 0.331,
+     "path_min_THz": -0.45884457283946195,
+     "path_min_segment": "A-L",
+     "path_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "path_min_branch": 1,
+     "commensurate_min_THz": -4.6467338731519197e-08,
+     "commensurate_min_q": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "commensurate_min_branch": 1,
+     "gamma_lowest_THz": [
+      -0.0,
+      -0.0,
+      0.0,
+      0.9088
+     ],
+     "lowest_mode_atom_weights": [
+      {
+       "atom": "Pb9",
+       "z_frac": 0.8872,
+       "weight": 0.181
+      },
+      {
+       "atom": "Pb8",
+       "z_frac": 0.1128,
+       "weight": 0.181
+      },
+      {
+       "atom": "Te5",
+       "z_frac": 0.2248,
+       "weight": 0.12
+      },
+      {
+       "atom": "Te6",
+       "z_frac": 0.7752,
+       "weight": 0.12
+      },
+      {
+       "atom": "Te7",
+       "z_frac": 0.0,
+       "weight": 0.112
+      },
+      {
+       "atom": "Sb2",
+       "z_frac": 0.6658,
+       "weight": 0.082
+      },
+      {
+       "atom": "Sb1",
+       "z_frac": 0.3342,
+       "weight": 0.082
+      },
+      {
+       "atom": "Te3",
+       "z_frac": 0.5722,
+       "weight": 0.061
+      },
+      {
+       "atom": "Te4",
+       "z_frac": 0.4278,
+       "weight": 0.061
+      }
+     ]
+    },
+    {
+     "variant": "raw+nac",
+     "mesh_min_THz": -0.3031285086134752,
+     "mesh_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "mesh_min_branch": 1,
+     "n_modes_below_thr": 34,
+     "frac_modes_below_thr": 0.0003643689986282579,
+     "branches_below_thr": [
+      1,
+      2
+     ],
+     "reach_of_imag_from_Gamma_over_GM": 0.274,
+     "path_min_THz": -0.3031285086134752,
+     "path_min_segment": "A-L",
+     "path_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "path_min_branch": 1,
+     "commensurate_min_THz": -4.998672920048657e-08,
+     "commensurate_min_q": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "commensurate_min_branch": 1,
+     "gamma_lowest_THz": [
+      -0.0,
+      -0.0,
+      0.0,
+      0.9088
+     ],
+     "lowest_mode_atom_weights": [
+      {
+       "atom": "Pb9",
+       "z_frac": 0.8872,
+       "weight": 0.204
+      },
+      {
+       "atom": "Pb8",
+       "z_frac": 0.1128,
+       "weight": 0.204
+      },
+      {
+       "atom": "Sb2",
+       "z_frac": 0.6658,
+       "weight": 0.103
+      },
+      {
+       "atom": "Sb1",
+       "z_frac": 0.3342,
+       "weight": 0.103
+      },
+      {
+       "atom": "Te7",
+       "z_frac": 0.0,
+       "weight": 0.091
+      },
+      {
+       "atom": "Te6",
+       "z_frac": 0.7752,
+       "weight": 0.089
+      },
+      {
+       "atom": "Te5",
+       "z_frac": 0.2248,
+       "weight": 0.089
+      },
+      {
+       "atom": "Te3",
+       "z_frac": 0.5722,
+       "weight": 0.059
+      },
+      {
+       "atom": "Te4",
+       "z_frac": 0.4278,
+       "weight": 0.059
+      }
+     ]
+    },
+    {
+     "variant": "sym",
+     "mesh_min_THz": -0.4588445728394628,
+     "mesh_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "mesh_min_branch": 1,
+     "n_modes_below_thr": 93,
+     "frac_modes_below_thr": 0.000996656378600823,
+     "branches_below_thr": [
+      1,
+      2,
+      3
+     ],
+     "reach_of_imag_from_Gamma_over_GM": 0.331,
+     "path_min_THz": -0.4588445728394628,
+     "path_min_segment": "A-L",
+     "path_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "path_min_branch": 1,
+     "commensurate_min_THz": -2.0592279677538163e-08,
+     "commensurate_min_q": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "commensurate_min_branch": 1,
+     "gamma_lowest_THz": [
+      -0.0,
+      0.0,
+      0.0,
+      0.9088
+     ],
+     "lowest_mode_atom_weights": [
+      {
+       "atom": "Pb9",
+       "z_frac": 0.8872,
+       "weight": 0.181
+      },
+      {
+       "atom": "Pb8",
+       "z_frac": 0.1128,
+       "weight": 0.181
+      },
+      {
+       "atom": "Te6",
+       "z_frac": 0.7752,
+       "weight": 0.12
+      },
+      {
+       "atom": "Te5",
+       "z_frac": 0.2248,
+       "weight": 0.12
+      },
+      {
+       "atom": "Te7",
+       "z_frac": 0.0,
+       "weight": 0.112
+      },
+      {
+       "atom": "Sb2",
+       "z_frac": 0.6658,
+       "weight": 0.082
+      },
+      {
+       "atom": "Sb1",
+       "z_frac": 0.3342,
+       "weight": 0.082
+      },
+      {
+       "atom": "Te3",
+       "z_frac": 0.5722,
+       "weight": 0.061
+      },
+      {
+       "atom": "Te4",
+       "z_frac": 0.4278,
+       "weight": 0.061
+      }
+     ]
+    },
+    {
+     "variant": "sym+nac",
+     "mesh_min_THz": -0.30312850861346147,
+     "mesh_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "mesh_min_branch": 1,
+     "n_modes_below_thr": 34,
+     "frac_modes_below_thr": 0.0003643689986282579,
+     "branches_below_thr": [
+      1,
+      2
+     ],
+     "reach_of_imag_from_Gamma_over_GM": 0.274,
+     "path_min_THz": -0.30312850861346147,
+     "path_min_segment": "A-L",
+     "path_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "path_min_branch": 1,
+     "commensurate_min_THz": 2.0933790986173786e-08,
+     "commensurate_min_q": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "commensurate_min_branch": 1,
+     "gamma_lowest_THz": [
+      0.0,
+      0.0,
+      0.0,
+      0.9088
+     ],
+     "lowest_mode_atom_weights": [
+      {
+       "atom": "Pb9",
+       "z_frac": 0.8872,
+       "weight": 0.204
+      },
+      {
+       "atom": "Pb8",
+       "z_frac": 0.1128,
+       "weight": 0.204
+      },
+      {
+       "atom": "Sb2",
+       "z_frac": 0.6658,
+       "weight": 0.103
+      },
+      {
+       "atom": "Sb1",
+       "z_frac": 0.3342,
+       "weight": 0.103
+      },
+      {
+       "atom": "Te7",
+       "z_frac": 0.0,
+       "weight": 0.091
+      },
+      {
+       "atom": "Te6",
+       "z_frac": 0.7752,
+       "weight": 0.089
+      },
+      {
+       "atom": "Te5",
+       "z_frac": 0.2248,
+       "weight": 0.089
+      },
+      {
+       "atom": "Te3",
+       "z_frac": 0.5722,
+       "weight": 0.059
+      },
+      {
+       "atom": "Te4",
+       "z_frac": 0.4278,
+       "weight": 0.059
+      }
+     ]
+    }
+   ]
+  },
+  "step5_fc/cutoff_scan/cut3_5p67/fc2.hdf5": {
+   "shape": [
+    144,
+    144,
+    3,
+    3
+   ],
+   "asr_drift_eV_A2": 6.2727600891321345e-15,
+   "max_abs_diff_vs_first": 0.0015618534440132127,
+   "variants": [
+    {
+     "variant": "raw",
+     "mesh_min_THz": -0.46128274044121986,
+     "mesh_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "mesh_min_branch": 1,
+     "n_modes_below_thr": 93,
+     "frac_modes_below_thr": 0.000996656378600823,
+     "branches_below_thr": [
+      1,
+      2,
+      3
+     ],
+     "reach_of_imag_from_Gamma_over_GM": 0.331,
+     "path_min_THz": -0.46128274044121986,
+     "path_min_segment": "A-L",
+     "path_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "path_min_branch": 1,
+     "commensurate_min_THz": -3.566390535445033e-08,
+     "commensurate_min_q": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "commensurate_min_branch": 1,
+     "gamma_lowest_THz": [
+      -0.0,
+      0.0,
+      0.0,
+      0.9096
+     ],
+     "lowest_mode_atom_weights": [
+      {
+       "atom": "Pb8",
+       "z_frac": 0.1128,
+       "weight": 0.181
+      },
+      {
+       "atom": "Pb9",
+       "z_frac": 0.8872,
+       "weight": 0.181
+      },
+      {
+       "atom": "Te5",
+       "z_frac": 0.2248,
+       "weight": 0.119
+      },
+      {
+       "atom": "Te6",
+       "z_frac": 0.7752,
+       "weight": 0.119
+      },
+      {
+       "atom": "Te7",
+       "z_frac": 0.0,
+       "weight": 0.112
+      },
+      {
+       "atom": "Sb1",
+       "z_frac": 0.3342,
+       "weight": 0.082
+      },
+      {
+       "atom": "Sb2",
+       "z_frac": 0.6658,
+       "weight": 0.082
+      },
+      {
+       "atom": "Te4",
+       "z_frac": 0.4278,
+       "weight": 0.062
+      },
+      {
+       "atom": "Te3",
+       "z_frac": 0.5722,
+       "weight": 0.062
+      }
+     ]
+    },
+    {
+     "variant": "raw+nac",
+     "mesh_min_THz": -0.30017736220291574,
+     "mesh_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "mesh_min_branch": 1,
+     "n_modes_below_thr": 34,
+     "frac_modes_below_thr": 0.0003643689986282579,
+     "branches_below_thr": [
+      1,
+      2
+     ],
+     "reach_of_imag_from_Gamma_over_GM": 0.274,
+     "path_min_THz": -0.30017736220291574,
+     "path_min_segment": "A-L",
+     "path_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "path_min_branch": 1,
+     "commensurate_min_THz": 2.7844233031450634e-08,
+     "commensurate_min_q": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "commensurate_min_branch": 1,
+     "gamma_lowest_THz": [
+      0.0,
+      0.0,
+      0.0,
+      0.9096
+     ],
+     "lowest_mode_atom_weights": [
+      {
+       "atom": "Pb8",
+       "z_frac": 0.1128,
+       "weight": 0.204
+      },
+      {
+       "atom": "Pb9",
+       "z_frac": 0.8872,
+       "weight": 0.204
+      },
+      {
+       "atom": "Sb1",
+       "z_frac": 0.3342,
+       "weight": 0.103
+      },
+      {
+       "atom": "Sb2",
+       "z_frac": 0.6658,
+       "weight": 0.103
+      },
+      {
+       "atom": "Te7",
+       "z_frac": 0.0,
+       "weight": 0.091
+      },
+      {
+       "atom": "Te5",
+       "z_frac": 0.2248,
+       "weight": 0.089
+      },
+      {
+       "atom": "Te6",
+       "z_frac": 0.7752,
+       "weight": 0.089
+      },
+      {
+       "atom": "Te4",
+       "z_frac": 0.4278,
+       "weight": 0.059
+      },
+      {
+       "atom": "Te3",
+       "z_frac": 0.5722,
+       "weight": 0.059
+      }
+     ]
+    },
+    {
+     "variant": "sym",
+     "mesh_min_THz": -0.46128274044121553,
+     "mesh_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "mesh_min_branch": 1,
+     "n_modes_below_thr": 93,
+     "frac_modes_below_thr": 0.000996656378600823,
+     "branches_below_thr": [
+      1,
+      2,
+      3
+     ],
+     "reach_of_imag_from_Gamma_over_GM": 0.331,
+     "path_min_THz": -0.46128274044121553,
+     "path_min_segment": "A-L",
+     "path_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "path_min_branch": 1,
+     "commensurate_min_THz": -4.8370749889455116e-08,
+     "commensurate_min_q": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "commensurate_min_branch": 1,
+     "gamma_lowest_THz": [
+      -0.0,
+      0.0,
+      0.0,
+      0.9096
+     ],
+     "lowest_mode_atom_weights": [
+      {
+       "atom": "Pb9",
+       "z_frac": 0.8872,
+       "weight": 0.181
+      },
+      {
+       "atom": "Pb8",
+       "z_frac": 0.1128,
+       "weight": 0.181
+      },
+      {
+       "atom": "Te6",
+       "z_frac": 0.7752,
+       "weight": 0.119
+      },
+      {
+       "atom": "Te5",
+       "z_frac": 0.2248,
+       "weight": 0.119
+      },
+      {
+       "atom": "Te7",
+       "z_frac": 0.0,
+       "weight": 0.112
+      },
+      {
+       "atom": "Sb2",
+       "z_frac": 0.6658,
+       "weight": 0.082
+      },
+      {
+       "atom": "Sb1",
+       "z_frac": 0.3342,
+       "weight": 0.082
+      },
+      {
+       "atom": "Te3",
+       "z_frac": 0.5722,
+       "weight": 0.062
+      },
+      {
+       "atom": "Te4",
+       "z_frac": 0.4278,
+       "weight": 0.062
+      }
+     ]
+    },
+    {
+     "variant": "sym+nac",
+     "mesh_min_THz": -0.3001773622029107,
+     "mesh_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "mesh_min_branch": 1,
+     "n_modes_below_thr": 34,
+     "frac_modes_below_thr": 0.0003643689986282579,
+     "branches_below_thr": [
+      1,
+      2
+     ],
+     "reach_of_imag_from_Gamma_over_GM": 0.274,
+     "path_min_THz": -0.3001773622029107,
+     "path_min_segment": "A-L",
+     "path_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "path_min_branch": 1,
+     "commensurate_min_THz": -4.528834159710097e-08,
+     "commensurate_min_q": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "commensurate_min_branch": 1,
+     "gamma_lowest_THz": [
+      -0.0,
+      0.0,
+      0.0,
+      0.9096
+     ],
+     "lowest_mode_atom_weights": [
+      {
+       "atom": "Pb8",
+       "z_frac": 0.1128,
+       "weight": 0.204
+      },
+      {
+       "atom": "Pb9",
+       "z_frac": 0.8872,
+       "weight": 0.204
+      },
+      {
+       "atom": "Sb1",
+       "z_frac": 0.3342,
+       "weight": 0.103
+      },
+      {
+       "atom": "Sb2",
+       "z_frac": 0.6658,
+       "weight": 0.103
+      },
+      {
+       "atom": "Te7",
+       "z_frac": 0.0,
+       "weight": 0.091
+      },
+      {
+       "atom": "Te5",
+       "z_frac": 0.2248,
+       "weight": 0.089
+      },
+      {
+       "atom": "Te6",
+       "z_frac": 0.7752,
+       "weight": 0.089
+      },
+      {
+       "atom": "Te4",
+       "z_frac": 0.4278,
+       "weight": 0.059
+      },
+      {
+       "atom": "Te3",
+       "z_frac": 0.5722,
+       "weight": 0.059
+      }
+     ]
+    }
+   ]
+  },
+  "step5_fc/cutoff_scan/cut3_6p14/fc2.hdf5": {
+   "shape": [
+    144,
+    144,
+    3,
+    3
+   ],
+   "asr_drift_eV_A2": 7.750744490664374e-15,
+   "max_abs_diff_vs_first": 0.0016675103243876744,
+   "variants": [
+    {
+     "variant": "raw",
+     "mesh_min_THz": -0.46296223441665435,
+     "mesh_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "mesh_min_branch": 1,
+     "n_modes_below_thr": 93,
+     "frac_modes_below_thr": 0.000996656378600823,
+     "branches_below_thr": [
+      1,
+      2,
+      3
+     ],
+     "reach_of_imag_from_Gamma_over_GM": 0.331,
+     "path_min_THz": -0.46296223441665435,
+     "path_min_segment": "A-L",
+     "path_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "path_min_branch": 1,
+     "commensurate_min_THz": -2.0590450991240504e-08,
+     "commensurate_min_q": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "commensurate_min_branch": 1,
+     "gamma_lowest_THz": [
+      -0.0,
+      0.0,
+      0.0,
+      0.9097
+     ],
+     "lowest_mode_atom_weights": [
+      {
+       "atom": "Pb8",
+       "z_frac": 0.1128,
+       "weight": 0.181
+      },
+      {
+       "atom": "Pb9",
+       "z_frac": 0.8872,
+       "weight": 0.181
+      },
+      {
+       "atom": "Te5",
+       "z_frac": 0.2248,
+       "weight": 0.119
+      },
+      {
+       "atom": "Te6",
+       "z_frac": 0.7752,
+       "weight": 0.119
+      },
+      {
+       "atom": "Te7",
+       "z_frac": 0.0,
+       "weight": 0.112
+      },
+      {
+       "atom": "Sb2",
+       "z_frac": 0.6658,
+       "weight": 0.082
+      },
+      {
+       "atom": "Sb1",
+       "z_frac": 0.3342,
+       "weight": 0.082
+      },
+      {
+       "atom": "Te3",
+       "z_frac": 0.5722,
+       "weight": 0.062
+      },
+      {
+       "atom": "Te4",
+       "z_frac": 0.4278,
+       "weight": 0.062
+      }
+     ]
+    },
+    {
+     "variant": "raw+nac",
+     "mesh_min_THz": -0.2986892988601107,
+     "mesh_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "mesh_min_branch": 1,
+     "n_modes_below_thr": 34,
+     "frac_modes_below_thr": 0.0003643689986282579,
+     "branches_below_thr": [
+      1,
+      2
+     ],
+     "reach_of_imag_from_Gamma_over_GM": 0.274,
+     "path_min_THz": -0.2986892988601107,
+     "path_min_segment": "A-L",
+     "path_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "path_min_branch": 1,
+     "commensurate_min_THz": -5.043698489199699e-08,
+     "commensurate_min_q": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "commensurate_min_branch": 1,
+     "gamma_lowest_THz": [
+      -0.0,
+      0.0,
+      0.0,
+      0.9097
+     ],
+     "lowest_mode_atom_weights": [
+      {
+       "atom": "Pb8",
+       "z_frac": 0.1128,
+       "weight": 0.204
+      },
+      {
+       "atom": "Pb9",
+       "z_frac": 0.8872,
+       "weight": 0.204
+      },
+      {
+       "atom": "Sb2",
+       "z_frac": 0.6658,
+       "weight": 0.103
+      },
+      {
+       "atom": "Sb1",
+       "z_frac": 0.3342,
+       "weight": 0.103
+      },
+      {
+       "atom": "Te7",
+       "z_frac": 0.0,
+       "weight": 0.091
+      },
+      {
+       "atom": "Te6",
+       "z_frac": 0.7752,
+       "weight": 0.089
+      },
+      {
+       "atom": "Te5",
+       "z_frac": 0.2248,
+       "weight": 0.089
+      },
+      {
+       "atom": "Te3",
+       "z_frac": 0.5722,
+       "weight": 0.059
+      },
+      {
+       "atom": "Te4",
+       "z_frac": 0.4278,
+       "weight": 0.059
+      }
+     ]
+    },
+    {
+     "variant": "sym",
+     "mesh_min_THz": -0.46296223441665746,
+     "mesh_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "mesh_min_branch": 1,
+     "n_modes_below_thr": 93,
+     "frac_modes_below_thr": 0.000996656378600823,
+     "branches_below_thr": [
+      1,
+      2,
+      3
+     ],
+     "reach_of_imag_from_Gamma_over_GM": 0.331,
+     "path_min_THz": -0.46296223441665746,
+     "path_min_segment": "A-L",
+     "path_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "path_min_branch": 1,
+     "commensurate_min_THz": -7.212323393055901e-08,
+     "commensurate_min_q": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "commensurate_min_branch": 1,
+     "gamma_lowest_THz": [
+      -0.0,
+      -0.0,
+      0.0,
+      0.9097
+     ],
+     "lowest_mode_atom_weights": [
+      {
+       "atom": "Pb8",
+       "z_frac": 0.1128,
+       "weight": 0.181
+      },
+      {
+       "atom": "Pb9",
+       "z_frac": 0.8872,
+       "weight": 0.181
+      },
+      {
+       "atom": "Te6",
+       "z_frac": 0.7752,
+       "weight": 0.119
+      },
+      {
+       "atom": "Te5",
+       "z_frac": 0.2248,
+       "weight": 0.119
+      },
+      {
+       "atom": "Te7",
+       "z_frac": 0.0,
+       "weight": 0.112
+      },
+      {
+       "atom": "Sb2",
+       "z_frac": 0.6658,
+       "weight": 0.082
+      },
+      {
+       "atom": "Sb1",
+       "z_frac": 0.3342,
+       "weight": 0.082
+      },
+      {
+       "atom": "Te3",
+       "z_frac": 0.5722,
+       "weight": 0.062
+      },
+      {
+       "atom": "Te4",
+       "z_frac": 0.4278,
+       "weight": 0.062
+      }
+     ]
+    },
+    {
+     "variant": "sym+nac",
+     "mesh_min_THz": -0.29868929886010875,
+     "mesh_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "mesh_min_branch": 1,
+     "n_modes_below_thr": 34,
+     "frac_modes_below_thr": 0.0003643689986282579,
+     "branches_below_thr": [
+      1,
+      2
+     ],
+     "reach_of_imag_from_Gamma_over_GM": 0.274,
+     "path_min_THz": -0.29868929886010875,
+     "path_min_segment": "A-L",
+     "path_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "path_min_branch": 1,
+     "commensurate_min_THz": -4.487618636739713e-08,
+     "commensurate_min_q": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "commensurate_min_branch": 1,
+     "gamma_lowest_THz": [
+      -0.0,
+      0.0,
+      0.0,
+      0.9097
+     ],
+     "lowest_mode_atom_weights": [
+      {
+       "atom": "Pb9",
+       "z_frac": 0.8872,
+       "weight": 0.204
+      },
+      {
+       "atom": "Pb8",
+       "z_frac": 0.1128,
+       "weight": 0.204
+      },
+      {
+       "atom": "Sb2",
+       "z_frac": 0.6658,
+       "weight": 0.103
+      },
+      {
+       "atom": "Sb1",
+       "z_frac": 0.3342,
+       "weight": 0.103
+      },
+      {
+       "atom": "Te7",
+       "z_frac": 0.0,
+       "weight": 0.091
+      },
+      {
+       "atom": "Te6",
+       "z_frac": 0.7752,
+       "weight": 0.089
+      },
+      {
+       "atom": "Te5",
+       "z_frac": 0.2248,
+       "weight": 0.089
+      },
+      {
+       "atom": "Te3",
+       "z_frac": 0.5722,
+       "weight": 0.059
+      },
+      {
+       "atom": "Te4",
+       "z_frac": 0.4278,
+       "weight": 0.059
+      }
+     ]
+    }
+   ]
+  },
+  "step5_fc/cutoff_scan/cut3_6p76/fc2.hdf5": {
+   "shape": [
+    144,
+    144,
+    3,
+    3
+   ],
+   "asr_drift_eV_A2": 7.271960811294775e-15,
+   "max_abs_diff_vs_first": 0.005323700097182638,
+   "variants": [
+    {
+     "variant": "raw",
+     "mesh_min_THz": -0.4571549176944692,
+     "mesh_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "mesh_min_branch": 1,
+     "n_modes_below_thr": 93,
+     "frac_modes_below_thr": 0.000996656378600823,
+     "branches_below_thr": [
+      1,
+      2,
+      3
+     ],
+     "reach_of_imag_from_Gamma_over_GM": 0.331,
+     "path_min_THz": -0.4571549176944692,
+     "path_min_segment": "A-L",
+     "path_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "path_min_branch": 1,
+     "commensurate_min_THz": -4.2284745773690845e-08,
+     "commensurate_min_q": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "commensurate_min_branch": 1,
+     "gamma_lowest_THz": [
+      -0.0,
+      0.0,
+      0.0,
+      0.9079
+     ],
+     "lowest_mode_atom_weights": [
+      {
+       "atom": "Pb8",
+       "z_frac": 0.1128,
+       "weight": 0.181
+      },
+      {
+       "atom": "Pb9",
+       "z_frac": 0.8872,
+       "weight": 0.181
+      },
+      {
+       "atom": "Te5",
+       "z_frac": 0.2248,
+       "weight": 0.12
+      },
+      {
+       "atom": "Te6",
+       "z_frac": 0.7752,
+       "weight": 0.12
+      },
+      {
+       "atom": "Te7",
+       "z_frac": 0.0,
+       "weight": 0.112
+      },
+      {
+       "atom": "Sb1",
+       "z_frac": 0.3342,
+       "weight": 0.082
+      },
+      {
+       "atom": "Sb2",
+       "z_frac": 0.6658,
+       "weight": 0.082
+      },
+      {
+       "atom": "Te3",
+       "z_frac": 0.5722,
+       "weight": 0.061
+      },
+      {
+       "atom": "Te4",
+       "z_frac": 0.4278,
+       "weight": 0.061
+      }
+     ]
+    },
+    {
+     "variant": "raw+nac",
+     "mesh_min_THz": -0.29585425792666536,
+     "mesh_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "mesh_min_branch": 1,
+     "n_modes_below_thr": 34,
+     "frac_modes_below_thr": 0.0003643689986282579,
+     "branches_below_thr": [
+      1,
+      2
+     ],
+     "reach_of_imag_from_Gamma_over_GM": 0.274,
+     "path_min_THz": -0.29585425792666536,
+     "path_min_segment": "A-L",
+     "path_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "path_min_branch": 1,
+     "commensurate_min_THz": -4.532322923788142e-08,
+     "commensurate_min_q": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "commensurate_min_branch": 1,
+     "gamma_lowest_THz": [
+      -0.0,
+      -0.0,
+      -0.0,
+      0.9079
+     ],
+     "lowest_mode_atom_weights": [
+      {
+       "atom": "Pb8",
+       "z_frac": 0.1128,
+       "weight": 0.204
+      },
+      {
+       "atom": "Pb9",
+       "z_frac": 0.8872,
+       "weight": 0.204
+      },
+      {
+       "atom": "Sb2",
+       "z_frac": 0.6658,
+       "weight": 0.103
+      },
+      {
+       "atom": "Sb1",
+       "z_frac": 0.3342,
+       "weight": 0.103
+      },
+      {
+       "atom": "Te7",
+       "z_frac": 0.0,
+       "weight": 0.091
+      },
+      {
+       "atom": "Te6",
+       "z_frac": 0.7752,
+       "weight": 0.089
+      },
+      {
+       "atom": "Te5",
+       "z_frac": 0.2248,
+       "weight": 0.089
+      },
+      {
+       "atom": "Te3",
+       "z_frac": 0.5722,
+       "weight": 0.059
+      },
+      {
+       "atom": "Te4",
+       "z_frac": 0.4278,
+       "weight": 0.059
+      }
+     ]
+    },
+    {
+     "variant": "sym",
+     "mesh_min_THz": -0.4571549176944743,
+     "mesh_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "mesh_min_branch": 1,
+     "n_modes_below_thr": 93,
+     "frac_modes_below_thr": 0.000996656378600823,
+     "branches_below_thr": [
+      1,
+      2,
+      3
+     ],
+     "reach_of_imag_from_Gamma_over_GM": 0.331,
+     "path_min_THz": -0.4571549176944743,
+     "path_min_segment": "A-L",
+     "path_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "path_min_branch": 1,
+     "commensurate_min_THz": -2.1730519153296516e-08,
+     "commensurate_min_q": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "commensurate_min_branch": 1,
+     "gamma_lowest_THz": [
+      -0.0,
+      0.0,
+      0.0,
+      0.9079
+     ],
+     "lowest_mode_atom_weights": [
+      {
+       "atom": "Pb9",
+       "z_frac": 0.8872,
+       "weight": 0.181
+      },
+      {
+       "atom": "Pb8",
+       "z_frac": 0.1128,
+       "weight": 0.181
+      },
+      {
+       "atom": "Te6",
+       "z_frac": 0.7752,
+       "weight": 0.12
+      },
+      {
+       "atom": "Te5",
+       "z_frac": 0.2248,
+       "weight": 0.12
+      },
+      {
+       "atom": "Te7",
+       "z_frac": 0.0,
+       "weight": 0.112
+      },
+      {
+       "atom": "Sb2",
+       "z_frac": 0.6658,
+       "weight": 0.082
+      },
+      {
+       "atom": "Sb1",
+       "z_frac": 0.3342,
+       "weight": 0.082
+      },
+      {
+       "atom": "Te3",
+       "z_frac": 0.5722,
+       "weight": 0.061
+      },
+      {
+       "atom": "Te4",
+       "z_frac": 0.4278,
+       "weight": 0.061
+      }
+     ]
+    },
+    {
+     "variant": "sym+nac",
+     "mesh_min_THz": -0.2958542579266587,
+     "mesh_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "mesh_min_branch": 1,
+     "n_modes_below_thr": 34,
+     "frac_modes_below_thr": 0.0003643689986282579,
+     "branches_below_thr": [
+      1,
+      2
+     ],
+     "reach_of_imag_from_Gamma_over_GM": 0.274,
+     "path_min_THz": -0.2958542579266587,
+     "path_min_segment": "A-L",
+     "path_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "path_min_branch": 1,
+     "commensurate_min_THz": 3.566315420129134e-08,
+     "commensurate_min_q": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "commensurate_min_branch": 1,
+     "gamma_lowest_THz": [
+      0.0,
+      0.0,
+      0.0,
+      0.9079
+     ],
+     "lowest_mode_atom_weights": [
+      {
+       "atom": "Pb9",
+       "z_frac": 0.8872,
+       "weight": 0.204
+      },
+      {
+       "atom": "Pb8",
+       "z_frac": 0.1128,
+       "weight": 0.204
+      },
+      {
+       "atom": "Sb2",
+       "z_frac": 0.6658,
+       "weight": 0.103
+      },
+      {
+       "atom": "Sb1",
+       "z_frac": 0.3342,
+       "weight": 0.103
+      },
+      {
+       "atom": "Te7",
+       "z_frac": 0.0,
+       "weight": 0.091
+      },
+      {
+       "atom": "Te6",
+       "z_frac": 0.7752,
+       "weight": 0.089
+      },
+      {
+       "atom": "Te5",
+       "z_frac": 0.2248,
+       "weight": 0.089
+      },
+      {
+       "atom": "Te3",
+       "z_frac": 0.5722,
+       "weight": 0.059
+      },
+      {
+       "atom": "Te4",
+       "z_frac": 0.4278,
+       "weight": 0.059
+      }
+     ]
+    }
+   ]
+  },
+  "step5_fc/fc2.hdf5": {
+   "shape": [
+    144,
+    144,
+    3,
+    3
+   ],
+   "asr_drift_eV_A2": 1.0604364608646222e-14,
+   "max_abs_diff_vs_first": 0.0016296565757693724,
+   "variants": [
+    {
+     "variant": "raw",
+     "mesh_min_THz": -0.46181685573220616,
+     "mesh_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "mesh_min_branch": 1,
+     "n_modes_below_thr": 93,
+     "frac_modes_below_thr": 0.000996656378600823,
+     "branches_below_thr": [
+      1,
+      2,
+      3
+     ],
+     "reach_of_imag_from_Gamma_over_GM": 0.331,
+     "path_min_THz": -0.46181685573220616,
+     "path_min_segment": "A-L",
+     "path_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "path_min_branch": 1,
+     "commensurate_min_THz": -4.516604479169218e-08,
+     "commensurate_min_q": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "commensurate_min_branch": 1,
+     "gamma_lowest_THz": [
+      -0.0,
+      -0.0,
+      -0.0,
+      0.9099
+     ],
+     "lowest_mode_atom_weights": [
+      {
+       "atom": "Pb9",
+       "z_frac": 0.8872,
+       "weight": 0.181
+      },
+      {
+       "atom": "Pb8",
+       "z_frac": 0.1128,
+       "weight": 0.181
+      },
+      {
+       "atom": "Te6",
+       "z_frac": 0.7752,
+       "weight": 0.119
+      },
+      {
+       "atom": "Te5",
+       "z_frac": 0.2248,
+       "weight": 0.119
+      },
+      {
+       "atom": "Te7",
+       "z_frac": 0.0,
+       "weight": 0.112
+      },
+      {
+       "atom": "Sb2",
+       "z_frac": 0.6658,
+       "weight": 0.082
+      },
+      {
+       "atom": "Sb1",
+       "z_frac": 0.3342,
+       "weight": 0.082
+      },
+      {
+       "atom": "Te3",
+       "z_frac": 0.5722,
+       "weight": 0.062
+      },
+      {
+       "atom": "Te4",
+       "z_frac": 0.4278,
+       "weight": 0.062
+      }
+     ]
+    },
+    {
+     "variant": "raw+nac",
+     "mesh_min_THz": -0.2996428306451337,
+     "mesh_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "mesh_min_branch": 1,
+     "n_modes_below_thr": 34,
+     "frac_modes_below_thr": 0.0003643689986282579,
+     "branches_below_thr": [
+      1,
+      2
+     ],
+     "reach_of_imag_from_Gamma_over_GM": 0.274,
+     "path_min_THz": -0.2996428306451337,
+     "path_min_segment": "A-L",
+     "path_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "path_min_branch": 1,
+     "commensurate_min_THz": -6.531588285643838e-08,
+     "commensurate_min_q": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "commensurate_min_branch": 1,
+     "gamma_lowest_THz": [
+      -0.0,
+      -0.0,
+      0.0,
+      0.9099
+     ],
+     "lowest_mode_atom_weights": [
+      {
+       "atom": "Pb8",
+       "z_frac": 0.1128,
+       "weight": 0.204
+      },
+      {
+       "atom": "Pb9",
+       "z_frac": 0.8872,
+       "weight": 0.204
+      },
+      {
+       "atom": "Sb1",
+       "z_frac": 0.3342,
+       "weight": 0.103
+      },
+      {
+       "atom": "Sb2",
+       "z_frac": 0.6658,
+       "weight": 0.103
+      },
+      {
+       "atom": "Te7",
+       "z_frac": 0.0,
+       "weight": 0.091
+      },
+      {
+       "atom": "Te5",
+       "z_frac": 0.2248,
+       "weight": 0.089
+      },
+      {
+       "atom": "Te6",
+       "z_frac": 0.7752,
+       "weight": 0.089
+      },
+      {
+       "atom": "Te4",
+       "z_frac": 0.4278,
+       "weight": 0.059
+      },
+      {
+       "atom": "Te3",
+       "z_frac": 0.5722,
+       "weight": 0.059
+      }
+     ]
+    },
+    {
+     "variant": "sym",
+     "mesh_min_THz": -0.4618168557322069,
+     "mesh_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "mesh_min_branch": 1,
+     "n_modes_below_thr": 93,
+     "frac_modes_below_thr": 0.000996656378600823,
+     "branches_below_thr": [
+      1,
+      2,
+      3
+     ],
+     "reach_of_imag_from_Gamma_over_GM": 0.331,
+     "path_min_THz": -0.4618168557322069,
+     "path_min_segment": "A-L",
+     "path_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "path_min_branch": 1,
+     "commensurate_min_THz": -5.7832705416827455e-08,
+     "commensurate_min_q": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "commensurate_min_branch": 1,
+     "gamma_lowest_THz": [
+      -0.0,
+      -0.0,
+      -0.0,
+      0.9099
+     ],
+     "lowest_mode_atom_weights": [
+      {
+       "atom": "Pb8",
+       "z_frac": 0.1128,
+       "weight": 0.181
+      },
+      {
+       "atom": "Pb9",
+       "z_frac": 0.8872,
+       "weight": 0.181
+      },
+      {
+       "atom": "Te5",
+       "z_frac": 0.2248,
+       "weight": 0.119
+      },
+      {
+       "atom": "Te6",
+       "z_frac": 0.7752,
+       "weight": 0.119
+      },
+      {
+       "atom": "Te7",
+       "z_frac": 0.0,
+       "weight": 0.112
+      },
+      {
+       "atom": "Sb1",
+       "z_frac": 0.3342,
+       "weight": 0.082
+      },
+      {
+       "atom": "Sb2",
+       "z_frac": 0.6658,
+       "weight": 0.082
+      },
+      {
+       "atom": "Te4",
+       "z_frac": 0.4278,
+       "weight": 0.062
+      },
+      {
+       "atom": "Te3",
+       "z_frac": 0.5722,
+       "weight": 0.062
+      }
+     ]
+    },
+    {
+     "variant": "sym+nac",
+     "mesh_min_THz": -0.29964283064512165,
+     "mesh_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "mesh_min_branch": 1,
+     "n_modes_below_thr": 34,
+     "frac_modes_below_thr": 0.0003643689986282579,
+     "branches_below_thr": [
+      1,
+      2
+     ],
+     "reach_of_imag_from_Gamma_over_GM": 0.274,
+     "path_min_THz": -0.29964283064512165,
+     "path_min_segment": "A-L",
+     "path_min_q": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "path_min_branch": 1,
+     "commensurate_min_THz": -8.110228891980662e-08,
+     "commensurate_min_q": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "commensurate_min_branch": 1,
+     "gamma_lowest_THz": [
+      -0.0,
+      -0.0,
+      0.0,
+      0.9099
+     ],
+     "lowest_mode_atom_weights": [
+      {
+       "atom": "Pb9",
+       "z_frac": 0.8872,
+       "weight": 0.204
+      },
+      {
+       "atom": "Pb8",
+       "z_frac": 0.1128,
+       "weight": 0.204
+      },
+      {
+       "atom": "Sb2",
+       "z_frac": 0.6658,
+       "weight": 0.103
+      },
+      {
+       "atom": "Sb1",
+       "z_frac": 0.3342,
+       "weight": 0.103
+      },
+      {
+       "atom": "Te7",
+       "z_frac": 0.0,
+       "weight": 0.091
+      },
+      {
+       "atom": "Te6",
+       "z_frac": 0.7752,
+       "weight": 0.089
+      },
+      {
+       "atom": "Te5",
+       "z_frac": 0.2248,
+       "weight": 0.089
+      },
+      {
+       "atom": "Te3",
+       "z_frac": 0.5722,
+       "weight": 0.059
+      },
+      {
+       "atom": "Te4",
+       "z_frac": 0.4278,
+       "weight": 0.059
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
