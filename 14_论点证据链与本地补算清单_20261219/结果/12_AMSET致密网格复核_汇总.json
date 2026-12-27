@@ -13,7 +13,8 @@
   "Sn2Sb2Te5": {
    "material": "Sn2Sb2Te5",
    "runs": [
-    "R0_coarse"
+    "R0_coarse",
+    "dense_if1"
    ],
    "R0_max_rel_dS": 0.031856744640585424,
    "R0_verdict": "bands reproduced",
@@ -31,12 +32,42 @@
    },
    "version_effect_large": false,
    "holes_win_R0": true,
-   "baseline": "R0_coarse"
+   "baseline": "R0_coarse",
+   "dense_run": "dense_if1",
+   "dense_max_rel_dS": 0.25208675351012105,
+   "dense_max_rel_dPF": 1.0059889638432318,
+   "mesh_ok": false,
+   "baseline_split": {
+    "pf_ratio": 3.4615653335594327,
+    "seebeck_term": 1.5613454180390198,
+    "sigma_term": 2.217040056329755
+   },
+   "dense_split": {
+    "pf_ratio": 3.9308401983428323,
+    "seebeck_term": 1.0693796706942158,
+    "sigma_term": 3.675813470243945
+   },
+   "holes_win_dense": true,
+   "S_n_1e20": {
+    "baseline": 92.72375057082824,
+    "dense": 116.09817982551057,
+    "bt2": 113.98376475764262
+   },
+   "S_p_1e20": {
+    "baseline": 121.65395385796148,
+    "dense": 107.57196583053093,
+    "bt2": 112.85338302743757
+   },
+   "mu_p_1e20": {
+    "baseline": 474.18449072762996,
+    "dense": 1212.6679333717136
+   }
   },
   "Sn2Bi2Te5": {
    "material": "Sn2Bi2Te5",
    "runs": [
-    "R0_coarse"
+    "R0_coarse",
+    "dense_if1"
    ],
    "R0_max_rel_dS": 0.036058877396571924,
    "R0_verdict": "bands reproduced",
@@ -54,12 +85,42 @@
    },
    "version_effect_large": true,
    "holes_win_R0": true,
-   "baseline": "R0_coarse"
+   "baseline": "R0_coarse",
+   "dense_run": "dense_if1",
+   "dense_max_rel_dS": 0.10773362904223661,
+   "dense_max_rel_dPF": 0.9960905164876387,
+   "mesh_ok": false,
+   "baseline_split": {
+    "pf_ratio": 2.832408903146824,
+    "seebeck_term": 0.8978715184328919,
+    "sigma_term": 3.15458152419223
+   },
+   "dense_split": {
+    "pf_ratio": 3.0897610928472163,
+    "seebeck_term": 0.9598124078347203,
+    "sigma_term": 3.2191301838007425
+   },
+   "holes_win_dense": true,
+   "S_n_1e20": {
+    "baseline": 123.65426873312059,
+    "dense": 118.12314206494234,
+    "bt2": 103.53744716293258
+   },
+   "S_p_1e20": {
+    "baseline": 121.04525944220033,
+    "dense": 108.00461436413303,
+    "bt2": 125.2383192735366
+   },
+   "mu_p_1e20": {
+    "baseline": 412.53286651689615,
+    "dense": 1053.6625820138504
+   }
   },
   "Pb2Sb2Te5": {
    "material": "Pb2Sb2Te5",
    "runs": [
-    "R0_coarse"
+    "R0_coarse",
+    "dense_if1"
    ],
    "R0_max_rel_dS": 0.019386257171506417,
    "R0_verdict": "bands reproduced",
@@ -77,12 +138,44 @@
    },
    "version_effect_large": false,
    "holes_win_R0": true,
-   "baseline": "R0_coarse"
+   "baseline": "R0_coarse",
+   "dense_run": "dense_if1",
+   "dense_max_rel_dS": 0.1493443946286205,
+   "dense_max_rel_dPF": 1.1641505956111873,
+   "mesh_ok": false,
+   "baseline_split": {
+    "pf_ratio": 1.7216320110850942,
+    "seebeck_term": 1.9339967026934264,
+    "sigma_term": 0.8901938709034106
+   },
+   "dense_split": {
+    "pf_ratio": 1.781600463231009,
+    "seebeck_term": 1.4629877870754848,
+    "sigma_term": 1.2177821844927574
+   },
+   "holes_win_dense": true,
+   "S_n_1e20": {
+    "baseline": 91.51597915791626,
+    "dense": 105.18337766410072,
+    "bt2": 114.8791566079868
+   },
+   "S_p_1e20": {
+    "baseline": 124.33183893041623,
+    "dense": 120.61543287814698,
+    "bt2": 125.57571459142059
+   },
+   "S_n_dense_over_bt2": 0.9156001904072824,
+   "low_electron_S_was_mesh_artefact": true,
+   "mu_p_1e20": {
+    "baseline": 272.475781394209,
+    "dense": 665.2203262894661
+   }
   },
   "Pb2Bi2Te5": {
    "material": "Pb2Bi2Te5",
    "runs": [
-    "R0_coarse"
+    "R0_coarse",
+    "dense_if1"
    ],
    "R0_max_rel_dS": 0.050058187875638975,
    "R0_verdict": "S differs 5-10 %: report, continue",
@@ -100,11 +193,46 @@
    },
    "version_effect_large": false,
    "holes_win_R0": true,
-   "baseline": "R0_coarse"
+   "baseline": "R0_coarse",
+   "dense_run": "dense_if1",
+   "dense_max_rel_dS": 0.672400273375665,
+   "dense_max_rel_dPF": 1.6159965163783172,
+   "mesh_ok": false,
+   "baseline_split": {
+    "pf_ratio": 2.7053009726857313,
+    "seebeck_term": 3.7805893077976815,
+    "sigma_term": 0.7155765285337642
+   },
+   "dense_split": {
+    "pf_ratio": 2.4436488741428164,
+    "seebeck_term": 1.6039626908976596,
+    "sigma_term": 1.5235073035116702
+   },
+   "holes_win_dense": true,
+   "S_n_1e20": {
+    "baseline": 60.743849495876646,
+    "dense": 101.58803050279435,
+    "bt2": 101.10995270186672
+   },
+   "S_p_1e20": {
+    "baseline": 124.99571109913849,
+    "dense": 114.6205264252845,
+    "bt2": 125.0730725007233
+   },
+   "S_n_dense_over_bt2": 1.0047282961583148,
+   "low_electron_S_was_mesh_artefact": true,
+   "mu_p_1e20": {
+    "baseline": 236.82128728554503,
+    "dense": 733.9923799781587
+   }
   }
  },
  "across": {
   "hole_mu_Sn_gt_Pb_R0": true,
+  "hole_mu_Sn_gt_Pb_baseline": true,
+  "hole_mu_Sn_gt_Pb_dense": true,
+  "holes_win_all_dense": true,
+  "mesh_ok_all": false,
   "report_immediately": [
    "Sn2Bi2Te5"
   ]

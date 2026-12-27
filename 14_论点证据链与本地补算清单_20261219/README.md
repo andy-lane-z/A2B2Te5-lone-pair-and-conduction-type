@@ -146,6 +146,7 @@ python 14_论点证据链与本地补算清单_20261219/脚本/verify_thread_evi
 | `脚本/analyze_defect_site_test.py` | L4-1 后处理：δ_c、δ_ab、键长、ELF 不对称、ΔΔE₂₊ / ΔΔE₃₊ 与判读；`--dry-run` 检查起始结构。输出 `结果/11_缺陷位点因果检验_*` |
 | `脚本/make_amset_dense.py` → `输入_L4-2_AMSET致密网格/` | L4-2 输入：两次 PBE+SOC 的 INCAR / KPOINTS / POSCAR，19 份 settings.yaml（R0、收敛测试、主运行、可选 ε∞），提交模板；先核对两次计算只差 k 网格。`manifest.json` 记录 POTCAR、deformation.h5 的 sha256 |
 | `脚本/analyze_amset_dense.py` | L4-2 后处理：R0（AMSET 0.5.1，S 作流程核对，σ / μ / PF 的变化记为版本影响，注意 15）、插值收敛、致密与原结果的 S / μ / PF、PF_p/PF_n、与 BoltzTraP2 的电子 S 比较；`--dry-run` 自检，`--eigcheck` 核对重跑的致密本征值。输出 `结果/12_AMSET致密网格复核_*` |
+| `脚本/mesh_dispersion_check.py` → `结果/15_网格对色散的影响.{csv,json}` | L4-2 补充：用致密 EIGENVAL 模拟 12×12×2 插值，比较 σ/τ 和 S，把 R0 → dense_if1 的变化拆成色散和散射；同时查插值因子 1 → 2 的能带收敛 |
 | `脚本/bt2_dpt_pn.py` → `结果/13_BT2xDPT_p与n对比.{csv,json}` | 注意 14：致密网格 BoltzTraP2 × 声学形变势 τ。τ 相同时的 PF_p/PF_n 及其 S、σ/τ 分解；τ_p/τ_n 的四种算法（经典 BS / 全张量 × Seebeck 质量 / 电导质量）；与 AMSET 各机制迁移率对照 |
 | `脚本/make_kl_inputs.py` → `输入_L5_晶格热导/` | L5 输入：四个化合物的 POSCAR（与电子输运链同一几何）；`conf_set.sh`，即 kl-dft-cpu 相对默认值的全部改动（PBE-D3、无 SOC、POTCAR、4×4×1、OVERSAMPLE 4、phono3py + symfc 拟合、phono3py LBTE）；`manifest.json`，记录参数理由、POSCAR 的 sha256、安全截断和 symfc 帧数估算（`--estimate`） |
 | `脚本/analyze_kl_site.py` | L5 后处理：按位点（A、B、Te1–Te3）分解三声子线宽、模式格林艾森参数和 κ 份额；按键给出 K2、K3、−K3/K2（B–Te2 孤对一侧、B–Te1 间隙一侧、A–Te）；按事先写定的规则判 H1 / H2；`--combine` 汇总四个化合物。已用对势弹簧的已知答案测试验证（H1、H2 各一组，RTA 与 LBTE） |
