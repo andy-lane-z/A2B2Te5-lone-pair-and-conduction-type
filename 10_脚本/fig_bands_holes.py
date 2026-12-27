@@ -12,9 +12,10 @@ Data, all already in the repository (no DFT is run):
   13_孤对冻结畸变与轨道COHP_20261219/16_AMSET致密网格复核/<m>/dense_if1/transport.json   AMSET 0.5.1 on the dense
       PBE+SOC bands (28x28x7 for Sb, 28x28x6 for Bi, interpolation factor 1), gap set to the HSE+SOC value.
       Used since 2026-12-27 (L4-2); before that the 12x12x2 run in 05_SOC_AMSET补算/<m>/04_AMSET输运.
-b plots the means of the diagonal components (as in 14_…/结果/07). The source data also keep an exact split
-of the PF ratio: PF = mean_i(sigma_ii S_ii^2), S_eff = sqrt(PF / mean_i sigma_ii),
-PF_p / PF_n = (S_eff,p / S_eff,n)^2 * (sigma_p / sigma_n).
+b plots the conductivity-weighted Seebeck S_eff = sqrt(PF / mean_i sigma_ii), PF = mean_i(sigma_ii S_ii^2), and
+the mobility averaged over xx, yy, zz, so the two printed ratios give the PF ratio of 图_孤对主线 panel f exactly:
+PF_p / PF_n = (S_eff,p / S_eff,n)^2 * (mu_p / mu_n) (equal |doping|). Until 2026-12-27 b used the plain mean of
+|S_ii| (S_avg, still in the source data), which does not multiply out because S and sigma are anisotropic.
 
     python 10_脚本/fig_bands_holes.py .
 
@@ -169,6 +170,8 @@ def pf_split(m):
     res["sigma_term"] = p["sigma"] / n["sigma"]
     res["pf_ratio"] = p["PF"] / n["PF"]
     assert abs(res["seebeck_term"] * res["sigma_term"] / res["pf_ratio"] - 1) < 1e-9
+    # the printed ratios (S_eff, mobility) must multiply out to the PF ratio of panel f
+    assert abs(res["seebeck_term"] * p["mu"] / n["mu"] / res["pf_ratio"] - 1) < 5e-3, m
     return res
 
 
@@ -256,7 +259,7 @@ def panel_a(fig, d):
 def panel_b(fig, d):
     x0, y0, w, h = BOX["b"]
     letter(fig, "b", x0 + 0.02, y0 + h - 0.02)
-    specs = (("S_avg", "Seebeck coefficient (μV K$^{-1}$)", (0, 150), [0, 50, 100, 150], 1.05),
+    specs = (("S_eff", "conductivity-weighted Seebeck (μV K$^{-1}$)", (0, 150), [0, 50, 100, 150], 1.05),
              ("mu", "mobility (cm$^2$ V$^{-1}$ s$^{-1}$)", (0, 1400), [0, 400, 800, 1200], 4.05))
     for key, xlabel, xlim, ticks, ax_x in specs:
         ax = ax_in(fig, x0 + ax_x, y0 + 0.40, 2.35, 1.12)
@@ -286,7 +289,7 @@ def panel_b(fig, d):
                bbox_to_anchor=((x0 + 3.85 - FRAME[0]) / fig.get_size_inches()[0],
                                (y0 + h - 0.02 - FRAME[1]) / fig.get_size_inches()[1]),
                handletextpad=0.2, columnspacing=1.2)
-    ftext(fig, x0 + 3.85, y0 + h - 0.22, "10$^{20}$ cm$^{-3}$, 300 K, AMSET (means of the diagonal components)",
+    ftext(fig, x0 + 3.85, y0 + h - 0.22, "10$^{20}$ cm$^{-3}$, 300 K, AMSET.   PF ratio = (Seebeck ratio)$^2$ × (mobility ratio)",
           ha="center", va="top", fontsize=6.3, color=MUTED)
 
 
