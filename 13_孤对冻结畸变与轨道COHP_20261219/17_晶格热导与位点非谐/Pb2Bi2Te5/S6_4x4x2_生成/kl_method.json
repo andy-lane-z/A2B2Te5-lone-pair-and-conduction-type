@@ -1,0 +1,9 @@
+{
+ "skill": "kl-dft-cpu",
+ "func": "pbe-d3",
+ "gga": "PE",
+ "ivdw": "12",
+ "func_reason": "step.conf 显式指定",
+ "dim": "3D",
+ "source": "step1_std_opt/workflow_method.txt"
+}
