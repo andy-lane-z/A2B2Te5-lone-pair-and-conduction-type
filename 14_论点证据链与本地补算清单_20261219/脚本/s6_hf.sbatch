@@ -26,6 +26,15 @@ export PATH="${ENVDIR:?atomate2_p_a not found; set ENVDIR}/bin:$PATH" OMP_NUM_TH
 export OMP_STACKSIZE=1G OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 echo "[env] host=$(hostname) env=$ENVDIR threads=$OMP_NUM_THREADS"
 python -c "import phono3py, phonopy; print('phono3py', phono3py.__version__, 'phonopy', phonopy.__version__)"
+# POST_ONLY=1: no BTE, only the analysis of the densest finished mesh. For a job that depends (afterany) on the
+# main one, in case that one hits the time limit in its last step; does nothing if the analysis is already there.
+if [ -n "${POST_ONLY:-}" ]; then
+  [ -f "post/$m/S6_kappa_files.txt" ] && { echo "analysis already done, nothing to do"; exit 0; }
+  # During the last step (neighbour cutoff on the final mesh) the driver keeps the files of the chosen cutoff in
+  # cutoff_scan/cut3_<tag>/ and puts them back at the end; if it was killed there, put them back here.
+  tag=$(python -c 'import json,sys; print(("%.2f" % float(json.load(open(sys.argv[1]))["chosen_cut"])).replace(".","p"))' "$s6/cutoff_selection.json")
+  [ -f "$s6/kappa_summary.json" ] || cp -v "$s6/cutoff_scan/cut3_$tag"/kappa-m*.hdf5 "$s6/"
+else
 cd "$s6"
 [ -f kappa_config.jzzn.json ] || cp kappa_config.json kappa_config.jzzn.json
 python - <<'EOF'
@@ -36,6 +45,7 @@ EOF
 python kappa_driver.py kappa_config.json
 echo "S6_DONE $m"
 cd "$top"
+fi
 python analyze_kl_site.py --mat "$m" --s5 "$s6" --s6 "$s6" --disp-yaml "$s6/phono3py_disp.yaml" --out "post/$m"
 eqm() { python kl_equal_mass.py --mat "$m" --s5 "$s6" --s6 "$s6" --disp-yaml "$s6/phono3py_disp.yaml" --mesh "$@" --out "post/$m"; }
 eqm ${MESH:-10 10 2}
