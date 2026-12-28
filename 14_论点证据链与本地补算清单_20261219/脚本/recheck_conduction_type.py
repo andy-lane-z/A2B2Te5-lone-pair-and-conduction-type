@@ -2,7 +2,7 @@
 """Conduction type at the 18 chemical-potential vertices, solved again with exclusive site occupation, and what the
 site preference of the lone-pair cations does to it.  No new DFT: uses the stored formation energies.
 
-1. The stored result (17 of 18 p-type) caps the concentration of every charge state at the site density separately,
+1. The superseded result (17 of 18 p-type, now in 归档_勿用/) caps the concentration of every charge state at the site density separately,
    so one site can be counted in two charge states (Bi_Te in Pb2Bi2Te5, vertex 0: "half ionized" although the two
    states differ by 0.46 eV).  Here a site is either empty or in one charge state, as in the current solver of AutoZT
    (skill/defect-dft-cpu/formation_energy.py, solve_ef), which gives the same types and Fermi levels.
@@ -22,6 +22,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "14_论点证据链与本地补算清单_20261219/结果"
+ARCHIVE = ROOT / "归档_勿用/20261229_缺陷统计重复计数/数据包"      # packages with the superseded statistics
 MATS = ["Sn2Sb2Te5", "Sn2Bi2Te5", "Pb2Sb2Te5", "Pb2Bi2Te5"]
 KT = 8.617333262e-5 * 300.0
 NCV = 2 * (2 * np.pi * 9.1093837015e-31 * 1.380649e-23 * 300 / 6.62607015e-34 ** 2) ** 1.5 * 1e-6   # m* = 1
@@ -33,7 +34,7 @@ def fd_half(eta):
 
 
 def load(m):
-    z = zipfile.ZipFile(ROOT / "03_缺陷形成能与PN型数据" / (m + ".zip"))
+    z = zipfile.ZipFile(ARCHIVE / (m + ".zip"))
     return json.loads(z.read("计算结果/formation_energy_results.json"))
 
 
@@ -42,7 +43,7 @@ def sites(name, k, te3=9):
     return te3 if name.endswith("_Te") and k == 2 else 18
 
 
-def solve(d, mu, shift, exclusive=True, mstar=0.2, te3=9):
+def solve(d, mu, shift, exclusive=True, mstar=0.2, te3=9, dgap=0.0):
     A, B = ("Sn" if "Sn" in mu else "Pb"), ("Sb" if "Sb" in mu else "Bi")
     mu0, V, seen, D = d["vertex_summary"][0]["mu"], d["volume_AA3"] * 1e-24, {}, []
     for v in d["defects"].values():
@@ -53,7 +54,7 @@ def solve(d, mu, shift, exclusive=True, mstar=0.2, te3=9):
         q = np.array([int(x) for x in v["Ef0"]])
         D.append((v["name"], sites(v["name"], k, te3) / V, q, np.array(list(v["Ef0"].values())) + dE))
 
-    ncv = NCV * mstar ** 1.5
+    ncv, gap = NCV * mstar ** 1.5, d["E_gap"] + dgap
 
     def charge(ef, detail=False):
         tot, out = 0.0, []
@@ -67,10 +68,10 @@ def solve(d, mu, shift, exclusive=True, mstar=0.2, te3=9):
                 c = dens * np.exp(np.minimum(w, 0.0))
             tot += (c * q).sum()
             out.append((float((e + q * ef).min()), name))
-        n, p = ncv * fd_half((ef - d["E_gap"]) / KT), ncv * fd_half(-ef / KT)
+        n, p = ncv * fd_half((ef - gap) / KT), ncv * fd_half(-ef / KT)
         return (n, p, min(out)) if detail else p - n + tot
 
-    lo, hi = -0.5, d["E_gap"] + 0.5
+    lo, hi = -0.5, gap + 0.5
     if charge(lo) * charge(hi) > 0:
         ef = lo if abs(charge(lo)) < abs(charge(hi)) else hi
     else:
@@ -85,7 +86,8 @@ def main():
     data, rows = {m: load(m) for m in MATS}, []
     runs = [("stored statistics (each charge state capped)", {}, dict(exclusive=False)), ("exclusive sites", {}, {}),
             ("exclusive, m* 0.1", {}, dict(mstar=0.1)), ("exclusive, m* 0.4", {}, dict(mstar=0.4)),
-            ("exclusive, 18 Te3 sites", {}, dict(te3=18)), ("exclusive, B_A -0.22", {"B_A": -0.22}, {}),
+            ("exclusive, 18 Te3 sites", {}, dict(te3=18)),
+            *[("exclusive, gap %+.2f eV" % g, {}, dict(dgap=g)) for g in (-0.05, -0.03, 0.03, 0.05)], ("exclusive, B_A -0.22", {"B_A": -0.22}, {}),
             ("exclusive, B_A -0.41", {"B_A": -0.41}, {}), ("exclusive, A_B +0.18", {"A_B": 0.18}, {})]
     for tag, sh, kw in runs:
         n_p, line = 0, []

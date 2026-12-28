@@ -1,0 +1,5 @@
+﻿sample,phase,exp_type,calc_vertices_p,calc_vertices_n,calc_n_vertex,calc_max_carrier_cm3,hall_n_cm3,S_exp_300,S_BT2_at_hall_n,L_BT2_1e8,kappa_L_300_BT2L,kappa_L_300_SPB
+Sn2Sb2Te5,closer to septuple SnSb2Te4; not confirmed,p,5,0,,1.44e+20,,,,,,
+Sn2Bi2Te5,nonuple (as calculated),p,4,0,,1.21e+20,1.04e+21,29.0,41.7,2.24,0.455,0.425
+Pb2Sb2Te5,two-phase: rock-salt a~6.42 A + Sb2Te3-type,p,5,0,,8.43e+19,,,,,,
+Pb2Bi2Te5,nonuple (as calculated),n,3,1,3,7.20e+19,-8.11e+19,-88.7,-108.9,2.42,0.464,0.571

@@ -84,7 +84,7 @@ def main():
         Eb = E["bulk"][0]
         g = lambda k: E[k][0] if k in E else None
         P = {Ael: g("A_B") - Eb}
-        for X in ("Cd", "Sr"):
+        for X in ("Cd", "Sr", "Ca"):
             if g(f"{X}_B") is not None and g(f"{X}_A") is not None:
                 P[X] = g(f"{X}_B") - g(f"{X}_A")
         Q = {Bel: g("B_A") - Eb}

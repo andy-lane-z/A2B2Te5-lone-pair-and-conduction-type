@@ -3998,35 +3998,35 @@
     "lowest": "Sn_Sb",
     "class": "A_B",
     "type": "p",
-    "log10_p_over_n": 5.89
+    "log10_p_over_n": 4.54
    },
    {
     "vertex": 1,
     "lowest": "Sn_Sb",
     "class": "A_B",
     "type": "p",
-    "log10_p_over_n": 6.6
+    "log10_p_over_n": 1.51
    },
    {
     "vertex": 2,
     "lowest": "Sn_Sb",
     "class": "A_B",
     "type": "p",
-    "log10_p_over_n": 12.36
+    "log10_p_over_n": 4.8
    },
    {
     "vertex": 3,
     "lowest": "Sb_Te",
     "class": "B_Te",
     "type": "p",
-    "log10_p_over_n": 10.62
+    "log10_p_over_n": 3.75
    },
    {
     "vertex": 4,
     "lowest": "Sb_Te",
     "class": "B_Te",
     "type": "p",
-    "log10_p_over_n": 9.83
+    "log10_p_over_n": 2.11
    }
   ],
   "Sn2Bi2Te5": [
@@ -4034,29 +4034,29 @@
     "vertex": 0,
     "lowest": "Bi_Te",
     "class": "B_Te",
-    "type": "p",
-    "log10_p_over_n": 6.0
+    "type": "n",
+    "log10_p_over_n": -0.28
    },
    {
     "vertex": 1,
     "lowest": "Sn_Bi",
     "class": "A_B",
     "type": "p",
-    "log10_p_over_n": 11.37
+    "log10_p_over_n": 5.07
    },
    {
     "vertex": 2,
     "lowest": "Sn_Bi",
     "class": "A_B",
     "type": "p",
-    "log10_p_over_n": 3.99
+    "log10_p_over_n": 0.6
    },
    {
     "vertex": 3,
     "lowest": "Sn_Bi",
     "class": "A_B",
     "type": "p",
-    "log10_p_over_n": 2.35
+    "log10_p_over_n": 2.27
    }
   ],
   "Pb2Sb2Te5": [
@@ -4065,35 +4065,35 @@
     "lowest": "Pb_Sb",
     "class": "A_B",
     "type": "p",
-    "log10_p_over_n": 1.17
+    "log10_p_over_n": 0.89
    },
    {
     "vertex": 1,
     "lowest": "Pb_Sb",
     "class": "A_B",
-    "type": "p",
-    "log10_p_over_n": 3.68
+    "type": "n",
+    "log10_p_over_n": -0.85
    },
    {
     "vertex": 2,
     "lowest": "Pb_Sb",
     "class": "A_B",
     "type": "p",
-    "log10_p_over_n": 8.8
+    "log10_p_over_n": 3.81
    },
    {
     "vertex": 3,
     "lowest": "Sb_Te",
     "class": "B_Te",
     "type": "p",
-    "log10_p_over_n": 8.0
+    "log10_p_over_n": 3.04
    },
    {
     "vertex": 4,
     "lowest": "Sb_Te",
     "class": "B_Te",
-    "type": "p",
-    "log10_p_over_n": 4.66
+    "type": "n",
+    "log10_p_over_n": -1.02
    }
   ],
   "Pb2Bi2Te5": [
@@ -4101,29 +4101,29 @@
     "vertex": 0,
     "lowest": "Bi_Te",
     "class": "B_Te",
-    "type": "p",
-    "log10_p_over_n": 8.9
+    "type": "n",
+    "log10_p_over_n": -2.66
    },
    {
     "vertex": 1,
     "lowest": "Pb_Bi",
     "class": "A_B",
     "type": "p",
-    "log10_p_over_n": 7.65
+    "log10_p_over_n": 4.69
    },
    {
     "vertex": 2,
     "lowest": "Pb_Bi",
     "class": "A_B",
-    "type": "p",
-    "log10_p_over_n": 3.1
+    "type": "n",
+    "log10_p_over_n": -1.14
    },
    {
     "vertex": 3,
     "lowest": "Bi_Pb",
     "class": "B_A",
     "type": "n",
-    "log10_p_over_n": -3.4
+    "log10_p_over_n": -3.6
    }
   ]
  },

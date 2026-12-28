@@ -8,7 +8,7 @@ figure (polyhedral renders + compact plots). Text is kept to labels; caveats liv
   c  both s2 pairs active: A s-Te p and B s-Te p COHP near the VBM          (line)
   d  only B is lopsided: ELF asymmetry along c vs distance from the cation   (line)
      + site swap (L4-1 supercells): the same cation on the B and the A site   (slope)
-  e  B-site antisites -> p-type: log10(p/n) at every chemical-potential vertex (dot strip)
+  e  antisite acceptors vs donors: log10(p/n) at every chemical-potential vertex (dot strip)
      + measured type of the two samples obtained in the nonuple phase (Expt. column)
   f  holes win: PF holes vs electrons (dumbbell); A = Sn > Pb: hole mobility vs p (line)
 
@@ -693,18 +693,21 @@ def panel_e(fig, d):
              "B_A": dict(facecolor=BLUE, edgecolor=BLUE)}
     ax.axvspan(-6, 0, color="#EEF0F2", lw=0, zorder=0)
     # one row per compound, all vertices on the row's line (5 / 4 / 5 / 4 corners of the stability
-    # region); the closest pair is 0.71 decades apart, which the marker size below keeps separate
+    # region); points closer than 0.45 decades would overlap and are moved up and down by 0.17 rows
     for i, m in enumerate(MATS):
         ax.axhline(i, color="#E3E6EA", lw=0.6, zorder=1)
-        for r in d["defects"][m]:
-            ax.scatter(r["log10_p_over_n"], i, s=17, lw=1.0, zorder=3, **style[r["class"]])
+        x = [r["log10_p_over_n"] for r in d["defects"][m]]
+        for k, r in enumerate(d["defects"][m]):
+            near = [j for j in range(len(x)) if j != k and abs(x[j] - x[k]) < 0.45]
+            dy = 0 if not near else -0.17 if k < near[0] else 0.17
+            ax.scatter(x[k], i + dy, s=17, lw=1.0, zorder=3, **style[r["class"]])
     ax.axvline(0, color=INK, lw=0.6)
     rows_axis(ax)
     ax.set_ylim(3.9, -0.5)
-    ax.text(-0.6, 3.72, "n-type", ha="right", va="center", fontsize=6.5, color=MUTED)
-    ax.text(0.6, 3.72, "p-type", ha="left", va="center", fontsize=6.5, fontweight="bold")
-    ax.set_xlim(-4.6, 13.2)
-    ax.set_xticks([0, 5, 10])
+    ax.text(-0.3, 3.72, "n-type", ha="right", va="center", fontsize=6.5, color=MUTED)
+    ax.text(0.3, 3.72, "p-type", ha="left", va="center", fontsize=6.5, fontweight="bold")
+    ax.set_xlim(-4.4, 5.8)
+    ax.set_xticks([-4, -2, 0, 2, 4])
     ax.set_xlabel("log$_{10}$(holes / electrons)  per growth condition", labelpad=2)
     # measured type, right of the plot: only the two samples obtained in the nonuple phase
     # (the Sb samples are another phase, "–"); the caption gives the Hall densities
