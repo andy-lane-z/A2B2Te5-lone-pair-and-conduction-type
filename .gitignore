@@ -15,3 +15,7 @@ __pycache__/
 # AutoZT 临时/失败标记
 *.autozt_gen_failed
 .tf_*
+
+# VASP 赝势受许可限制，不进仓库（见 A2B2Te5_SOC_dense/POTCAR_说明.md）
+POTCAR
+POTCAR.*
