@@ -23,7 +23,7 @@ if [ -z "${ENVDIR:-}" ]; then
   done
 fi
 export PATH="${ENVDIR:?atomate2_p_a not found; set ENVDIR}/bin:$PATH" OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-32}
-export OMP_PROC_BIND=close OMP_PLACES=cores OMP_STACKSIZE=1G OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+export OMP_STACKSIZE=1G OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 echo "[env] host=$(hostname) env=$ENVDIR threads=$OMP_NUM_THREADS"
 python -c "import phono3py, phonopy; print('phono3py', phono3py.__version__, 'phonopy', phonopy.__version__)"
 cd "$s6"
