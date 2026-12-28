@@ -5,8 +5,10 @@ Question (task sheet section 10, L5): in A2B2Te5 the B site (next to the vdW
 gap) carries an expressed lone pair, the A site does not.  Is the expressed B
 sublattice the stronger phonon scatterer (H1), or is the unexpressed,
 resonantly bonded A sublattice at least as anharmonic (H2)?  A and B have
-almost the same mass (Sn 118.7 / Sb 121.8, Pb 207.2 / Bi 209.0), so the
-comparison is a within-crystal control.
+almost the same mass in Sn2Sb2Te5 (118.7 / 121.8) and Pb2Bi2Te5 (207.2 / 209.0),
+so there the comparison is a within-crystal control.  It is NOT in Sn2Bi2Te5
+(118.7 / 209.0) and Pb2Sb2Te5 (207.2 / 121.8): run kl_equal_mass.py as well
+(2026-12-28; reported next to the verdict, the rules below are unchanged).
 
 Inputs (one material per run), all from kl-dft-cpu:
   S5_fc   : phono3py_disp.yaml, fc2.hdf5, fc3.hdf5 (the cutoff chosen in S6),
@@ -606,6 +608,10 @@ def combine(paths, outdir):
          "|---|---|---|---|---|---|---|---|---|"]
     codes = []
     flat = []
+    eqm = []
+    for p, r in zip(paths, rows):
+        e = Path(p).with_name("%s_kl_equal_mass.json" % r["material"])
+        eqm.append(json.loads(e.read_text(encoding="utf-8")) if e.is_file() else None)
     for r in rows:
         s = r["sites"]
         kpa = (s["B"]["kappa_xx_per_atom"] / s["A"]["kappa_xx_per_atom"]
@@ -633,6 +639,13 @@ def combine(paths, outdir):
     else:
         L.append("**整体：各化合物判读不一致（%s），不能写成统一结论，逐个化合物汇报。**"
                  % ", ".join("%s=%s" % (r["material"], c) for r, c in zip(rows, codes)))
+    L += ["", "等质量对照（`kl_equal_mass.py`，2026-12-28 加，不参与判读；同一套力常数，只把 A、B 阳离子的质量改成相同）：", "",
+          "| 化合物 | 真实质量 ⟨Γ⟩ B/A | 等质量 ⟨Γ⟩ B/A（三种取法的范围） | 自检 |", "|---|---|---|---|"]
+    for r, e in zip(rows, eqm):
+        L.append("| %s | %s | %s | %s |" % (
+            r["material"], fmt(r["ratios"]["linewidth_B_over_A"]),
+            "%.3f–%.3f" % tuple(e["equal_mass_ratio_range"]) if e else "未做",
+            "—" if not e else "一致" if e["natural_ratio_match"] else "不一致，不能用"))
     (outdir / "L5_汇总.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     with open(outdir / "L5_汇总.csv", "w", newline="") as f:
         wr = csv.DictWriter(f, fieldnames=list(flat[0].keys()))

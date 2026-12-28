@@ -1,0 +1,137 @@
+{
+ "material": "Pb2Bi2Te5",
+ "temperature_K": 300.0,
+ "mesh": [
+  10,
+  10,
+  2
+ ],
+ "n_irreducible_q": 28,
+ "solver": "RTA",
+ "natural_ratio_here": 1.0686604853163335,
+ "natural_ratio_analyze_kl_site": 1.0686604945764173,
+ "natural_ratio_match": true,
+ "equal_mass_ratio_mean_mass": 1.0752621208201885,
+ "equal_mass_ratio_range": [
+  1.0737555495682598,
+  1.0769013749000085
+ ],
+ "equal_mass_reading": "same",
+ "verdict_code_unchanged": "mixed",
+ "runs": {
+  "natural": {
+   "mass_A": 207.2,
+   "mass_B": 208.9804,
+   "sites": {
+    "A": {
+     "linewidth_mean_Cv_THz": 0.01240970370715927,
+     "freq_centroid_THz": 1.7377775396475144
+    },
+    "B": {
+     "linewidth_mean_Cv_THz": 0.013261759986324728,
+     "freq_centroid_THz": 2.047016017618122
+    },
+    "Te1": {
+     "linewidth_mean_Cv_THz": 0.016277579374503994,
+     "freq_centroid_THz": 2.7346099551099248
+    },
+    "Te2": {
+     "linewidth_mean_Cv_THz": 0.017268209313585824,
+     "freq_centroid_THz": 2.5961906300072695
+    },
+    "Te3": {
+     "linewidth_mean_Cv_THz": 0.0177083193665327,
+     "freq_centroid_THz": 2.5904656712749485
+    }
+   },
+   "linewidth_B_over_A": 1.0686604853163335,
+   "freq_check_max_dev_THz": 7.091172093964815e-11
+  },
+  "mean": {
+   "mass_A": 208.09019999999998,
+   "mass_B": 208.09019999999998,
+   "sites": {
+    "A": {
+     "linewidth_mean_Cv_THz": 0.012381325796235843,
+     "freq_centroid_THz": 1.7338051104860135
+    },
+    "B": {
+     "linewidth_mean_Cv_THz": 0.013313170634226263,
+     "freq_centroid_THz": 2.051832016476663
+    },
+    "Te1": {
+     "linewidth_mean_Cv_THz": 0.01630743654508426,
+     "freq_centroid_THz": 2.734314018510313
+    },
+    "Te2": {
+     "linewidth_mean_Cv_THz": 0.017296080792651627,
+     "freq_centroid_THz": 2.596221243658276
+    },
+    "Te3": {
+     "linewidth_mean_Cv_THz": 0.017730242071598873,
+     "freq_centroid_THz": 2.59061625431902
+    }
+   },
+   "linewidth_B_over_A": 1.0752621208201885,
+   "freq_check_max_dev_THz": 7.089895337486496e-11
+  },
+  "all_A": {
+   "mass_A": 207.2,
+   "mass_B": 207.2,
+   "sites": {
+    "A": {
+     "linewidth_mean_Cv_THz": 0.012390302432783523,
+     "freq_centroid_THz": 1.7376893132340137
+    },
+    "B": {
+     "linewidth_mean_Cv_THz": 0.013343133725291497,
+     "freq_centroid_THz": 2.056590849709292
+    },
+    "Te1": {
+     "linewidth_mean_Cv_THz": 0.016290562091377775,
+     "freq_centroid_THz": 2.734006923849782
+    },
+    "Te2": {
+     "linewidth_mean_Cv_THz": 0.017255196706688992,
+     "freq_centroid_THz": 2.5960898293763974
+    },
+    "Te3": {
+     "linewidth_mean_Cv_THz": 0.01769070308250471,
+     "freq_centroid_THz": 2.590455235617984
+    }
+   },
+   "linewidth_B_over_A": 1.0769013749000085,
+   "freq_check_max_dev_THz": 7.093292619941849e-11
+  },
+  "all_B": {
+   "mass_A": 208.9804,
+   "mass_B": 208.9804,
+   "sites": {
+    "A": {
+     "linewidth_mean_Cv_THz": 0.012372106492657403,
+     "freq_centroid_THz": 1.72994602781787
+    },
+    "B": {
+     "linewidth_mean_Cv_THz": 0.013284618006340385,
+     "freq_centroid_THz": 2.0471041205152205
+    },
+    "Te1": {
+     "linewidth_mean_Cv_THz": 0.016320704576597338,
+     "freq_centroid_THz": 2.7346193216750203
+    },
+    "Te2": {
+     "linewidth_mean_Cv_THz": 0.017333225012824423,
+     "freq_centroid_THz": 2.596351919089926
+    },
+    "Te3": {
+     "linewidth_mean_Cv_THz": 0.01776678902714817,
+     "freq_centroid_THz": 2.590776355204833
+    }
+   },
+   "linewidth_B_over_A": 1.0737555495682598,
+   "freq_check_max_dev_THz": 7.086431441649665e-11
+  }
+ },
+ "generated": "2026-12-28T05:48:05",
+ "note": "control added 2026-12-28 after a coarse-mesh preview; does not enter the verdict"
+}
