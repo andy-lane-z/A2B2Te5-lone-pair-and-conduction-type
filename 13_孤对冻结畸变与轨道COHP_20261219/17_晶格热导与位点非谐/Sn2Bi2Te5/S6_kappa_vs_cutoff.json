@@ -1,0 +1,101 @@
+{
+  "T_K": 300,
+  "rows": [
+    {
+      "cut_A": 4.95,
+      "n_shells": 7,
+      "kappa_xx": 1.715071649276374,
+      "kappa_yy": 1.7150716493317848,
+      "kappa_zz": 0.8924696547053181,
+      "kappa_inplane": 1.7150716493040794,
+      "mesh": "10 10 2",
+      "force_rmse_meV_per_A": 0.8111511889731331,
+      "force_rmse_relative": 0.010301460822952972,
+      "fit_rel_err": 0.010682673247947647,
+      "stable_ok": true,
+      "plateau_ok": true,
+      "kappa_confirmed": false,
+      "ratio": 8.581005586592179,
+      "data_ok": true
+    },
+    {
+      "cut_A": 5.57,
+      "n_shells": 10,
+      "kappa_xx": 1.6693612507052842,
+      "kappa_yy": 1.6693612507592177,
+      "kappa_zz": 0.8622998357097924,
+      "kappa_inplane": 1.6693612507322508,
+      "mesh": "10 10 2",
+      "force_rmse_meV_per_A": 0.8111511889731331,
+      "force_rmse_relative": 0.010301460822952972,
+      "fit_rel_err": 0.010317488917905043,
+      "stable_ok": true,
+      "plateau_ok": true,
+      "kappa_confirmed": false,
+      "ratio": 6.620689655172414,
+      "data_ok": true,
+      "pct_change_from_prev": {
+        "kappa_xx": -2.665,
+        "kappa_yy": -2.665,
+        "kappa_zz": -3.38,
+        "kappa_inplane": -2.665
+      }
+    },
+    {
+      "cut_A": 6.0,
+      "n_shells": 12,
+      "kappa_xx": 1.6622150337368768,
+      "kappa_yy": 1.6622150337905797,
+      "kappa_zz": 0.8557885730479126,
+      "kappa_inplane": 1.6622150337637283,
+      "mesh": "10 10 2",
+      "force_rmse_meV_per_A": 0.8111511889731331,
+      "force_rmse_relative": 0.010301460822952972,
+      "fit_rel_err": 0.010301461499509576,
+      "stable_ok": true,
+      "plateau_ok": true,
+      "kappa_confirmed": false,
+      "ratio": 6.332569857993587,
+      "data_ok": true,
+      "pct_change_from_prev": {
+        "kappa_xx": -0.428,
+        "kappa_yy": -0.428,
+        "kappa_zz": -0.755,
+        "kappa_inplane": -0.428
+      }
+    },
+    {
+      "cut_A": 6.64,
+      "n_shells": 15,
+      "kappa_xx": 1.201568988774775,
+      "kappa_yy": 1.2015689888135948,
+      "kappa_zz": 0.6228332613568756,
+      "kappa_inplane": 1.2015689887941847,
+      "mesh": "10 10 2",
+      "force_rmse_meV_per_A": 0.8111511889731331,
+      "force_rmse_relative": 0.010301460822952972,
+      "fit_rel_err": 0.007306931271854155,
+      "stable_ok": true,
+      "plateau_ok": false,
+      "kappa_confirmed": false,
+      "ratio": 4.949516648764769,
+      "data_ok": true,
+      "pct_change_from_prev": {
+        "kappa_xx": -27.713,
+        "kappa_yy": -27.713,
+        "kappa_zz": -27.221,
+        "kappa_inplane": -27.713
+      }
+    }
+  ],
+  "is_2d": false,
+  "min_ratio": 3.0,
+  "method": "ALASSO",
+  "kappa_2d_norm_factor": null,
+  "chosen_cut_A": 6.0,
+  "status": "ok",
+  "mesh_order": "cut_first",
+  "scan_mesh": "10 10 2",
+  "final_mesh": "26 26 6",
+  "note": "cut_first: every cutoff at the cutoff-scan mesh 10 10 2; only the chosen cutoff is mesh-converged afterwards (final mesh 26 26 6, final kappa in kappa_summary.json)"
+}

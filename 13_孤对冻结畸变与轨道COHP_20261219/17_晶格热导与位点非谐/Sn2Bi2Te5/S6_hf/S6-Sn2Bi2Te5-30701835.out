@@ -1,0 +1,3 @@
+[env] host=node325 env=/public/home/wangch/anaconda3/envs/atomate2_p_a threads=8
+phono3py 3.21.0 phonopy 2.45.1
+analysis already done, nothing to do

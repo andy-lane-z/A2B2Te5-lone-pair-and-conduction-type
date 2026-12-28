@@ -1,0 +1,704 @@
+{
+  "Lz_ang": 17.368946819605267,
+  "cell_A": [
+    [
+      4.418872008132278,
+      1e-15,
+      0.0
+    ],
+    [
+      -2.209436004066138,
+      3.826855415052691,
+      -0.0
+    ],
+    [
+      0.0,
+      0.0,
+      17.368946819605267
+    ]
+  ],
+  "KAPPA_DONE": true,
+  "solver": "phono3py",
+  "bte_method": "lbte",
+  "mesh": "26 26 6",
+  "nac": true,
+  "isotope": true,
+  "temperatures": [
+    300.0
+  ],
+  "kappa_xx_yy_zz": [
+    [
+      2.096378145680813,
+      2.0963781457485418,
+      1.2974470485524363
+    ]
+  ],
+  "kappa_inplane_xx_yy": [
+    [
+      2.096378145680813,
+      2.0963781457485418
+    ]
+  ],
+  "kappa_300K_xx_yy_zz": [
+    2.096378145680813,
+    2.0963781457485418,
+    1.2974470485524363
+  ],
+  "kappa_inplane_300K": 2.0963781457146773,
+  "source_fc": "cutoff_scan/cut3_6p00",
+  "kappa_voigt_xx_yy_zz_yz_xz_xy": [
+    [
+      2.096378145680813,
+      2.0963781457485418,
+      1.2974470485524363,
+      -5.4666352618332826e-18,
+      -5.048953481705945e-19,
+      -1.225812738094797e-15
+    ]
+  ],
+  "kappa_principal_300K": [
+    1.2974470485524363,
+    2.0963781456808124,
+    2.0963781457485418
+  ],
+  "kappa_avg_300K": 1.8300677799939304,
+  "stability_verdict": "pass",
+  "imag_class": "noise",
+  "min_freq_THz": -1.0883531477402441e-08,
+  "cell_structure": {
+    "lattice_A": [
+      [
+        4.418872008132278,
+        1e-15,
+        0.0
+      ],
+      [
+        -2.209436004066138,
+        3.826855415052691,
+        -0.0
+      ],
+      [
+        0.0,
+        0.0,
+        17.368946819605267
+      ]
+    ],
+    "frac": [
+      [
+        0.0,
+        0.0,
+        0.328604500459534
+      ],
+      [
+        0.0,
+        0.0,
+        0.671395499540473
+      ],
+      [
+        0.666666687000003,
+        0.333333343,
+        0.572991359847485
+      ],
+      [
+        0.333333312999997,
+        0.666666657,
+        0.427008640152515
+      ],
+      [
+        0.666666687000003,
+        0.333333343,
+        0.21168723841533
+      ],
+      [
+        0.333333312999997,
+        0.666666657,
+        0.788312761584677
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.333333343,
+        0.666666687000003,
+        0.106736042029773
+      ],
+      [
+        0.666666657,
+        0.333333312999997,
+        0.893263957970227
+      ]
+    ],
+    "symbols": [
+      "Bi",
+      "Bi",
+      "Te",
+      "Te",
+      "Te",
+      "Te",
+      "Te",
+      "Sn",
+      "Sn"
+    ]
+  },
+  "kappa_frame": {
+    "version": 1,
+    "method": "spglib_standard",
+    "rotation_input_to_display": [
+      [
+        1.0,
+        2.009966385234885e-16,
+        0.0
+      ],
+      [
+        -2.0099663852348848e-16,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "signed_permutation": true,
+    "axes": [
+      {
+        "along": "a",
+        "kind": "direct",
+        "length_A": 4.4188720081055095,
+        "is_layer_normal": false,
+        "name": "x"
+      },
+      {
+        "along": "b*",
+        "kind": "reciprocal",
+        "length_A": null,
+        "is_layer_normal": false,
+        "name": "y"
+      },
+      {
+        "along": "c",
+        "kind": "direct",
+        "length_A": 17.368946819605267,
+        "is_layer_normal": true,
+        "name": "z"
+      }
+    ],
+    "crystal_axes": [
+      {
+        "name": "a",
+        "length_A": 4.4188720081055095,
+        "unit_display": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "b",
+        "length_A": 4.4188720081055095,
+        "unit_display": [
+          -0.5,
+          0.8660254037844386,
+          0.0
+        ]
+      },
+      {
+        "name": "c",
+        "length_A": 17.368946819605267,
+        "unit_display": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "layer": {
+      "layered": true,
+      "scale": 1.15,
+      "n_layers_in_cell": 1,
+      "trail": [
+        {
+          "scale": 1.1,
+          "dims": [
+            0,
+            2
+          ],
+          "isolated": 5
+        },
+        {
+          "scale": 1.15,
+          "dims": [
+            2
+          ],
+          "isolated": 0
+        }
+      ],
+      "note": "成键阈值 1.15×共价半径和时为 1 个二维层（周期连通块）",
+      "normal_display": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "normal_input": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "pair": {
+      "keys": [
+        "inplane",
+        "outplane"
+      ],
+      "cn": [
+        "面内",
+        "面外"
+      ],
+      "en": [
+        "in-plane",
+        "out-of-plane"
+      ],
+      "ratio": true,
+      "kind": "layer"
+    },
+    "spacegroup": "P-3m1",
+    "sg_number": 164,
+    "crystal_system": "trigonal",
+    "symprec": 0.001,
+    "spglib": "2.6.0",
+    "summary": "P-3m1 (#164) 标准取向；x ∥ a (4.419 Å)，y ∥ b*，z ∥ c (17.369 Å)，层法向"
+  },
+  "kappa_display_xx_yy_zz": [
+    [
+      2.096378145680813,
+      2.0963781457485418,
+      1.2974470485524363
+    ]
+  ],
+  "kappa_display_voigt": [
+    [
+      2.096378145680813,
+      2.0963781457485418,
+      1.2974470485524363,
+      -5.4666352618332826e-18,
+      -5.048953481705956e-19,
+      -1.2258127380811836e-15
+    ]
+  ],
+  "kappa_crystal_axes": [
+    [
+      2.096378145680813,
+      2.0963781457316104,
+      1.2974470485524363
+    ]
+  ],
+  "kappa_pair": [
+    [
+      2.0963781457146773,
+      1.2974470485524363
+    ]
+  ],
+  "kappa_display_300K": [
+    2.096378145680813,
+    2.0963781457485418,
+    1.2974470485524363
+  ],
+  "kappa_crystal_axes_300K": [
+    2.096378145680813,
+    2.0963781457316104,
+    1.2974470485524363
+  ],
+  "kappa_pair_300K": [
+    2.0963781457146773,
+    1.2974470485524363
+  ],
+  "kappa_frame_offdiag_rel_300K": 5.847288288933625e-16,
+  "mesh_grid_matrix": null,
+  "n_qpoints": 4056,
+  "mesh_basis": "unitcell",
+  "mesh_axis_counts": [
+    26,
+    26,
+    6
+  ],
+  "lbte": {
+    "ir_qpoints": 392,
+    "ir_exact": true,
+    "n_band": 27,
+    "matrix_dim": 31752,
+    "gb_per_temperature": 8.07,
+    "n_temperatures": 1,
+    "gb_estimate": 24.2,
+    "gb_limit": 34.0,
+    "gb_limit_source": "auto = 0.85 × SLURM_MEM_PER_NODE 40 GB",
+    "pinv_solver": 5,
+    "pinv_solver_requested": "auto",
+    "pinv_solver_note": "auto：n 放得下 32 位 LAPACK，选 5（scipy dsyevd，快约一个数量级）",
+    "conventional_alternative": {
+      "n_qpoints": 4056,
+      "ir_qpoints": 392,
+      "matrix_dim": 31752
+    },
+    "temperatures": [
+      300.0
+    ],
+    "blas_threads": 32
+  },
+  "crystal_system": "trigonal",
+  "spacegroup": "P-3m1 (164)",
+  "kappa_symmetry_audit_300K": {
+    "eigenvalue_ratio": 1.0000000000323075,
+    "diagonal_relative_mismatch": 3.2307593795089504e-11,
+    "offdiag_relative_magnitude": 5.847288289093018e-16,
+    "determinant_ratio": 1.0000000000000002,
+    "threshold": 0.02,
+    "gate": true,
+    "crystal_system": "trigonal"
+  },
+  "mesh_converged": false,
+  "mesh_convergence": {
+    "converged": false,
+    "tol_pct": 3.0,
+    "check_T": 300.0,
+    "factor": 1.25,
+    "stop_reason": "MESH_CONV_MAX_LENGTH=100 reached",
+    "norm": "per_component",
+    "floor": 0.1,
+    "components_over_tol": [],
+    "frozen_axes": [],
+    "reference": "each mesh is compared with the latest earlier mesh that is coarser along every axis (axes that cannot change within MESH_CONV_MAX_LENGTH excepted), not just the previous one",
+    "criterion": "per-component max_i |d kappa_ii| / max(|kappa_ii|, floor*max_j |kappa_jj|) against the reference mesh (xx, yy, zz each normalised by itself; components below the floor by floor*max)",
+    "records": [
+      {
+        "length": 40.0,
+        "mesh": "10 10 2",
+        "axis_counts": [
+          10,
+          10,
+          2
+        ],
+        "compared_with": null,
+        "kappa_at_T": [
+          1.6622150337368768,
+          1.6622150337905797,
+          0.8557885730479126,
+          -6.663728415721367e-18,
+          -1.1024380381300833e-18,
+          -9.715670314092285e-16
+        ],
+        "rel_change": null,
+        "rel_change_per_component": null
+      },
+      {
+        "length": 50.0,
+        "mesh": "13 13 3",
+        "axis_counts": [
+          13,
+          13,
+          3
+        ],
+        "compared_with": "10 10 2",
+        "kappa_at_T": [
+          1.899847479226587,
+          1.899847479287967,
+          1.2067957111641794,
+          -7.362940271601778e-18,
+          -1.5610338225178124e-18,
+          -1.1128427293952423e-15
+        ],
+        "rel_change": 0.4101563740985067,
+        "rel_change_per_component": [
+          0.1429613140698657,
+          0.14296131406986556,
+          0.4101563740985067
+        ]
+      },
+      {
+        "length": 62.5,
+        "mesh": "16 16 4",
+        "axis_counts": [
+          16,
+          16,
+          4
+        ],
+        "compared_with": "13 13 3",
+        "kappa_at_T": [
+          1.9850001855130288,
+          1.9850001855771588,
+          1.266056963350531,
+          -3.544029314969369e-18,
+          -6.593443335717723e-19,
+          -1.1591592886395137e-15
+        ],
+        "rel_change": 0.049106283390071934,
+        "rel_change_per_component": [
+          0.044820811784905434,
+          0.044820811784904865,
+          0.049106283390071934
+        ]
+      },
+      {
+        "length": 78.125,
+        "mesh": "20 20 4",
+        "axis_counts": [
+          20,
+          20,
+          4
+        ],
+        "compared_with": "13 13 3",
+        "kappa_at_T": [
+          2.00411263457552,
+          2.0041126346402676,
+          1.2110128352325324,
+          -6.385734912207835e-18,
+          2.3371090994899964e-18,
+          -1.1721073587302113e-15
+        ],
+        "rel_change": 0.05488080305866364,
+        "rel_change_per_component": [
+          0.05488080305866364,
+          0.054880803058663205,
+          0.0034944804902271817
+        ]
+      },
+      {
+        "length": 97.656,
+        "mesh": "26 26 6",
+        "axis_counts": [
+          26,
+          26,
+          6
+        ],
+        "compared_with": "20 20 4",
+        "kappa_at_T": [
+          2.096378145680813,
+          2.0963781457485418,
+          1.2974470485524363,
+          -5.4666352618332826e-18,
+          -5.048953481705945e-19,
+          -1.225812738094797e-15
+        ],
+        "rel_change": 0.07137349068914468,
+        "rel_change_per_component": [
+          0.046038086639194946,
+          0.0460380866391951,
+          0.07137349068914468
+        ]
+      }
+    ]
+  },
+  "convergence_order": [
+    "cutoff@scan_mesh",
+    "q_mesh@chosen_cut",
+    "temperatures"
+  ],
+  "cut3_mesh_order": "cut_first",
+  "cutoff_scan_mesh": "10 10 2",
+  "mesh_converged_on_cut3_A": 6.0,
+  "cutoff_confirm": {
+    "checked": true,
+    "ok": true,
+    "tol_pct": 10.0,
+    "neighbour_cut3_A": 5.57,
+    "chosen_cut3_A": 6.0,
+    "mesh": "26 26 6",
+    "neighbour_mesh": "26 26 6",
+    "scan_mesh": "10 10 2",
+    "rel_change_pct_converged_mesh": [
+      -0.761,
+      -0.761,
+      -2.322
+    ],
+    "rel_change_pct_scan_mesh": [
+      -0.428,
+      -0.428,
+      -0.755
+    ],
+    "within_tol_on_scan_mesh": true,
+    "kappa_300K_xx_yy_zz": {
+      "chosen": [
+        2.096378145680813,
+        2.0963781457485418,
+        1.2974470485524363
+      ],
+      "neighbour": [
+        2.112449261834555,
+        2.112449261902804,
+        1.328284834129823
+      ]
+    },
+    "note": "relative change of the larger cutoff against the smaller one, per component (xx, yy, zz), same rule as the cutoff plateau"
+  },
+  "cutoff_selection": {
+    "status": "ok",
+    "err_gate_applied": false,
+    "stability_gate_applied": false,
+    "min_ratio": 3.0,
+    "criteria": {
+      "data": "方程数/参数数 >= 3",
+      "rel_err_1se": "train_rel_err <= min(train_rel_err) + 1*SE（err_kind=held-out 时才启用）",
+      "stability": "sigma/|mean| < 0.3",
+      "plateau": "连续稳定区间：相邻 Δκ 且起点到区间内各档的累计 Δκ <= max(10%, sqrt(err_i^2+err_j^2))",
+      "terminal": "terminal：平台须延伸到最外可用档（最多忽略最外 1 档离群）"
+    },
+    "plateau_runs": [
+      [
+        4.95,
+        6.0
+      ]
+    ],
+    "plateau_interval": [
+      4.95,
+      6.0
+    ],
+    "after_plateau": [
+      {
+        "cut": 6.64,
+        "kappa": 1.2015689887941847,
+        "change_pct_vs_plateau_end": -27.71
+      }
+    ],
+    "rejected_plateaus": [],
+    "plateau_mode": "terminal",
+    "plateau_min_span_A": 0.5,
+    "short_plateaus": [],
+    "terminal_run": {
+      "interval": [
+        4.95,
+        6.0
+      ],
+      "segment": [
+        4.95,
+        6.0
+      ],
+      "span_A": 1.05
+    },
+    "records": [
+      {
+        "cut": 4.95,
+        "ratio": 8.581005586592179,
+        "train_rel_err": 0.010682673247947647,
+        "train_rel_se": 0.0,
+        "err_kind": "in-sample",
+        "stable_upper_cut": null,
+        "kappa": 1.7150716493040794,
+        "kappa_err": 0.0,
+        "stability_measured": false,
+        "data_ok": true,
+        "stable_ok": true,
+        "kappa_confirmed": false,
+        "err_ok": true,
+        "plateau_ok": true
+      },
+      {
+        "cut": 5.57,
+        "ratio": 6.620689655172414,
+        "train_rel_err": 0.010317488917905043,
+        "train_rel_se": 0.0,
+        "err_kind": "in-sample",
+        "stable_upper_cut": null,
+        "kappa": 1.6693612507322508,
+        "kappa_err": 0.0,
+        "stability_measured": false,
+        "data_ok": true,
+        "stable_ok": true,
+        "kappa_confirmed": false,
+        "err_ok": true,
+        "plateau_ok": true
+      },
+      {
+        "cut": 6.0,
+        "ratio": 6.332569857993587,
+        "train_rel_err": 0.010301461499509576,
+        "train_rel_se": 0.0,
+        "err_kind": "in-sample",
+        "stable_upper_cut": null,
+        "kappa": 1.6622150337637283,
+        "kappa_err": 0.0,
+        "stability_measured": false,
+        "data_ok": true,
+        "stable_ok": true,
+        "kappa_confirmed": false,
+        "err_ok": true,
+        "plateau_ok": true
+      },
+      {
+        "cut": 6.64,
+        "ratio": 4.949516648764769,
+        "train_rel_err": 0.007306931271854155,
+        "train_rel_se": 0.0,
+        "err_kind": "in-sample",
+        "stable_upper_cut": null,
+        "kappa": 1.2015689887941847,
+        "kappa_err": 0.0,
+        "stability_measured": false,
+        "data_ok": true,
+        "stable_ok": true,
+        "kappa_confirmed": false,
+        "err_ok": true,
+        "plateau_ok": false
+      }
+    ],
+    "chosen_cut": 6.0,
+    "pick": "largest",
+    "kappa_tol_pct": 10.0,
+    "reason": "κ 平台区间 4.95–6.00 Å，取最大截断 = 6.00 Å（判据①为 in-sample 残差，已跳过否决）；平台之后 6.64 Å 跳变（-27.7%），长程三阶项数据定不住，未采用；未做 bootstrap 重拟合（CUT3_BOOTSTRAP=0），稳定性判据②未参与，只按 κ 平台判断；外侧优先（CUT3_KAPPA_SET=outer）：内侧 4.45 Å 未算 κ（终端平台 + 取最大时不影响选择）",
+    "kappa_confirmed": [],
+    "kappa_set": "outer",
+    "kappa_not_computed": {
+      "inner": [
+        4.45
+      ],
+      "low_data": []
+    },
+    "kappa_err_source": "fc3 per-shell sigma/|mean| propagated (coarse; one kappa run per cutoff)",
+    "mesh_order": "cut_first",
+    "scan_mesh": "10 10 2",
+    "final_mesh": "26 26 6",
+    "cutoff_confirm": {
+      "checked": true,
+      "ok": true,
+      "tol_pct": 10.0,
+      "neighbour_cut3_A": 5.57,
+      "chosen_cut3_A": 6.0,
+      "mesh": "26 26 6",
+      "neighbour_mesh": "26 26 6",
+      "scan_mesh": "10 10 2",
+      "rel_change_pct_converged_mesh": [
+        -0.761,
+        -0.761,
+        -2.322
+      ],
+      "rel_change_pct_scan_mesh": [
+        -0.428,
+        -0.428,
+        -0.755
+      ],
+      "within_tol_on_scan_mesh": true,
+      "kappa_300K_xx_yy_zz": {
+        "chosen": [
+          2.096378145680813,
+          2.0963781457485418,
+          1.2974470485524363
+        ],
+        "neighbour": [
+          2.112449261834555,
+          2.112449261902804,
+          1.328284834129823
+        ]
+      },
+      "note": "relative change of the larger cutoff against the smaller one, per component (xx, yy, zz), same rule as the cutoff plateau"
+    }
+  },
+  "chosen_cutoff_A": 6.0,
+  "kappa_files_top_level": [
+    "kappa-m10102.hdf5",
+    "kappa-m13133.hdf5",
+    "kappa-m16164.hdf5",
+    "kappa-m20204.hdf5",
+    "kappa-m26266.hdf5"
+  ]
+}

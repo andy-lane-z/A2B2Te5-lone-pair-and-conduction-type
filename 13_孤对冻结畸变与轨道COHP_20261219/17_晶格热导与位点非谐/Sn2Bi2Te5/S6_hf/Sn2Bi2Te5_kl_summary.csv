@@ -1,0 +1,41 @@
+property,value
+material,Sn2Bi2Te5
+dim,
+bte_method,lbte
+frame,P-3m1 (#164) 标准取向；x ∥ a (4.419 Å)，y ∥ b*，z ∥ c (17.369 Å)，层法向
+frame_source,kappa_summary.json 的 kappa_frame（计算节点写入）
+frame_tensor_source,kappa_summary.json 的 kappa_voigt_xx_yy_zz_yz_xz_xy
+axis_x,x ∥ a (4.419 Å)
+axis_y,y ∥ b*
+axis_z,z ∥ c (17.369 Å)，层法向
+layered,True
+layer_note,成键阈值 1.15×共价半径和时为 1 个二维层（周期连通块）
+kappa_x_300K_W_mK,2.0964
+kappa_y_300K_W_mK,2.0964
+kappa_z_300K_W_mK,1.2974
+kappa_a_300K_W_mK,2.0964
+kappa_b_300K_W_mK,2.0964
+kappa_c_300K_W_mK,1.2974
+kappa_inplane_300K_W_mK,2.0964
+kappa_outplane_zz_300K_W_mK,1.2974
+anisotropy_out_over_in_300K,0.6189
+anisotropy_status,not_citable
+kappa_avg_300K_W_mK,1.8301
+frame_offdiag_rel_300K,5.85e-16
+raw_cartesian_kappa_xx_yy_zz_300K_W_mK,2.0964 / 2.0964 / 1.2974
+stability_verdict,pass
+mesh,26 26 6
+mesh_converged_5pct,False
+mesh_max_rel_change_pct,41.0156
+mesh_conv_tol_pct,3.0
+mesh_inplane_last_change_pct,4.6038
+mesh_inplane_monotonic,True
+mesh_inplane_status,not_converged
+mesh_inplane_citable,False
+mesh_outplane_last_change_pct,7.1373
+mesh_outplane_monotonic,False
+mesh_outplane_status,not_converged
+mesh_outplane_citable,False
+fc3_cutoff_chosen_A,6.0
+fc3_cutoff_status,ok
+kappa_300K_from_T_series,2.0964

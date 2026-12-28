@@ -1,0 +1,279 @@
+{
+ "material": "Sn2Bi2Te5",
+ "temperature_K": 300.0,
+ "solver_file": "LBTE",
+ "mesh": [
+  26,
+  26,
+  6
+ ],
+ "n_irreducible_q": 392,
+ "kappa_W_mK": {
+  "xx": 2.096378145680813,
+  "yy": 2.0963781457485418,
+  "zz": 1.2974470485524363
+ },
+ "kappa_RTA_W_mK": {
+  "xx": 2.0532351145568706,
+  "zz": 1.291076717431457
+ },
+ "chosen_cut3_A": 6.0,
+ "nac_used": true,
+ "freq_check_max_dev_THz": 0.0,
+ "sites": {
+  "A": {
+   "element": "Sn",
+   "n_atoms": 2,
+   "mass": 118.71,
+   "n_modes_check": 6.0,
+   "freq_centroid_THz": 2.348626224413263,
+   "gamma_mean_Cv": 1.5017250608484645,
+   "gamma_rms_Cv": 1.7455214761935494,
+   "gamma_inplane_rms_Cv": 1.857809542421927,
+   "gamma_zz_rms_Cv": 1.558364078872673,
+   "linewidth_mean_Cv_THz": 0.01642087456584697,
+   "kappa_share_xx": 0.20766804616304604,
+   "kappa_share_zz": 0.19024841760594977,
+   "kappa_xx_RTA_W_mK": 0.42639132455338336,
+   "kappa_zz_RTA_W_mK": 0.24562530249921863,
+   "kappa_xx_per_atom": 0.21319566227669168,
+   "kappa_zz_per_atom": 0.12281265124960931
+  },
+  "B": {
+   "element": "Bi",
+   "n_atoms": 2,
+   "mass": 208.9804,
+   "n_modes_check": 6.0,
+   "freq_centroid_THz": 2.028053208245682,
+   "gamma_mean_Cv": 1.012117523484871,
+   "gamma_rms_Cv": 1.2897608036223525,
+   "gamma_inplane_rms_Cv": 1.3494133173368816,
+   "gamma_zz_rms_Cv": 1.2804311248857791,
+   "linewidth_mean_Cv_THz": 0.013318286177481651,
+   "kappa_share_xx": 0.3525537070602687,
+   "kappa_share_zz": 0.3711430599050039,
+   "kappa_xx_RTA_W_mK": 0.7238756511033402,
+   "kappa_zz_RTA_W_mK": 0.47917416347961905,
+   "kappa_xx_per_atom": 0.3619378255516701,
+   "kappa_zz_per_atom": 0.23958708173980953
+  },
+  "Te1": {
+   "element": "Te",
+   "n_atoms": 2,
+   "mass": 127.6,
+   "n_modes_check": 6.0,
+   "freq_centroid_THz": 2.720019842887115,
+   "gamma_mean_Cv": 1.423019928169991,
+   "gamma_rms_Cv": 1.6053464081141398,
+   "gamma_inplane_rms_Cv": 1.684821969125803,
+   "gamma_zz_rms_Cv": 1.4934353265669733,
+   "linewidth_mean_Cv_THz": 0.016074394173259832,
+   "kappa_share_xx": 0.20048609026516162,
+   "kappa_share_zz": 0.20012076980313748,
+   "kappa_xx_RTA_W_mK": 0.4116450805126482,
+   "kappa_zz_RTA_W_mK": 0.258371266567291,
+   "kappa_xx_per_atom": 0.2058225402563241,
+   "kappa_zz_per_atom": 0.1291856332836455
+  },
+  "Te2": {
+   "element": "Te",
+   "n_atoms": 2,
+   "mass": 127.6,
+   "n_modes_check": 6.0,
+   "freq_centroid_THz": 2.6081505042838424,
+   "gamma_mean_Cv": 1.891219748999958,
+   "gamma_rms_Cv": 2.0946205079303284,
+   "gamma_inplane_rms_Cv": 2.231192021085973,
+   "gamma_zz_rms_Cv": 1.8476472981054706,
+   "linewidth_mean_Cv_THz": 0.01574596390171207,
+   "kappa_share_xx": 0.16447265866634217,
+   "kappa_share_zz": 0.16689865749685492,
+   "kappa_xx_RTA_W_mK": 0.33770103815826014,
+   "kappa_zz_RTA_W_mK": 0.21547897086475648,
+   "kappa_xx_per_atom": 0.16885051907913007,
+   "kappa_zz_per_atom": 0.10773948543237824
+  },
+  "Te3": {
+   "element": "Te",
+   "n_atoms": 1,
+   "mass": 127.6,
+   "n_modes_check": 3.0,
+   "freq_centroid_THz": 2.598302035830429,
+   "gamma_mean_Cv": 1.6225337368590178,
+   "gamma_rms_Cv": 1.7843562947508087,
+   "gamma_inplane_rms_Cv": 1.905456195023434,
+   "gamma_zz_rms_Cv": 1.5720441335032642,
+   "linewidth_mean_Cv_THz": 0.015016382908393463,
+   "kappa_share_xx": 0.07481949784518215,
+   "kappa_share_zz": 0.07158909518905943,
+   "kappa_xx_RTA_W_mK": 0.1536220202292401,
+   "kappa_zz_RTA_W_mK": 0.09242701402057896,
+   "kappa_xx_per_atom": 0.1536220202292401,
+   "kappa_zz_per_atom": 0.09242701402057896
+  }
+ },
+ "bonds": [
+  {
+   "bond": "A-Te2",
+   "r_A": 3.1355612366367898,
+   "n": 6,
+   "K2_eV_A2": 0.9372644240144711,
+   "K3_eV_A3": -6.434145472643724,
+   "minus_K3_over_K2_per_A": 6.864813501706518,
+   "K2_spread": 2.5329383035455066e-10,
+   "K3_spread": 2.092607864767615e-09
+  },
+  {
+   "bond": "A-Te3",
+   "r_A": 3.1536848056864977,
+   "n": 6,
+   "K2_eV_A2": 0.8511206792466254,
+   "K3_eV_A3": -5.993606060621978,
+   "minus_K3_over_K2_per_A": 7.042016727789125,
+   "K2_spread": 3.7994385415629495e-11,
+   "K3_spread": 1.1681002831664955e-09
+  },
+  {
+   "bond": "B-Te1",
+   "r_A": 3.07084572395957,
+   "n": 6,
+   "K2_eV_A2": 2.46384017814847,
+   "K3_eV_A3": -10.637506081064737,
+   "minus_K3_over_K2_per_A": 4.317449717480711,
+   "K2_spread": 1.674814864571772e-08,
+   "K3_spread": 2.346626182259115e-08
+  },
+  {
+   "bond": "B-Te2",
+   "r_A": 3.2607779874054645,
+   "n": 6,
+   "K2_eV_A2": 0.6406714765001608,
+   "K3_eV_A3": -5.188155659707976,
+   "minus_K3_over_K2_per_A": 8.09799694540744,
+   "K2_spread": 1.5079090198710787e-09,
+   "K3_spread": 1.726042420102658e-09
+  },
+  {
+   "bond": "Te1-Te1",
+   "r_A": 3.596929991428875,
+   "n": 6,
+   "K2_eV_A2": 0.3629263501972106,
+   "K3_eV_A3": -0.879611485488934,
+   "minus_K3_over_K2_per_A": 2.423663878390097,
+   "K2_spread": 1.3052831371318518e-08,
+   "K3_spread": 2.104976326577912e-08
+  }
+ ],
+ "key_bonds": {
+  "B-Te1": {
+   "bond": "B-Te1",
+   "r_A": 3.07084572395957,
+   "n": 6,
+   "K2_eV_A2": 2.46384017814847,
+   "K3_eV_A3": -10.637506081064737,
+   "minus_K3_over_K2_per_A": 4.317449717480711,
+   "K2_spread": 1.674814864571772e-08,
+   "K3_spread": 2.346626182259115e-08
+  },
+  "B-Te2": {
+   "bond": "B-Te2",
+   "r_A": 3.2607779874054645,
+   "n": 6,
+   "K2_eV_A2": 0.6406714765001608,
+   "K3_eV_A3": -5.188155659707976,
+   "minus_K3_over_K2_per_A": 8.09799694540744,
+   "K2_spread": 1.5079090198710787e-09,
+   "K3_spread": 1.726042420102658e-09
+  },
+  "A-Te2": {
+   "bond": "A-Te2",
+   "r_A": 3.1355612366367898,
+   "n": 6,
+   "K2_eV_A2": 0.9372644240144711,
+   "K3_eV_A3": -6.434145472643724,
+   "minus_K3_over_K2_per_A": 6.864813501706518,
+   "K2_spread": 2.5329383035455066e-10,
+   "K3_spread": 2.092607864767615e-09
+  },
+  "A-Te3": {
+   "bond": "A-Te3",
+   "r_A": 3.1536848056864977,
+   "n": 6,
+   "K2_eV_A2": 0.8511206792466254,
+   "K3_eV_A3": -5.993606060621978,
+   "minus_K3_over_K2_per_A": 7.042016727789125,
+   "K2_spread": 3.7994385415629495e-11,
+   "K3_spread": 1.1681002831664955e-09
+  },
+  "Te1-Te1": {
+   "bond": "Te1-Te1",
+   "r_A": 3.596929991428875,
+   "n": 6,
+   "K2_eV_A2": 0.3629263501972106,
+   "K3_eV_A3": -0.879611485488934,
+   "minus_K3_over_K2_per_A": 2.423663878390097,
+   "K2_spread": 1.3052831371318518e-08,
+   "K3_spread": 2.104976326577912e-08
+  }
+ },
+ "onsite": {
+  "B": [
+   {
+    "Phi2_zz_eV_A2": 4.277210985932587,
+    "Phi3_zzz_eV_A3": 2.3004888190363832
+   },
+   {
+    "Phi2_zz_eV_A2": 4.277210985932587,
+    "Phi3_zzz_eV_A3": -2.3004888190363832
+   }
+  ],
+  "A": [
+   {
+    "Phi2_zz_eV_A2": 2.9052390733286018,
+    "Phi3_zzz_eV_A3": 0.0
+   },
+   {
+    "Phi2_zz_eV_A2": 2.9052390733286018,
+    "Phi3_zzz_eV_A3": 0.0
+   }
+  ]
+ },
+ "ratios": {
+  "gamma_rms_B_over_A": 0.7388971268545649,
+  "linewidth_B_over_A": 0.8110582736672107,
+  "bond_BTe2_over_BTe1": 1.8756436033568278,
+  "bond_BTe2_over_A": 1.1499542330609949
+ },
+ "verdict": "H2：A 位（不表达）的散射不弱于 B 位",
+ "verdict_code": "H2",
+ "rules": {
+  "SITE_RATIO": 1.1,
+  "EQUAL_HI": 1.0,
+  "BOND_RATIO": 1.1,
+  "FMIN_THz": 0.1,
+  "weights": "Cv x q-weight x site eigenvector weight"
+ },
+ "files": {
+  "disp_yaml": {
+   "path": "/public/home/wangch/A2B2Te5_S6_hf/Sn2Bi2Te5/kl-dft-cpu/step6_kappa/phono3py_disp.yaml",
+   "sha256_16": "6a2f28ba364bb656"
+  },
+  "fc2": {
+   "path": "/public/home/wangch/A2B2Te5_S6_hf/Sn2Bi2Te5/kl-dft-cpu/step6_kappa/cutoff_scan/cut3_6p00/fc2.hdf5",
+   "sha256_16": "dbd7349a451c6205"
+  },
+  "fc3": {
+   "path": "/public/home/wangch/A2B2Te5_S6_hf/Sn2Bi2Te5/kl-dft-cpu/step6_kappa/cutoff_scan/cut3_6p00/fc3.hdf5",
+   "sha256_16": "5e1311d8a17647bf"
+  },
+  "kappa": {
+   "path": "/public/home/wangch/A2B2Te5_S6_hf/Sn2Bi2Te5/kl-dft-cpu/step6_kappa/kappa-m26266.hdf5",
+   "sha256_16": "5a328b9e4ad58315"
+  },
+  "born": {
+   "path": "/public/home/wangch/A2B2Te5_S6_hf/Sn2Bi2Te5/kl-dft-cpu/step6_kappa/BORN",
+   "sha256_16": "d3d47bb208371ea0"
+  }
+ },
+ "generated": "2026-12-29T04:22:40"
+}
