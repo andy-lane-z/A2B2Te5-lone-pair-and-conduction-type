@@ -1,0 +1,42 @@
+#!/bin/bash
+# L5: S6 (kappa_driver.py, unchanged) plus the site analysis for one material on the hf cluster.
+#   sbatch --job-name=S6-<material> s6_hf.sbatch <material>
+# Submission directory: analyze_kl_site.py, kl_equal_mass.py, and <material>/kl-dft-cpu/step6_kappa/ copied from jzzn.
+# Only change to the inputs: kappa_config.json source_fc -> null, so that the job-id check reads the copy of
+# fc_fit_summary.json in the step directory instead of the jzzn path. The original is kept as kappa_config.jzzn.json.
+#SBATCH --partition=hfacexclu08
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=48
+#SBATCH --mem=120G
+#SBATCH --time=1-00:00:00
+#SBATCH --output=%x-%j.out
+set -euo pipefail
+m=${1:?material}
+top=${SLURM_SUBMIT_DIR:-$PWD}; s6=$top/$m/kl-dft-cpu/step6_kappa
+if [ -z "${ENVDIR:-}" ]; then
+  for d in ~/miniconda3 ~/anaconda3 ~/miniforge3 ~/mambaforge ~/.conda; do
+    [ -x "$d/envs/atomate2_p_a/bin/python" ] && { ENVDIR=$d/envs/atomate2_p_a; break; }
+  done
+fi
+export PATH="${ENVDIR:?atomate2_p_a not found; set ENVDIR}/bin:$PATH" OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-48}
+export OMP_PROC_BIND=close OMP_PLACES=cores OMP_STACKSIZE=1G OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+echo "[env] host=$(hostname) env=$ENVDIR threads=$OMP_NUM_THREADS"
+python -c "import phono3py, phonopy; print('phono3py', phono3py.__version__, 'phonopy', phonopy.__version__)"
+cd "$s6"
+[ -f kappa_config.jzzn.json ] || cp kappa_config.json kappa_config.jzzn.json
+python - <<'EOF'
+import json
+c = json.load(open("kappa_config.jzzn.json")); c["source_fc"] = None
+json.dump(c, open("kappa_config.json", "w"), ensure_ascii=False, indent=2)
+EOF
+python kappa_driver.py kappa_config.json
+echo "S6_DONE $m"
+cd "$top"
+python analyze_kl_site.py --mat "$m" --s5 "$s6" --s6 "$s6" --disp-yaml "$s6/phono3py_disp.yaml" --out "post/$m"
+eqm() { python kl_equal_mass.py --mat "$m" --s5 "$s6" --s6 "$s6" --disp-yaml "$s6/phono3py_disp.yaml" --mesh "$@" --out "post/$m"; }
+eqm ${MESH:-10 10 2}
+if grep -q '"natural_ratio_match": false' "post/$m/${m}_kl_equal_mass.json"; then eqm ${MESH2:-13 13 3}; fi
+for f in cutoff_selection.json kappa_summary.json kappa_vs_cutoff.json; do [ -f "$s6/$f" ] && cp "$s6/$f" "post/$m/S6_$f"; done
+(cd "$s6" && find . -name 'kappa-m*.hdf5' -printf '%P %s\n' | sort) > "post/$m/S6_kappa_files.txt"
+echo "KL_POST_DONE $m"
