@@ -23,7 +23,8 @@ Te1 (the side the host B is displaced to), on the A site toward Te2.
   when B = Bi, with the same starts as Cd / In.
   L4-1b (2026-12-29), size-matched control when A = Sn: Ca2+, not Sr2+.  The rock-salt tellurides give half
   lattice constants of about 3.16 A (SnTe), 3.17 A (CaTe), 3.23 A (PbTe) and 3.33 A (SrTe).  Only the host start: in all
-  earlier pairs the two starts agree within 1 meV.  INCAR_sp carries LSCALAPACK = .FALSE. (needed on jzzn).
+  earlier pairs the two starts agree within 1 meV.  Second batch (L4-1b): bulk, B_A, X_A, X_B (host start; X = La for
+  Sn2Bi2Te5, In for Pb2Sb2Te5).  INCAR_sp of all these runs carries LSCALAPACK = .FALSE. (needed on jzzn).
 
 Energies combine so that chemical potentials and the carriers cancel (each pair has the same charge
 state and the same number of holes or electrons); see analyze_defect_site_test.py.
@@ -210,7 +211,7 @@ def main():
             d.mkdir(parents=True, exist_ok=True)
             order, idx = write_poscar(d / "POSCAR", f"{m} 3x3x1 L4-1 {name}", S, sp, frac, [B, "Te", A])
             (d / "INCAR_relax").write_text(INCAR_RELAX.format(m=m, run=name))
-            (d / "INCAR_sp").write_text(INCAR_SP.format(m=m, run=name) + ("LSCALAPACK = .FALSE.\n" if elem == "Ca" else ""))
+            (d / "INCAR_sp").write_text(INCAR_SP.format(m=m, run=name) + ("LSCALAPACK = .FALSE.\n" if elem == "Ca" or m not in REQUIRED else ""))
             (d / "KPOINTS").write_text(KPOINTS)
             new_index = idx.index(i) if i is not None else None
             hostB, hostA = idx.index(iB), idx.index(iA)

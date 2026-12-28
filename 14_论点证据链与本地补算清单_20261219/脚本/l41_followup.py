@@ -83,7 +83,7 @@ def main():
         # ---- energies
         Eb = E["bulk"][0]
         g = lambda k: E[k][0] if k in E else None
-        P = {Ael: g("A_B") - Eb}
+        P = {Ael: g("A_B") - Eb} if "A_B" in E else {}          # not run in the second batch of L4-1b
         for X in ("Cd", "Sr", "Ca"):
             if g(f"{X}_B") is not None and g(f"{X}_A") is not None:
                 P[X] = g(f"{X}_B") - g(f"{X}_A")
@@ -106,7 +106,7 @@ def main():
             size_matched_pairs=sm,
             P_divalent_B_minus_A_eV={k: round(v, 4) for k, v in P.items()},
             Q_trivalent_A_minus_B_eV={k: round(v, 4) for k, v in Q.items()},
-            ddE2plus_eV={k: round(P[Ael] - v, 4) for k, v in P.items() if k != Ael},
+            ddE2plus_eV={k: round(P[Ael] - v, 4) for k, v in P.items() if k != Ael and Ael in P},
             ddE3plus_eV={k: round(Q[Bel] - v, 4) for k, v in Q.items() if k != Bel})
     keys = list(dict.fromkeys(k for r in out for k in r))
     with open(RES / "14_L4-1补充判读.csv", "w", newline="", encoding="utf-8-sig") as fh:
