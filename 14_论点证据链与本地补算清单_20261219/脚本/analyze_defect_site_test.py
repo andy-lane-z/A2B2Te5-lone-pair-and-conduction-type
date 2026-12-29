@@ -22,7 +22,7 @@ Per compound (lowest-energy start of every defect; ΔE between starts is reporte
   ddE_2plus = [E(A_B) - E_bulk] - [E(Cd_B) - E(Cd_A)]     < 0: A moves from the A to the B site more
               easily than Cd does
   ddE_3plus = [E(B_A) - E_bulk] - [E(In_A) - E(In_B)]     > 0: B leaves the B site less easily than In does
-  (with Sr, Ca / La in place of Cd / In when those optional runs exist). Chemical potentials cancel in each
+  (with Sr, Ca / La, Y in place of Cd / In when those optional runs exist). Chemical potentials cancel in each
   difference, and so do the carriers: A_B and Cd_B both leave one hole, B_A and In_A both add one
   electron, Cd_A and In_B are isovalent. Neutral cells only; no finite-size correction is needed for
   these differences at the level of the 0.1 eV threshold used below.
@@ -58,7 +58,7 @@ ael = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ael)
 
 T = np.round(np.arange(0.45, 1.7001, 0.05), 3)
-FAMILY = {"Sn", "Sb", "Pb", "Bi", "Te", "In", "Cd", "Sr_sv", "La", "Ca_sv"}
+FAMILY = {"Sn", "Sb", "Pb", "Bi", "Te", "In", "Cd", "Sr_sv", "La", "Ca_sv", "Y_sv"}
 
 # decision thresholds (task sheet section 九)
 D_OFF = 0.10      # A: "off-centred"
@@ -187,7 +187,7 @@ def summary(m, rows, A, B):
     s = {"material": m}
     bulk = next((r for r in rows if r["label"] == "bulk" and r.get("E_eV") is not None), None)
     pick = {}
-    for lab in ("A_B", "B_A", "Cd_B", "Cd_A", "In_B", "In_A", "Sr_B", "Sr_A", "La_B", "La_A", "Ca_B", "Ca_A"):
+    for lab in ("A_B", "B_A", "Cd_B", "Cd_A", "In_B", "In_A", "Sr_B", "Sr_A", "La_B", "La_A", "Ca_B", "Ca_A", "Y_B", "Y_A"):
         r, spread = best(rows, lab)
         pick[lab] = r
         if r:
@@ -212,6 +212,7 @@ def summary(m, rows, A, B):
     s["ddE_2plus_Sr_eV"] = dd("Sr_B", "Sr_A", "A_B", True)
     s["ddE_3plus_La_eV"] = dd("La_B", "La_A", "B_A", False)
     s["ddE_2plus_Ca_eV"] = dd("Ca_B", "Ca_A", "A_B", True)      # L4-1b, size-matched to Sn
+    s["ddE_3plus_Y_eV"] = dd("Y_B", "Y_A", "B_A", False)       # L4-3, second trivalent control
 
     # geometry verdicts
     ab, cdb, inb = pick["A_B"], pick["Cd_B"], pick["In_B"]

@@ -1,0 +1,234 @@
+{
+ "supercell": [
+  3,
+  3,
+  1
+ ],
+ "potcar": {
+  "Sn": "Sn",
+  "Sb": "Sb",
+  "Pb": "Pb",
+  "Bi": "Bi",
+  "Te": "Te",
+  "In": "In",
+  "Cd": "Cd",
+  "Sr": "Sr_sv",
+  "La": "La",
+  "Ca": "Ca_sv",
+  "Y": "Y_sv"
+ },
+ "compounds": {
+  "Sn2Sb2Te5": {
+   "A": "Sn",
+   "B": "Sb",
+   "X": "In",
+   "pair_distance_A": 4.5486,
+   "runs": {
+    "swap_host": {
+     "reference": "bulk",
+     "on_A_site": "Sb",
+     "A_on_B_index": 63,
+     "on_A_index": 1,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Sn"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Sn"
+     ],
+     "counts": [
+      18,
+      45,
+      18
+     ]
+    },
+    "swap_In": {
+     "reference": "In_B",
+     "on_A_site": "In",
+     "A_on_B_index": 62,
+     "on_A_index": 80,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Sn",
+      "In"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Sn",
+      "In"
+     ],
+     "counts": [
+      17,
+      45,
+      18,
+      1
+     ]
+    }
+   }
+  },
+  "Sn2Bi2Te5": {
+   "A": "Sn",
+   "B": "Bi",
+   "X": "La",
+   "pair_distance_A": 4.6172,
+   "runs": {
+    "swap_host": {
+     "reference": "bulk",
+     "on_A_site": "Bi",
+     "A_on_B_index": 63,
+     "on_A_index": 1,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Sn"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Sn"
+     ],
+     "counts": [
+      18,
+      45,
+      18
+     ]
+    },
+    "swap_La": {
+     "reference": "La_B",
+     "on_A_site": "La",
+     "A_on_B_index": 62,
+     "on_A_index": 80,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Sn",
+      "La"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Sn",
+      "La"
+     ],
+     "counts": [
+      17,
+      45,
+      18,
+      1
+     ]
+    }
+   }
+  },
+  "Pb2Sb2Te5": {
+   "A": "Pb",
+   "B": "Sb",
+   "X": "In",
+   "pair_distance_A": 4.6189,
+   "runs": {
+    "swap_host": {
+     "reference": "bulk",
+     "on_A_site": "Sb",
+     "A_on_B_index": 63,
+     "on_A_index": 1,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Pb"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Pb"
+     ],
+     "counts": [
+      18,
+      45,
+      18
+     ]
+    },
+    "swap_In": {
+     "reference": "In_B",
+     "on_A_site": "In",
+     "A_on_B_index": 62,
+     "on_A_index": 80,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Pb",
+      "In"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Pb",
+      "In"
+     ],
+     "counts": [
+      17,
+      45,
+      18,
+      1
+     ]
+    }
+   }
+  },
+  "Pb2Bi2Te5": {
+   "A": "Pb",
+   "B": "Bi",
+   "X": "La",
+   "pair_distance_A": 4.6794,
+   "runs": {
+    "swap_host": {
+     "reference": "bulk",
+     "on_A_site": "Bi",
+     "A_on_B_index": 63,
+     "on_A_index": 1,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Pb"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Pb"
+     ],
+     "counts": [
+      18,
+      45,
+      18
+     ]
+    },
+    "swap_La": {
+     "reference": "La_B",
+     "on_A_site": "La",
+     "A_on_B_index": 62,
+     "on_A_index": 80,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Pb",
+      "La"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Pb",
+      "La"
+     ],
+     "counts": [
+      17,
+      45,
+      18,
+      1
+     ]
+    }
+   }
+  }
+ }
+}

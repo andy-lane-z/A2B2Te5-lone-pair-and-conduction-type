@@ -87,8 +87,8 @@ def main():
         for X in ("Cd", "Sr", "Ca"):
             if g(f"{X}_B") is not None and g(f"{X}_A") is not None:
                 P[X] = g(f"{X}_B") - g(f"{X}_A")
-        Q = {Bel: g("B_A") - Eb}
-        for Y in ("In", "La"):
+        Q = {Bel: g("B_A") - Eb} if "B_A" in E else {}
+        for Y in ("In", "La", "Y"):
             if g(f"{Y}_A") is not None and g(f"{Y}_B") is not None:
                 Q[Y] = g(f"{Y}_A") - g(f"{Y}_B")
         # ---- size-matched off-centring (|mean bond - that of the s2 cation on B| <= 0.05 A)
@@ -107,7 +107,7 @@ def main():
             P_divalent_B_minus_A_eV={k: round(v, 4) for k, v in P.items()},
             Q_trivalent_A_minus_B_eV={k: round(v, 4) for k, v in Q.items()},
             ddE2plus_eV={k: round(P[Ael] - v, 4) for k, v in P.items() if k != Ael and Ael in P},
-            ddE3plus_eV={k: round(Q[Bel] - v, 4) for k, v in Q.items() if k != Bel})
+            ddE3plus_eV={k: round(Q[Bel] - v, 4) for k, v in Q.items() if k != Bel and Bel in Q})
     keys = list(dict.fromkeys(k for r in out for k in r))
     with open(RES / "14_L4-1补充判读.csv", "w", newline="", encoding="utf-8-sig") as fh:
         w = csv.DictWriter(fh, fieldnames=keys)

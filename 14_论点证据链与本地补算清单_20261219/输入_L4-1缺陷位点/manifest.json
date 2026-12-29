@@ -18,7 +18,8 @@
   "Cd": "Cd",
   "Sr": "Sr_sv",
   "La": "La",
-  "Ca": "Ca_sv"
+  "Ca": "Ca_sv",
+  "Y": "Y_sv"
  },
  "sign": "delta_c > 0: outward (+c for these lower-half sites); B site: toward Te1, A site: toward Te2",
  "compounds": {
@@ -392,6 +393,62 @@
       "Te",
       "Sn",
       "Ca_sv"
+     ],
+     "counts": [
+      18,
+      45,
+      17,
+      1
+     ]
+    },
+    "Y_B@host": {
+     "label": "Y_B",
+     "element": "Y",
+     "site": "B",
+     "start": "host",
+     "required": false,
+     "defect_index": 80,
+     "host_B_index": 80,
+     "host_A_index": 62,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Sn",
+      "Y"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Sn",
+      "Y_sv"
+     ],
+     "counts": [
+      17,
+      45,
+      18,
+      1
+     ]
+    },
+    "Y_A@host": {
+     "label": "Y_A",
+     "element": "Y",
+     "site": "A",
+     "start": "host",
+     "required": false,
+     "defect_index": 80,
+     "host_B_index": 0,
+     "host_A_index": 80,
+     "species_order": [
+      "Sb",
+      "Te",
+      "Sn",
+      "Y"
+     ],
+     "potcar": [
+      "Sb",
+      "Te",
+      "Sn",
+      "Y_sv"
      ],
      "counts": [
       18,
@@ -1756,6 +1813,62 @@
       "Te",
       "Pb",
       "La"
+     ],
+     "counts": [
+      18,
+      45,
+      17,
+      1
+     ]
+    },
+    "Y_B@host": {
+     "label": "Y_B",
+     "element": "Y",
+     "site": "B",
+     "start": "host",
+     "required": false,
+     "defect_index": 80,
+     "host_B_index": 80,
+     "host_A_index": 62,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Pb",
+      "Y"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Pb",
+      "Y_sv"
+     ],
+     "counts": [
+      17,
+      45,
+      18,
+      1
+     ]
+    },
+    "Y_A@host": {
+     "label": "Y_A",
+     "element": "Y",
+     "site": "A",
+     "start": "host",
+     "required": false,
+     "defect_index": 80,
+     "host_B_index": 0,
+     "host_A_index": 80,
+     "species_order": [
+      "Bi",
+      "Te",
+      "Pb",
+      "Y"
+     ],
+     "potcar": [
+      "Bi",
+      "Te",
+      "Pb",
+      "Y_sv"
      ],
      "counts": [
       18,

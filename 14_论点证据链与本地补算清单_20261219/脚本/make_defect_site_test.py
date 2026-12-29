@@ -25,6 +25,8 @@ Te1 (the side the host B is displaced to), on the A site toward Te2.
   lattice constants of about 3.16 A (SnTe), 3.17 A (CaTe), 3.23 A (PbTe) and 3.33 A (SrTe).  Only the host start: in all
   earlier pairs the two starts agree within 1 meV.  Second batch (L4-1b): bulk, B_A, X_A, X_B (host start; X = La for
   Sn2Bi2Te5, In for Pb2Sb2Te5).  INCAR_sp of all these runs carries LSCALAPACK = .FALSE. (needed on jzzn).
+  L4-3 part 2 (2026-12-29): Y3+ (no lone pair, ionic like La, between In and La in size) on both sites of Sn2Sb2Te5
+  and Pb2Bi2Te5, host start; a second control for the "extra cost" of Sb / Bi.
 
 Energies combine so that chemical potentials and the carriers cancel (each pair has the same charge
 state and the same number of holes or electrons); see analyze_defect_site_test.py.
@@ -50,7 +52,7 @@ NSUP = (3, 3, 1)
 CEN_OFFSET = 0.05        # A, in-plane offset of the "cen" starts (lets the relaxation leave the 3-fold axis)
 C_SHIFT = 0.15           # A, along c, for the B_A "out" / "in" starts
 POTCAR = {"Sn": "Sn", "Sb": "Sb", "Pb": "Pb", "Bi": "Bi", "Te": "Te", "In": "In", "Cd": "Cd",
-          "Sr": "Sr_sv", "La": "La", "Ca": "Ca_sv"}
+          "Sr": "Sr_sv", "La": "La", "Ca": "Ca_sv", "Y": "Y_sv"}
 
 INCAR_RELAX = """SYSTEM = {m} L4-1 {run} relax (PBE-D3, no SOC, 3x3x1)
 ISTART   = 0
@@ -178,6 +180,8 @@ def runs_for(m):
     if B == "Bi":
         r += [(f"La_B@{s}", "La_B", "La", "B", s, False) for s in ("host", "cen")]
         r += [("La_A@host", "La_A", "La", "A", "host", False)]
+    if m in REQUIRED:
+        r += [(f"Y_{s}@host", f"Y_{s}", "Y", s, "host", False) for s in "BA"]
     return r
 
 
@@ -211,7 +215,7 @@ def main():
             d.mkdir(parents=True, exist_ok=True)
             order, idx = write_poscar(d / "POSCAR", f"{m} 3x3x1 L4-1 {name}", S, sp, frac, [B, "Te", A])
             (d / "INCAR_relax").write_text(INCAR_RELAX.format(m=m, run=name))
-            (d / "INCAR_sp").write_text(INCAR_SP.format(m=m, run=name) + ("LSCALAPACK = .FALSE.\n" if elem == "Ca" or m not in REQUIRED else ""))
+            (d / "INCAR_sp").write_text(INCAR_SP.format(m=m, run=name) + ("LSCALAPACK = .FALSE.\n" if elem in ("Ca", "Y") or m not in REQUIRED else ""))
             (d / "KPOINTS").write_text(KPOINTS)
             new_index = idx.index(i) if i is not None else None
             hostB, hostA = idx.index(iB), idx.index(iA)

@@ -125,6 +125,7 @@ python 14_论点证据链与本地补算清单_20261219/脚本/verify_thread_evi
       - Sn₂Bi₂Te₅ 对 La³⁺（La_B 比 Bi 长 0.031 Å，尺寸合适）：ΔΔE₃₊ = **+0.15 eV**，达到标准。Bi 从 B 位移到 A 位要 0.48 eV，La³⁺ 要 0.33 eV。
       - 孤对表达的位点规律在第三个化合物上也成立：Sn₂Bi₂Te₅ 中 Bi 换到 A 位后孤对瓣消失（原 B 的 −0.04），La³⁺ 在两个位点都没有。
       - Pb₂Sb₂Te₅ 的三个计算还在排队。主线那句等它到了再从两个化合物改成三个或四个。
+    - **待检验：孤对阳离子的 B 位偏好是否维持 A/B 有序（L4-3，2026-12-29 用户同意补算）。** 存档数据中互换一对 A、B 只要 0.10–0.20 eV，与多出的偏好（0.15–0.41 eV）同一量级。目前是两套计算相减的估算，**算完之前不写进论文**；判读规则见任务单 L4-3。
     - **表达的能量后果（2026-12-29 补）。** 孤对阳离子留在 B 位（能表达）比去 A 位（不表达）多得到的稳定，就是上面的 0.41（Sb）/ 0.22 eV（Bi）。B 占 A 位正是施主 B_A，所以这份偏好让施主更难形成。可以写“与 B 位上的孤对表达一致”，不能写成纯粹由表达造成（In³⁺、La³⁺ 的共价性也与 Sb、Bi 不同）。去掉这份偏好重解费米能级：有实测值的化合物导电类型都不变，所以不能写“表达决定导电类型”。
 13. **输运结果的可靠性（2026-12-19 核查）。** AMSET 的计算流程本身自洽：单位、NELECT、剪刀、全网格 ISYM = −1 都正确，见 `11_续算审计_DeepSeek`。但有三个会影响结论的问题：
     - **能带底子沿 c 太粗。** AMSET 读的是 12×12×2 的 PBE+SOC，沿 c 只有 Γ、A 两层。同一泛函的 28×28×6/7 致密网格显示，带边落在 kz = 1/7–3/7（Pb₂Bi₂Te₅ 的 CBM 在 (0, 0, 1/3)），AMSET 采不到。10²⁰ cm⁻³、300 K 下，空穴 Seebeck 两者一致：AMSET 118–126，BoltzTraP2 致密网格 113–126 μV/K。电子 Seebeck 对不上：AMSET 96 / 119 / 90 / 58，BoltzTraP2 114 / 104 / 115 / 101。BoltzTraP2 中电子 Seebeck 没有 Sn/Pb 之分，所以“Pb 系靠电子 Seebeck 低”可能是网格造成的。BoltzTraP2 是常弛豫时间近似，两者本应有差别，但 Pb₂Bi₂Te₅ 差 1.75 倍，需要用致密网格重跑 AMSET 才能判断。两次 PBE+SOC 计算的 INCAR、POTCAR、POSCAR 完全相同，只差 k 网格；复核作为任务单 L4-2 下发：先用原 12×12×2 设置复现（原 wavefunction.h5 已丢失，要重新生成），再换致密网格。
@@ -172,8 +173,10 @@ python 14_论点证据链与本地补算清单_20261219/脚本/verify_thread_evi
 | `结果/09_电导有效质量_BoltzTraP2.csv` | 由审计标为可靠的 BoltzTraP2 σ/τ 算出的 m_c*（平均、面内、zz） |
 | `结果/10_ELF与POTCAR一致性.csv` | 各次计算的 POTCAR、NELECT，以及 B、A 位沿 c 的 ELF 不对称（`脚本/check_elf_potcar.py`） |
 | `脚本/make_hse_recheck.py` → `输入_L4-0_HSE复核/` | L4-0 的 HSE+SOC 复核输入（INCAR_pre / INCAR_hse / KPOINTS / KPOINTS_OPT / POSCAR） |
-| `脚本/make_defect_site_test.py` → `输入_L4-1缺陷位点/` | L4-1 的 3×3×1 超胞输入，共 60 个计算（必做 24 个），`manifest.json` 记录缺陷原子序号 |
+| `脚本/make_defect_site_test.py` → `输入_L4-1缺陷位点/` | L4-1 的 3×3×1 超胞输入，现共 68 个计算（必做 24 个），`manifest.json` 记录缺陷原子序号 |
 | `脚本/analyze_defect_site_test.py` | L4-1 后处理：δ_c、δ_ab、键长、ELF 不对称、ΔΔE₂₊ / ΔΔE₃₊ 与判读；`--dry-run` 检查起始结构。输出 `结果/11_缺陷位点因果检验_*` |
+| `脚本/make_cation_swap_test.py` → `输入_L4-3阳离子互换/` | L4-3 输入：四个化合物各两个互换超胞（原化合物、In³⁺ / La³⁺ 对照）；Y³⁺ 的 4 个在 `输入_L4-1缺陷位点/` |
+| `脚本/analyze_cation_swap.py` → `结果/22_阳离子互换.{csv,json}` | L4-3 后处理：S_host、S_X、D，按事先写定的规则判读（结果出来后才有） |
 | `脚本/make_amset_dense.py` → `输入_L4-2_AMSET致密网格/` | L4-2 输入：两次 PBE+SOC 的 INCAR / KPOINTS / POSCAR，19 份 settings.yaml（R0、收敛测试、主运行、可选 ε∞），提交模板；先核对两次计算只差 k 网格。`manifest.json` 记录 POTCAR、deformation.h5 的 sha256 |
 | `脚本/analyze_amset_dense.py` | L4-2 后处理：R0（AMSET 0.5.1，S 作流程核对，σ / μ / PF 的变化记为版本影响，注意 15）、插值收敛、致密与原结果的 S / μ / PF、PF_p/PF_n、与 BoltzTraP2 的电子 S 比较；`--dry-run` 自检，`--eigcheck` 核对重跑的致密本征值。输出 `结果/12_AMSET致密网格复核_*` |
 | `脚本/mesh_dispersion_check.py` → `结果/15_网格对色散的影响.{csv,json}` | L4-2 补充：用致密 EIGENVAL 模拟 12×12×2 插值，比较 σ/τ 和 S，把 R0 → dense_if1 的变化拆成色散和散射；同时查插值因子 1 → 2 的能带收敛 |
