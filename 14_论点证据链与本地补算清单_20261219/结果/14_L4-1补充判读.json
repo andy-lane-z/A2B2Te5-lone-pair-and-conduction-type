@@ -29,6 +29,10 @@
     ],
     "non_s2_on_B": [
      [
+      "Ca_B",
+      "none"
+     ],
+     [
       "Cd_B",
       "none"
      ],
@@ -38,6 +42,10 @@
      ]
     ],
     "non_s2_on_A": [
+     [
+      "Ca_A",
+      "none"
+     ],
      [
       "Cd_A",
       "none"
@@ -73,9 +81,29 @@
      "Sn",
      0.137,
      3.133
+    ],
+    [
+     "Ca_B",
+     "Ca",
+     0.03,
+     3.134
     ]
    ],
    "size_matched_pairs": {
+    "Ca_B": [
+     {
+      "vs": "host",
+      "d_bond": 0.039,
+      "delta_c_s2": 0.1414,
+      "delta_c_non_s2": 0.0299
+     },
+     {
+      "vs": "A_B",
+      "d_bond": 0.001,
+      "delta_c_s2": 0.1368,
+      "delta_c_non_s2": 0.0299
+     }
+    ],
     "Cd_B": [
      {
       "vs": "host",
@@ -95,17 +123,151 @@
    },
    "P_divalent_B_minus_A_eV": {
     "Sn": 0.0832,
-    "Cd": 0.0817
+    "Cd": 0.0817,
+    "Ca": 0.1705
    },
    "Q_trivalent_A_minus_B_eV": {
     "Sb": 0.4093,
     "In": -0.0023
    },
    "ddE2plus_eV": {
-    "Cd": 0.0015
+    "Cd": 0.0015,
+    "Ca": -0.0873
    },
    "ddE3plus_eV": {
     "In": 0.4116
+   }
+  },
+  "Sn2Bi2Te5": {
+   "expression_2x2": {
+    "s2_on_B": [
+     [
+      "host",
+      "lobe"
+     ]
+    ],
+    "s2_on_A": [
+     [
+      "host",
+      "none"
+     ],
+     [
+      "B_A",
+      "none"
+     ]
+    ],
+    "non_s2_on_B": [
+     [
+      "La_B",
+      "none"
+     ]
+    ],
+    "non_s2_on_A": [
+     [
+      "La_A",
+      "none"
+     ]
+    ]
+   },
+   "expression_needs_s2_and_B_site": true,
+   "offcentring_on_B": [
+    [
+     "host",
+     "Bi",
+     0.159,
+     3.163
+    ],
+    [
+     "La_B",
+     "La",
+     0.017,
+     3.194
+    ]
+   ],
+   "size_matched_pairs": {
+    "La_B": [
+     {
+      "vs": "host",
+      "d_bond": 0.031,
+      "delta_c_s2": 0.1587,
+      "delta_c_non_s2": 0.0171
+     }
+    ]
+   },
+   "P_divalent_B_minus_A_eV": {},
+   "Q_trivalent_A_minus_B_eV": {
+    "Bi": 0.479,
+    "La": 0.3282
+   },
+   "ddE2plus_eV": {},
+   "ddE3plus_eV": {
+    "La": 0.1508
+   }
+  },
+  "Pb2Sb2Te5": {
+   "expression_2x2": {
+    "s2_on_B": [
+     [
+      "host",
+      "lobe"
+     ]
+    ],
+    "s2_on_A": [
+     [
+      "host",
+      "none"
+     ],
+     [
+      "B_A",
+      "none"
+     ]
+    ],
+    "non_s2_on_B": [
+     [
+      "In_B",
+      "opposite sign"
+     ]
+    ],
+    "non_s2_on_A": [
+     [
+      "In_A",
+      "none"
+     ]
+    ]
+   },
+   "expression_needs_s2_and_B_site": true,
+   "offcentring_on_B": [
+    [
+     "In_B",
+     "In",
+     0.18,
+     3.06
+    ],
+    [
+     "host",
+     "Sb",
+     0.137,
+     3.095
+    ]
+   ],
+   "size_matched_pairs": {
+    "In_B": [
+     {
+      "vs": "host",
+      "d_bond": -0.035,
+      "delta_c_s2": 0.137,
+      "delta_c_non_s2": 0.1801
+     }
+    ]
+   },
+   "P_divalent_B_minus_A_eV": {},
+   "Q_trivalent_A_minus_B_eV": {
+    "Sb": 0.4146,
+    "In": 0.0054
+   },
+   "ddE2plus_eV": {},
+   "ddE3plus_eV": {
+    "In": 0.4092
    }
   },
   "Pb2Bi2Te5": {

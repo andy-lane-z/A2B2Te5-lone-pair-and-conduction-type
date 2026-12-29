@@ -3,10 +3,22 @@ Sn2Sb2Te5,Sb,B,host,True,0.1414,3.0953,0.117,0.1476,1.0,lobe,0.0,
 Sn2Sb2Te5,Sn,A,host,True,0.0185,3.1321,0.0088,0.0111,0.075,none,0.0368,
 Sn2Sb2Te5,Sn,B,A_B,True,0.1368,3.1334,0.1193,0.1781,1.02,lobe,0.0381,host
 Sn2Sb2Te5,Sb,A,B_A,True,0.017,3.0968,0.0071,0.007,0.061,none,0.0015,host
+Sn2Sb2Te5,Ca,A,Ca_A,False,-0.0149,3.1303,-0.0014,0.0056,-0.012,none,0.0351,host
+Sn2Sb2Te5,Ca,B,Ca_B,False,0.0299,3.1341,0.0003,0.0089,0.003,none,0.0389,host
 Sn2Sb2Te5,Cd,A,Cd_A,False,0.0199,3.0667,-0.0014,-0.0015,-0.012,none,-0.0286,host
 Sn2Sb2Te5,Cd,B,Cd_B,False,0.2577,3.0728,-0.0204,-0.0263,-0.174,none,-0.0225,cen
 Sn2Sb2Te5,In,A,In_A,False,0.02,3.1452,0.0083,0.0104,0.071,none,0.0499,host
 Sn2Sb2Te5,In,B,In_B,False,0.1591,3.0703,0.0374,0.0562,0.32,partial,-0.025,host
+Sn2Bi2Te5,Bi,B,host,True,0.1587,3.1635,0.0937,0.1371,1.0,lobe,0.0,
+Sn2Bi2Te5,Sn,A,host,True,0.0149,3.1414,0.0083,0.0132,0.089,none,-0.0221,
+Sn2Bi2Te5,Bi,A,B_A,True,-0.0042,3.1483,-0.0035,-0.0041,-0.037,none,-0.0152,host
+Sn2Bi2Te5,La,A,La_A,False,0.0068,3.175,-0.0008,-0.0031,-0.009,none,0.0115,host
+Sn2Bi2Te5,La,B,La_B,False,0.0171,3.1944,-0.0096,0.0001,-0.102,none,0.0309,host
+Pb2Sb2Te5,Sb,B,host,True,0.137,3.0954,0.1103,0.1386,1.0,lobe,0.0,
+Pb2Sb2Te5,Pb,A,host,True,0.0066,3.2064,-0.0011,-0.0054,-0.01,none,0.1109,
+Pb2Sb2Te5,Sb,A,B_A,True,0.0331,3.103,0.0091,0.0046,0.083,none,0.0076,host
+Pb2Sb2Te5,In,A,In_A,False,0.0164,3.1451,-0.0218,-0.0384,-0.198,none,0.0497,host
+Pb2Sb2Te5,In,B,In_B,False,0.1801,3.0601,-0.0298,-0.0248,-0.27,opposite sign,-0.0353,host
 Pb2Bi2Te5,Bi,B,host,True,0.1551,3.165,0.089,0.1296,1.0,lobe,0.0,
 Pb2Bi2Te5,Pb,A,host,True,0.0074,3.2142,-0.0003,-0.0029,-0.003,none,0.0492,
 Pb2Bi2Te5,Pb,B,A_B,True,0.1601,3.2165,0.0644,0.1203,0.724,lobe,0.0515,host
