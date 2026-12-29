@@ -8,7 +8,7 @@ site preference of the lone-pair cations does to it.  No new DFT: uses the store
    (skill/defect-dft-cpu/formation_energy.py, solve_ef), which gives the same types and Fermi levels.
 2. L4-1: moving the native B cation (Sb, Bi) to the A site costs 0.41 eV (Sn2Sb2Te5, vs In) / 0.22 eV (Pb2Bi2Te5,
    vs La) more than a trivalent cation of similar size without a lone pair.  B on the A site is the donor B_A; the
-   cases "B_A -x" take this extra cost away.  "A_B +0.18": Pb vs Sr in Pb2Bi2Te5 (vs Cd it is ~0).
+   cases "B_A -x" take this extra cost away (2026-12-30: 0.41 eV came from the invalid In control; kept as a sensitivity test).  "A_B +0.18": Pb vs Sr in Pb2Bi2Te5 (vs Cd it is ~0).
 
 Limits: neutral-cell energy differences applied to all charge states; In / La differ from Sb / Bi in covalency as
 well as in the lone pair; formation energies are negative at most vertices, so the model is only qualitative.
@@ -20,8 +20,9 @@ from pathlib import Path
 
 import numpy as np
 
-# L4-1 / L4-1b: extra cost of B on A against a trivalent cation without a lone pair (vs In, La, In, La), eV
-OWN = {"Sn2Sb2Te5": 0.4116, "Sn2Bi2Te5": 0.1508, "Pb2Sb2Te5": 0.4092, "Pb2Bi2Te5": 0.2160}
+# L4-1 / L4-1b / L4-3: extra cost of B on A against a valid trivalent control (Y for Sn2Sb2Te5, La for the Bi compounds), eV.
+# In is not valid: on the A site it keeps its s2 pair (check_control_valence.py).  Pb2Sb2Te5 has no valid control: 0.
+OWN = {"Sn2Sb2Te5": 0.0219, "Sn2Bi2Te5": 0.1508, "Pb2Sb2Te5": 0.0, "Pb2Bi2Te5": 0.2160}
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "14_论点证据链与本地补算清单_20261219/结果"
 ARCHIVE = ROOT / "归档_勿用/20261229_缺陷统计重复计数/数据包"      # packages with the superseded statistics

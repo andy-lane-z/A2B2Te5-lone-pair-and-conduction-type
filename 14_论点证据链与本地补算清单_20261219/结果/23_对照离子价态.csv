@@ -1,0 +1,12 @@
+﻿material,run,NELECT,bulk_gap_PBE_eV,E_F_minus_bulk_VBM_eV,half_filled_band_min_eV,half_filled_band_max_eV,acts_as
+Sn2Sb2Te5,B_A,433,0.031,0.154,0.033,0.27,donor (3+)
+Sn2Sb2Te5,In_A,431,0.031,-0.269,-0.348,0.028,keeps s2 (1+)
+Sn2Sb2Te5,Y_A,439,0.031,0.187,0.083,0.284,donor (3+)
+Sn2Bi2Te5,B_A,433,0.263,0.447,0.259,0.602,donor (3+)
+Sn2Bi2Te5,La_A,439,0.263,0.561,0.388,0.708,donor (3+)
+Pb2Sb2Te5,B_A,433,0.227,0.422,0.231,0.538,donor (3+)
+Pb2Sb2Te5,In_A,431,0.227,-0.081,-0.128,0.077,keeps s2 (1+)
+Pb2Bi2Te5,B_A,433,0.485,0.705,0.48,0.853,donor (3+)
+Pb2Bi2Te5,In_A,431,0.485,0.12,0.089,0.163,keeps s2 (1+)
+Pb2Bi2Te5,Y_A,439,0.485,0.742,0.516,0.871,donor (3+)
+Pb2Bi2Te5,La_A,439,0.485,0.82,0.591,0.954,donor (3+)

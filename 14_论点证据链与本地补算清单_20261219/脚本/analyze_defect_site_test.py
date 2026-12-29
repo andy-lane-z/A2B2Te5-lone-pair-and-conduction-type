@@ -24,7 +24,8 @@ Per compound (lowest-energy start of every defect; ΔE between starts is reporte
   ddE_3plus = [E(B_A) - E_bulk] - [E(In_A) - E(In_B)]     > 0: B leaves the B site less easily than In does
   (with Sr, Ca / La, Y in place of Cd / In when those optional runs exist). Chemical potentials cancel in each
   difference, and so do the carriers: A_B and Cd_B both leave one hole, B_A and In_A both add one
-  electron, Cd_A and In_B are isovalent. Neutral cells only; no finite-size correction is needed for
+  electron, Cd_A and In_B are isovalent.  [2026-12-30: not true for In_A, which keeps its s2 pair and leaves a hole;
+  ddE_3plus_In is therefore not usable, see check_control_valence.py.  Y and La are fine.]  Neutral cells only; no finite-size correction is needed for
   these differences at the level of the 0.1 eV threshold used below.
 
     python 14_论点证据链与本地补算清单_20261219/脚本/analyze_defect_site_test.py .
