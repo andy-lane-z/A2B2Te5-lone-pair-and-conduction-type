@@ -215,3 +215,21 @@ exclusive sites,Pb2Bi2Te5,3,0.18,n,Bi_Pb,0.09,8.33e+18,2.09e+15,0.18062,n
 "exclusive, A_B +0.18",Pb2Bi2Te5,1,-0.106,p,Pb_Bi,-0.021,4.44e+14,1.52e+19,-0.248,p
 "exclusive, A_B +0.18",Pb2Bi2Te5,2,0.093,n,Pb_Bi,-0.298,8.52e+17,6.20e+16,-0.03841,p
 "exclusive, A_B +0.18",Pb2Bi2Te5,3,0.238,n,Bi_Pb,0.147,1.86e+19,2.29e+14,0.18062,n
+"exclusive, B_A - own extra cost",Sn2Sb2Te5,0,0.061,p,Sn_Sb,-0.128,1.26e+17,2.03e+17,-0.15863,p
+"exclusive, B_A - own extra cost",Sn2Sb2Te5,1,0.021,p,Sn_Sb,-0.894,2.68e+16,8.73e+17,-0.19347,p
+"exclusive, B_A - own extra cost",Sn2Sb2Te5,2,-0.102,p,Sn_Sb,-0.805,2.29e+14,1.44e+19,-0.5,p
+"exclusive, B_A - own extra cost",Sn2Sb2Te5,3,0.04,p,Sb_Te,-0.647,5.57e+16,4.47e+17,-0.40449,p
+"exclusive, B_A - own extra cost",Sn2Sb2Te5,4,0.05,p,Sb_Te,-0.601,8.31e+16,3.05e+17,-0.36161,p
+"exclusive, B_A - own extra cost",Sn2Bi2Te5,0,0.077,n,Bi_Te,-0.715,2.17e+17,1.12e+17,-0.16447,p
+"exclusive, B_A - own extra cost",Sn2Bi2Te5,1,-0.114,p,Sn_Bi,-0.721,1.40e+14,1.66e+19,-0.44603,p
+"exclusive, B_A - own extra cost",Sn2Bi2Te5,2,0.05,p,Sn_Bi,-0.819,7.78e+16,3.08e+17,-0.07301,p
+"exclusive, B_A - own extra cost",Sn2Bi2Te5,3,0.058,p,Bi_Sn,-0.028,1.05e+17,2.30e+17,-0.01116,p
+"exclusive, B_A - own extra cost",Pb2Sb2Te5,0,0.202,n,Sb_Pb,-0.087,2.15e+19,9.03e+14,0.00285,p
+"exclusive, B_A - own extra cost",Pb2Sb2Te5,1,0.061,n,Pb_Sb,-0.528,1.48e+18,2.09e+17,-0.09322,p
+"exclusive, B_A - own extra cost",Pb2Sb2Te5,2,-0.017,p,Pb_Sb,-0.295,9.09e+16,2.81e+18,-0.3489,p
+"exclusive, B_A - own extra cost",Pb2Sb2Te5,3,0.05,n,Sb_Te,-0.528,1.04e+18,3.11e+17,-0.30643,p
+"exclusive, B_A - own extra cost",Pb2Sb2Te5,4,0.077,n,Sb_Pb,-0.434,2.41e+18,1.13e+17,-0.13771,p
+"exclusive, B_A - own extra cost",Pb2Bi2Te5,0,0.144,n,Bi_Te,-1.034,3.90e+18,8.55e+15,-0.31394,p
+"exclusive, B_A - own extra cost",Pb2Bi2Te5,1,-0.042,p,Pb_Bi,-0.201,5.25e+15,5.22e+18,-0.248,p
+"exclusive, B_A - own extra cost",Pb2Bi2Te5,2,0.093,n,Pb_Bi,-0.478,8.52e+17,6.20e+16,-0.03841,p
+"exclusive, B_A - own extra cost",Pb2Bi2Te5,3,0.257,n,Bi_Pb,-0.06,2.29e+19,1.07e+14,0.18062,n

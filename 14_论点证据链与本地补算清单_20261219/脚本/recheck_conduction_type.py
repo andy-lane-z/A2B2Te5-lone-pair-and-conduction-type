@@ -20,6 +20,8 @@ from pathlib import Path
 
 import numpy as np
 
+# L4-1 / L4-1b: extra cost of B on A against a trivalent cation without a lone pair (vs In, La, In, La), eV
+OWN = {"Sn2Sb2Te5": 0.4116, "Sn2Bi2Te5": 0.1508, "Pb2Sb2Te5": 0.4092, "Pb2Bi2Te5": 0.2160}
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "14_论点证据链与本地补算清单_20261219/结果"
 ARCHIVE = ROOT / "归档_勿用/20261229_缺陷统计重复计数/数据包"      # packages with the superseded statistics
@@ -88,13 +90,14 @@ def main():
             ("exclusive, m* 0.1", {}, dict(mstar=0.1)), ("exclusive, m* 0.4", {}, dict(mstar=0.4)),
             ("exclusive, 18 Te3 sites", {}, dict(te3=18)),
             *[("exclusive, gap %+.2f eV" % g, {}, dict(dgap=g)) for g in (-0.05, -0.03, 0.03, 0.05)], ("exclusive, B_A -0.22", {"B_A": -0.22}, {}),
-            ("exclusive, B_A -0.41", {"B_A": -0.41}, {}), ("exclusive, A_B +0.18", {"A_B": 0.18}, {})]
+            ("exclusive, B_A -0.41", {"B_A": -0.41}, {}), ("exclusive, A_B +0.18", {"A_B": 0.18}, {}),
+            ("exclusive, B_A - own extra cost", None, {})]          # None: each compound with its own value
     for tag, sh, kw in runs:
         n_p, line = 0, []
         for m, d in data.items():
             t = ""
             for v in d["vertex_summary"]:
-                ef, n, p, low = solve(d, v["mu"], sh, **kw)
+                ef, n, p, low = solve(d, v["mu"], {"B_A": -OWN[m]} if sh is None else sh, **kw)
                 t += "p" if p > n else "n"
                 rows.append([tag, m, v["vertex"], round(ef, 3), t[-1], low[1], round(low[0], 3), "%.2e" % n, "%.2e" % p,
                              v["E_F_eq"], v["carrier_type"][0]])
