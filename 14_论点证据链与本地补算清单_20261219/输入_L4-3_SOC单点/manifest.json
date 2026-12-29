@@ -1,0 +1,92 @@
+{
+ "compounds": {
+  "Sn2Bi2Te5": {
+   "bulk": {
+    "source": "13_孤对冻结畸变与轨道COHP_20261219/14_缺陷位点因果检验/Sn2Bi2Te5/bulk",
+    "potcar": [
+     "Bi",
+     "Te",
+     "Sn"
+    ],
+    "NELECT": 432.0,
+    "E_without_SOC_eV": -335.22585271
+   },
+   "swap_host": {
+    "source": "13_孤对冻结畸变与轨道COHP_20261219/18_阳离子互换/Sn2Bi2Te5/swap_host",
+    "potcar": [
+     "Bi",
+     "Te",
+     "Sn"
+    ],
+    "NELECT": 432.0,
+    "E_without_SOC_eV": -335.00690391
+   },
+   "La_B": {
+    "source": "13_孤对冻结畸变与轨道COHP_20261219/14_缺陷位点因果检验/Sn2Bi2Te5/La_B@host",
+    "potcar": [
+     "Bi",
+     "Te",
+     "Sn",
+     "La"
+    ],
+    "NELECT": 438.0,
+    "E_without_SOC_eV": -339.01297911
+   },
+   "swap_La": {
+    "source": "13_孤对冻结畸变与轨道COHP_20261219/18_阳离子互换/Sn2Bi2Te5/swap_La",
+    "potcar": [
+     "Bi",
+     "Te",
+     "Sn",
+     "La"
+    ],
+    "NELECT": 438.0,
+    "E_without_SOC_eV": -339.02902736
+   }
+  },
+  "Pb2Bi2Te5": {
+   "bulk": {
+    "source": "13_孤对冻结畸变与轨道COHP_20261219/14_缺陷位点因果检验/Pb2Bi2Te5/bulk",
+    "potcar": [
+     "Bi",
+     "Te",
+     "Pb"
+    ],
+    "NELECT": 432.0,
+    "E_without_SOC_eV": -334.601741
+   },
+   "swap_host": {
+    "source": "13_孤对冻结畸变与轨道COHP_20261219/18_阳离子互换/Pb2Bi2Te5/swap_host",
+    "potcar": [
+     "Bi",
+     "Te",
+     "Pb"
+    ],
+    "NELECT": 432.0,
+    "E_without_SOC_eV": -334.33686607
+   },
+   "La_B": {
+    "source": "13_孤对冻结畸变与轨道COHP_20261219/14_缺陷位点因果检验/Pb2Bi2Te5/La_B@host",
+    "potcar": [
+     "Bi",
+     "Te",
+     "Pb",
+     "La"
+    ],
+    "NELECT": 438.0,
+    "E_without_SOC_eV": -338.47690279
+   },
+   "swap_La": {
+    "source": "13_孤对冻结畸变与轨道COHP_20261219/18_阳离子互换/Pb2Bi2Te5/swap_La",
+    "potcar": [
+     "Bi",
+     "Te",
+     "Pb",
+     "La"
+    ],
+    "NELECT": 438.0,
+    "E_without_SOC_eV": -338.5152908
+   }
+  }
+ }
+}
