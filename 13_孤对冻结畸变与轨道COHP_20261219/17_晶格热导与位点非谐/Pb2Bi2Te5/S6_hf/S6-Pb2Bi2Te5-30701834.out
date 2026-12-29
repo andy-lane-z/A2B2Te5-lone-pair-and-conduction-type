@@ -1,0 +1,22 @@
+[env] host=node323 env=/public/home/wangch/anaconda3/envs/atomate2_p_a threads=8
+phono3py 3.21.0 phonopy 2.45.1
+"/public/home/wangch/A2B2Te5_S6_hf/Pb2Bi2Te5/kl-dft-cpu/step6_kappa/cutoff_scan/cut3_6p14/kappa-m10102.hdf5" -> "/public/home/wangch/A2B2Te5_S6_hf/Pb2Bi2Te5/kl-dft-cpu/step6_kappa/kappa-m10102.hdf5"
+"/public/home/wangch/A2B2Te5_S6_hf/Pb2Bi2Te5/kl-dft-cpu/step6_kappa/cutoff_scan/cut3_6p14/kappa-m13133.hdf5" -> "/public/home/wangch/A2B2Te5_S6_hf/Pb2Bi2Te5/kl-dft-cpu/step6_kappa/kappa-m13133.hdf5"
+"/public/home/wangch/A2B2Te5_S6_hf/Pb2Bi2Te5/kl-dft-cpu/step6_kappa/cutoff_scan/cut3_6p14/kappa-m16164.hdf5" -> "/public/home/wangch/A2B2Te5_S6_hf/Pb2Bi2Te5/kl-dft-cpu/step6_kappa/kappa-m16164.hdf5"
+"/public/home/wangch/A2B2Te5_S6_hf/Pb2Bi2Te5/kl-dft-cpu/step6_kappa/cutoff_scan/cut3_6p14/kappa-m20204.hdf5" -> "/public/home/wangch/A2B2Te5_S6_hf/Pb2Bi2Te5/kl-dft-cpu/step6_kappa/kappa-m20204.hdf5"
+"/public/home/wangch/A2B2Te5_S6_hf/Pb2Bi2Te5/kl-dft-cpu/step6_kappa/cutoff_scan/cut3_6p14/kappa-m25256.hdf5" -> "/public/home/wangch/A2B2Te5_S6_hf/Pb2Bi2Te5/kl-dft-cpu/step6_kappa/kappa-m25256.hdf5"
+[..] disp_yaml /public/home/wangch/A2B2Te5_S6_hf/Pb2Bi2Te5/kl-dft-cpu/step6_kappa/phono3py_disp.yaml
+[..] fc2       /public/home/wangch/A2B2Te5_S6_hf/Pb2Bi2Te5/kl-dft-cpu/step6_kappa/cutoff_scan/cut3_6p14/fc2.hdf5
+[..] fc3       /public/home/wangch/A2B2Te5_S6_hf/Pb2Bi2Te5/kl-dft-cpu/step6_kappa/cutoff_scan/cut3_6p14/fc3.hdf5
+[..] kappa     /public/home/wangch/A2B2Te5_S6_hf/Pb2Bi2Te5/kl-dft-cpu/step6_kappa/kappa-m25256.hdf5
+[..] born      /public/home/wangch/A2B2Te5_S6_hf/Pb2Bi2Te5/kl-dft-cpu/step6_kappa/BORN
+[..] sites: A=Pb(x2), B=Bi(x2), Te1=Te(x2), Te2=Te(x2), Te3=Te(x1)
+[..] T = 300 K, mesh [25, 25, 6], 364 irreducible q, LBTE; kappa(xx,zz) = 1.9984, 1.2922 W/mK (RTA 1.9702, 1.2846)
+[..] max |f(fc2) - f(kappa file)| away from Gamma = 0.00e+00 THz
+[OK] Pb2Bi2Te5 -> post/Pb2Bi2Te5
+[..] natural  M_A 207.20 M_B 208.98  linewidth A 0.0124 B 0.0133 THz  B/A 1.069
+[..] mean     M_A 208.09 M_B 208.09  linewidth A 0.0124 B 0.0133 THz  B/A 1.075
+[..] all_A    M_A 207.20 M_B 207.20  linewidth A 0.0124 B 0.0133 THz  B/A 1.077
+[..] all_B    M_A 208.98 M_B 208.98  linewidth A 0.0124 B 0.0133 THz  B/A 1.074
+[OK] natural 1.069 (analyze_kl_site 1.068), equal mass 1.075 [1.074, 1.077]
+KL_POST_DONE Pb2Bi2Te5

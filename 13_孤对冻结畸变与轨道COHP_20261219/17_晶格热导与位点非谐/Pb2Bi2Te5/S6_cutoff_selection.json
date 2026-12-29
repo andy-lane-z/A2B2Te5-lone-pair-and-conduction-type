@@ -1,0 +1,126 @@
+{
+  "status": "ok",
+  "err_gate_applied": false,
+  "stability_gate_applied": false,
+  "min_ratio": 3.0,
+  "criteria": {
+    "data": "方程数/参数数 >= 3",
+    "rel_err_1se": "train_rel_err <= min(train_rel_err) + 1*SE（err_kind=held-out 时才启用）",
+    "stability": "sigma/|mean| < 0.3",
+    "plateau": "连续稳定区间：相邻 Δκ 且起点到区间内各档的累计 Δκ <= max(10%, sqrt(err_i^2+err_j^2))",
+    "terminal": "terminal：平台须延伸到最外可用档（最多忽略最外 1 档离群）"
+  },
+  "plateau_runs": [
+    [
+      5.07,
+      6.14
+    ]
+  ],
+  "plateau_interval": [
+    5.07,
+    6.14
+  ],
+  "after_plateau": [
+    {
+      "cut": 6.76,
+      "kappa": 1.1894785097328104,
+      "change_pct_vs_plateau_end": -26.04
+    }
+  ],
+  "rejected_plateaus": [],
+  "plateau_mode": "terminal",
+  "plateau_min_span_A": 0.5,
+  "short_plateaus": [],
+  "terminal_run": {
+    "interval": [
+      5.07,
+      6.14
+    ],
+    "segment": [
+      5.07,
+      6.14
+    ],
+    "span_A": 1.07
+  },
+  "records": [
+    {
+      "cut": 5.07,
+      "ratio": 8.258064516129032,
+      "train_rel_err": 0.009886328082226906,
+      "train_rel_se": 0.0,
+      "err_kind": "in-sample",
+      "stable_upper_cut": null,
+      "kappa": 1.6728683419136952,
+      "kappa_err": 0.0,
+      "stability_measured": false,
+      "data_ok": true,
+      "stable_ok": true,
+      "kappa_confirmed": false,
+      "err_ok": true,
+      "plateau_ok": true
+    },
+    {
+      "cut": 5.67,
+      "ratio": 6.720466699076325,
+      "train_rel_err": 0.00970327539647632,
+      "train_rel_se": 0.0,
+      "err_kind": "in-sample",
+      "stable_upper_cut": null,
+      "kappa": 1.631915314336489,
+      "kappa_err": 0.0,
+      "stability_measured": false,
+      "data_ok": true,
+      "stable_ok": true,
+      "kappa_confirmed": false,
+      "err_ok": true,
+      "plateau_ok": true
+    },
+    {
+      "cut": 6.14,
+      "ratio": 6.332569857993587,
+      "train_rel_err": 0.009633285186885129,
+      "train_rel_se": 0.0,
+      "err_kind": "in-sample",
+      "stable_upper_cut": null,
+      "kappa": 1.6083265212981446,
+      "kappa_err": 0.0,
+      "stability_measured": false,
+      "data_ok": true,
+      "stable_ok": true,
+      "kappa_confirmed": false,
+      "err_ok": true,
+      "plateau_ok": true
+    },
+    {
+      "cut": 6.76,
+      "ratio": 4.949516648764769,
+      "train_rel_err": 0.006779379305983151,
+      "train_rel_se": 0.0,
+      "err_kind": "in-sample",
+      "stable_upper_cut": null,
+      "kappa": 1.1894785097328104,
+      "kappa_err": 0.0,
+      "stability_measured": false,
+      "data_ok": true,
+      "stable_ok": true,
+      "kappa_confirmed": false,
+      "err_ok": true,
+      "plateau_ok": false
+    }
+  ],
+  "chosen_cut": 6.14,
+  "pick": "largest",
+  "kappa_tol_pct": 10.0,
+  "reason": "κ 平台区间 5.07–6.14 Å，取最大截断 = 6.14 Å（判据①为 in-sample 残差，已跳过否决）；平台之后 6.76 Å 跳变（-26.0%），长程三阶项数据定不住，未采用；未做 bootstrap 重拟合（CUT3_BOOTSTRAP=0），稳定性判据②未参与，只按 κ 平台判断；外侧优先（CUT3_KAPPA_SET=outer）：内侧 4.55 Å 未算 κ（终端平台 + 取最大时不影响选择）",
+  "kappa_confirmed": [],
+  "kappa_set": "outer",
+  "kappa_not_computed": {
+    "inner": [
+      4.55
+    ],
+    "low_data": []
+  },
+  "kappa_err_source": "fc3 per-shell sigma/|mean| propagated (coarse; one kappa run per cutoff)",
+  "mesh_order": "cut_first",
+  "scan_mesh": "10 10 2"
+}

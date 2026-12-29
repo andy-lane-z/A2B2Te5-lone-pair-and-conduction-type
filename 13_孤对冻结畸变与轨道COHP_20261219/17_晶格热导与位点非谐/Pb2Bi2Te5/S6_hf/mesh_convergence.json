@@ -1,0 +1,131 @@
+{
+  "converged": false,
+  "tol_pct": 3.0,
+  "check_T": 300.0,
+  "factor": 1.25,
+  "stop_reason": "MESH_CONV_MAX_LENGTH=100 reached",
+  "norm": "per_component",
+  "floor": 0.1,
+  "components_over_tol": [],
+  "frozen_axes": [],
+  "reference": "each mesh is compared with the latest earlier mesh that is coarser along every axis (axes that cannot change within MESH_CONV_MAX_LENGTH excepted), not just the previous one",
+  "criterion": "per-component max_i |d kappa_ii| / max(|kappa_ii|, floor*max_j |kappa_jj|) against the reference mesh (xx, yy, zz each normalised by itself; components below the floor by floor*max)",
+  "records": [
+    {
+      "length": 40.0,
+      "mesh": "10 10 2",
+      "axis_counts": [
+        10,
+        10,
+        2
+      ],
+      "compared_with": null,
+      "kappa_at_T": [
+        1.6083265212715452,
+        1.6083265213247442,
+        1.0065989161993896,
+        5.3331106501041495e-18,
+        -4.896978364766868e-19,
+        -1.842375865103712e-16
+      ],
+      "rel_change": null,
+      "rel_change_per_component": null
+    },
+    {
+      "length": 50.0,
+      "mesh": "13 13 3",
+      "axis_counts": [
+        13,
+        13,
+        3
+      ],
+      "compared_with": "10 10 2",
+      "kappa_at_T": [
+        1.8324475508983975,
+        1.8324475509590086,
+        1.2545994911383942,
+        -1.04690771126051e-18,
+        -1.1427650647755026e-18,
+        -2.0174087911268762e-16
+      ],
+      "rel_change": 0.2463747684881076,
+      "rel_change_per_component": [
+        0.13935045319632106,
+        0.13935045319632028,
+        0.2463747684881076
+      ]
+    },
+    {
+      "length": 62.5,
+      "mesh": "16 16 4",
+      "axis_counts": [
+        16,
+        16,
+        4
+      ],
+      "compared_with": "13 13 3",
+      "kappa_at_T": [
+        1.9053970862931753,
+        1.9053970863562,
+        1.2614665184388827,
+        1.0251994441063106e-18,
+        -1.1116238080591285e-18,
+        -2.0956144487054542e-16
+      ],
+      "rel_change": 0.03980988997966865,
+      "rel_change_per_component": [
+        0.03980988997966827,
+        0.03980988997966865,
+        0.005473481656092107
+      ]
+    },
+    {
+      "length": 78.125,
+      "mesh": "20 20 4",
+      "axis_counts": [
+        20,
+        20,
+        4
+      ],
+      "compared_with": "13 13 3",
+      "kappa_at_T": [
+        1.913420762777522,
+        1.9134207628408115,
+        1.2125349645831145,
+        9.521412344879688e-19,
+        -3.003620127806952e-18,
+        -2.1413029056280257e-16
+      ],
+      "rel_change": 0.04418855635973087,
+      "rel_change_per_component": [
+        0.044188556359730756,
+        0.04418855635973087,
+        0.03352825092979381
+      ]
+    },
+    {
+      "length": 97.656,
+      "mesh": "25 25 6",
+      "axis_counts": [
+        25,
+        25,
+        6
+      ],
+      "compared_with": "20 20 4",
+      "kappa_at_T": [
+        1.998359996774841,
+        1.9983599968409396,
+        1.2921779581155932,
+        -2.0990795066102895e-20,
+        -3.3734801540397143e-19,
+        -2.229545060208214e-16
+      ],
+      "rel_change": 0.06568304903261989,
+      "rel_change_per_component": [
+        0.04439129942021815,
+        0.044391299420217814,
+        0.06568304903261989
+      ]
+    }
+  ]
+}

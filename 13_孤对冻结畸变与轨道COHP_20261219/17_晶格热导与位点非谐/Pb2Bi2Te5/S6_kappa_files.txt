@@ -1,0 +1,13 @@
+cutoff_scan/cut3_5p07/kappa-m10102.hdf5 173354
+cutoff_scan/cut3_5p67/kappa-m10102.hdf5 173233
+cutoff_scan/cut3_6p14/kappa-m10102.hdf5 173100
+cutoff_scan/cut3_6p14/kappa-m13133.hdf5 304415
+cutoff_scan/cut3_6p14/kappa-m16164.hdf5 574993
+cutoff_scan/cut3_6p14/kappa-m20204.hdf5 835344
+cutoff_scan/cut3_6p14/kappa-m25256.hdf5 1791767
+cutoff_scan/cut3_6p76/kappa-m10102.hdf5 173183
+kappa-m10102.hdf5 173100
+kappa-m13133.hdf5 304415
+kappa-m16164.hdf5 574993
+kappa-m20204.hdf5 835344
+kappa-m25256.hdf5 1791767
