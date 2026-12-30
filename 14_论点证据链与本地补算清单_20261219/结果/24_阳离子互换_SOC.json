@@ -1,0 +1,37 @@
+{
+ "thresholds": {
+  "D_eV": 0.1,
+  "S_La_eV": 0.05
+ },
+ "per_material": {
+  "Sn2Bi2Te5": {
+   "S_host_SOC_eV": 0.1455,
+   "S_host_no_SOC_eV": 0.2189,
+   "S_La_SOC_eV": -0.078,
+   "S_La_no_SOC_eV": -0.016,
+   "D_SOC_eV": 0.2235,
+   "D_no_SOC_eV": 0.2349,
+   "kept": true,
+   "exchange_with_La_costs_almost_nothing": true,
+   "S_host_SOC_minus_stored_eV": 0.0488
+  },
+  "Pb2Bi2Te5": {
+   "S_host_SOC_eV": 0.1944,
+   "S_host_no_SOC_eV": 0.2649,
+   "S_La_SOC_eV": -0.1061,
+   "S_La_no_SOC_eV": -0.0384,
+   "D_SOC_eV": 0.3005,
+   "D_no_SOC_eV": 0.3033,
+   "kept": true,
+   "exchange_with_La_costs_almost_nothing": true,
+   "S_host_SOC_minus_stored_eV": 0.016
+  }
+ },
+ "verdict": {
+  "complete": true,
+  "kept": [
+   "Sn2Bi2Te5",
+   "Pb2Bi2Te5"
+  ]
+ }
+}

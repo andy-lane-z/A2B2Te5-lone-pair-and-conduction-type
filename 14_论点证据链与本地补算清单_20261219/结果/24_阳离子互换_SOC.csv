@@ -1,0 +1,9 @@
+﻿material,run,E_without_SOC_eV,positions_ok,E_eV,SOC,potcar,NELECT,ENCUT,IVDW,NKPTS,electronic_convergence,max_moment,usable
+Sn2Bi2Te5,bulk,-335.22585271,True,-348.90815683,True,Bi Te Sn,432.0,370.0,12,32,True,4.6e-06,True
+Sn2Bi2Te5,swap_host,-335.00690391,True,-348.76262684,True,Bi Te Sn,432.0,370.0,12,32,True,5.2e-06,True
+Sn2Bi2Te5,La_B,-339.01297911,True,-352.45612118,True,Bi Te Sn La,438.0,370.0,12,32,True,7.04e-05,True
+Sn2Bi2Te5,swap_La,-339.02902736,True,-352.53414571,True,Bi Te Sn La,438.0,370.0,12,32,True,5e-05,True
+Pb2Bi2Te5,bulk,-334.601741,True,-351.57922217,True,Bi Te Pb,432.0,370.0,12,32,True,4.8e-06,True
+Pb2Bi2Te5,swap_host,-334.33686607,True,-351.38478769,True,Bi Te Pb,432.0,370.0,12,32,True,3.8e-06,True
+Pb2Bi2Te5,La_B,-338.47690279,True,-355.23431004,True,Bi Te Pb La,438.0,370.0,12,32,True,2.87e-05,True
+Pb2Bi2Te5,swap_La,-338.5152908,True,-355.34039579,True,Bi Te Pb La,438.0,370.0,12,32,True,1.21e-05,True
